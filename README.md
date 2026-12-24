@@ -1,6 +1,6 @@
 # Mille
 
-Collezione di minigiochi di musica e ritmo, da telefono e anche offline: https://johnniewalker1823.github.io/1000/
+Grande collezione di giochi per telefono, anche offline: https://johnniewalker1823.github.io/1000/
 
 È un sito statico senza librerie né compilazione. Menu, impostazioni, record, audio e sincronia sono comuni a tutti i giochi.
 
