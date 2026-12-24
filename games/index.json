@@ -787,7 +787,7 @@
   ],
   "blurb": "Le note cadono sui tasti veri.",
   "how": [
-   "Suona il tasto quando la nota lo raggiunge.",
+   "Suona il tasto quando la nota lo raggiunge. Con i tasti larghi la tastiera si sposta da sola nelle pause, seguendo la melodia.",
    "La melodia la fai tu: se non suoni, non si sente.",
    "Ai livelli facile e medio il prossimo tasto si illumina."
   ],
@@ -823,6 +823,24 @@
      [
       "nuovo",
       "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "tasti",
+    "label": "Tastiera",
+    "values": [
+     [
+      "larga",
+      "Tasti larghi, si sposta"
+     ],
+     [
+      "note",
+      "Solo le note del brano"
+     ],
+     [
+      "intera",
+      "Tutta intera"
      ]
     ]
    },
@@ -1084,6 +1102,20 @@
    "Puoi risentire tutto. Le alterazioni sono scritte accanto alle note."
   ],
   "options": [
+   {
+    "id": "tono",
+    "label": "Tonalità",
+    "values": [
+     [
+      "varia",
+      "Cambia ogni volta"
+     ],
+     [
+      "do",
+      "Sempre do"
+     ]
+    ]
+   },
    {
     "id": "livello",
     "label": "Livello",

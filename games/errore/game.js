@@ -2,7 +2,7 @@ import { Quiz, C, clamp } from '../../js/base.js';
 import { staff, note, keyName } from '../../js/staff.js';
 export default class extends Quiz {
   constructor(api) { super(api, 10); }
-  next() { const r = this.r; this.min = this.lv > 0 && r() < .5; this.tonic = this.lv ? r.pick([0, 2, 5, 7, 9, 10]) : 0; this.ph = this.phrase(this.by(5, 7, 9), this.tonic, this.min, 60, 77); this.bad_ = r.int(1, this.ph.length - 1); const o = this.ph[this.bad_].m; let m; do m = o + r.pick(this.by([-5, -4, -3, 3, 4, 5], [-3, -2, 2, 3], [-1, 1, -2, 2])); while (m < 58 || m > 80); this.snd = this.ph.map((n, i) => i === this.bad_ ? { ...n, m } : n); this.pick = -1; this.listen(this.cadence(this.tonic, this.min)); }
+  next() { const r = this.r; this.min = this.lv > 0 && r() < .5; this.tonic = r.pick([0, 2, 3, 5, 7, 9, 10].filter(x => x !== this.tonic)); this.ph = this.phrase(this.by(5, 7, 9), this.tonic, this.min, 60, 77); this.bad_ = r.int(1, this.ph.length - 1); const o = this.ph[this.bad_].m; let m; do m = o + r.pick(this.by([-5, -4, -3, 3, 4, 5], [-3, -2, 2, 3], [-1, 1, -2, 2])); while (m < 58 || m > 80); this.snd = this.ph.map((n, i) => i === this.bad_ ? { ...n, m } : n); this.pick = -1; this.listen(this.cadence(this.tonic, this.min)); }
   listen(w = .2, ph = this.snd) { this.state = 'ascolta'; const d = this.playPhrase(ph, this.ct + w, this.by(.62, .52, .45)); this.after(w + d * .6, () => { if (this.state === 'ascolta') this.state = 'scegli'; }); }
   choose(i) { if (this.state === 'esito') return; this.pick = i; this.q = this.q.filter(() => false); this.answer(i === this.bad_ ? 100 : 0, i === this.bad_ ? 'TROVATA' : 'ERA UN’ALTRA', 2.2); }
   frame(now) {
