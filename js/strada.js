@@ -1,5 +1,6 @@
 // Corse viste da dietro: strada a segmenti con curve, dossi, paesaggio, auto e sterzo (pollice o inclinazione).
 import { Base, C, text, clamp } from './base.js';
+import { store } from './store.js';
 const SL = 200, VISTA = 150, CAM = 1400, CARRO = 1000, ZC = 1700; // lunghezza di un segmento, segmenti visibili, altezza camera, mezza strada, distanza dell'auto
 export { SL, CARRO, C, text, clamp };
 export const TEMI = {
@@ -58,7 +59,7 @@ export class Strada extends Base {
     if (api.opt.guida === 'inclina') { this.gy = e => { if (e.gamma === null) return; const a = screen.orientation?.angle ?? 0, k = a === 90 ? e.beta : a === 270 ? -e.beta : e.gamma; this.tilt = clamp(k / 24, -1, 1); }; addEventListener('deviceorientation', this.gy); }
   }
   close() { if (this.gy) removeEventListener('deviceorientation', this.gy); this.mo.forEach(o => { try { o.stop(); } catch {} }); }
-  suonafondo(m, vol = .32) { const r = this.r; this.startSong(`gen:${m}:${[0, 0, 0, 0].map(() => r.int(1, 46000)).join(':')}`, { loop: true, delay: .4, count: 0 }); this.pl.out.gain.value *= vol; }
+  suonafondo(m, vol = .32) { if (!store.get('sottofondo', false)) return; const r = this.r; this.startSong(`gen:${m}:${[0, 0, 0, 0].map(() => r.int(1, 46000)).join(':')}`, { loop: true, delay: .4, count: 0 }); this.pl.out.gain.value *= vol; }
   // costruzione: tratto(quanti segmenti, curva, dislivello)
   tratto(n, cu = 0, dy = 0, o = {}) { const e = Math.max(4, Math.round(n * .3)), y0 = this.seg.at(-1)?.y || 0, m = n + 2 * e; for (let i = 0; i < m; i++) { const k = i < e ? (i / e) ** 2 : i >= e + n ? 1 - ((i - e - n) / e) ** 2 : 1, q = i / m; this.seg.push({ i: this.seg.length, c: cu * k, y: y0 + dy * (q * q * (3 - 2 * q)), og: [], w: 1, ...o }); } }
   arreda(da = 0, a = this.seg.length, fitto = 3) { const r = this.r; for (let i = da; i < a; i++) { const s = this.seg[i]; if (i % fitto === 0) for (const l of [-1, 1]) if (r() < .55) { const k = r.pick(this.tema.piante); s.og.push({ k, x: l * (s.w + (k === 'palazzo' ? 1.35 : .55) + r() * 2.2), deco: 1 }); } if (Math.abs(s.c) > 3.4 && i % 7 === 0) s.og.push({ k: s.c > 0 ? 'frecciad' : 'frecciag', x: s.c > 0 ? -s.w - .5 : s.w + .5, deco: 1 }); } }

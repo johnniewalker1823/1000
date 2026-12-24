@@ -56,8 +56,7 @@ function home() {
   if (!['tutti', 'pref'].includes(filter) && !games.some(g => g.family === filter)) filter = 'tutti';
   view.innerHTML = `<div class="top"><h1>Mille</h1><div><button class="link" id="rnd">A caso</button> <button class="link" data-go="#/opzioni">Opzioni</button></div></div>
   <input class="search" type="search" placeholder="Cerca fra ${games.length} giochi" aria-label="Cerca un gioco" value="${esc(query)}">
-  <button class="fai" data-go="#/musica"><b>Fai musica</b><span>Scegli un genere, l’app compone il brano e tu lo cambi. Poi lo giochi.</span></button>
-  <div class="chips"></div><div id="list"></div>`;
+  <div class="chips"></div><button class="fai" data-go="#/musica" hidden><b>Fai musica</b><span>Scegli un genere, l’app compone il brano e tu lo cambi. Poi lo giochi.</span></button><div id="list"></div>`;
   $('.search').oninput = e => { query = e.target.value; list(); ricorda(); };
   $('#rnd').onclick = () => nav.go('#/g/' + games[Math.floor(Math.random() * games.length)].id);
   const has = new Set(games.map(g => g.family)), fams = [...Object.keys(FAM).filter(f => has.has(f)), ...[...has].filter(f => !FAM[f])];
@@ -73,6 +72,7 @@ function list() {
   const tile = g => { const s = store.stars(g.id); return `<div class="tile" style="--c:var(${col(g)})"><button class="go" data-go="#/g/${g.id}"><img src="games/${g.id}/icon.svg" alt=""><h2>${esc(g.title)}</h2><span class="st">${s ? starStr(s) : esc(g.sotto || fam(g)[0])}</span></button>
   <button class="fav" data-fav="${g.id}" aria-label="Preferito: ${esc(g.title)}" aria-pressed="${favs.includes(g.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button></div>`; };
   const gruppi = [...new Set(out.map(g => g.sotto || ''))], divisi = FAM[filter] && gruppi.length > 1, titolo = gs => divisi ? gs[0].sotto || 'Altri' : fam(gs[0])[0];
+  $('.fai').hidden = !['ritmici', 'musica'].includes(filter);
   const groups = divisi ? Object.keys(SOTTO).concat('').map(s => [s, out.filter(g => (g.sotto || '') === s)]).filter(x => x[1].length) : Object.keys(FAM).map(f => [f, out.filter(g => g.family === f)]).concat([[null, out.filter(g => !FAM[g.family])]]).filter(x => x[1].length);
   $('#list').innerHTML = groups.map(([f, gs]) => `${groups.length > 1 ? `<h2 class="fh">${esc(titolo(gs))} <span>${gs.length}</span></h2>` : ''}<div class="grid">${gs.map(tile).join('')}</div>`).join('')
     || `<p class="empty">${filter === 'pref' && !q ? 'Tieni premuto un gioco, o toccane il cuore, per ritrovarlo qui.' : 'Nessun gioco trovato.'}</p>`;
@@ -110,6 +110,7 @@ function settings() {
   view.innerHTML = `<div class="top"><button class="link" data-go="#/">Tutti i giochi</button></div><h1 style="font-size:52px;margin:10px 0">Opzioni</h1>
   <section><h2>Sincronia</h2><p>Allinea suono e tocco. Rifallo se cambi cuffie o altoparlante.${store.get('latency') !== null ? ` Ora: ${Math.round(store.get('latency') * 1000)} ms.` : ''}</p><button class="big alt" data-go="#/calibra">Calibra</button></section>
   <section><h2>Volume</h2><input id="vol" type="range" min="0" max="1" step=".05" value="${store.get('volume', .8)}" aria-label="Volume"></section>
+  <section><h2>Musica di sottofondo</h2><p>Per i giochi che non sono musicali, come carte e corse. Gli effetti sonori restano.</p><div class="chips" style="margin-bottom:0"><button class="chip" id="sfo" aria-pressed="${store.get('sottofondo', false)}">${store.get('sottofondo', false) ? 'Attiva' : 'Spenta'}</button></div></section>
   ${matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches ? '' : `<section><h2>Schermo intero nel browser</h2><p>Se lo attivi, a ogni partita il browser mostra per qualche secondo il suo avviso su come uscire. L’app installata è già a schermo intero, senza avviso.</p><div class="chips" style="margin-bottom:0"><button class="chip" id="int" aria-pressed="${store.get('intero', false)}">${store.get('intero', false) ? 'Attivo' : 'Spento'}</button></div></section>`}
   <section><h2>Vibrazione</h2><div class="chips" style="margin-bottom:0"><button class="chip" id="vib" aria-pressed="${store.get('vibra', true)}">${store.get('vibra', true) ? 'Attiva' : 'Spenta'}</button></div></section>
   <section${framed ? ' hidden' : ''}><h2>Salvataggi</h2><p>Record e preferiti restano su questo telefono. Esportali per spostarli.</p><div class="stack"><button class="big alt" id="exp">Esporta</button><button class="big alt" id="imp">Importa</button></div><input id="file" type="file" accept=".json,application/json" hidden></section>
@@ -124,6 +125,7 @@ function settings() {
   view.querySelectorAll('[data-ai]').forEach(b => b.onclick = () => { ai.metti({ s: b.dataset.ai }); settings(); }); view.querySelectorAll('[data-mod]').forEach(b => b.onclick = () => { ai.metti({ m: b.dataset.mod }); settings(); });
   $('#aisalva').onclick = async () => { const k = $('#aik').value.trim(); if (k) ai.metti({ ['k_' + ai.servizio]: k }); if (!ai.chiave) return toast('Incolla prima la chiave.'); $('#aisalva').disabled = true; try { await ai.prova(); toast('La chiave funziona.'); } catch (e) { toast(e.message); } if ($('#aisalva')) settings(); };
   if ($('#aitogli')) $('#aitogli').onclick = () => { ai.metti({ ['k_' + ai.servizio]: '' }); settings(); toast('Chiave tolta da questo telefono.'); };
+  $('#sfo').onclick = () => { store.set('sottofondo', !store.get('sottofondo', false)); settings(); };
   if ($('#int')) $('#int').onclick = () => { store.set('intero', !store.get('intero', false)); settings(); };
   $('#vib').onclick = () => { store.set('vibra', !store.get('vibra', true)); settings(); navigator.vibrate?.(store.get('vibra') ? 40 : 0); };
   $('#exp').onclick = () => {

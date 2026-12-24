@@ -1,6 +1,7 @@
 // Base dei giochi a turni fatti di testo, carte e pulsanti: una pagina HTML sopra il palco.
 // Il gioco definisce nuova() → stato JSON, html() → pagina, e a_nome(valore) per ogni data-a="nome" data-v="valore".
 import { Base, C } from './base.js';
+import { store } from './store.js';
 export { C }; export { clamp } from './util.js';
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // Pulsante, barra e icona pronti da mettere nella pagina
@@ -10,7 +11,7 @@ export class Tavolo extends Base {
   constructor(api) {
     super(api); this.el = document.createElement('div'); this.el.className = 'foglio'; document.querySelector('#pause').before(this.el); this.vola = [];
     this.el.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled && !this.over) { api.buzz(8); this.fai(b.dataset.a, b.dataset.v, b); } });
-    const m = this.constructor.musica; if (m) { const r = this.r; this.startSong(`gen:${m}:${[0, 0, 0, 0].map(() => r.int(1, 46000)).join(':')}`, { loop: true, delay: .6, count: 0 }); this.pl.out.gain.value *= this.constructor.vol ?? .4; }
+    const m = this.constructor.musica; if (m && store.get('sottofondo', false)) { const r = this.r; this.startSong(`gen:${m}:${[0, 0, 0, 0].map(() => r.int(1, 46000)).join(':')}`, { loop: true, delay: .6, count: 0 }); this.pl.out.gain.value *= this.constructor.vol ?? .4; }
   }
   get chiave() { return 'partita:' + Object.values(this.api.opt).join('/'); }
   // da chiamare alla fine del costruttore del gioco

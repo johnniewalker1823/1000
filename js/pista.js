@@ -1,5 +1,6 @@
 // Corse viste dall'alto: circuito chiuso, fisica con derapata, scie, avversari che seguono la linea.
 import { Base, C, text, clamp } from './base.js';
+import { store } from './store.js';
 export { C, text, clamp };
 const mod = (a, n) => ((a % n) + n) % n;
 // linea chiusa morbida per i punti dati, un campione ogni `passo` unità
@@ -17,7 +18,7 @@ export function autina(g, x, y, a, u, c, o = {}) {
 export class Pista extends Base {
   constructor(api) { super(api); this.cx = 0; this.cy = 0; this.zoom = 1; this.segni = []; const c = this.A.ctx; this.mg = c.createGain(); this.mg.gain.value = 0; const f = c.createBiquadFilter(); f.frequency.value = 700; this.mo = c.createOscillator(); this.mo.type = 'sawtooth'; this.mo.frequency.value = 60; this.mo.connect(f); f.connect(this.mg); this.mg.connect(this.bus); this.mo.start(); if (api.opt.guida === 'inclina') { this.gy = e => { if (e.gamma === null) return; const a = screen.orientation?.angle ?? 0; this.tilt = clamp((a === 90 ? e.beta : a === 270 ? -e.beta : e.gamma) / 24, -1, 1); }; addEventListener('deviceorientation', this.gy); } }
   close() { if (this.gy) removeEventListener('deviceorientation', this.gy); try { this.mo.stop(); } catch {} }
-  suonafondo(m, vol = .32) { const r = this.r; this.startSong(`gen:${m}:${[0, 0, 0, 0].map(() => r.int(1, 46000)).join(':')}`, { loop: true, delay: .4, count: 0 }); this.pl.out.gain.value *= vol; }
+  suonafondo(m, vol = .32) { if (!store.get('sottofondo', false)) return; const r = this.r; this.startSong(`gen:${m}:${[0, 0, 0, 0].map(() => r.int(1, 46000)).join(':')}`, { loop: true, delay: .4, count: 0 }); this.pl.out.gain.value *= vol; }
   motore(k, su = true) { this.mg.gain.setTargetAtTime(su && !this.over ? .022 + k * .02 : 0, this.ct, .06); this.mo.frequency.setTargetAtTime(50 + ((k * 3) % 1) * 45 + k * 70, this.ct, .05); }
   // «dito»: l'auto va dove punta il dito sullo schermo; «volante»: destra e sinistra viste da chi guida
   get punta() { return this.api.opt.guida === undefined || this.api.opt.guida === 'dito'; }

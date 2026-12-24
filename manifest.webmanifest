@@ -1,4 +1,4 @@
 {"name":"Mille","short_name":"Mille","lang":"it","id":"./","start_url":"./","scope":"./","display":"fullscreen","display_override":["fullscreen","standalone"],
-"background_color":"#0d2526","theme_color":"#0d2526","description":"Minigiochi di musica e ritmo, anche offline.","categories":["games","music"],
+"background_color":"#0d2526","theme_color":"#0d2526","description":"Una grande collezione di giochi, anche offline.","categories":["games"],
 "share_target":{"action":"./condividi","method":"POST","enctype":"multipart/form-data","params":{"files":[{"name":"foto","accept":["image/*"]}]}},
 "icons":[{"src":"icons/192.png","sizes":"192x192","type":"image/png"},{"src":"icons/512.png","sizes":"512x512","type":"image/png"},{"src":"icons/512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
