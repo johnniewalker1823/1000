@@ -17,4 +17,6 @@ Aggiunti ai roguelike, con mondo proprio:
 - N6 L'immortale del liceo: un anno scolastico alla volta, poi si cambia città; chi hai conosciuto ritorna adulto; una sola persona trasformabile in tutta la partita.
 - N7 Sangue reale: consigliera della regina umana Ottavia fra cinque casate di vampiri; ritratti, lettere, poche mosse per turno.
 
+**Politica e strategia (P):** 2 Balance of Power · 3 Hidden Agenda · 5 Democracy · 6 Diplomacy (avversari guidati dall'app) · 7 Floor 13 · 8 King of Dragon Pass · 9 Prima Repubblica (Italia 1948-1992, sei un capocorrente: fai cadere governi, spartisci ministeri, conti le tessere)
+
 Gusti: ADOM, PernAngband, vampiri, Game of Thrones, Chica Vampiro (poteri e situazioni assurde).
