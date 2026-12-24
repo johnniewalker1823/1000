@@ -1,0 +1,39 @@
+// Collegamento facoltativo a un'AI: la chiave resta su questo telefono e va solo al servizio scelto.
+import { store } from './store.js';
+export const SERVIZI = {
+  claude: { n: 'Claude (Anthropic)', dove: 'https://platform.claude.com/settings/keys', nota: 'A pagamento: con Opus una partita con le foto costa qualche centesimo, con Haiku molto meno.', mod: [['claude-opus-5-6', 'Opus, più preciso'], ['claude-haiku-5-5', 'Haiku, più economico']] },
+  gemini: { n: 'Gemini (Google)', dove: 'https://aistudio.google.com/apikey', nota: 'Ha un uso gratuito con limiti. Nell’uso gratuito Google può usare ciò che invii per migliorare i suoi prodotti.', mod: [['gemini-flash-latest', 'Flash']] },
+};
+const leggi = () => store.get('ai', {});
+export const ai = {
+  get servizio() { return SERVIZI[leggi().s] ? leggi().s : 'claude'; },
+  get chiave() { return leggi()['k_' + this.servizio] || ''; },
+  get modello() { const m = SERVIZI[this.servizio].mod, v = leggi().m; return m.some(x => x[0] === v) ? v : m[0][0]; },
+  metti(o) { store.set('ai', { ...leggi(), ...o }); },
+  // chiede una risposta che rispetti lo schema; immagini = [base64 jpeg]
+  async chiedi(testo, immagini, schema) {
+    if (!this.chiave) throw new Error('Manca la chiave AI.'); if (!navigator.onLine) throw new Error('Sei senza connessione. Le foto restano qui: riprova appena torna la rete.');
+    const t = this.servizio === 'claude' ? await claude(testo, immagini, schema) : await gemini(testo, immagini, schema);
+    try { return JSON.parse(t); } catch { throw new Error('La risposta è arrivata incompleta. Riprova.'); }
+  },
+  async prova() { if (this.servizio === 'claude') await manda('https://api.anthropic.com/v1/models/' + this.modello, { headers: testa() }); else await manda(G + 'models?pageSize=1', { headers: { 'x-goog-api-key': this.chiave } }); },
+};
+const testa = () => ({ 'x-api-key': ai.chiave, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' });
+const G = 'https://generativelanguage.googleapis.com/v1beta/';
+async function manda(url, o) {
+  let r; try { r = await fetch(url, { ...o, signal: AbortSignal.timeout(180000) }); } catch (e) { throw new Error(e.name === 'TimeoutError' ? 'Il servizio AI non ha risposto in tempo. Riprova.' : 'Non riesco a raggiungere il servizio AI. Controlla la connessione.'); }
+  if (r.ok) return r.json(); const j = await r.json().catch(() => null), m = j?.error?.message || '', e = new Error([401, 403].includes(r.status) || /api key/i.test(m) ? 'Il servizio AI non accetta la chiave. Controllala nelle Opzioni.' : r.status === 429 ? 'Hai raggiunto il limite del servizio AI. Riprova fra un po’.' : r.status >= 500 ? 'Il servizio AI è sovraccarico. Riprova fra un minuto.' : `Il servizio AI ha rifiutato la richiesta: ${m || r.status}`); e.stato = r.status; throw e;
+}
+async function claude(testo, immagini, schema) {
+  const haiku = ai.modello.includes('haiku'), corpo = { model: ai.modello, max_tokens: 16000, output_config: { effort: 'medium', format: { type: 'json_schema', schema } }, messages: [{ role: 'user', content: [...immagini.flatMap((d, i) => [{ type: 'text', text: `Fotogramma ${i + 1}:` }, { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: d } }]), { type: 'text', text: testo }] }], ...(haiku ? {} : { fallbacks: 'default' }) };
+  const j = await manda('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { ...testa(), 'content-type': 'application/json', ...(haiku ? {} : { 'anthropic-beta': 'server-side-fallback-2026-07-01' }) }, body: JSON.stringify(corpo) });
+  if (j.stop_reason === 'refusal') throw new Error('L’AI ha preferito non rispondere su queste immagini. Prova con altre.'); if (j.stop_reason !== 'end_turn') throw new Error('La risposta è arrivata incompleta. Riprova.');
+  return j.content.filter(b => b.type === 'text').map(b => b.text).join('');
+}
+// Google vuole i tipi in maiuscolo e non conosce additionalProperties
+const google = s => Object.fromEntries(Object.entries(s).filter(([k]) => k !== 'additionalProperties').map(([k, v]) => [k, k === 'type' ? v.toUpperCase() : k === 'properties' ? Object.fromEntries(Object.entries(v).map(([a, b]) => [a, google(b)])) : k === 'items' ? google(v) : v]));
+async function gemini(testo, immagini, schema) {
+  const h = { 'x-goog-api-key': ai.chiave, 'content-type': 'application/json' }, body = JSON.stringify({ contents: [{ role: 'user', parts: [...immagini.flatMap((d, i) => [{ text: `Fotogramma ${i + 1}:` }, { inlineData: { mimeType: 'image/jpeg', data: d } }]), { text: testo }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: google(schema) } }), va = m => manda(`${G}models/${m}:generateContent`, { method: 'POST', headers: h, body });
+  let j; try { j = await va(ai.modello); } catch (e) { if (e.stato !== 404) throw e; const l = (await manda(G + 'models?pageSize=200', { headers: h })).models || [], m = l.filter(x => /models\/gemini-[\d.]+-flash$/.test(x.name) && x.supportedGenerationMethods?.includes('generateContent')).map(x => x.name.slice(7)).sort().at(-1); if (!m) throw e; j = await va(m); }
+  const c = j.candidates?.[0]; if (!c?.content?.parts) throw new Error('L’AI ha preferito non rispondere su queste immagini. Prova con altre.'); return c.content.parts.filter(p => !p.thought).map(p => p.text || '').join('');
+}

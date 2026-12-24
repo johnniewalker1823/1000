@@ -3153,6 +3153,182 @@
   "muto": true
  },
  {
+  "id": "passeggiata",
+  "order": 308,
+  "title": "Passeggiata",
+  "family": "memoria",
+  "tags": [
+   "fotocamera",
+   "ai",
+   "camminare",
+   "osservazione"
+  ],
+  "blurb": "Fai due passi. Poi ti chiedo che cosa hai visto.",
+  "how": [
+   "Scegli quanto dura, tieni il telefono davanti a te e cammina.",
+   "La fotocamera tiene solo qualche fotogramma a caso. Alla fine rispondi alle domande su quello che hai incontrato.",
+   "Servono connessione e una chiave AI, da mettere nelle Opzioni."
+  ],
+  "options": [
+   {
+    "id": "durata",
+    "label": "Durata",
+    "values": [
+     [
+      "1",
+      "1 minuto"
+     ],
+     [
+      "3",
+      "3 minuti"
+     ],
+     [
+      "5",
+      "5 minuti"
+     ],
+     [
+      "10",
+      "10 minuti"
+     ],
+     [
+      "20",
+      "20 minuti"
+     ]
+    ]
+   },
+   {
+    "id": "domande",
+    "label": "Domande",
+    "values": [
+     [
+      "5",
+      "5"
+     ],
+     [
+      "8",
+      "8"
+     ],
+     [
+      "10",
+      "10"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "rivedi",
+    "label": "Rivedi prima di inviare",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì, più facile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "istantanea",
+  "order": 309,
+  "title": "Istantanea",
+  "family": "memoria",
+  "tags": [
+   "fotocamera",
+   "ai",
+   "foto",
+   "osservazione"
+  ],
+  "blurb": "Una foto, pochi secondi, molte domande.",
+  "how": [
+   "Scatta quello che hai davanti, oppure prendi un’immagine dal web, a caso o dalla galleria.",
+   "Le immagini che non hai scattato si vedono solo per il tempo scelto.",
+   "Servono connessione e una chiave AI, da mettere nelle Opzioni."
+  ],
+  "options": [
+   {
+    "id": "guarda",
+    "label": "Tempo per guardare",
+    "values": [
+     [
+      "20",
+      "20 secondi"
+     ],
+     [
+      "10",
+      "10 secondi"
+     ],
+     [
+      "5",
+      "5 secondi"
+     ],
+     [
+      "40",
+      "40 secondi"
+     ]
+    ]
+   },
+   {
+    "id": "domande",
+    "label": "Domande",
+    "values": [
+     [
+      "5",
+      "5"
+     ],
+     [
+      "8",
+      "8"
+     ],
+     [
+      "10",
+      "10"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "kart",
   "order": 400,
   "title": "Gran Premio Kart",
