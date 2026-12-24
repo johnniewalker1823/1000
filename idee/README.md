@@ -19,4 +19,6 @@ Aggiunti ai roguelike, con mondo proprio:
 
 **Politica e strategia (P):** 2 Balance of Power · 3 Hidden Agenda · 5 Democracy · 6 Diplomacy (avversari guidati dall'app) · 7 Floor 13 · 8 King of Dragon Pass · 9 Prima Repubblica (Italia 1948-1992, sei un capocorrente: fai cadere governi, spartisci ministeri, conti le tessere)
 
+**Disegni e gesti (S):** 1 Crayon Physics · 3 La tua creatura (da confermare: andatura trovata per prove ed errori sul telefono, senza servizi esterni) · 5 Magia a segni · 10 Il falsario · 11 A memoria · 12 Calligrafia · 13 Indovina il disegno, da soli, nei due ruoli: tu disegni e il telefono indovina, il telefono disegna e tu indovini (dati possibili: Quick, Draw!, CC BY 4.0) · 15 Cinque secondi (WarioWare)
+
 Gusti: ADOM, PernAngband, vampiri, Game of Thrones, Chica Vampiro (poteri e situazioni assurde).
