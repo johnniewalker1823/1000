@@ -4496,5 +4496,238 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "scala40",
+  "order": 705,
+  "title": "Scala 40",
+  "family": "carte",
+  "tags": [
+   "ramino",
+   "combinazioni",
+   "carte francesi"
+  ],
+  "blurb": "Quaranta punti per aprire, una carta per chiudere.",
+  "how": [
+   "Pesca, cala tris e scale, poi scarta. Per la prima calata servono almeno 40 punti.",
+   "Dopo l’apertura puoi attaccare carte alle combinazioni di tutti, e prendere un jolly sostituendolo con la carta vera.",
+   "Vince la mano chi scarta l’ultima carta. Gli altri sommano quello che hanno in mano."
+  ],
+  "options": [
+   {
+    "id": "giocatori",
+    "label": "Giocatori",
+    "values": [
+     [
+      "3",
+      "3"
+     ],
+     [
+      "2",
+      "2"
+     ],
+     [
+      "4",
+      "4"
+     ]
+    ]
+   },
+   {
+    "id": "limite",
+    "label": "Partita",
+    "values": [
+     [
+      "101",
+      "Fuori sopra 101"
+     ],
+     [
+      "0",
+      "Una mano"
+     ],
+     [
+      "201",
+      "Fuori sopra 201"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "machiavelli",
+  "order": 706,
+  "title": "Machiavelli",
+  "family": "carte",
+  "tags": [
+   "ramino",
+   "combinazioni",
+   "rompicapo"
+  ],
+  "blurb": "Il tavolo è di tutti. Smontalo e rimontalo.",
+  "how": [
+   "A ogni turno metti giù almeno una carta, oppure pesca. Vince chi finisce le carte.",
+   "Puoi spostare qualunque carta del tavolo: scegli le carte, poi «Nuovo gruppo» o «Qui».",
+   "Quando premi «Fatto» ogni gruppo deve essere un tris o una scala. Se ti perdi c’è «Annulla»."
+  ],
+  "options": [
+   {
+    "id": "giocatori",
+    "label": "Giocatori",
+    "values": [
+     [
+      "3",
+      "3"
+     ],
+     [
+      "2",
+      "2"
+     ],
+     [
+      "4",
+      "4"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "burraco",
+  "order": 707,
+  "title": "Burraco",
+  "family": "carte",
+  "tags": [
+   "pinelle",
+   "pozzetto",
+   "combinazioni",
+   "lezioni"
+  ],
+  "blurb": "Sette carte in fila, il pozzetto, e tanta faccia tosta.",
+  "how": [
+   "Se non lo conosci scegli «Impara»: sette lezioni brevi, una regola alla volta.",
+   "Pesca dal mazzo o prendi tutti gli scarti, cala e attacca, poi scarta.",
+   "Per chiudere servono il pozzetto e almeno un burraco, cioè sette carte."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "partita",
+      "Partita"
+     ],
+     [
+      "impara",
+      "Impara"
+     ]
+    ]
+   },
+   {
+    "id": "giocatori",
+    "label": "Giocatori",
+    "values": [
+     [
+      "2",
+      "In due"
+     ],
+     [
+      "4",
+      "In quattro, a coppie"
+     ]
+    ]
+   },
+   {
+    "id": "meta",
+    "label": "Si arriva a",
+    "values": [
+     [
+      "1005",
+      "1005"
+     ],
+     [
+      "0",
+      "Una smazzata"
+     ],
+     [
+      "2005",
+      "2005"
+     ]
+    ]
+   },
+   {
+    "id": "regole",
+    "label": "Regole",
+    "values": [
+     [
+      "classico",
+      "Classico"
+     ],
+     [
+      "torneo",
+      "Da torneo, col semipulito"
+     ],
+     [
+      "casa",
+      "Di casa, si chiude col pulito"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
