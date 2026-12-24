@@ -4108,7 +4108,7 @@
   ],
   "blurb": "Quattro giochi, un panno solo.",
   "how": [
-   "Trascina sul tavolo per mirare; la striscia in basso regola di fino. Tira giù la stecca a destra e lascia.",
+   "Trascina sul tavolo per mirare; la striscia in basso regola di fino. Tira giù la stecca a destra e lascia, oppure scegli nelle opzioni di tirare quella sul tavolo. Lì puoi anche togliere gli aiuti.",
    "Sulla biglia in basso scegli dove colpire: sopra segue, sotto torna indietro, di lato dà effetto alle sponde.",
    "Nei cinque birilli non ci sono buche: colpisci la biglia dell’altro e butta giù i birilli con quella."
   ],
@@ -4214,6 +4214,28 @@
      [
       "corta",
       "Corto"
+     ],
+     [
+      "linea",
+      "Solo la linea"
+     ],
+     [
+      "niente",
+      "Nessuno"
+     ]
+    ]
+   },
+   {
+    "id": "forza",
+    "label": "Forza",
+    "values": [
+     [
+      "barra",
+      "Con la barra a destra"
+     ],
+     [
+      "stecca",
+      "Tirando la stecca"
      ]
     ]
    },
@@ -4718,6 +4740,130 @@
      [
       "3",
       "3"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "calcio",
+  "order": 607,
+  "title": "Calcio",
+  "family": "sport",
+  "tags": [
+   "dall’alto",
+   "torneo",
+   "undici contro undici"
+  ],
+  "blurb": "La palla non sta incollata al piede.",
+  "how": [
+   "Leva a sinistra per correre, un tasto solo a destra. Tocco breve: passaggio al compagno in quella direzione. Tenuto: tiro, più a lungo più forte.",
+   "Subito dopo il calcio muovi ancora la leva: di lato la palla gira, indietro si alza, avanti si abbassa.",
+   "Senza palla il tasto è la scivolata. Se prendi l’uomo è fallo. Curvando stretto la palla scappa: rallenta prima."
+  ],
+  "options": [
+   {
+    "id": "squadra",
+    "label": "Squadra",
+    "values": [
+     [
+      "ita",
+      "Italia"
+     ],
+     [
+      "bra",
+      "Brasile"
+     ],
+     [
+      "ger",
+      "Germania"
+     ],
+     [
+      "fra",
+      "Francia"
+     ],
+     [
+      "arg",
+      "Argentina"
+     ],
+     [
+      "ing",
+      "Inghilterra"
+     ],
+     [
+      "ola",
+      "Olanda"
+     ],
+     [
+      "spa",
+      "Spagna"
+     ],
+     [
+      "por",
+      "Portogallo"
+     ],
+     [
+      "cro",
+      "Croazia"
+     ],
+     [
+      "mar",
+      "Marocco"
+     ],
+     [
+      "gia",
+      "Giappone"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "torneo",
+      "Torneo"
+     ],
+     [
+      "amichevole",
+      "Amichevole"
+     ]
+    ]
+   },
+   {
+    "id": "minuti",
+    "label": "Durata",
+    "values": [
+     [
+      "2",
+      "2 minuti"
+     ],
+     [
+      "4",
+      "4 minuti"
+     ],
+     [
+      "6",
+      "6 minuti"
      ]
     ]
    },
