@@ -4,7 +4,7 @@ import { audio } from './audio.js';
 import { Fx, clamp } from './util.js';
 
 const $ = s => document.querySelector(s), view = $('#view'), stage = $('#stage'), cv = $('#cv'), over = $('#over');
-const FAM = { arcade: ['Arcade musicale', '--red'], orecchio: ['Orecchio', '--yel'], ritmo: ['Ritmo puro', '--mint'], proiettili: ['Bullet hell', '--pink'], roguelike: ['Roguelike', '--sky'], fps: ['Sparatutto', '--ink'] };
+const FAM = { arcade: ['Arcade musicale', '--red'], suonare: ['Suonare', '--ora'], orecchio: ['Orecchio', '--yel'], ritmo: ['Ritmo puro', '--mint'], proiettili: ['Bullet hell', '--pink'], roguelike: ['Roguelike', '--sky'], fps: ['Sparatutto', '--ink'] };
 let games = [], filter = 'tutti', query = '', run = null;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const fam = g => FAM[g.family] || [g.family, '--ink'];
@@ -28,6 +28,7 @@ const nav = {
 };
 
 /* ---------- pagine ---------- */
+let homeY = 0;
 function route() {
   const [, page, id] = nav.at.split('/');
   if (run && page !== 'gioca') endRun();
@@ -37,14 +38,15 @@ function route() {
   else if (page === 'opzioni') settings();
   else if (page === 'calibra') calibrate();
   else home();
-  scrollTo(0, 0);
+  scrollTo(0, page ? 0 : homeY);
 }
 function home() {
-  view.innerHTML = `<div class="top"><h1>Mille</h1><button class="link" data-go="#/opzioni">Opzioni</button></div>
+  view.innerHTML = `<div class="top"><h1>Mille</h1><div><button class="link" id="rnd">A caso</button> <button class="link" data-go="#/opzioni">Opzioni</button></div></div>
   <input class="search" type="search" placeholder="Cerca fra ${games.length} giochi" aria-label="Cerca un gioco" value="${esc(query)}">
-  <div class="chips"></div><div class="grid"></div>`;
+  <div class="chips"></div><div id="list"></div>`;
   $('.search').oninput = e => { query = e.target.value; list(); };
-  const fams = [...new Set(games.map(g => g.family))];
+  $('#rnd').onclick = () => nav.go('#/g/' + games[Math.floor(Math.random() * games.length)].id);
+  const has = new Set(games.map(g => g.family)), fams = [...Object.keys(FAM).filter(f => has.has(f)), ...[...has].filter(f => !FAM[f])];
   $('.chips').innerHTML = [['tutti', 'Tutti'], ['pref', 'Preferiti'], ...fams.map(f => [f, fam({ family: f })[0]])]
     .map(([v, l]) => `<button class="chip" data-f="${v}" aria-pressed="${v === filter}">${l}</button>`).join('');
   $('.chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); };
@@ -53,8 +55,10 @@ function home() {
 function list() {
   const favs = store.get('fav', []), q = query.trim().toLowerCase();
   const out = games.filter(g => (filter === 'tutti' || (filter === 'pref' ? favs.includes(g.id) : g.family === filter)) && (!q || [g.title, g.blurb, fam(g)[0], ...g.tags].join(' ').toLowerCase().includes(q)));
-  $('.grid').innerHTML = out.map(g => { const s = store.stars(g.id); return `<div class="tile" style="--c:var(${fam(g)[1]})"><button class="go" data-go="#/g/${g.id}"><img src="games/${g.id}/icon.svg" alt=""><h2>${esc(g.title)}</h2><span class="st">${s ? starStr(s) : esc(fam(g)[0])}</span></button>
-  <button class="fav" data-fav="${g.id}" aria-label="Preferito: ${esc(g.title)}" aria-pressed="${favs.includes(g.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button></div>`; }).join('')
+  const tile = g => { const s = store.stars(g.id); return `<div class="tile" style="--c:var(${fam(g)[1]})"><button class="go" data-go="#/g/${g.id}"><img src="games/${g.id}/icon.svg" alt=""><h2>${esc(g.title)}</h2><span class="st">${s ? starStr(s) : esc(fam(g)[0])}</span></button>
+  <button class="fav" data-fav="${g.id}" aria-label="Preferito: ${esc(g.title)}" aria-pressed="${favs.includes(g.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button></div>`; };
+  const groups = Object.keys(FAM).map(f => [f, out.filter(g => g.family === f)]).concat([[null, out.filter(g => !FAM[g.family])]]).filter(x => x[1].length);
+  $('#list').innerHTML = groups.map(([f, gs]) => `${groups.length > 1 ? `<h2 class="fh">${esc(fam(gs[0])[0])} <span>${gs.length}</span></h2>` : ''}<div class="grid">${gs.map(tile).join('')}</div>`).join('')
     || `<p class="empty">${filter === 'pref' && !q ? 'Tocca il cuore su un gioco per ritrovarlo qui.' : 'Nessun gioco trovato.'}</p>`;
 }
 const optsOf = g => { const saved = store.get('opt:' + g.id, {}); return Object.fromEntries((g.options || []).map(o => [o.id, o.values.some(v => v[0] === saved[o.id]) ? saved[o.id] : o.values[0][0]])); };
@@ -83,7 +87,7 @@ function settings() {
   <section><h2>Volume</h2><input id="vol" type="range" min="0" max="1" step=".05" value="${store.get('volume', .8)}" aria-label="Volume"></section>
   <section><h2>Vibrazione</h2><div class="chips" style="margin-bottom:0"><button class="chip" id="vib" aria-pressed="${store.get('vibra', true)}">${store.get('vibra', true) ? 'Attiva' : 'Spenta'}</button></div></section>
   <section${framed ? ' hidden' : ''}><h2>Salvataggi</h2><p>Record e preferiti restano su questo telefono. Esportali per spostarli.</p><div class="stack"><button class="big alt" id="exp">Esporta</button><button class="big alt" id="imp">Importa</button></div><input id="file" type="file" accept=".json,application/json" hidden></section>
-  <section style="border:0"><h2>Crediti</h2><p>Musica generata dall’app. Melodie classiche e popolari di pubblico dominio (Beethoven, Grieg, Offenbach, Petzold, Korobeiniki), con arrangiamenti originali. Caratteri Big Shoulders Display e Atkinson Hyperlegible, licenza SIL OFL.</p></section>`;
+  <section style="border:0"><h2>Crediti</h2><p>Musica generata dall’app. Melodie classiche e popolari di pubblico dominio (Beethoven, Grieg, Offenbach, Petzold, Korobeiniki, Bella ciao e altri canti tradizionali), con arrangiamenti originali. Caratteri Big Shoulders Display e Atkinson Hyperlegible, licenza SIL OFL.</p></section>`;
   $('#vol').oninput = async e => { audio.setVolume(+e.target.value); };
   $('#vol').onchange = async () => { await audio.unlock(); audio.play('pluck', 72); };
   $('#vib').onclick = () => { store.set('vibra', !store.get('vibra', true)); settings(); navigator.vibrate?.(store.get('vibra') ? 40 : 0); };
@@ -125,7 +129,7 @@ function calibrate() {
   };
 }
 view.addEventListener('click', e => {
-  const go = e.target.closest('[data-go]'); if (go) { nav.go(go.dataset.go); return; }
+  const go = e.target.closest('[data-go]'); if (go) { if (go.classList.contains('go')) homeY = scrollY; nav.go(go.dataset.go); return; }
   const f = e.target.closest('[data-fav]');
   if (f) { const s = new Set(store.get('fav', [])), id = f.dataset.fav; s.has(id) ? s.delete(id) : s.add(id); store.set('fav', [...s]); if (filter === 'pref') list(); else f.setAttribute('aria-pressed', s.has(id)); }
 });

@@ -1,0 +1,20 @@
+import { Lanes } from '../../js/lanes.js';
+import { C, judge, clamp, text } from '../../js/base.js';
+import { monster } from '../../js/ray.js';
+export default class extends Lanes {
+  constructor(api) { super(api); this.startSong(api.opt.brano); this.chart(this.by(1, .5, .5), 4, { holds: false }); this.hp = this.max = this.by(10, 8, 6); let px = 0, py = 0; this.notes.forEach((n, i) => { const o = this.notes[i - 1]; do { n.x = (this.r() - .5) * 2; n.y = (this.r() - .5) * 2; } while (o && Math.hypot(n.x - px, n.y - py) < .5); px = n.x; py = n.y; n.kind = i % 11 === 7 && this.lv ? 'amico' : i % 6 === 4 ? 'bruto' : i % 3 === 1 ? 'occhio' : 'diavolo'; }); this.total = this.notes.filter(n => n.kind !== 'amico').length; this.see = this.by(1.7, 1.4, 1.15); }
+  pj(x, y, z) { const k = 1 / (.45 + z * 1.5), sw = Math.sin(this.now * .5) * this.W * .05 * z; return [this.W / 2 + x * this.W * .2 * k * 1.9 * .45 / .45 * .42 + sw, this.H * .46 + y * this.H * .16 * k * .9, k]; }
+  at(n) { return this.pj(n.x, n.y, 0); }
+  touch(p) {
+    const t = this.pl.pos(p.t); this.kick = 1; this.beam = [p.x, p.y, p.t]; let hit = null; for (const n of this.notes) { if (n.t > t + this.see) break; if (n.st || n.t < t - .15) continue; const z = Math.max(0, (n.t - t) / this.see), [x, y] = this.pj(n.x, n.y, z); if (Math.hypot(p.x - x, p.y - y) < 64) { hit = n; break; } } this.play('click', 52, 0, .04, .4); if (!hit) return; const [x, y] = this.at(hit);
+    if (hit.kind === 'amico') { hit.st = 3; this.bad(x, y, 'ERA UN AMICO'); this.hurt(); return; } const e = t - hit.t; if (e < -.14) { this.bad(x, y, 'PRESTO'); return; } hit.st = 2; this.play('snare', 0, 0, .1, .6); this.good(judge(clamp(e, -.139, .139)), x, y, C.red);
+  }
+  bad(...a) { super.bad(...a); } missed(n) { if (n.kind === 'amico') { n.st = 2; this.score += 150; return; } this.hurt(); }
+  hurt() { this.hp--; this.red = this.now; this.api.buzz(70); if (this.hp <= 0) this.end(0, [['Bersagli', `${this.hits} su ${this.total}`]], this.song.title); }
+  frame(now) {
+    this.begin(now, C.deep); const t = this.step(now); if (this.over) return; const { g, W, H } = this, b = t / this.spb, pul = 1 - (((b % 1) + 1) % 1); for (let i = 9; i >= 0; i--) { const z = (i + 1 - (((b / 2) % 1) + 1) % 1) / 3, q = this.pj(0, 0, z), w = W * .62 * q[2], h = H * .42 * q[2]; g.strokeStyle = i % 2 ? C.mid : C.red; g.globalAlpha = clamp(1.1 - z * .33, .05, 1) * (.5 + pul * .5); g.lineWidth = 7 * q[2]; g.strokeRect(q[0] - w, q[1] - h, w * 2, h * 2); } g.globalAlpha = 1;
+    const l = this.notes.filter(n => n.t < t + this.see && n.t > t - .25 && n.st < 2 + (n.st === 3)).reverse(); for (const n of l) { const z = Math.max(-.12, (n.t - t) / this.see), [x, y, k] = this.pj(n.x, n.y, z), a = clamp((1 - z) * 3, 0, 1); g.globalAlpha = n.st === 3 ? .3 : a; g.save(); g.translate(x, y); if (n.kind === 'amico') { const u = 24 * k; g.fillStyle = C.mint; g.beginPath(); g.arc(0, -u * .5, u * .4, 0, 7); g.fill(); g.beginPath(); g.moveTo(-u * .6, u); g.quadraticCurveTo(0, -u * .6, u * .6, u); g.fill(); text(g, 'NO', 0, u * .55, u * .5, C.bg); } else { monster(g, 58 * k, n.kind, { diavolo: C.red, occhio: C.pink, bruto: C.brown }[n.kind], b); const r = 34 + Math.max(0, z) * 90; g.strokeStyle = C.yel; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); } g.restore(); } g.globalAlpha = 1;
+    if (this.beam && now - this.beam[2] < .09) { g.strokeStyle = C.yel; g.lineWidth = 6; for (const x of [W * .15, W * .85]) { g.beginPath(); g.moveTo(x, H); g.lineTo(this.beam[0], this.beam[1]); g.stroke(); } } if (this.red && now - this.red < .2) { g.fillStyle = 'rgba(255,60,40,.35)'; g.fillRect(0, 0, W, H); } g.fillStyle = C.up; g.fillRect(18, 78, 130, 10); g.fillStyle = C.red; g.fillRect(18, 78, 130 * this.hp / this.max, 10); this.hud(C.ink, `×${this.mult}`); this.intro(t); if (t < 0 && this.lv) this.say('Non sparare agli amici verdi', H * .62, 18, C.mint, 700); this.fx.draw(g, now);
+  }
+  demo(now) { for (const n of this.due(now)) if (n.kind !== 'amico') { const [x, y] = this.at(n); this.touch({ x, y, t: now }); } }
+}

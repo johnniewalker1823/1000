@@ -296,5 +296,2074 @@
     ]
    }
   ]
+ },
+ {
+  "id": "tamburo",
+  "order": 11,
+  "title": "Tamburo",
+  "family": "arcade",
+  "tags": [
+   "taiko",
+   "osu"
+  ],
+  "blurb": "Centro o bordo: decidi al volo.",
+  "how": [
+   "Rosso: colpisci il centro del tamburo. Azzurro: colpisci il bordo.",
+   "Le note grandi valgono di più.",
+   "Sulle strisce gialle tamburella più veloce che puoi."
+  ],
+  "options": [
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "antro",
+      "Re della montagna"
+     ],
+     [
+      "cancan",
+      "Can-can"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mania",
+  "order": 12,
+  "title": "Mania",
+  "family": "arcade",
+  "tags": [
+   "osu",
+   "mania",
+   "tasti"
+  ],
+  "blurb": "Da quattro a sette tasti, senza respiro.",
+  "how": [
+   "Tocca la colonna quando la nota arriva alla linea rossa.",
+   "Le barre lunghe vanno tenute.",
+   "Dal livello medio entra anche la batteria."
+  ],
+  "options": [
+   {
+    "id": "tasti",
+    "label": "Tasti",
+    "values": [
+     [
+      "4",
+      "4"
+     ],
+     [
+      "5",
+      "5"
+     ],
+     [
+      "7",
+      "7"
+     ]
+    ]
+   },
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "antro",
+      "Re della montagna"
+     ],
+     [
+      "cancan",
+      "Can-can"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chitarra",
+  "order": 13,
+  "title": "Chitarra vera",
+  "family": "arcade",
+  "tags": [
+   "guitar",
+   "hero",
+   "plettro"
+  ],
+  "blurb": "Una mano sui tasti, l’altra plettra.",
+  "how": [
+   "Tieni premuto il tasto del colore giusto con la sinistra.",
+   "Plettra con la destra quando la nota arriva alla linea.",
+   "Note con il centro chiaro: basta cambiare tasto, senza plettro."
+  ],
+  "options": [
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "antro",
+      "Re della montagna"
+     ],
+     [
+      "cancan",
+      "Can-can"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "linea",
+  "order": 14,
+  "title": "Linea mobile",
+  "family": "arcade",
+  "tags": [
+   "cytus"
+  ],
+  "blurb": "La linea sale, scende e non aspetta.",
+  "how": [
+   "Una linea attraversa lo schermo su e giù.",
+   "Tocca ogni nota quando la linea le passa sopra.",
+   "Con la scia, tieni premuto fino in fondo."
+  ],
+  "options": [
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "antro",
+      "Re della montagna"
+     ],
+     [
+      "cancan",
+      "Can-can"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "corsa",
+  "order": 15,
+  "title": "Corsa musicale",
+  "family": "arcade",
+  "tags": [
+   "runner",
+   "salti",
+   "geometry",
+   "dash"
+  ],
+  "blurb": "Il percorso è la canzone.",
+  "how": [
+   "Tocca a destra per saltare le punte.",
+   "Tocca a sinistra per scivolare sotto le barriere.",
+   "Ogni ostacolo cade esattamente su una nota."
+  ],
+  "options": [
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "antro",
+      "Re della montagna"
+     ],
+     [
+      "cancan",
+      "Can-can"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "editor",
+  "order": 16,
+  "title": "Editor di livelli",
+  "family": "arcade",
+  "tags": [
+   "crea",
+   "registra",
+   "livelli"
+  ],
+  "blurb": "Crea i tuoi livelli suonandoli.",
+  "how": [
+   "Scegli un brano e registra le note toccando le corsie.",
+   "Correggi le caselle una per una, poi gioca il tuo livello.",
+   "I livelli restano salvati su questo telefono."
+  ],
+  "options": []
+ },
+ {
+  "id": "eco",
+  "order": 21,
+  "title": "Eco",
+  "family": "suonare",
+  "tags": [
+   "batteria",
+   "ritmo",
+   "ripeti"
+  ],
+  "blurb": "La batteria parla, tu rispondi.",
+  "how": [
+   "Ascolta una battuta di batteria.",
+   "Nella battuta dopo ripetila identica, a tempo.",
+   "Al livello medio e difficile vedi sempre meno. Tre giri persi e finisce."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "poliritmia",
+  "order": 22,
+  "title": "Poliritmia",
+  "family": "suonare",
+  "tags": [
+   "tre",
+   "contro",
+   "due",
+   "tempo"
+  ],
+  "blurb": "Una mano conta tre, l’altra due.",
+  "how": [
+   "Il rosso è la mano sinistra, il giallo la destra.",
+   "Ascolta due giri, poi suona insieme.",
+   "Alla fine il suono tace e continui da solo."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pianista",
+  "order": 23,
+  "title": "Pianista",
+  "family": "suonare",
+  "tags": [
+   "pianoforte",
+   "tastiera"
+  ],
+  "blurb": "Le note cadono sui tasti veri.",
+  "how": [
+   "Suona il tasto quando la nota lo raggiunge.",
+   "La melodia la fai tu: se non suoni, non si sente.",
+   "Ai livelli facile e medio il prossimo tasto si illumina."
+  ],
+  "options": [
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "antro",
+      "Re della montagna"
+     ],
+     [
+      "cancan",
+      "Can-can"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "batterista",
+  "order": 24,
+  "title": "Batterista",
+  "family": "suonare",
+  "tags": [
+   "batteria",
+   "groove"
+  ],
+  "blurb": "Dal quattro quarti al funk.",
+  "how": [
+   "Colpisci i quattro pezzi quando le note arrivano alla linea.",
+   "Ogni quattro battute cambia groove.",
+   "Usa due pollici, o più dita."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "improvvisa",
+  "order": 25,
+  "title": "Improvvisa",
+  "family": "suonare",
+  "tags": [
+   "assolo",
+   "jazz"
+  ],
+  "blurb": "Un assolo sui tuoi accordi.",
+  "how": [
+   "Una base suona e in alto leggi le note dell’accordo.",
+   "Suona quello che vuoi: sui battiti forti premia l’accordo.",
+   "Una nota fuori scala crea tensione: risolvila per guadagnare."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "secondavoce",
+  "order": 26,
+  "title": "Seconda voce",
+  "family": "suonare",
+  "tags": [
+   "armonia",
+   "terze",
+   "seste"
+  ],
+  "blurb": "Armonizza la melodia mentre suona.",
+  "how": [
+   "Il giallo è la melodia: non raddoppiarla.",
+   "Suona a tempo una terza o una sesta di distanza.",
+   "Quarte, quinte e ottave valgono metà."
+  ],
+  "options": [
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "antro",
+      "Re della montagna"
+     ],
+     [
+      "cancan",
+      "Can-can"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "direttore",
+  "order": 27,
+  "title": "Direttore",
+  "family": "suonare",
+  "tags": [
+   "orchestra",
+   "tempo",
+   "dinamica"
+  ],
+  "blurb": "L’orchestra segue il tuo dito.",
+  "how": [
+   "Muovi il dito su e giù: ogni volta che risali suona un battito.",
+   "Gesti ampi per il forte, piccoli per il piano.",
+   "Segui il tempo e la dinamica richiesti in alto."
+  ],
+  "options": [
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "antro",
+      "Re della montagna"
+     ],
+     [
+      "cancan",
+      "Can-can"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dettato",
+  "order": 31,
+  "title": "Dettato melodico",
+  "family": "orecchio",
+  "tags": [
+   "pentagramma",
+   "scrivere"
+  ],
+  "blurb": "Ascolta e scrivi sul pentagramma.",
+  "how": [
+   "Una cadenza fissa la tonalità, poi arriva la frase.",
+   "Riscrivila con la tastiera: la prima nota è illuminata.",
+   "Puoi risentire tutto. Le alterazioni sono scritte accanto alle note."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "accordatore",
+  "order": 32,
+  "title": "Accordatore umano",
+  "family": "orecchio",
+  "tags": [
+   "intonazione",
+   "frequenza"
+  ],
+  "blurb": "Porta la nota all’altezza giusta.",
+  "how": [
+   "Trascina a destra o a sinistra per cambiare l’altezza.",
+   "Confronta con il modello: insieme, o uno alla volta.",
+   "La manopola non dà indizi: serve solo l’orecchio."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "primavista",
+  "order": 33,
+  "title": "Prima vista",
+  "family": "orecchio",
+  "tags": [
+   "lettura",
+   "spartito",
+   "chiave"
+  ],
+  "blurb": "Leggi e suona, senza fermarti.",
+  "how": [
+   "Le note scorrono sul pentagramma.",
+   "Suona il tasto giusto quando arrivano alla linea rossa.",
+   "La durata si legge, ma non devi tenere il tasto."
+  ],
+  "options": [
+   {
+    "id": "chiave",
+    "label": "Chiave",
+    "values": [
+     [
+      "violino",
+      "Violino"
+     ],
+     [
+      "basso",
+      "Basso"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "aorecchio",
+  "order": 34,
+  "title": "Suona a orecchio",
+  "family": "orecchio",
+  "tags": [
+   "melodie",
+   "famose"
+  ],
+  "blurb": "Melodie che conosci, senza spartito.",
+  "how": [
+   "Ascolta una melodia famosa e ritrovala sulla tastiera.",
+   "Ai livelli medio e difficile cambia tonalità ogni volta.",
+   "Se ti blocchi, «Aiuto» illumina la nota seguente."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "basso",
+  "order": 35,
+  "title": "Trascrivi il basso",
+  "family": "orecchio",
+  "tags": [
+   "linea",
+   "di",
+   "basso"
+  ],
+  "blurb": "Segui solo le note più gravi.",
+  "how": [
+   "Quattro battute girano in continuazione.",
+   "Trova la prima nota del basso di ogni battuta.",
+   "«Solo il basso» lo isola, ma costa punti."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dettatoritmico",
+  "order": 36,
+  "title": "Dettato ritmico",
+  "family": "orecchio",
+  "tags": [
+   "figure",
+   "pause",
+   "sincopi"
+  ],
+  "blurb": "Figure, pause e sincopi.",
+  "how": [
+   "Quattro colpi di metronomo, poi una battuta di ritmo.",
+   "Componila scegliendo una figura per ogni movimento.",
+   "Tocca una casella già scritta per rifarla da lì."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "errore",
+  "order": 37,
+  "title": "Trova l’errore",
+  "family": "orecchio",
+  "tags": [
+   "spartito",
+   "nota",
+   "sbagliata"
+  ],
+  "blurb": "Una nota non è quella scritta.",
+  "how": [
+   "Leggi lo spartito mentre ascolti.",
+   "Una sola nota suonata è diversa: toccala.",
+   "Più il livello è alto, più l’errore è piccolo."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "giro",
+  "order": 38,
+  "title": "Ricostruisci il giro",
+  "family": "orecchio",
+  "tags": [
+   "accordi",
+   "armonia"
+  ],
+  "blurb": "Quattro accordi da rimettere in ordine.",
+  "how": [
+   "Ascolta la cadenza e poi il giro.",
+   "Tocca gli accordi per sentirli e metterli in fila.",
+   "Al livello difficile ci sono settime e accordi intrusi."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fonico",
+  "order": 39,
+  "title": "Orecchio da fonico",
+  "family": "orecchio",
+  "tags": [
+   "frequenze",
+   "equalizzatore"
+  ],
+  "blurb": "Quale frequenza è cambiata?",
+  "how": [
+   "Confronta l’originale con la versione modificata.",
+   "Scegli la frequenza alzata o tagliata.",
+   "Con le cuffie è molto più facile, soprattutto sui bassi."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "diecisecondi",
+  "order": 41,
+  "title": "Secondi esatti",
+  "family": "ritmo",
+  "tags": [
+   "cronometro",
+   "tempo"
+  ],
+  "blurb": "Ferma il tempo senza guardarlo.",
+  "how": [
+   "Tocca per partire e ritocca al secondo esatto.",
+   "Dopo due secondi il cronometro sparisce.",
+   "Al livello difficile un ticchettio prova a ingannarti."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "giocoliere",
+  "order": 42,
+  "title": "Giocoliere",
+  "family": "ritmo",
+  "tags": [
+   "palline",
+   "coordinazione"
+  ],
+  "blurb": "Ogni pallina ha il suo tempo.",
+  "how": [
+   "Tocca il lato dove la pallina sta per cadere.",
+   "Il momento giusto è quando arriva alla mano.",
+   "Le palline aumentano. Tre cadute e finisce."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "duemani",
+  "order": 43,
+  "title": "Due mani, due tempi",
+  "family": "ritmo",
+  "tags": [
+   "pollici",
+   "coordinazione"
+  ],
+  "blurb": "Un pollice per ogni cadenza.",
+  "how": [
+   "Ogni metà dello schermo ha il suo tempo.",
+   "Tocca quando il cerchio si chiude, sui due lati.",
+   "Le coppie di tempi diventano sempre più scomode."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dividi",
+  "order": 44,
+  "title": "Dividi il tempo",
+  "family": "ritmo",
+  "tags": [
+   "metà",
+   "terzi",
+   "quarti"
+  ],
+  "blurb": "A metà. O a un terzo esatto.",
+  "how": [
+   "Due lampi segnano un inizio e una fine.",
+   "Alla terza volta tocca nel punto richiesto in mezzo.",
+   "Dieci prove, il massimo è 1000."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "irregolare",
+  "order": 45,
+  "title": "Battito irregolare",
+  "family": "ritmo",
+  "tags": [
+   "tempi",
+   "dispari",
+   "sequenza"
+  ],
+  "blurb": "Due, due, tre. E poi al buio.",
+  "how": [
+   "Guarda la sequenza di lampi per tre giri.",
+   "Poi la luce si spegne: continua a tempo per due giri.",
+   "Le barre in basso mostrano le durate."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "intruso",
+  "order": 46,
+  "title": "Intruso",
+  "family": "ritmo",
+  "tags": [
+   "luci",
+   "occhio"
+  ],
+  "blurb": "Una luce va fuori tempo.",
+  "how": [
+   "Tutte le luci lampeggiano insieme, tranne una.",
+   "Toccala prima che finisca il tempo.",
+   "La griglia cresce e la differenza si assottiglia."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "resistenza",
+  "order": 47,
+  "title": "Resistenza",
+  "family": "ritmo",
+  "tags": [
+   "costanza",
+   "distrazioni"
+  ],
+  "blurb": "Tieni il ritmo mentre tutto ti distrae.",
+  "how": [
+   "Ascolta otto battiti, poi continua tu.",
+   "Forme e colori lampeggiano a tempi sbagliati: ignorali.",
+   "L’energia cala se corri o rallenti."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "schivare",
+  "order": 51,
+  "title": "Solo schivare",
+  "family": "proiettili",
+  "tags": [
+   "just",
+   "shapes",
+   "beats"
+  ],
+  "blurb": "Niente armi. Solo forme e musica.",
+  "how": [
+   "Trascina il quadrato e schiva.",
+   "Ogni pericolo si annuncia in trasparenza e colpisce sul battito.",
+   "Impara il brano: i pericoli lo seguono."
+  ],
+  "options": [
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "antro",
+      "Re della montagna"
+     ],
+     [
+      "cancan",
+      "Can-can"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "scatto",
+  "order": 52,
+  "title": "Scatto sul beat",
+  "family": "proiettili",
+  "tags": [
+   "dash",
+   "invulnerabile"
+  ],
+  "blurb": "A tempo attraversi tutto.",
+  "how": [
+   "Ti muovi solo a scatti: scorri il dito.",
+   "Scattando sul battito sei invulnerabile e spacchi i proiettili.",
+   "Fuori tempo lo scatto è corto e scoperto."
+  ],
+  "options": [
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "antro",
+      "Re della montagna"
+     ],
+     [
+      "cancan",
+      "Can-can"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "polarita",
+  "order": 53,
+  "title": "Polarità",
+  "family": "proiettili",
+  "tags": [
+   "ikaruga",
+   "colore"
+  ],
+  "blurb": "Assorbi il tuo colore, evita l’altro.",
+  "how": [
+   "Trascina per muoverti, tocca per cambiare colore.",
+   "I proiettili del tuo colore si assorbono e caricano la raffica.",
+   "Cambiare colore sul battito dà punti."
+  ],
+  "options": [
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "antro",
+      "Re della montagna"
+     ],
+     [
+      "cancan",
+      "Can-can"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bossrush",
+  "order": 54,
+  "title": "Boss rush",
+  "family": "proiettili",
+  "tags": [
+   "boss",
+   "fasi"
+  ],
+  "blurb": "Cinque boss, cinque canzoni.",
+  "how": [
+   "Trascina la nave: spara da sola.",
+   "Strofa, ritornello e ponte sono le fasi del boss.",
+   "Battilo prima che finisca il brano. Nel ponte è più debole."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "seituboss",
+  "order": 55,
+  "title": "Il boss sei tu",
+  "family": "proiettili",
+  "tags": [
+   "attacca",
+   "eroe"
+  ],
+  "blurb": "Stavolta i proiettili li spari tu.",
+  "how": [
+   "Quattro attacchi, ognuno con la sua ricarica.",
+   "Lanciali a tempo: sono più fitti.",
+   "Combina i pattern per intrappolare l’eroe prima della fine."
+  ],
+  "options": [
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "antro",
+      "Re della montagna"
+     ],
+     [
+      "cancan",
+      "Can-can"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "arena",
+  "order": 61,
+  "title": "Arena",
+  "family": "fps",
+  "tags": [
+   "fps",
+   "doom",
+   "sparatutto"
+  ],
+  "blurb": "Spara a tempo o spara male.",
+  "how": [
+   "Pollice sinistro per muoverti, destro per girarti.",
+   "Tocca «Fuoco» sul battito: il colpo fa il triplo del danno.",
+   "La mira è assistita. Resisti a sei ondate."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "binari",
+  "order": 62,
+  "title": "Sui binari",
+  "family": "fps",
+  "tags": [
+   "rail",
+   "shooter"
+  ],
+  "blurb": "Tu miri, al resto pensa il treno.",
+  "how": [
+   "I mostri ti vengono incontro nel tunnel.",
+   "Toccali quando il cerchio giallo si chiude.",
+   "Non sparare agli amici verdi."
+  ],
+  "options": [
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "antro",
+      "Re della montagna"
+     ],
+     [
+      "cancan",
+      "Can-can"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "galleria",
+  "order": 63,
+  "title": "Galleria di mira",
+  "family": "fps",
+  "tags": [
+   "mira",
+   "giroscopio",
+   "osu"
+  ],
+  "blurb": "Il colpo parte da solo. Tu mira.",
+  "how": [
+   "Porta il mirino sul bersaglio prima che il cerchio si chiuda.",
+   "Lo sparo parte a tempo: conta quanto sei al centro.",
+   "Puoi mirare col dito o muovendo il telefono."
+  ],
+  "options": [
+   {
+    "id": "mira",
+    "label": "Mira con",
+    "values": [
+     [
+      "dito",
+      "Dito"
+     ],
+     [
+      "giro",
+      "Giroscopio"
+     ]
+    ]
+   },
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "antro",
+      "Re della montagna"
+     ],
+     [
+      "cancan",
+      "Can-can"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "duello",
+  "order": 64,
+  "title": "Duello",
+  "family": "fps",
+  "tags": [
+   "spada",
+   "parata"
+  ],
+  "blurb": "Osserva, para, rispondi.",
+  "how": [
+   "Prima battuta: guarda da dove arrivano i colpi.",
+   "Seconda: scorri nelle stesse direzioni, a tempo.",
+   "Terza: tocca a tempo per colpire. Cinque avversari."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "colpobattito",
+  "order": 65,
+  "title": "Un colpo, un battito",
+  "family": "fps",
+  "tags": [
+   "labirinto",
+   "turni"
+  ],
+  "blurb": "Il mondo si muove solo a tempo.",
+  "how": [
+   "Una azione per battito: scorri per camminare e girarti, tocca per sparare.",
+   "Tra un battito e l’altro puoi pensare, ma i mostri no: si muovono sempre a tempo.",
+   "Trova l’uscita gialla di cinque livelli."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mazzo",
+  "order": 71,
+  "title": "Mazzo ritmico",
+  "family": "roguelike",
+  "tags": [
+   "carte",
+   "deckbuilder"
+  ],
+  "blurb": "Ogni carta è un ritmo da suonare.",
+  "how": [
+   "Scegli una carta: ne senti il ritmo per una battuta.",
+   "Ripetilo nella battuta dopo. Più sei preciso, più è forte.",
+   "Dopo ogni sfida aggiungi una carta. Otto nemici."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "costruisci",
+  "order": 72,
+  "title": "Costruisci il brano",
+  "family": "roguelike",
+  "tags": [
+   "difesa",
+   "strumenti"
+  ],
+  "blurb": "La tua squadra è la canzone.",
+  "how": [
+   "Ogni strumento spara quando suona.",
+   "Trascina per mirare, tocca a tempo per caricare i danni.",
+   "Tra le ondate aggiungi strumenti: il brano cresce con te."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sopravvissuti",
+  "order": 73,
+  "title": "Sopravvissuti",
+  "family": "roguelike",
+  "tags": [
+   "orde",
+   "armi"
+  ],
+  "blurb": "Un’orda enorme, armi a tempo.",
+  "how": [
+   "Trascina per muoverti: le armi sparano da sole.",
+   "Ogni arma ha il suo ciclo: insieme fanno una poliritmia.",
+   "Raccogli le gemme verdi e scegli i potenziamenti."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tattico",
+  "order": 74,
+  "title": "Tattico",
+  "family": "roguelike",
+  "tags": [
+   "strategia",
+   "turni"
+  ],
+  "blurb": "Pianifica una battuta, poi eseguila.",
+  "how": [
+   "Le caselle rosse sono i colpi nemici del prossimo battito.",
+   "Scegli quattro azioni: l’anteprima ti mostra cosa succede.",
+   "Poi tocca a ogni battito: se lo manchi, l’azione salta."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
  }
 ]
