@@ -6,7 +6,7 @@ import { loadSong } from './music.js';
 import { paginaMusica } from './musica.js';
 
 const $ = s => document.querySelector(s), view = $('#view'), stage = $('#stage'), cv = $('#cv'), over = $('#over');
-const FAM = { ritmici: ['Giochi a ritmo', '--red'], musica: ['Suonare e orecchio', '--yel'], proiettili: ['Bullet hell', '--pink'], roguelike: ['Roguelike', '--sky'], fps: ['Sparatutto', '--ink'], sala: ['Sala giochi', '--red'], corse: ['Corse', '--sky'], difesa: ['Difesa', '--ora'], mazzi: ['Costruire il mazzo', '--yel'], carte: ['Carte', '--red'], tavolo: ['Giochi da tavolo', '--mint'], gdr: ['Giochi di ruolo', '--viola'], storie: ['Storie', '--pink'], politica: ['Politica e strategia', '--ora'], disegno: ['Disegni e gesti', '--mint'], memoria: ['Memoria', '--sky'], parole: ['Parole', '--ink'] };
+const FAM = { ritmici: ['Giochi a ritmo', '--red'], musica: ['Suonare e orecchio', '--yel'], proiettili: ['Bullet hell', '--pink'], roguelike: ['Roguelike', '--sky'], fps: ['Sparatutto', '--ink'], sala: ['Sala giochi', '--red'], corse: ['Corse', '--sky'], sport: ['Sport', '--mint'], difesa: ['Difesa', '--ora'], mazzi: ['Costruire il mazzo', '--yel'], carte: ['Carte', '--red'], tavolo: ['Giochi da tavolo', '--mint'], gdr: ['Giochi di ruolo', '--viola'], storie: ['Storie', '--pink'], politica: ['Politica e strategia', '--ora'], disegno: ['Disegni e gesti', '--mint'], memoria: ['Memoria', '--sky'], parole: ['Parole', '--ink'] };
 // il menu ricorda categoria, ricerca e punto anche dopo la chiusura
 const menu = store.get('menu', {});
 let games = [], filter = menu.f || 'tutti', query = menu.q || '', run = null;

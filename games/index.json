@@ -3222,5 +3222,480 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "gravita",
+  "order": 401,
+  "title": "Gravità zero",
+  "family": "corse",
+  "tags": [
+   "f-zero",
+   "futuristica",
+   "turbo",
+   "energia"
+  ],
+  "blurb": "Altissima velocità. L’energia è turbo e vita insieme.",
+  "how": [
+   "Trascina il pollice per sterzare; «Freno» stringe le curve più dure.",
+   "Dal secondo giro il turbo consuma energia, la stessa che ti tiene in vita quando urti.",
+   "La corsia verde dopo il traguardo ricarica. A ogni giro serve almeno la posizione indicata."
+  ],
+  "options": [
+   {
+    "id": "circuito",
+    "label": "Circuito",
+    "values": [
+     [
+      "baia",
+      "Baia Zaffiro"
+     ],
+     [
+      "porto",
+      "Porto Notturno"
+     ],
+     [
+      "sabbia",
+      "Gola di Sabbia"
+     ],
+     [
+      "bianco",
+      "Terra Bianca"
+     ],
+     [
+      "ferro",
+      "Anello di Ferro"
+     ],
+     [
+      "fuoco",
+      "Lago di Fuoco"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "guida",
+    "label": "Sterzo",
+    "values": [
+     [
+      "dito",
+      "Col pollice"
+     ],
+     [
+      "inclina",
+      "Inclinando il telefono"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "tramonto",
+  "order": 402,
+  "title": "Viaggio al tramonto",
+  "family": "corse",
+  "tags": [
+   "outrun",
+   "traffico",
+   "bivi"
+  ],
+  "blurb": "Mare, bivi e tempo che scade.",
+  "how": [
+   "La macchina accelera da sola. Trascina il pollice per sterzare, frena nelle curve strette.",
+   "Alla fine di ogni tappa la strada si divide: a sinistra più dolce, a destra più dura.",
+   "Sorpassi di fila e auto sfiorate valgono di più. Cinque tappe, cinque arrivi diversi."
+  ],
+  "options": [
+   {
+    "id": "musica",
+    "label": "Musica",
+    "values": [
+     [
+      "brezza",
+      "Brezza"
+     ],
+     [
+      "notte",
+      "Notte al neon"
+     ],
+     [
+      "costa",
+      "Costa funk"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "guida",
+    "label": "Sterzo",
+    "values": [
+     [
+      "dito",
+      "Col pollice"
+     ],
+     [
+      "inclina",
+      "Inclinando il telefono"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "rally",
+  "order": 403,
+  "title": "Rally col navigatore",
+  "family": "corse",
+  "tags": [
+   "rally",
+   "voce",
+   "nebbia",
+   "note"
+  ],
+  "blurb": "Vedi poco. Fidati di chi legge le note.",
+  "how": [
+   "Il navigatore annuncia le curve in anticipo: «uno» è un tornante, «cinque» quasi dritto.",
+   "Frena prima della curva; col freno a mano giri più stretto.",
+   "Otto danni e la gara finisce. Batti il tempo per tre stelle."
+  ],
+  "options": [
+   {
+    "id": "prova",
+    "label": "Prova speciale",
+    "values": [
+     [
+      "bosco",
+      "Bosco di notte"
+     ],
+     [
+      "nebbia",
+      "Alpe nella nebbia"
+     ],
+     [
+      "neve",
+      "Passo innevato"
+     ],
+     [
+      "sera",
+      "Colle al tramonto"
+     ]
+    ]
+   },
+   {
+    "id": "voce",
+    "label": "Navigatore",
+    "values": [
+     [
+      "si",
+      "Voce e cartelli"
+     ],
+     [
+      "no",
+      "Solo cartelli"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "guida",
+    "label": "Sterzo",
+    "values": [
+     [
+      "dito",
+      "Col pollice"
+     ],
+     [
+      "inclina",
+      "Inclinando il telefono"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "contromano",
+  "order": 404,
+  "title": "Contromano",
+  "family": "corse",
+  "tags": [
+   "traffico",
+   "sfiorate",
+   "senza fine"
+  ],
+  "blurb": "Più passi vicino, più guadagni.",
+  "how": [
+   "Trascina il pollice per cambiare corsia. Un solo urto e la corsa finisce.",
+   "Sfiorare le auto dà punti, e in serie valgono sempre di più.",
+   "Nella metà sinistra vai contromano: punti doppi."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "guida",
+    "label": "Sterzo",
+    "values": [
+     [
+      "dito",
+      "Col pollice"
+     ],
+     [
+      "inclina",
+      "Inclinando il telefono"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "micro",
+  "order": 405,
+  "title": "Micro macchinine",
+  "family": "corse",
+  "tags": [
+   "micro machines",
+   "dall’alto",
+   "casa"
+  ],
+  "blurb": "Quattro automobiline sul tavolo della colazione.",
+  "how": [
+   "L’auto accelera da sola: trascina il pollice per girare, «Freno» per le curve strette.",
+   "Se resti fuori dallo schermo sei eliminato: chi rimane da solo prende un punto.",
+   "Il primo a cinque punti vince la pista."
+  ],
+  "options": [
+   {
+    "id": "pista",
+    "label": "Pista",
+    "values": [
+     [
+      "cucina",
+      "Cucina"
+     ],
+     [
+      "scrivania",
+      "Scrivania"
+     ],
+     [
+      "vasca",
+      "Vasca da bagno"
+     ],
+     [
+      "giardino",
+      "Orto"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "guida",
+    "label": "Sterzo",
+    "values": [
+     [
+      "dito",
+      "Col pollice"
+     ],
+     [
+      "inclina",
+      "Inclinando il telefono"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "undito",
+  "order": 406,
+  "title": "Un dito solo",
+  "family": "corse",
+  "tags": [
+   "sling drift",
+   "derapata",
+   "un tasto"
+  ],
+  "blurb": "Agganciati al palo e lascia al momento giusto.",
+  "how": [
+   "L’auto va da sola. Vicino a una curva tieni premuto: si aggancia al palo e gira.",
+   "Lascia quando la strada torna dritta.",
+   "Se finisci fuori ricominci subito. Dieci curve cambiano il colore, e la velocità sale."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "fantasmi",
+  "order": 407,
+  "title": "Contro i tuoi fantasmi",
+  "family": "corse",
+  "tags": [
+   "giri",
+   "solitario"
+  ],
+  "blurb": "Il traffico sei tu, un giro fa.",
+  "how": [
+   "Corri un giro: al prossimo lo ritrovi in pista, identico, come un’auto vera.",
+   "A ogni giro se ne aggiunge uno. Non toccarli: hai tre urti.",
+   "Scegli traiettorie pulite, perché dovrai conviverci."
+  ],
+  "options": [
+   {
+    "id": "pista",
+    "label": "Pista",
+    "values": [
+     [
+      "ovale",
+      "Ovale stretto"
+     ],
+     [
+      "otto",
+      "Curve larghe"
+     ],
+     [
+      "serpe",
+      "Serpentina"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "guida",
+    "label": "Sterzo",
+    "values": [
+     [
+      "dito",
+      "Col pollice"
+     ],
+     [
+      "inclina",
+      "Inclinando il telefono"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
