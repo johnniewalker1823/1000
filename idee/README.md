@@ -46,7 +46,12 @@ Aggiunti ai roguelike, con mondo proprio:
 
 **Giochi di ruolo da soli (Q):** si sceglie e si tirano dadi, non si scrive mai niente (l'utente non ha voglia di scrivere). Regole, testi e mondi nostri, mai copiati. 1 Thousand Year Old Vampire a scelte (memoria limitata: scegli quale ricordo perdere) · 2 Ironsworn (giuramenti, tre esiti) · 3 Barbarian Prince (settanta giorni, mappa a esagoni) · 4 Fabled Lands (librogame a mondo aperto) · 5 Lupo Solitario (paragrafi, discipline, personaggio che passa da un libro all'altro)
 
-**Da tavolo (B), scelti:** Risiko (obiettivi segreti, avversari con caratteri diversi, dadi in blocco) · Monopoli (aste, scambi, prestiti) · Mensch ärgere Dich nicht (anche in 2-4 sullo stesso telefono) · Scotland Yard (fuggitivo o polizia) · Stratego · Cluedo · Perudo, con l'opzione Tokyo (due dadi coperti, si dichiara un valore più alto o si smaschera; 2-1 batte tutto) · Mahjong a quattro (più regolamenti, compresi quelli diffusi in Cina e in Italia; tutorial interattivo graduale) · Burraco (più regolamenti; tutorial interattivo graduale) · Poker (Texas Hold'em, all'italiana, teresina e altre varianti)
-**Bullet hell, sparatutto in prima persona:** idee proposte, in attesa della scelta.
+**Da tavolo (B), scelti:** Risiko (obiettivi segreti, avversari con caratteri diversi, dadi in blocco) · Monopoli (aste, scambi, prestiti) · Mensch ärgere Dich nicht (anche in 2-4 sullo stesso telefono) · Scotland Yard (fuggitivo o polizia) · Stratego · Cluedo · Perudo, con l'opzione Tokyo (due dadi coperti, si dichiara un valore più alto o si smaschera; 2-1 batte tutto) · Mahjong a quattro (più regolamenti, compresi quelli diffusi in Cina e in Italia; tutorial interattivo graduale)
+(Burraco: più regolamenti e tutorial interattivo graduale. Poker: più varianti. Tutti e due passati in Carte.)
+**Carte (C):** Uno (nome nostro) · Scopa · Scopone · Briscola · Tressette · Scala 40 · Machiavelli · Burraco · Poker (Texas Hold'em, all'italiana, teresina, altre). Burraco e Poker stanno qui, con le regole decise sopra; il Mahjong resta nei giochi da tavolo.
+
+**Bullet hell (vero):** Classico alla Touhou · Orizzontale alla R-Type · Guerra aerea alla 1942/Raiden · Stanze alla Enter the Gungeon · Arena alla Geometry Wars · Solo boss alla Furi · Streghe e castelli alla Deathsmiles
+
+**Sparatutto in prima persona (vero):** Classico alla Doom · Arena alla Quake · Il tempo si muove se ti muovi (Superhot) · Riparo e fuoco (Time Crisis) · Squadra speciale (Rainbow Six, SWAT) · Astronave (Descent) · Roguelike in prima persona (Ziggurat) · Selvaggio West (duelli e assalti al treno)
 
 Gusti: ADOM, PernAngband, vampiri, Game of Thrones, Chica Vampiro (poteri e situazioni assurde).
