@@ -92,3 +92,6 @@ FACCE: mai la stessa immagine due volte; la stessa persona torna con altra angol
 **Musica:** non forzarla. Solo i giochi musicali e a ritmo la usano; negli altri effetti sonori e basta, con un'opzione generale «Musica di sottofondo» spenta di partenza.
 
 **Volti, fonti trovate (npm, CC0 su base MakeHuman):** dramatis, ara3d-data, humanforge, makehuman-data; ICT-FaceKit (MIT) su GitHub. Da valutare la resa.
+
+**Regola generale (utente):** ogni volta che un gioco fa offline una cosa che un modello online farebbe meglio, aggiungere l'opzione AI (chiave sul telefono, spenta di partenza, sempre giocabile offline).
+**All'ingresso, aggiunte:** opzione «facce fatte dall'AI» (modello di immagini: la stessa persona in più scatti diversi partendo da un ritratto di riferimento; preparate prima, salvate sul telefono e poi usabili offline; avvisare del costo). Gente a gruppi e a coppie; chi paga per un altro o per chi deve ancora arrivare («paga la mia amica», «siamo in cinque, due arrivano dopo»), gruppi che si dividono, si mescolano e rientrano con persone diverse, nomi lasciati alla cassa.
