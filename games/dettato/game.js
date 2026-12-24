@@ -3,7 +3,7 @@ import { staff, note, keyName } from '../../js/staff.js';
 export default class extends Quiz {
   constructor(api) { super(api, 8); }
   next() {
-    const r = this.r, lv = this.lv; this.min = lv > 0 && r() < .5; this.tonic = lv ? r.pick([0, 2, 3, 5, 7, 9, 10]) : 0; this.ph = this.phrase(this.by(4, 5, 6) + (this.round >> 1), this.tonic, this.min, 60, lv ? 76 : 72, { chrom: lv > 1 ? .2 : 0 }); this.mine = []; this.shown = false; this.state = 'ascolta';
+    const r = this.r, lv = this.lv; this.min = lv > 0 && r() < .5; this.tonic = this.api.opt.tono === 'do' ? 0 : r.pick([0, 2, 3, 5, 7, 9, 10, 4, 8, 11].slice(0, this.by(7, 8, 10)).filter(x => x !== this.tonic)); this.ph = this.phrase(this.by(4, 5, 6) + (this.round >> 1), this.tonic, this.min, 60, lv ? 76 : 72, { chrom: lv > 1 ? .2 : 0 }); this.mine = []; this.shown = false; this.state = 'ascolta';
     this.listen(this.cadence(this.tonic, this.min));
   }
   listen(wait = .2) { this.state = 'ascolta'; const d = this.playPhrase(this.ph, this.ct + wait, .62); this.after(wait + d + this.A.latency, () => { this.state = 'scrivi'; }); }

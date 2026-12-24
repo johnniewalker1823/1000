@@ -10,7 +10,7 @@ export default class {
   }
   next(at) {
     this.round++; const lv = this.api.opt.livello, len = Math.min(3 + Math.floor((this.round - 1) / 2), 12);
-    if (lv === 'facile') { this.tonic = 0; this.min = false; this.scale = [0, 2, 4, 7, 9]; this.mode = 'do, cinque note'; }
+    if (lv === 'facile') { this.tonic = [0, 2, 5, 7, 9, 10][Math.floor(Math.random() * 6)]; this.min = false; this.scale = [0, 2, 4, 7, 9].map(x => (x + this.tonic) % 12); this.mode = `${NAMES[this.tonic]}, cinque note`; }
     else { const min = Math.random() < .5; this.tonic = Math.floor(Math.random() * 12); this.scale = (min ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map(x => (x + this.tonic) % 12); this.mode = `${NAMES[this.tonic]} ${min ? 'minore' : 'maggiore'}`; this.min = min; }
     const pool = [...Array(13).keys()].map(i => 60 + i).filter(m => this.scale.includes(m % 12)); let i = Math.floor(Math.random() * pool.length), dir = pick([-1, 1]);
     const ph = []; let b = 0;
