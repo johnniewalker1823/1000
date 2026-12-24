@@ -48,8 +48,8 @@ const VEI = {
 function ruote(g, a, b, w, h) { g.fillStyle = '#16191c'; g.beginPath(); g.roundRect(a, 80 - h, w, h, 4); g.roundRect(b, 80 - h, w, h, 4); g.fill(); }
 const cache = new Map(), tela = (k, w, h, fn) => { let c = cache.get(k); if (!c) { c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d')); cache.set(k, c); } return c; };
 export const figura = k => tela('f' + k, 160, 160 * Math.min(2, Math.max(.6, FIG[k][1] / FIG[k][0])), g => { g.scale(1.6, g.canvas.height / 100); FIG[k][2](g); });
-export const vei = (t, c, p = 0) => tela(`v${t}${c}${p}`, 220, 280, g => { g.scale(2, 2); g.translate(5, 60); VEI[t][1](g, c, p); });
-export const largo = t => VEI[t][0];
+export const vei = (t, c, p = 0) => tela(`v${t}${c}${p}`, 220, 280, g => { g.scale(2, 2); g.translate(5, 60); const f = t.at(-1) === 'F', u = f ? t.slice(0, -1) : t; VEI[u][1](g, c, p); if (f) { if (u === 'camion') { P(g, 'M10-44h78v40H10z', '#223240'); P(g, 'M22 24h54v24H22z', '#33383c'); } const [y, w, h] = { sportiva: [44, 20, 8], berlina: [42, 15, 10], furgone: [40, 9, 16], camion: [58, 15, 10] }[u] || [42, 15, 10]; P(g, `M9 ${y}h${w}v${h}H9zM${91 - w} ${y}h${w}v${h}h-${w}z`, '#fff3c4'); } });
+export const largo = t => (VEI[t] || VEI[t.slice(0, -1)])[0];
 
 export class Strada extends Base {
   constructor(api, tema = 'bosco') {
@@ -100,7 +100,7 @@ export class Strada extends Base {
   }
   dipingi(o = {}) {
     const { g, W, H } = this, t = this.tema, f = this.f = clamp(W, H * .5, H * .82), hz = this.hz = H * (W > H ? .36 : .36) + (this.pitch || 0), n0 = this.z - ZC * .55, base = Math.floor(n0 / SL), fr = n0 / SL - base, S0 = this.S(base), S1 = this.S(base + 1), cy = CAM + S0.y + (S1.y - S0.y) * fr + this.salto * .5, cx = this.x * CARRO, Z0 = ZC * .45, V = o.vista || VISTA;
-    this.cielo(); let x = 0, dx = -S0.c * fr, maxy = H + 5, prev = null; const pr = this.pr ||= [], ind = Math.floor(n0 / SL); pr.length = 0;
+    this.cielo(); g.fillStyle = t.erba[1]; g.fillRect(0, hz + 28, W, H); let x = 0, dx = -S0.c * fr, maxy = H + 5, prev = null; const pr = this.pr ||= [], ind = Math.floor(n0 / SL); pr.length = 0;
     for (let i = 0; i <= V; i++) { const s = this.S(base + i), Z = Math.max(40, (i - fr) * SL + Z0), k = f / Z, X = W / 2 + (x * 1 - cx) * k, Y = Math.round(hz + (cy - s.y) * k); pr.push({ s, k, X, Y, clip: maxy, Z }); if (prev && prev.Y > Y && Y < maxy) {
         const y1 = Math.min(maxy, prev.Y), al = (Math.floor((base + i) / 3)) & 1, q = this.anello ? ((base + i) % this.seg.length + this.seg.length) % this.seg.length : base + i; g.fillStyle = s.erba?.[al] || t.erba[al]; g.fillRect(0, Y, W, y1 - Y); const w1 = prev.s.w * CARRO * prev.k, w2 = s.w * CARRO * k, r1 = w1 * .09 / s.w, r2 = w2 * .09 / s.w, A = prev.X, B = X, Y1 = prev.Y; const quad = (a1, b1, a2, b2, c) => { g.fillStyle = c; g.beginPath(); g.moveTo(a1, Y1); g.lineTo(b1, Y1); g.lineTo(b2, Y); g.lineTo(a2, Y); g.fill(); };
         if (!s.nocord) quad(A - w1 - r1, A + w1 + r1, B - w2 - r2, B + w2 + r2, t.cord[al]); quad(A - w1, A + w1, B - w2, B + w2, s.arrivo ? (al ? '#f6ecd6' : '#1a1e22') : s.via || t.via[al]);
