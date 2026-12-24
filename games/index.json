@@ -4423,6 +4423,326 @@
   "muto": true
  },
  {
+  "id": "scherma",
+  "order": 603,
+  "title": "Scherma",
+  "family": "sport",
+  "tags": [
+   "spada",
+   "fioretto",
+   "sciabola",
+   "duello"
+  ],
+  "blurb": "Conta la distanza. Poi conta chi ci casca.",
+  "how": [
+   "Pollice sinistro: avanti e indietro. Pollice destro: striscia avanti per tendere il braccio, ancora più avanti per affondare; striscia indietro per parare.",
+   "Scegli la linea toccando la metà alta o bassa del riquadro. A braccio teso puoi cambiarla: è la finta.",
+   "Nella spada si può toccare in due, e il braccio teso in tempo arriva prima di chi affonda. Nel fioretto e nella sciabola la freccia mostra chi ha la priorità: la prendi attaccando per primo o parando."
+  ],
+  "options": [
+   {
+    "id": "arma",
+    "label": "Arma",
+    "values": [
+     [
+      "spada",
+      "Spada"
+     ],
+     [
+      "fioretto",
+      "Fioretto"
+     ],
+     [
+      "sciabola",
+      "Sciabola"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "torneo",
+      "Torneo, cinque avversari"
+     ],
+     [
+      "assalto",
+      "Un assalto"
+     ]
+    ]
+   },
+   {
+    "id": "stoccate",
+    "label": "Stoccate",
+    "values": [
+     [
+      "5",
+      "5"
+     ],
+     [
+      "10",
+      "10"
+     ],
+     [
+      "15",
+      "15"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "tennis",
+  "order": 604,
+  "title": "Tennis",
+  "family": "sport",
+  "tags": [
+   "racchetta",
+   "terra battuta",
+   "erba"
+  ],
+  "blurb": "Un pollice, tutto il campo.",
+  "how": [
+   "Il giocatore corre da solo dove arriva la palla. Tu strisci quando il cerchio si chiude: la direzione del gesto è quella del colpo.",
+   "Svelto verso l’alto è un colpo teso, lento è un pallonetto. Verso il basso è un taglio, lento è una smorzata.",
+   "Con «A rete» vai a prenderla al volo. Alla battuta: tocca per lanciare, striscia quando la palla è in alto."
+  ],
+  "options": [
+   {
+    "id": "fondo",
+    "label": "Campo",
+    "values": [
+     [
+      "terra",
+      "Terra battuta"
+     ],
+     [
+      "erba",
+      "Erba"
+     ],
+     [
+      "cemento",
+      "Cemento"
+     ]
+    ]
+   },
+   {
+    "id": "giochi",
+    "label": "Set a",
+    "values": [
+     [
+      "3",
+      "3 giochi"
+     ],
+     [
+      "4",
+      "4 giochi"
+     ],
+     [
+      "6",
+      "6 giochi"
+     ]
+    ]
+   },
+   {
+    "id": "set",
+    "label": "Set da vincere",
+    "values": [
+     [
+      "1",
+      "1"
+     ],
+     [
+      "2",
+      "2"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "padel",
+  "order": 605,
+  "title": "Padel",
+  "family": "sport",
+  "tags": [
+   "in coppia",
+   "vetri",
+   "racchetta"
+  ],
+  "blurb": "Due contro due, e il vetro gioca con te.",
+  "how": [
+   "Il giocatore corre da solo dove arriva la palla. Tu strisci quando il cerchio si chiude: la direzione del gesto è quella del colpo.",
+   "Guidi tutti e due i compagni: colpisce chi è messo meglio. Dopo il rimbalzo la palla può battere sui vetri e restare in gioco.",
+   "Chi sta a rete comanda. Il pallonetto, lento verso l’alto, serve a mandarli indietro."
+  ],
+  "options": [
+   {
+    "id": "giochi",
+    "label": "Set a",
+    "values": [
+     [
+      "3",
+      "3 giochi"
+     ],
+     [
+      "4",
+      "4 giochi"
+     ],
+     [
+      "6",
+      "6 giochi"
+     ]
+    ]
+   },
+   {
+    "id": "set",
+    "label": "Set da vincere",
+    "values": [
+     [
+      "1",
+      "1"
+     ],
+     [
+      "2",
+      "2"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "pingpong",
+  "order": 606,
+  "title": "Ping pong",
+  "family": "sport",
+  "tags": [
+   "tennistavolo",
+   "riflessi"
+  ],
+  "blurb": "Il tavolo è corto. Il tempo pure.",
+  "how": [
+   "Striscia quando il cerchio si chiude: la direzione del gesto è quella del colpo.",
+   "Svelto verso l’alto dà velocità e giro in avanti; verso il basso taglia, lento la lascia corta.",
+   "Si batte due volte a testa. Si vince con due punti di vantaggio."
+  ],
+  "options": [
+   {
+    "id": "punti",
+    "label": "Set a",
+    "values": [
+     [
+      "11",
+      "11"
+     ],
+     [
+      "7",
+      "7"
+     ],
+     [
+      "21",
+      "21"
+     ]
+    ]
+   },
+   {
+    "id": "set",
+    "label": "Set da vincere",
+    "values": [
+     [
+      "1",
+      "1"
+     ],
+     [
+      "2",
+      "2"
+     ],
+     [
+      "3",
+      "3"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "scopa",
   "order": 700,
   "title": "Scopa",
