@@ -1,5 +1,7 @@
 # Giochi scelti, ancora da fare
 
+**Regola per tutti i giochi:** niente stranezza o ironia fine a sé stessa, niente trovate "da hipster". Personaggi, armi e ambienti credibili dentro il loro mondo, presi sul serio: prima l'immersione. L'umorismo solo dove il gioco è una commedia, e nasce dalla situazione. Rileggere con questo metro anche i testi del Risveglio.
+
 **Deck builder (G):** 1 La scalata (Slay the Spire) · 2 Poker truccato (Balatro) · 3 Il mercato (Dominion) · 4 Tre corsie (Monster Train, Inscryption) · 5 Slot machine (Luck be a Landlord) · 6 Mazzo di dadi (Dicey Dungeons, Slice & Dice) · 10 Processo (Griftlands) · 12 Colonia · 13 Giro armonico
 
 **Corse (H):** 1 Kart classico · 2 Corsa futuristica (F-Zero) · 3 Micro macchinine · 4 Battaglia tra kart · 5 Viaggio al tramonto (OutRun) · 6 Rally col navigatore · 7 Contromano · 8 Fuga dalla polizia · 9 Un dito solo (Sling Drift) · 10 Moto e salti (Trials) · 11 Contro i tuoi fantasmi · 14 Corsa roguelike
@@ -33,7 +35,7 @@ Aggiunti ai roguelike, con mondo proprio:
 - 14 Circus Charlie: ogni numero si complica mentre lo fai, decidi tu quando inchinarti e incassare; se cadi perdi il numero, non lo spettacolo
 - 15 Bull Fight (la corrida, Sega 1984): duello di nervi quasi da picchiaduro, ogni toro ha un carattere, finge e ti studia; il finale è la stoccata con la spada, contano TEMPO e ANGOLO (è la parte che l'utente ama)
 - 16 Windjammers: disco con effetti disegnati col dito
-- 17 Avenging Spirit: meccanica come l'originale, nessun twist; tanta fantasia nei personaggi da possedere
+- 17 Avenging Spirit: meccanica come l'originale, nessun twist; personaggi da possedere credibili nel mondo del gioco (malavita, laboratori, soprannaturale), distinti da come si muovono e combattono; niente personaggi buffi
 - 18 Pigskin 621 A.D. (rugby medievale a botte): modifica da confermare
 
 Gusti: ADOM, PernAngband, vampiri, Game of Thrones, Chica Vampiro (poteri e situazioni assurde).
