@@ -6,11 +6,14 @@ import { loadSong } from './music.js';
 import { paginaMusica } from './musica.js';
 
 const $ = s => document.querySelector(s), view = $('#view'), stage = $('#stage'), cv = $('#cv'), over = $('#over');
-const FAM = { arcade: ['Arcade musicale', '--red'], suonare: ['Suonare', '--ora'], orecchio: ['Orecchio', '--yel'], ritmo: ['Ritmo puro', '--mint'], proiettili: ['Bullet hell', '--pink'], roguelike: ['Roguelike', '--sky'], fps: ['Sparatutto', '--ink'], sala: ['Sala giochi', '--red'], corse: ['Corse', '--sky'], difesa: ['Difesa', '--ora'], mazzi: ['Mazzi di carte', '--yel'], gdr: ['Giochi di ruolo', '--viola'], storie: ['Storie', '--pink'], politica: ['Politica e strategia', '--ora'], disegno: ['Disegni e gesti', '--mint'], memoria: ['Memoria', '--sky'], parole: ['Parole', '--ink'] };
+const FAM = { ritmici: ['Giochi a ritmo', '--red'], musica: ['Suonare e orecchio', '--yel'], proiettili: ['Bullet hell', '--pink'], roguelike: ['Roguelike', '--sky'], fps: ['Sparatutto', '--ink'], sala: ['Sala giochi', '--red'], corse: ['Corse', '--sky'], difesa: ['Difesa', '--ora'], mazzi: ['Mazzi di carte', '--yel'], gdr: ['Giochi di ruolo', '--viola'], storie: ['Storie', '--pink'], politica: ['Politica e strategia', '--ora'], disegno: ['Disegni e gesti', '--mint'], memoria: ['Memoria', '--sky'], parole: ['Parole', '--ink'] };
 // il menu ricorda categoria, ricerca e punto anche dopo la chiusura
 const menu = store.get('menu', {});
 let games = [], filter = menu.f || 'tutti', query = menu.q || '', run = null;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// dentro le categorie grandi i giochi sono divisi in gruppi (campo «sotto»)
+const SOTTO = { 'Tieni il tempo': '--red', 'Ritmo puro': '--mint', 'Proiettili a tempo': '--pink', 'Mira e duelli a tempo': '--ink', 'Dungeon e strategia a tempo': '--sky', Suonare: '--ora', 'Allenare l’orecchio': '--yel' };
+const col = g => SOTTO[g.sotto] || fam(g)[1];
 const fam = g => FAM[g.family] || [g.family, '--ink'];
 const starStr = n => '★★★'.slice(0, n) + '☆☆☆'.slice(n);
 const num = n => Math.round(n).toLocaleString('it-IT');
@@ -65,11 +68,12 @@ function home() {
 }
 function list() {
   const favs = store.get('fav', []), q = query.trim().toLowerCase();
-  const out = games.filter(g => (filter === 'tutti' || (filter === 'pref' ? favs.includes(g.id) : g.family === filter)) && (!q || [g.title, g.blurb, fam(g)[0], ...g.tags].join(' ').toLowerCase().includes(q)));
-  const tile = g => { const s = store.stars(g.id); return `<div class="tile" style="--c:var(${fam(g)[1]})"><button class="go" data-go="#/g/${g.id}"><img src="games/${g.id}/icon.svg" alt=""><h2>${esc(g.title)}</h2><span class="st">${s ? starStr(s) : esc(fam(g)[0])}</span></button>
+  const out = games.filter(g => (filter === 'tutti' || (filter === 'pref' ? favs.includes(g.id) : g.family === filter)) && (!q || [g.title, g.blurb, fam(g)[0], g.sotto || '', ...g.tags].join(' ').toLowerCase().includes(q)));
+  const tile = g => { const s = store.stars(g.id); return `<div class="tile" style="--c:var(${col(g)})"><button class="go" data-go="#/g/${g.id}"><img src="games/${g.id}/icon.svg" alt=""><h2>${esc(g.title)}</h2><span class="st">${s ? starStr(s) : esc(g.sotto || fam(g)[0])}</span></button>
   <button class="fav" data-fav="${g.id}" aria-label="Preferito: ${esc(g.title)}" aria-pressed="${favs.includes(g.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button></div>`; };
-  const groups = Object.keys(FAM).map(f => [f, out.filter(g => g.family === f)]).concat([[null, out.filter(g => !FAM[g.family])]]).filter(x => x[1].length);
-  $('#list').innerHTML = groups.map(([f, gs]) => `${groups.length > 1 ? `<h2 class="fh">${esc(fam(gs[0])[0])} <span>${gs.length}</span></h2>` : ''}<div class="grid">${gs.map(tile).join('')}</div>`).join('')
+  const gruppi = [...new Set(out.map(g => g.sotto || ''))], divisi = FAM[filter] && gruppi.length > 1, titolo = gs => divisi ? gs[0].sotto || 'Altri' : fam(gs[0])[0];
+  const groups = divisi ? Object.keys(SOTTO).concat('').map(s => [s, out.filter(g => (g.sotto || '') === s)]).filter(x => x[1].length) : Object.keys(FAM).map(f => [f, out.filter(g => g.family === f)]).concat([[null, out.filter(g => !FAM[g.family])]]).filter(x => x[1].length);
+  $('#list').innerHTML = groups.map(([f, gs]) => `${groups.length > 1 ? `<h2 class="fh">${esc(titolo(gs))} <span>${gs.length}</span></h2>` : ''}<div class="grid">${gs.map(tile).join('')}</div>`).join('')
     || `<p class="empty">${filter === 'pref' && !q ? 'Tieni premuto un gioco, o toccane il cuore, per ritrovarlo qui.' : 'Nessun gioco trovato.'}</p>`;
 }
 // Scelta del brano: quelli del gioco, i tuoi e quelli registrati
@@ -85,7 +89,7 @@ function detail(g) {
   completa();
   const opt = optsOf(g);
   view.innerHTML = `<div class="top"><button class="link" data-go="#/">Tutti i giochi</button></div>
-  <div class="hero" style="--c:var(${fam(g)[1]})"><img src="games/${g.id}/icon.svg" alt=""><div><h1>${esc(g.title)}</h1><p>${esc(g.blurb)}</p></div></div>
+  <div class="hero" style="--c:var(${col(g)})"><img src="games/${g.id}/icon.svg" alt=""><div><h1>${esc(g.title)}</h1><p>${esc(g.blurb)}</p></div></div>
   <ul class="how">${g.how.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
   ${(g.options || []).map(o => `<div class="opt" role="radiogroup" aria-label="${esc(o.label)}"><b>${esc(o.label)}</b>${(o.groups || [['', o.values]]).map(([t, vs]) => `${t ? `<small>${t}</small>` : ''}<div>${vs.map(([v, l]) => `<button class="chip" role="radio" data-o="${o.id}" data-v="${v}" aria-checked="${opt[o.id] === v}">${esc(l)}</button>`).join('')}</div>`).join('')}</div>`).join('')}
   <p class="best"></p><div class="stick"><button class="big" id="play">Gioca</button><button class="big alt" id="nuova" hidden>Nuova partita</button></div>`;
