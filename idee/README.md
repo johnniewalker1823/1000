@@ -23,4 +23,6 @@ Aggiunti ai roguelike, con mondo proprio:
 
 **Memoria (M):** 1 Memory classico (con variante: carte che si scambiano di posto dopo un errore) · 2 Memory sonoro · 7 Il testimone · 8 Cosa è cambiato · 9 Il cameriere · 10 Il bugiardo · 11 Il palazzo della memoria · 12 N indietro
 
+**Difesa (T):** 7 Creeper World · 8 Kingdom · 11 Rampart
+
 Gusti: ADOM, PernAngband, vampiri, Game of Thrones, Chica Vampiro (poteri e situazioni assurde).
