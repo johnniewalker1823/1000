@@ -6,8 +6,15 @@
 
 **Roguelike (L):** 1 FTL · 2 DoomRL · 3 Rift Wizard · 9 Into the Breach · 11 Desktop Dungeons. Restano come sono: niente storie aggiunte sopra. Nomi, grafica e contenuti nostri.
 
-**Narrativa (N):** separata dalle altre.
-- N2 Il risveglio: sei un vampiro che si sveglia dopo tre secoli nel proprio castello. Chi mordi ti lascia ricordi, capacità e ossessioni. Testi dei personaggi, indizi e verità già in `risveglio-testi.js`.
-- N3 La guarnigione: comando di una fortezza d'inverno, quaranta uomini mandati lì per punizione; turni, razioni, spedizioni, processi, lettere delle casate.
+Aggiunti ai roguelike, con mondo proprio:
+- La guarnigione (ex N3), alla FTL: fortezza d'inverno in sezione, quaranta persone mandate lì per punizione; turni, razioni, spedizioni, processi, lettere delle casate, morti definitive.
+- Val Corva (ex N1), alla ADOM: mappa grande, cinque castelli, sotterranei, razze, classi e dei; casate di vampiri in guerra mentre esplori, chi ti morde diventa tuo genitore e cambia la successione; il Caos esce da una Porta e i vampiri lo assorbono.
+
+**Storie (N), categoria nuova:**
+- N2 Il risveglio: vampiro che si sveglia dopo tre secoli nel proprio castello, a turni su caselle, di notte. Chi mordi ti lascia ricordi, capacità e ossessioni; verità e indizi cambiano a ogni partita. Testi in `risveglio-testi.js`.
+- N4 Mezzosangue: commedia a scelte con agenda. Nora, 16 anni, morsa dal dentista; i poteri dipendono dalle emozioni, le bugie restano e si accumulano.
+- N5 Cena con i suoceri: farsa in tempo reale, casa in sezione, parenti vampiri da tenere lontani dagli ospiti; ogni potere rimedia a un guaio e ne crea un altro.
+- N6 L'immortale del liceo: un anno scolastico alla volta, poi si cambia città; chi hai conosciuto ritorna adulto; una sola persona trasformabile in tutta la partita.
+- N7 Sangue reale: consigliera della regina umana Ottavia fra cinque casate di vampiri; ritratti, lettere, poche mosse per turno.
 
 Gusti: ADOM, PernAngband, vampiri, Game of Thrones, Chica Vampiro (poteri e situazioni assurde).
