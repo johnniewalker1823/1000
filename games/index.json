@@ -3697,5 +3697,247 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "battaglia",
+  "order": 408,
+  "title": "Battaglia kart",
+  "family": "corse",
+  "tags": [
+   "mario kart",
+   "arena",
+   "palloncini"
+  ],
+  "blurb": "Un’arena, sei kart, tre palloncini a testa.",
+  "how": [
+   "Accelera da solo: trascina il pollice per girare, «Retro» se finisci contro un muro.",
+   "Prendi le casse e usa gli oggetti. Le palle rimbalzano, anche contro di te.",
+   "Chi perde l’ultimo palloncino è fuori."
+  ],
+  "options": [
+   {
+    "id": "arena",
+    "label": "Arena",
+    "values": [
+     [
+      "cortile",
+      "Cortile"
+     ],
+     [
+      "ghiaccio",
+      "Lago gelato"
+     ],
+     [
+      "porto",
+      "Molo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "guida",
+    "label": "Sterzo",
+    "values": [
+     [
+      "dito",
+      "Col pollice"
+     ],
+     [
+      "inclina",
+      "Inclinando il telefono"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "fuga",
+  "order": 409,
+  "title": "Fuga dalla polizia",
+  "family": "corse",
+  "tags": [
+   "inseguimento",
+   "città",
+   "senza fine"
+  ],
+  "blurb": "Non fermarti. Mai.",
+  "how": [
+   "Trascina il pollice per sterzare; tieni «Freno» per derapare agli incroci.",
+   "Falle scontrare fra loro o contro i muri: valgono punti.",
+   "Più resisti, più salgono le stelle: posti di blocco, furgoni, elicottero. Se ti circondano da fermo, ti prendono."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "guida",
+    "label": "Sterzo",
+    "values": [
+     [
+      "dito",
+      "Col pollice"
+     ],
+     [
+      "inclina",
+      "Inclinando il telefono"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "moto",
+  "order": 410,
+  "title": "Moto e salti",
+  "family": "corse",
+  "tags": [
+   "trials",
+   "excitebike",
+   "equilibrio"
+  ],
+  "blurb": "Conta l’equilibrio, non la velocità.",
+  "how": [
+   "«Gas» e «Freno» col pollice destro, «Avanti» e «Indietro» per spostare il peso col sinistro.",
+   "In salita sposta il peso avanti, in atterraggio metti la moto parallela al terreno.",
+   "Se cadi riparti dall’ultima bandiera. Un giro completo in aria vale punti."
+  ],
+  "options": [
+   {
+    "id": "percorso",
+    "label": "Percorso",
+    "values": [
+     [
+      "0",
+      "Prima uscita"
+     ],
+     [
+      "1",
+      "Cassoni"
+     ],
+     [
+      "2",
+      "Cava"
+     ],
+     [
+      "3",
+      "Travi"
+     ],
+     [
+      "4",
+      "Vulcano"
+     ],
+     [
+      "5",
+      "Finale"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "corsarogue",
+  "order": 411,
+  "title": "Pezzo per pezzo",
+  "family": "corse",
+  "tags": [
+   "roguelike",
+   "potenziamenti",
+   "campionato"
+  ],
+  "blurb": "Otto gare. L’ultimo è fuori.",
+  "how": [
+   "Trascina il pollice per sterzare. Se arrivi ultimo, il campionato finisce.",
+   "Dopo ogni gara monti un pezzo: i primi due posti danno più scelta.",
+   "I danni restano da una gara all’altra. Per vincere, nell’ultima servono i primi tre posti."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "guida",
+    "label": "Sterzo",
+    "values": [
+     [
+      "dito",
+      "Col pollice"
+     ],
+     [
+      "inclina",
+      "Inclinando il telefono"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
