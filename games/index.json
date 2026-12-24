@@ -2990,5 +2990,117 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "testimone",
+  "order": 305,
+  "title": "Il testimone",
+  "family": "memoria",
+  "tags": [
+   "osservazione",
+   "interrogatorio"
+  ],
+  "blurb": "Hai visto tutto. O almeno credi.",
+  "how": [
+   "Guarda la scena finché c’è tempo.",
+   "Poi rispondi a cinque domande: persone, colori, orologio, targa.",
+   "Attento: qualche domanda dà per vero un dettaglio che non c’era."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "bugiardo",
+  "order": 306,
+  "title": "Il bugiardo",
+  "family": "memoria",
+  "tags": [
+   "interrogatorio",
+   "ascolto"
+  ],
+  "blurb": "Racconta la sua giornata due volte. Qualcosa cambia.",
+  "how": [
+   "Leggi la prima deposizione, una frase alla volta. Non si torna indietro.",
+   "Tre ore dopo la ripete: segna le frasi in cui un dettaglio è diverso.",
+   "Le accuse sbagliate tolgono punti. Sei interrogatori, sempre più lunghi."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "palazzo",
+  "order": 307,
+  "title": "Il palazzo della memoria",
+  "family": "memoria",
+  "tags": [
+   "tecnica",
+   "loci",
+   "allenamento"
+  ],
+  "blurb": "La tecnica vera dei campioni di memoria.",
+  "how": [
+   "Percorri una casa: in ogni punto c’è un oggetto e una scena esagerata. Guardala bene.",
+   "Dopo una breve distrazione rifai il percorso e ricordi cosa c’era.",
+   "Se vai bene la lista si allunga. Il giorno dopo puoi ripassare quella vecchia."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Quattro risposte"
+     ],
+     [
+      "medio",
+      "Più risposte"
+     ],
+     [
+      "difficile",
+      "Ordine sparso"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
