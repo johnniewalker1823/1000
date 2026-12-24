@@ -110,6 +110,7 @@ function settings() {
   view.innerHTML = `<div class="top"><button class="link" data-go="#/">Tutti i giochi</button></div><h1 style="font-size:52px;margin:10px 0">Opzioni</h1>
   <section><h2>Sincronia</h2><p>Allinea suono e tocco. Rifallo se cambi cuffie o altoparlante.${store.get('latency') !== null ? ` Ora: ${Math.round(store.get('latency') * 1000)} ms.` : ''}</p><button class="big alt" data-go="#/calibra">Calibra</button></section>
   <section><h2>Volume</h2><input id="vol" type="range" min="0" max="1" step=".05" value="${store.get('volume', .8)}" aria-label="Volume"></section>
+  ${matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches ? '' : `<section><h2>Schermo intero nel browser</h2><p>Se lo attivi, a ogni partita il browser mostra per qualche secondo il suo avviso su come uscire. L’app installata è già a schermo intero, senza avviso.</p><div class="chips" style="margin-bottom:0"><button class="chip" id="int" aria-pressed="${store.get('intero', false)}">${store.get('intero', false) ? 'Attivo' : 'Spento'}</button></div></section>`}
   <section><h2>Vibrazione</h2><div class="chips" style="margin-bottom:0"><button class="chip" id="vib" aria-pressed="${store.get('vibra', true)}">${store.get('vibra', true) ? 'Attiva' : 'Spenta'}</button></div></section>
   <section${framed ? ' hidden' : ''}><h2>Salvataggi</h2><p>Record e preferiti restano su questo telefono. Esportali per spostarli.</p><div class="stack"><button class="big alt" id="exp">Esporta</button><button class="big alt" id="imp">Importa</button></div><input id="file" type="file" accept=".json,application/json" hidden></section>
   <section><h2>Chiave AI</h2><p>Serve solo a Passeggiata e Istantanea. Resta su questo telefono, non entra nei salvataggi esportati e viene mandata solo al servizio che scegli.</p><div class="chips">${Object.entries(SERVIZI).map(([k, x]) => `<button class="chip" data-ai="${k}" aria-pressed="${ai.servizio === k}">${x.n}</button>`).join('')}</div>${SERVIZI[ai.servizio].mod.length > 1 ? `<div class="chips">${SERVIZI[ai.servizio].mod.map(([k, n]) => `<button class="chip" data-mod="${k}" aria-pressed="${ai.modello === k}">${n}</button>`).join('')}</div>` : ''}<p>${SERVIZI[ai.servizio].nota} <a href="${SERVIZI[ai.servizio].dove}" target="_blank" rel="noopener">Crea una chiave</a></p>
@@ -123,6 +124,7 @@ function settings() {
   view.querySelectorAll('[data-ai]').forEach(b => b.onclick = () => { ai.metti({ s: b.dataset.ai }); settings(); }); view.querySelectorAll('[data-mod]').forEach(b => b.onclick = () => { ai.metti({ m: b.dataset.mod }); settings(); });
   $('#aisalva').onclick = async () => { const k = $('#aik').value.trim(); if (k) ai.metti({ ['k_' + ai.servizio]: k }); if (!ai.chiave) return toast('Incolla prima la chiave.'); $('#aisalva').disabled = true; try { await ai.prova(); toast('La chiave funziona.'); } catch (e) { toast(e.message); } if ($('#aisalva')) settings(); };
   if ($('#aitogli')) $('#aitogli').onclick = () => { ai.metti({ ['k_' + ai.servizio]: '' }); settings(); toast('Chiave tolta da questo telefono.'); };
+  if ($('#int')) $('#int').onclick = () => { store.set('intero', !store.get('intero', false)); settings(); };
   $('#vib').onclick = () => { store.set('vibra', !store.get('vibra', true)); settings(); navigator.vibrate?.(store.get('vibra') ? 40 : 0); };
   $('#exp').onclick = () => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([store.export()], { type: 'application/json' }));
@@ -186,7 +188,7 @@ async function launch(meta, opt, nuova) {
   try {
     const [mod] = await Promise.all([import(`../games/${meta.id}/game.js`), audio.unlock(), document.fonts.load('800 20px Display')]);
     if (opt.brano?.startsWith('reg:')) { const b = $('#play'); if (b) b.textContent = 'Carico il brano'; try { await loadSong(opt.brano); } catch { toast('Per scaricare questo brano la prima volta serve la connessione.'); return; } finally { if (b) b.textContent = 'Gioca'; } }
-    if (!matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
+    if (store.get('intero', false) && !matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
     start(meta, { ...opt }, mod.default, nuova);
     if (!nav.at.startsWith('#/gioca')) nav.go('#/gioca/' + meta.id);
   } catch (e) { console.error(e); toast('Il gioco non si è caricato. Riprova.'); } finally { launch.busy = false; }
@@ -269,6 +271,6 @@ if (!framed && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').then(reg => {
     const offer = w => toast('C’è una nuova versione.', 'Aggiorna', () => { navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true }); w.postMessage('aggiorna'); });
     if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
-    reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'installed') navigator.serviceWorker.controller ? offer(w) : toast('Pronto anche senza connessione.'); }); });
+    reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'installed') navigator.serviceWorker.controller ? offer(w) : run || toast("Pronto anche senza connessione."); }); });
   }).catch(() => {});
 }
