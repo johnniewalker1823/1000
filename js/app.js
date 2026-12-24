@@ -17,13 +17,23 @@ function toast(msg, action, fn) {
   toast.t = setTimeout(() => t.classList.remove('on'), action ? 12000 : 3000);
 }
 
+/* ---------- navigazione ---------- */
+// Dentro un riquadro di un altro sito l'indirizzo non è nostro: teniamo la cronologia in memoria
+const framed = self !== top, trail = ['#/'];
+const nav = {
+  get at() { return framed ? trail.at(-1) : location.hash; },
+  go(h) { if (!framed) location.hash = h; else { trail.push(h); route(); } },
+  replace(h) { if (!framed) location.replace(h); else { trail[trail.length - 1] = h; route(); } },
+  back() { if (!framed) history.back(); else { if (trail.length > 1) trail.pop(); route(); } },
+};
+
 /* ---------- pagine ---------- */
 function route() {
-  const [, page, id] = location.hash.split('/');
+  const [, page, id] = nav.at.split('/');
   if (run && page !== 'gioca') endRun();
   const g = games.find(x => x.id === id);
   if (page === 'g' && g) detail(g);
-  else if (page === 'gioca' && g) { if (!run) location.replace('#/g/' + id); return; }
+  else if (page === 'gioca' && g) { if (!run) nav.replace('#/g/' + id); return; }
   else if (page === 'opzioni') settings();
   else if (page === 'calibra') calibrate();
   else home();
@@ -63,7 +73,7 @@ function detail(g) {
     view.querySelectorAll(`[data-o="${b.dataset.o}"]`).forEach(x => x.setAttribute('aria-checked', x === b));
   });
   $('#play').onclick = () => {
-    if (store.get('latency') === null && !store.get('skipcal')) { store.set('after', g.id); location.hash = '#/calibra'; return; }
+    if (store.get('latency') === null && !store.get('skipcal')) { store.set('after', g.id); nav.go('#/calibra'); return; }
     launch(g, opt);
   };
 }
@@ -72,7 +82,7 @@ function settings() {
   <section><h2>Sincronia</h2><p>Allinea suono e tocco. Rifallo se cambi cuffie o altoparlante.${store.get('latency') !== null ? ` Ora: ${Math.round(store.get('latency') * 1000)} ms.` : ''}</p><button class="big alt" data-go="#/calibra">Calibra</button></section>
   <section><h2>Volume</h2><input id="vol" type="range" min="0" max="1" step=".05" value="${store.get('volume', .8)}" aria-label="Volume"></section>
   <section><h2>Vibrazione</h2><div class="chips" style="margin-bottom:0"><button class="chip" id="vib" aria-pressed="${store.get('vibra', true)}">${store.get('vibra', true) ? 'Attiva' : 'Spenta'}</button></div></section>
-  <section><h2>Salvataggi</h2><p>Record e preferiti restano su questo telefono. Esportali per spostarli.</p><div class="stack"><button class="big alt" id="exp">Esporta</button><button class="big alt" id="imp">Importa</button></div><input id="file" type="file" accept=".json,application/json" hidden></section>
+  <section${framed ? ' hidden' : ''}><h2>Salvataggi</h2><p>Record e preferiti restano su questo telefono. Esportali per spostarli.</p><div class="stack"><button class="big alt" id="exp">Esporta</button><button class="big alt" id="imp">Importa</button></div><input id="file" type="file" accept=".json,application/json" hidden></section>
   <section style="border:0"><h2>Crediti</h2><p>Musica generata dall’app. Melodie classiche e popolari di pubblico dominio (Beethoven, Grieg, Offenbach, Petzold, Korobeiniki), con arrangiamenti originali. Caratteri Big Shoulders Display e Atkinson Hyperlegible, licenza SIL OFL.</p></section>`;
   $('#vol').oninput = async e => { audio.setVolume(+e.target.value); };
   $('#vol').onchange = async () => { await audio.unlock(); audio.play('pluck', 72); };
@@ -91,7 +101,7 @@ function calibrate() {
   <button id="tap"><span class="num">Inizia</span></button><div class="stack" id="calx"><button class="big alt" id="skip">Salta per ora</button></div>`;
   const tap = $('#tap'), lab = tap.firstElementChild; let t0 = 0, errs = [], n = 0, bus, timer; const spb = 0.6;
   const stop = () => { clearInterval(timer); bus?.disconnect(); bus = null; };
-  const go = () => { store.set('after', null); const g = games.find(x => x.id === after); location.replace(g ? '#/g/' + after : '#/opzioni'); };
+  const go = () => { store.set('after', null); const g = games.find(x => x.id === after); nav.replace(g ? '#/g/' + after : '#/opzioni'); };
   $('#skip').onclick = () => { store.set('skipcal', true); go(); };
   tap.onpointerdown = async e => {
     const ts = e.timeStamp;
@@ -115,7 +125,7 @@ function calibrate() {
   };
 }
 view.addEventListener('click', e => {
-  const go = e.target.closest('[data-go]'); if (go) { location.hash = go.dataset.go; return; }
+  const go = e.target.closest('[data-go]'); if (go) { nav.go(go.dataset.go); return; }
   const f = e.target.closest('[data-fav]');
   if (f) { const s = new Set(store.get('fav', [])), id = f.dataset.fav; s.has(id) ? s.delete(id) : s.add(id); store.set('fav', [...s]); if (filter === 'pref') list(); else f.setAttribute('aria-pressed', s.has(id)); }
 });
@@ -127,7 +137,7 @@ async function launch(meta, opt) {
     const [mod] = await Promise.all([import(`../games/${meta.id}/game.js`), audio.unlock(), document.fonts.load('800 20px Display')]);
     if (!matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
     start(meta, { ...opt }, mod.default);
-    if (!location.hash.startsWith('#/gioca')) location.hash = '#/gioca/' + meta.id;
+    if (!nav.at.startsWith('#/gioca')) nav.go('#/gioca/' + meta.id);
   } catch (e) { console.error(e); toast('Il gioco non si è caricato. Riprova.'); } finally { launch.busy = false; }
 }
 function start(meta, opt, Game) {
@@ -166,7 +176,7 @@ function results(me, r) {
 }
 function act(e) {
   const a = e.target.closest('[data-a]')?.dataset.a, me = run; if (!a || !me) return;
-  if (a === 'quit') history.back();
+  if (a === 'quit') nav.back();
   else if (a === 'again') audio.unlock().then(() => start(me.meta, me.opt, me.Game));
   else if (a === 'resume') audio.unlock().then(() => { me.paused = false; over.className = ''; over.innerHTML = ''; if (me.saved) { over.append(...me.saved); over.className = 'on'; over.onclick = me.savedClick; me.saved = null; } me.loop(); });
 }
@@ -193,12 +203,12 @@ cv.addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('keydown', e => { if (!run || run.paused || run.done) return; if (e.key === 'Escape') pause(); else run.game.key?.(e.key, audio.heard(e.timeStamp), e.repeat); });
 
 /* ---------- avvio ---------- */
-addEventListener('hashchange', route);
+if (!framed) addEventListener('hashchange', route);
 games = await (await fetch('games/index.json')).json();
-if (location.hash.startsWith('#/gioca')) history.replaceState(null, '', '#/');
+if (!framed && location.hash.startsWith('#/gioca')) history.replaceState(null, '', '#/');
 route();
 window.__mille = { get run() { return run; }, audio, store };
-if ('serviceWorker' in navigator) {
+if (!framed && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').then(reg => {
     const offer = w => toast('C’è una nuova versione.', 'Aggiorna', () => { navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true }); w.postMessage('aggiorna'); });
     if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
