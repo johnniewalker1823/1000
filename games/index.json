@@ -829,7 +829,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "registrati": false
  },
  {
   "id": "batterista",
@@ -972,7 +973,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "registrati": false
  },
  {
   "id": "direttore",
@@ -1043,7 +1045,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "registrati": false
  },
  {
   "id": "dettato",

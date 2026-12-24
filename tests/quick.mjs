@@ -1,4 +1,4 @@
-// FINE=1 T=150000 aspetta la fine della partita; LV=difficile cambia livello.
+// FINE=1 T=150000 aspetta la fine della partita; LV=difficile cambia livello; BRANO=reg:funk sceglie il brano.
 // Prova rapida: avvia ogni gioco, lo gioca col suo demo() e poi con tocchi a caso. Uso: PART=0/3 node tests/quick.mjs [screenshot]
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -12,8 +12,8 @@ const games = JSON.parse(await readFile(join(root, 'games/index.json'), 'utf8'))
 const br = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }), jobs = [...games]; let bad = 0;
 await Promise.all(Array.from({ length: +process.env.JOBS || 3 }, async () => { while (jobs.length) {
   const g = jobs.shift(), cx = await br.newContext({ viewport: { width: 393, height: 780 }, hasTouch: true, serviceWorkers: 'block' }), pg = await cx.newPage(), err = []; pg.on('pageerror', e => err.push(e.stack.split('\n').slice(0, 4).join(' '))); pg.on('console', m => m.type() === 'error' && err.push(m.text()));
-  await pg.goto(url); await pg.waitForSelector('.tile'); await pg.evaluate(([id, lv]) => { __mille.store.set('latency', .02); if (lv) __mille.store.set('opt:' + id, { livello: lv }); }, [g.id, process.env.LV || '']);
-  await pg.goto(url + '#/g/' + g.id); await pg.click('#play'); await pg.waitForFunction(() => __mille.run); await pg.evaluate(() => { const G = __mille.run.game; if (G.demo) window.bot = setInterval(() => { document.querySelector('.pick')?.click(); if (__mille.run?.game === G && !__mille.run.paused && !__mille.run.done) G.demo(__mille.audio.heard(performance.now())); }, 6); });
+  await pg.goto(url); await pg.waitForSelector('.tile'); await pg.evaluate(([id, lv, br]) => { __mille.store.set('latency', .02); const o = {}; if (lv) o.livello = lv; if (br) o.brano = br; __mille.store.set('opt:' + id, o); }, [g.id, process.env.LV || '', process.env.BRANO || '']);
+  await pg.goto(url + '#/g/' + g.id); await pg.click('#play'); await pg.waitForFunction(() => __mille.run); if (process.env.BRANO) console.log('    ', g.id, await pg.evaluate(() => __mille.run.game.song?.title)); await pg.evaluate(() => { const G = __mille.run.game; if (G.demo) window.bot = setInterval(() => { document.querySelector('.pick')?.click(); if (__mille.run?.game === G && !__mille.run.paused && !__mille.run.done) G.demo(__mille.audio.heard(performance.now())); }, 6); });
   await pg.waitForTimeout(1300); if (out) await pg.screenshot({ path: join(out, g.id + '-0.png') }); await (process.env.FINE ? pg.waitForFunction(() => __mille.run?.done, null, { timeout: T }).catch(() => 0) : pg.waitForTimeout(T)); if (out) await pg.screenshot({ path: join(out, g.id + '-1.png') });
   const s = await pg.evaluate(async () => { const r = __mille.run, G = r.game; let n = 0; const t0 = performance.now(); await new Promise(f => { const k = () => { n++; performance.now() - t0 < 700 ? requestAnimationFrame(k) : f(); }; k(); }); return { score: Math.round(G.score ?? G.gold), hits: G.hits, round: G.round, lives: G.lives, done: r.done, fps: Math.round(n / .7) }; });
   // tocchi e trascinamenti a caso: non devono causare errori

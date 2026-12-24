@@ -1,5 +1,7 @@
 // Musica via codice. Un brano = {title, bpm, beats, bar, sections, tracks:{nome:{inst,gain,notes:[[beat,durata,midi,vel]]}}}
 import { rng } from './util.js';
+import { audio } from './audio.js';
+import { genera, casuale, daId } from './genera.js';
 
 const PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 export function midi(n) {
@@ -97,7 +99,9 @@ const PROGS = { minore: [[0, 5, 2, 6], [0, 3, 5, 6], [0, 6, 5, 6], [0, 2, 3, 6]]
 const RHY = [[0, 1, 1.5, 2.5, 3], [0, .5, 1, 2, 3, 3.5], [0, 1.5, 3], [.5, 1, 2, 2.5, 3], [0, .75, 1.5, 2, 3], [0, 2], [0, .5, 1.5, 2, 2.5, 3.5]];
 
 // Brano originale: stesso seme, stesso brano
-export function compose({ seed, bpm, form }) {
+export function compose({ seed, bpm, form }) { return genera(casuale(rng(seed), bpm), form); }
+// Versione semplice, un accordo per battuta: per i giochi d'orecchio e i livelli già salvati
+export function composeBase({ seed, bpm, form }) {
   const r = rng(seed), mode = r.pick(['minore', 'minore', 'dorico', 'maggiore']), sc = SCALES[mode], key = r.int(0, 11), style = r.pick(['dritto', 'spezzato']);
   const T = tracks(r.pick(['lead', 'pluck']), r.pick(['stab', 'pad']));
   const deg = d => key + sc[((d % 7) + 7) % 7] + 12 * Math.floor(d / 7), base = key > 6 ? 48 : 60;
@@ -130,10 +134,20 @@ export function compose({ seed, bpm, form }) {
   return { title: r.pick(NAMES[0]) + ' ' + r.pick(NAMES[1]), by: 'composta dall’app', bpm: bpm || r.int(108, 136), bar: 4, beats: at, sections, tracks: T, tonic: key, min: mode !== 'maggiore' };
 }
 
+// Brani registrati: vanno caricati prima di giocare
+const REG = {}; let ultimo;
+export async function loadSong(id) {
+  if (!id?.startsWith('reg:') || REG[id]) return;
+  const f = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r; }, n = id.slice(4), [d, a] = await Promise.all([f(`music/${n}.json`).then(r => r.json()), f(`music/${n}.ogg`).then(r => r.arrayBuffer())]);
+  d.audio = await audio.ctx.decodeAudioData(a); if (ultimo) delete REG[ultimo]; ultimo = id; REG[id] = d; // uno alla volta: decodificati pesano molto
+}
+
 // id del brano → brano. "nuovo" cambia ogni volta, "giorno" una volta al giorno
 export function getSong(id) {
   if (CLASSICS[id]) return CLASSICS[id]();
-  if (id.startsWith('seme:')) return compose({ seed: +id.slice(5) });
+  if (REG[id]) return REG[id];
+  if (id.startsWith('gen:')) return genera(daId(id));
+  if (id.startsWith('seme:')) return composeBase({ seed: +id.slice(5) });
   const d = new Date();
   return compose({ seed: id === 'giorno' ? d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate() : (Math.random() * 1e9) | 0 });
 }

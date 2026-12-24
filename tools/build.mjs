@@ -9,7 +9,9 @@ const games = readdirSync(join(root, 'games'), { withFileTypes: true }).filter(d
 }).sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.title.localeCompare(b.title));
 writeFileSync(join(root, 'games/index.json'), JSON.stringify(games, null, 1) + '\n');
 const walk = d => readdirSync(join(root, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]);
-const files = ['index.html', 'manifest.webmanifest', ...['css', 'js', 'fonts', 'icons', 'games'].flatMap(walk)].sort();
+const files = ['index.html', 'manifest.webmanifest', ...['css', 'js', 'fonts', 'icons', 'games'].flatMap(walk), 'music/index.json'].sort();
+// i brani registrati non entrano nella copia iniziale: pesano, si scaricano quando servono
+for (const { id } of JSON.parse(readFileSync(join(root, 'music/index.json'), 'utf8'))) for (const e of ['json', 'ogg']) if (!existsSync(join(root, 'music', `${id}.${e}`))) throw new Error(`music/${id}.${e}: manca`);
 const tpl = readFileSync(join(root, 'tools/sw.template.js'), 'utf8'), h = createHash('sha256').update(tpl);
 for (const f of files) h.update(f).update(readFileSync(join(root, f)));
 writeFileSync(join(root, 'sw.js'), tpl.replace('__VERSION__', h.digest('hex').slice(0, 10)).replace('__FILES__', JSON.stringify(['./', ...files])));

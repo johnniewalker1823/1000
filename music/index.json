@@ -1,0 +1,82 @@
+[
+ {
+  "id": "voxel",
+  "title": "Voxel Revolution",
+  "genere": "Elettronica"
+ },
+ {
+  "id": "neon",
+  "title": "Neon Laser Horizon",
+  "genere": "Synthwave"
+ },
+ {
+  "id": "hillbilly",
+  "title": "Hillbilly Swing",
+  "genere": "Country"
+ },
+ {
+  "id": "grandchase",
+  "title": "Le Grand Chase",
+  "genere": "Comico"
+ },
+ {
+  "id": "seamus",
+  "title": "Club Seamus",
+  "genere": "Cornamuse"
+ },
+ {
+  "id": "goblin",
+  "title": "Cruising for Goblins",
+  "genere": "Elettronica"
+ },
+ {
+  "id": "obliteration",
+  "title": "Obliteration",
+  "genere": "Orchestra"
+ },
+ {
+  "id": "bitshift",
+  "title": "Bit Shift",
+  "genere": "Videogioco"
+ },
+ {
+  "id": "darxie",
+  "title": "DarxieLand",
+  "genere": "Dixieland"
+ },
+ {
+  "id": "mischief",
+  "title": "Mischief Maker",
+  "genere": "Birichino"
+ },
+ {
+  "id": "umlaut",
+  "title": "Professor Umlaut",
+  "genere": "Rock"
+ },
+ {
+  "id": "surf",
+  "title": "Surf Shimmy",
+  "genere": "Surf"
+ },
+ {
+  "id": "metalmania",
+  "title": "Metalmania",
+  "genere": "Metal"
+ },
+ {
+  "id": "wepa",
+  "title": "Wepa",
+  "genere": "Latino"
+ },
+ {
+  "id": "funk",
+  "title": "C-Funk",
+  "genere": "Funk"
+ },
+ {
+  "id": "taiko",
+  "title": "Mountain Emperor",
+  "genere": "Taiko"
+ }
+]

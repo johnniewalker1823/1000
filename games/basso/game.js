@@ -1,6 +1,6 @@
 import { Quiz, C } from '../../js/base.js';
 import { nameOf } from '../../js/staff.js';
-import { compose } from '../../js/music.js';
+import { composeBase as compose } from '../../js/music.js';
 export default class extends Quiz {
   constructor(api) { super(api, 6); }
   next() { this.pl?.stop(); let s; do s = compose({ seed: this.r.int(1, 1e9), bpm: this.by(84, 96, 108), form: [['A', 4, this.by(1, 2, 3), this.lv ? 1 : 0]] }); while (new Set(this.roots(s)).size < 3); this.sol = this.roots(s); this.startSong(s, { loop: true, delay: 1.2, count: 0 }); if (this.lv === 0) this.pl.level('chords', .5); this.mine = [null, null, null, null]; this.sel = 0; this.state = 'scrivi'; this.solo = false; }

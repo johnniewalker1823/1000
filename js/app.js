@@ -2,6 +2,8 @@
 import { store } from './store.js';
 import { audio } from './audio.js';
 import { Fx, clamp } from './util.js';
+import { loadSong } from './music.js';
+import { paginaMusica } from './musica.js';
 
 const $ = s => document.querySelector(s), view = $('#view'), stage = $('#stage'), cv = $('#cv'), over = $('#over');
 const FAM = { arcade: ['Arcade musicale', '--red'], suonare: ['Suonare', '--ora'], orecchio: ['Orecchio', '--yel'], ritmo: ['Ritmo puro', '--mint'], proiettili: ['Bullet hell', '--pink'], roguelike: ['Roguelike', '--sky'], fps: ['Sparatutto', '--ink'] };
@@ -28,21 +30,23 @@ const nav = {
 };
 
 /* ---------- pagine ---------- */
-let homeY = 0;
+let homeY = 0, lascia = null;
 function route() {
-  const [, page, id] = nav.at.split('/');
+  const [, page, id] = nav.at.split('/'); lascia?.(); lascia = null;
   if (run && page !== 'gioca') endRun();
   const g = games.find(x => x.id === id);
   if (page === 'g' && g) detail(g);
   else if (page === 'gioca' && g) { if (!run) nav.replace('#/g/' + id); return; }
   else if (page === 'opzioni') settings();
   else if (page === 'calibra') calibrate();
+  else if (page === 'musica') lascia = paginaMusica({ view, nav, toast, esc, id, games: games.filter(conBrano) });
   else home();
   scrollTo(0, page ? 0 : homeY);
 }
 function home() {
   view.innerHTML = `<div class="top"><h1>Mille</h1><div><button class="link" id="rnd">A caso</button> <button class="link" data-go="#/opzioni">Opzioni</button></div></div>
   <input class="search" type="search" placeholder="Cerca fra ${games.length} giochi" aria-label="Cerca un gioco" value="${esc(query)}">
+  <button class="fai" data-go="#/musica"><b>Fai musica</b><span>Scegli un genere, l’app compone il brano e tu lo cambi. Poi lo giochi.</span></button>
   <div class="chips"></div><div id="list"></div>`;
   $('.search').oninput = e => { query = e.target.value; list(); };
   $('#rnd').onclick = () => nav.go('#/g/' + games[Math.floor(Math.random() * games.length)].id);
@@ -61,14 +65,22 @@ function list() {
   $('#list').innerHTML = groups.map(([f, gs]) => `${groups.length > 1 ? `<h2 class="fh">${esc(fam(gs[0])[0])} <span>${gs.length}</span></h2>` : ''}<div class="grid">${gs.map(tile).join('')}</div>`).join('')
     || `<p class="empty">${filter === 'pref' && !q ? 'Tocca il cuore su un gioco per ritrovarlo qui.' : 'Nessun gioco trovato.'}</p>`;
 }
+// Scelta del brano: quelli del gioco, i tuoi e quelli registrati
+let registrati = [];
+const conBrano = g => g.options?.some(o => o.id === 'brano');
+const completa = () => games.forEach(g => (g.options || []).forEach(o => {
+  if (o.id !== 'brano') return; o.base ||= o.values; const miei = store.get('musica', []).map(x => [x.id, x.n]), reg = g.registrati === false ? [] : registrati.map(x => ['reg:' + x.id, x.title]);
+  o.groups = [['', o.base], ['Fatti da te', miei], ['Registrati, di Kevin MacLeod', reg]].filter(x => x[1].length); o.values = o.groups.flatMap(x => x[1]);
+}));
 const optsOf = g => { const saved = store.get('opt:' + g.id, {}); return Object.fromEntries((g.options || []).map(o => [o.id, o.values.some(v => v[0] === saved[o.id]) ? saved[o.id] : o.values[0][0]])); };
 const keyOf = o => Object.values(o).join('/') || '-';
 function detail(g) {
+  completa();
   const opt = optsOf(g);
   view.innerHTML = `<div class="top"><button class="link" data-go="#/">Tutti i giochi</button></div>
   <div class="hero" style="--c:var(${fam(g)[1]})"><img src="games/${g.id}/icon.svg" alt=""><div><h1>${esc(g.title)}</h1><p>${esc(g.blurb)}</p></div></div>
   <ul class="how">${g.how.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
-  ${(g.options || []).map(o => `<div class="opt" role="radiogroup" aria-label="${esc(o.label)}"><b>${esc(o.label)}</b><div>${o.values.map(([v, l]) => `<button class="chip" role="radio" data-o="${o.id}" data-v="${v}" aria-checked="${opt[o.id] === v}">${esc(l)}</button>`).join('')}</div></div>`).join('')}
+  ${(g.options || []).map(o => `<div class="opt" role="radiogroup" aria-label="${esc(o.label)}"><b>${esc(o.label)}</b>${(o.groups || [['', o.values]]).map(([t, vs]) => `${t ? `<small>${t}</small>` : ''}<div>${vs.map(([v, l]) => `<button class="chip" role="radio" data-o="${o.id}" data-v="${v}" aria-checked="${opt[o.id] === v}">${esc(l)}</button>`).join('')}</div>`).join('')}</div>`).join('')}
   <p class="best"></p><div class="stick"><button class="big" id="play">Gioca</button></div>`;
   const best = () => { const b = store.best(g.id, keyOf(opt)); $('.best').innerHTML = b ? `Record <span class="num">${num(b.score)}</span> ${starStr(b.stars)}` : 'Nessun record con queste scelte.'; };
   best();
@@ -87,7 +99,10 @@ function settings() {
   <section><h2>Volume</h2><input id="vol" type="range" min="0" max="1" step=".05" value="${store.get('volume', .8)}" aria-label="Volume"></section>
   <section><h2>Vibrazione</h2><div class="chips" style="margin-bottom:0"><button class="chip" id="vib" aria-pressed="${store.get('vibra', true)}">${store.get('vibra', true) ? 'Attiva' : 'Spenta'}</button></div></section>
   <section${framed ? ' hidden' : ''}><h2>Salvataggi</h2><p>Record e preferiti restano su questo telefono. Esportali per spostarli.</p><div class="stack"><button class="big alt" id="exp">Esporta</button><button class="big alt" id="imp">Importa</button></div><input id="file" type="file" accept=".json,application/json" hidden></section>
-  <section style="border:0"><h2>Crediti</h2><p>Musica generata dall’app. Melodie classiche e popolari di pubblico dominio (Beethoven, Grieg, Offenbach, Petzold, Korobeiniki, Bella ciao e altri canti tradizionali), con arrangiamenti originali. Caratteri Big Shoulders Display e Atkinson Hyperlegible, licenza SIL OFL.</p></section>`;
+  <section><h2>Brani registrati</h2><p id="scar">Controllo…</p><button class="big alt" id="scarica">Scarica tutti</button></section>
+  <section style="border:0"><h2>Crediti</h2><p>Brani registrati di Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it">Creative Commons Attribuzione 4.0</a>, accorciati e compressi: ${registrati.map(x => esc(x.title)).join(', ')}.</p><p>Musica generata dall’app. Melodie classiche e popolari di pubblico dominio (Beethoven, Grieg, Offenbach, Petzold, Korobeiniki, Bella ciao e altri canti tradizionali), con arrangiamenti originali. Caratteri Big Shoulders Display e Atkinson Hyperlegible, licenza SIL OFL.</p></section>`;
+  const stato = async () => { const n = await scaricati(), p = $('#scar'); if (p) p.textContent = n === registrati.length ? `Tutti i ${n} brani sono su questo telefono.` : `${n} su ${registrati.length} sono già su questo telefono, gli altri si scaricano quando li usi. In tutto circa ${PESO} MB.`; $('#scarica')?.toggleAttribute('hidden', n === registrati.length); }; stato();
+  $('#scarica').onclick = async () => { $('#scarica').disabled = true; for (const x of registrati) { try { await prendi(x.id); } catch { toast('Connessione assente: riprova più tardi.'); break; } await stato(); } if ($('#scarica')) $('#scarica').disabled = false; };
   $('#vol').oninput = async e => { audio.setVolume(+e.target.value); };
   $('#vol').onchange = async () => { await audio.unlock(); audio.play('pluck', 72); };
   $('#vib').onclick = () => { store.set('vibra', !store.get('vibra', true)); settings(); navigator.vibrate?.(store.get('vibra') ? 40 : 0); };
@@ -139,6 +154,7 @@ async function launch(meta, opt) {
   if (launch.busy) return; launch.busy = true;
   try {
     const [mod] = await Promise.all([import(`../games/${meta.id}/game.js`), audio.unlock(), document.fonts.load('800 20px Display')]);
+    if (opt.brano?.startsWith('reg:')) { const b = $('#play'); if (b) b.textContent = 'Carico il brano'; try { await loadSong(opt.brano); } catch { toast('Per scaricare questo brano la prima volta serve la connessione.'); return; } finally { if (b) b.textContent = 'Gioca'; } }
     if (!matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
     start(meta, { ...opt }, mod.default);
     if (!nav.at.startsWith('#/gioca')) nav.go('#/gioca/' + meta.id);
@@ -150,6 +166,7 @@ function start(meta, opt, Game) {
   const me = run = { meta, opt, Game, paused: false, done: false };
   const api = me.api = {
     g: cv.getContext('2d'), W: 0, H: 0, opt, fx: new Fx(), audio,
+    loadSong, brani: () => { completa(); return [...store.get('musica', []).map(x => [x.id, x.n]), ...registrati.map(x => ['reg:' + x.id, x.title])]; },
     buzz: ms => { if (store.get('vibra', true)) navigator.vibrate?.(ms); },
     load: k => store.get(`g:${meta.id}:${k}`), save: (k, v) => store.set(`g:${meta.id}:${k}`, v),
     // Mostra delle scelte sopra il gioco: choose(titolo, [[nome, descrizione]]) → indice
@@ -206,9 +223,14 @@ on('pointerdown', 'down'); on('pointermove', 'move'); on('pointerup', 'up'); on(
 cv.addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('keydown', e => { if (!run || run.paused || run.done) return; if (e.key === 'Escape') pause(); else run.game.key?.(e.key, audio.heard(e.timeStamp), e.repeat); });
 
+// Copia dei brani registrati per giocare offline: vive in una cache sua, che resta fra un aggiornamento e l'altro
+const PESO = 17, files = id => [`music/${id}.json`, `music/${id}.ogg`];
+async function scaricati() { if (!self.caches) return 0; const c = await caches.open('musica-1'), k = new Set((await c.keys()).map(r => r.url)); return registrati.filter(x => files(x.id).every(f => k.has(new URL(f, document.baseURI).href))).length; }
+async function prendi(id) { const c = await caches.open('musica-1'); for (const f of files(id)) if (!await c.match(f)) await c.add(f); }
+
 /* ---------- avvio ---------- */
 if (!framed) addEventListener('hashchange', route);
-games = await (await fetch('games/index.json')).json();
+[games, registrati] = await Promise.all(['games/index.json', 'music/index.json'].map(f => fetch(f).then(r => r.json()))); completa();
 if (!framed && location.hash.startsWith('#/gioca')) history.replaceState(null, '', '#/');
 route();
 window.__mille = { get run() { return run; }, audio, store };

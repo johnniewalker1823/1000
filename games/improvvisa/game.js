@@ -1,6 +1,6 @@
 import { nameOf } from '../../js/staff.js';
 import { Base, C, clamp, text } from '../../js/base.js';
-import { compose } from '../../js/music.js';
+import { composeBase as compose } from '../../js/music.js';
 export default class extends Base {
   constructor(api) {
     super(api); const s = compose({ seed: this.r.int(1, 1e9), bpm: this.by(84, 96, 116), form: [['A', 8, 1, 0], ['B', 8, 2, 0], ['A', 8, 2, 0], ['B', 8, 3, 0]] }); this.startSong(s); this.ch = []; for (let b = 0; b < s.beats; b += 4) this.ch.push([...new Set(s.tracks.chords.notes.filter(n => n[0] >= b && n[0] < b + 4).map(n => n[2] % 12))]);

@@ -15,7 +15,13 @@ Per non ripartire da zero ci sono delle basi pronte: `js/base.js` (punteggio, pu
 Il tempo passato ai giochi (`now`, `p.t`) è quello dell'audio, già corretto con la calibrazione: usa sempre quello, così pausa e sincronia funzionano da sole.
 `js/music.js` contiene i brani, `js/audio.js` gli strumenti e il riproduttore.
 
+## Musica
+
+- `js/genera.js` compone: genere, atmosfera, tempo e quattro semi danno sempre lo stesso brano (`gen:funk:solare:106:1:2:3:4`). Un genere nuovo è una riga in `GENERI`. La pagina "Fai musica" è `js/musica.js`.
+- `music/` contiene i brani registrati (Kevin MacLeod, CC BY 4.0). Per aggiungerne uno: `python3 tools/brano.py file.mp3 id "Titolo" "Autore" 120`, poi una riga in `music/index.json`. Si accettano solo brani a tempo costante: `--prova` mostra la deriva senza scrivere nulla.
+
 ## Provare
 
 `node tests/smoke.mjs [cartella-screenshot]` gioca automaticamente tutti i giochi (serve Playwright). `node tests/quick.mjs [cartella]` fa una prova rapida (`ONLY=id,id`, `PART=0/3`, `LV=difficile`, `FINE=1 T=170000` per arrivare in fondo).
+`node tests/musica.mjs` prova la pagina della musica, i brani registrati e l'allineamento fra note e suono.
 Lancia `tools/build.mjs` prima di ogni pubblicazione.
