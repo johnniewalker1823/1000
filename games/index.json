@@ -3667,7 +3667,7 @@
   ],
   "blurb": "Quattro automobiline sul tavolo della colazione.",
   "how": [
-   "L’auto accelera da sola: trascina il pollice per girare, «Freno» per le curve strette.",
+   "L’auto accelera da sola: trascina il pollice nella direzione in cui vuoi andare, «Freno» per le curve strette.",
    "Se resti fuori dallo schermo sei eliminato: chi rimane da solo prende un punto.",
    "Il primo a cinque punti vince la pista."
   ],
@@ -3718,7 +3718,11 @@
     "values": [
      [
       "dito",
-      "Col pollice"
+      "L’auto va dove punta il dito"
+     ],
+     [
+      "volante",
+      "Destra e sinistra, come al volante"
      ],
      [
       "inclina",
@@ -3825,7 +3829,11 @@
     "values": [
      [
       "dito",
-      "Col pollice"
+      "L’auto va dove punta il dito"
+     ],
+     [
+      "volante",
+      "Destra e sinistra, come al volante"
      ],
      [
       "inclina",
@@ -3848,7 +3856,7 @@
   ],
   "blurb": "Un’arena, sei kart, tre palloncini a testa.",
   "how": [
-   "Accelera da solo: trascina il pollice per girare, «Retro» se finisci contro un muro.",
+   "Accelera da solo: trascina il pollice nella direzione in cui vuoi andare, «Retro» se finisci contro un muro.",
    "Prendi le casse e usa gli oggetti. Le palle rimbalzano, anche contro di te.",
    "Chi perde l’ultimo palloncino è fuori."
   ],
@@ -3895,7 +3903,11 @@
     "values": [
      [
       "dito",
-      "Col pollice"
+      "L’auto va dove punta il dito"
+     ],
+     [
+      "volante",
+      "Destra e sinistra, come al volante"
      ],
      [
       "inclina",
@@ -3918,7 +3930,7 @@
   ],
   "blurb": "Non fermarti. Mai.",
   "how": [
-   "Trascina il pollice per sterzare; tieni «Freno» per derapare agli incroci.",
+   "Trascina il pollice nella direzione in cui vuoi andare; tieni «Freno» per derapare agli incroci.",
    "Falle scontrare fra loro o contro i muri: valgono punti.",
    "Più resisti, più salgono le stelle: posti di blocco, furgoni, elicottero. Se ti circondano da fermo, ti prendono."
   ],
@@ -3947,7 +3959,11 @@
     "values": [
      [
       "dito",
-      "Col pollice"
+      "L’auto va dove punta il dito"
+     ],
+     [
+      "volante",
+      "Destra e sinistra, come al volante"
      ],
      [
       "inclina",
@@ -4072,6 +4088,334 @@
      [
       "inclina",
       "Inclinando il telefono"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "biliardo",
+  "order": 600,
+  "title": "Biliardo",
+  "family": "sport",
+  "tags": [
+   "palla 8",
+   "palla 9",
+   "snooker",
+   "cinque birilli",
+   "in due"
+  ],
+  "blurb": "Quattro giochi, un panno solo.",
+  "how": [
+   "Trascina sul tavolo per mirare; la striscia in basso regola di fino. Tira giù la stecca a destra e lascia.",
+   "Sulla biglia in basso scegli dove colpire: sopra segue, sotto torna indietro, di lato dà effetto alle sponde.",
+   "Nei cinque birilli non ci sono buche: colpisci la biglia dell’altro e butta giù i birilli con quella."
+  ],
+  "options": [
+   {
+    "id": "gioco",
+    "label": "Gioco",
+    "values": [
+     [
+      "palla8",
+      "Palla 8"
+     ],
+     [
+      "palla9",
+      "Palla 9"
+     ],
+     [
+      "snooker",
+      "Snooker"
+     ],
+     [
+      "birilli",
+      "Cinque birilli"
+     ]
+    ]
+   },
+   {
+    "id": "contro",
+    "label": "Contro",
+    "values": [
+     [
+      "telefono",
+      "Il telefono"
+     ],
+     [
+      "amico",
+      "Un amico, stesso telefono"
+     ]
+    ]
+   },
+   {
+    "id": "partite",
+    "label": "Si vince a",
+    "values": [
+     [
+      "1",
+      "1 partita"
+     ],
+     [
+      "2",
+      "2 partite"
+     ],
+     [
+      "3",
+      "3 partite"
+     ]
+    ]
+   },
+   {
+    "id": "rosse",
+    "label": "Rosse nello snooker",
+    "values": [
+     [
+      "6",
+      "6"
+     ],
+     [
+      "10",
+      "10"
+     ],
+     [
+      "15",
+      "15"
+     ]
+    ]
+   },
+   {
+    "id": "birilli",
+    "label": "Punti nei birilli",
+    "values": [
+     [
+      "40",
+      "40"
+     ],
+     [
+      "60",
+      "60"
+     ],
+     [
+      "100",
+      "100"
+     ]
+    ]
+   },
+   {
+    "id": "mira",
+    "label": "Aiuto alla mira",
+    "values": [
+     [
+      "lunga",
+      "Lungo"
+     ],
+     [
+      "corta",
+      "Corto"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "minigolf",
+  "order": 601,
+  "title": "Minigolf",
+  "family": "sport",
+  "tags": [
+   "buche",
+   "mulini",
+   "in compagnia"
+  ],
+  "blurb": "Diciotto buche, sponde e mulini.",
+  "how": [
+   "Trascina il dito indietro, da qualunque punto, e lascia: più tiri, più forte va.",
+   "Nell’acqua perdi un colpo; la sabbia frena; le frecce mostrano da che parte pende il prato.",
+   "La palla entra in buca solo se arriva abbastanza piano."
+  ],
+  "options": [
+   {
+    "id": "percorso",
+    "label": "Percorso",
+    "values": [
+     [
+      "parco",
+      "Il parco, 9 buche"
+     ],
+     [
+      "fortezza",
+      "La fortezza, 9 buche"
+     ],
+     [
+      "tutte",
+      "Tutte e 18"
+     ]
+    ]
+   },
+   {
+    "id": "giocatori",
+    "label": "Giocatori, a turno",
+    "values": [
+     [
+      "1",
+      "1"
+     ],
+     [
+      "2",
+      "2"
+     ],
+     [
+      "3",
+      "3"
+     ],
+     [
+      "4",
+      "4"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "rigori",
+  "order": 602,
+  "title": "Rigori",
+  "family": "sport",
+  "tags": [
+   "calcio",
+   "portiere",
+   "torneo"
+  ],
+  "blurb": "Undici metri, due nervi.",
+  "how": [
+   "Tiri tu: striscia dal pallone al punto della porta. Più svelto va più forte, ma meno preciso; se curvi il gesto, curva la palla.",
+   "Pari tu: guarda come si mette chi tira e striscia nella direzione del tuffo.",
+   "Se tiri sempre dallo stesso lato, il portiere se ne accorge."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "torneo",
+      "Torneo, dagli ottavi"
+     ],
+     [
+      "gara",
+      "Una gara"
+     ]
+    ]
+   },
+   {
+    "id": "squadra",
+    "label": "Squadra",
+    "values": [
+     [
+      "Italia",
+      "Italia"
+     ],
+     [
+      "Brasile",
+      "Brasile"
+     ],
+     [
+      "Argentina",
+      "Argentina"
+     ],
+     [
+      "Germania",
+      "Germania"
+     ],
+     [
+      "Francia",
+      "Francia"
+     ],
+     [
+      "Olanda",
+      "Olanda"
+     ],
+     [
+      "Spagna",
+      "Spagna"
+     ],
+     [
+      "Inghilterra",
+      "Inghilterra"
+     ],
+     [
+      "Portogallo",
+      "Portogallo"
+     ],
+     [
+      "Marocco",
+      "Marocco"
+     ],
+     [
+      "Giappone",
+      "Giappone"
+     ],
+     [
+      "Croazia",
+      "Croazia"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
      ]
     ]
    }
