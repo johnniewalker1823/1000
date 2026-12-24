@@ -1,0 +1,207 @@
+// Menu, schede dei giochi, impostazioni e palco su cui girano i giochi.
+import { store } from './store.js';
+import { audio } from './audio.js';
+import { Fx, clamp } from './util.js';
+
+const $ = s => document.querySelector(s), view = $('#view'), stage = $('#stage'), cv = $('#cv'), over = $('#over');
+const FAM = { arcade: ['Arcade musicale', '--red'], orecchio: ['Orecchio', '--yel'], ritmo: ['Ritmo puro', '--mint'], proiettili: ['Bullet hell', '--pink'], roguelike: ['Roguelike', '--sky'], fps: ['Sparatutto', '--ink'] };
+let games = [], filter = 'tutti', query = '', run = null;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const fam = g => FAM[g.family] || [g.family, '--ink'];
+const starStr = n => '★★★'.slice(0, n) + '☆☆☆'.slice(n);
+const num = n => Math.round(n).toLocaleString('it-IT');
+
+function toast(msg, action, fn) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t);
+  if (action) { const b = document.createElement('button'); b.textContent = action; b.onclick = () => { t.classList.remove('on'); fn(); }; t.append(b); }
+  toast.t = setTimeout(() => t.classList.remove('on'), action ? 12000 : 3000);
+}
+
+/* ---------- pagine ---------- */
+function route() {
+  const [, page, id] = location.hash.split('/');
+  if (run && page !== 'gioca') endRun();
+  const g = games.find(x => x.id === id);
+  if (page === 'g' && g) detail(g);
+  else if (page === 'gioca' && g) { if (!run) location.replace('#/g/' + id); return; }
+  else if (page === 'opzioni') settings();
+  else if (page === 'calibra') calibrate();
+  else home();
+  scrollTo(0, 0);
+}
+function home() {
+  view.innerHTML = `<div class="top"><h1>Mille</h1><button class="link" data-go="#/opzioni">Opzioni</button></div>
+  <input class="search" type="search" placeholder="Cerca fra ${games.length} giochi" aria-label="Cerca un gioco" value="${esc(query)}">
+  <div class="chips"></div><div class="grid"></div>`;
+  $('.search').oninput = e => { query = e.target.value; list(); };
+  const fams = [...new Set(games.map(g => g.family))];
+  $('.chips').innerHTML = [['tutti', 'Tutti'], ['pref', 'Preferiti'], ...fams.map(f => [f, fam({ family: f })[0]])]
+    .map(([v, l]) => `<button class="chip" data-f="${v}" aria-pressed="${v === filter}">${l}</button>`).join('');
+  $('.chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); };
+  list();
+}
+function list() {
+  const favs = store.get('fav', []), q = query.trim().toLowerCase();
+  const out = games.filter(g => (filter === 'tutti' || (filter === 'pref' ? favs.includes(g.id) : g.family === filter)) && (!q || [g.title, g.blurb, fam(g)[0], ...g.tags].join(' ').toLowerCase().includes(q)));
+  $('.grid').innerHTML = out.map(g => { const s = store.stars(g.id); return `<div class="tile" style="--c:var(${fam(g)[1]})"><button class="go" data-go="#/g/${g.id}"><img src="games/${g.id}/icon.svg" alt=""><h2>${esc(g.title)}</h2><span class="st">${s ? starStr(s) : esc(fam(g)[0])}</span></button>
+  <button class="fav" data-fav="${g.id}" aria-label="Preferito: ${esc(g.title)}" aria-pressed="${favs.includes(g.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button></div>`; }).join('')
+    || `<p class="empty">${filter === 'pref' && !q ? 'Tocca il cuore su un gioco per ritrovarlo qui.' : 'Nessun gioco trovato.'}</p>`;
+}
+const optsOf = g => { const saved = store.get('opt:' + g.id, {}); return Object.fromEntries((g.options || []).map(o => [o.id, o.values.some(v => v[0] === saved[o.id]) ? saved[o.id] : o.values[0][0]])); };
+const keyOf = o => Object.values(o).join('/') || '-';
+function detail(g) {
+  const opt = optsOf(g);
+  view.innerHTML = `<div class="top"><button class="link" data-go="#/">Tutti i giochi</button></div>
+  <div class="hero" style="--c:var(${fam(g)[1]})"><img src="games/${g.id}/icon.svg" alt=""><div><h1>${esc(g.title)}</h1><p>${esc(g.blurb)}</p></div></div>
+  <ul class="how">${g.how.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
+  ${(g.options || []).map(o => `<div class="opt" role="radiogroup" aria-label="${esc(o.label)}"><b>${esc(o.label)}</b><div>${o.values.map(([v, l]) => `<button class="chip" role="radio" data-o="${o.id}" data-v="${v}" aria-checked="${opt[o.id] === v}">${esc(l)}</button>`).join('')}</div></div>`).join('')}
+  <p class="best"></p><div class="stick"><button class="big" id="play">Gioca</button></div>`;
+  const best = () => { const b = store.best(g.id, keyOf(opt)); $('.best').innerHTML = b ? `Record <span class="num">${num(b.score)}</span> ${starStr(b.stars)}` : 'Nessun record con queste scelte.'; };
+  best();
+  view.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+    opt[b.dataset.o] = b.dataset.v; store.set('opt:' + g.id, opt); best();
+    view.querySelectorAll(`[data-o="${b.dataset.o}"]`).forEach(x => x.setAttribute('aria-checked', x === b));
+  });
+  $('#play').onclick = () => {
+    if (store.get('latency') === null && !store.get('skipcal')) { store.set('after', g.id); location.hash = '#/calibra'; return; }
+    launch(g, opt);
+  };
+}
+function settings() {
+  view.innerHTML = `<div class="top"><button class="link" data-go="#/">Tutti i giochi</button></div><h1 style="font-size:52px;margin:10px 0">Opzioni</h1>
+  <section><h2>Sincronia</h2><p>Allinea suono e tocco. Rifallo se cambi cuffie o altoparlante.${store.get('latency') !== null ? ` Ora: ${Math.round(store.get('latency') * 1000)} ms.` : ''}</p><button class="big alt" data-go="#/calibra">Calibra</button></section>
+  <section><h2>Volume</h2><input id="vol" type="range" min="0" max="1" step=".05" value="${store.get('volume', .8)}" aria-label="Volume"></section>
+  <section><h2>Vibrazione</h2><div class="chips" style="margin-bottom:0"><button class="chip" id="vib" aria-pressed="${store.get('vibra', true)}">${store.get('vibra', true) ? 'Attiva' : 'Spenta'}</button></div></section>
+  <section><h2>Salvataggi</h2><p>Record e preferiti restano su questo telefono. Esportali per spostarli.</p><div class="stack"><button class="big alt" id="exp">Esporta</button><button class="big alt" id="imp">Importa</button></div><input id="file" type="file" accept=".json,application/json" hidden></section>
+  <section style="border:0"><h2>Crediti</h2><p>Musica generata dall’app. Melodie classiche e popolari di pubblico dominio (Beethoven, Grieg, Offenbach, Petzold, Korobeiniki), con arrangiamenti originali. Caratteri Big Shoulders Display e Atkinson Hyperlegible, licenza SIL OFL.</p></section>`;
+  $('#vol').oninput = async e => { audio.setVolume(+e.target.value); };
+  $('#vol').onchange = async () => { await audio.unlock(); audio.play('pluck', 72); };
+  $('#vib').onclick = () => { store.set('vibra', !store.get('vibra', true)); settings(); navigator.vibrate?.(store.get('vibra') ? 40 : 0); };
+  $('#exp').onclick = () => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([store.export()], { type: 'application/json' }));
+    a.download = 'mille-salvataggi.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('Salvataggi esportati nei download.');
+  };
+  $('#imp').onclick = () => $('#file').click();
+  $('#file').onchange = async e => { try { store.import(await e.target.files[0].text()); settings(); toast('Salvataggi importati.'); } catch { toast('Questo file non contiene salvataggi di Mille.'); } };
+}
+function calibrate() {
+  const after = store.get('after');
+  view.innerHTML = `<div class="top"><button class="link" data-go="#/">Tutti i giochi</button></div><h1 style="font-size:46px;margin:10px 0">Sincronia</h1>
+  <p>Ogni telefono fa sentire il suono con un piccolo ritardo. Tocca il riquadro insieme ai colpi che <b>senti</b>, per 16 volte. Usa le cuffie o l’altoparlante con cui giocherai.</p>
+  <button id="tap"><span class="num">Inizia</span></button><div class="stack" id="calx"><button class="big alt" id="skip">Salta per ora</button></div>`;
+  const tap = $('#tap'), lab = tap.firstElementChild; let t0 = 0, errs = [], n = 0, bus, timer; const spb = 0.6;
+  const stop = () => { clearInterval(timer); bus?.disconnect(); bus = null; };
+  const go = () => { store.set('after', null); const g = games.find(x => x.id === after); location.replace(g ? '#/g/' + after : '#/opzioni'); };
+  $('#skip').onclick = () => { store.set('skipcal', true); go(); };
+  tap.onpointerdown = async e => {
+    const ts = e.timeStamp;
+    if (!bus) {
+      await audio.unlock(); if (!tap.isConnected) return;
+      bus = audio.bus(1); errs = []; n = 0; t0 = audio.ctx.currentTime + 0.6; lab.textContent = 'Ascolta';
+      timer = setInterval(() => { if (!tap.isConnected) return stop(); while (t0 + n * spb < audio.ctx.currentTime + 0.3) { audio.play('click', n % 4 ? 84 : 91, t0 + n * spb, .1, 1, bus); n++; } }, 80);
+      return;
+    }
+    const x = audio.raw(ts) - t0 - 0.0, near = Math.round((x - 0.1) / spb); // si assume un ritardo fra -0,2 e +0,4 s
+    if (near < 0) return;
+    errs.push(x - near * spb); lab.textContent = `${errs.length}/16`;
+    if (errs.length >= 16) {
+      stop(); const v = errs.slice(4).sort((a, b) => a - b), med = (v[5] + v[6]) / 2, spread = v[9] - v[2];
+      lab.textContent = 'Rifai';
+      if (spread > 0.12) { toast('Tocchi troppo irregolari: riprova con calma.'); return; }
+      store.set('latency', clamp(med, -0.05, 0.4));
+      $('#calx').innerHTML = `<p>Fatto: compenso <b>${Math.round(med * 1000)} ms</b>.${med > 0.2 ? ' È un ritardo alto, tipico del Bluetooth: per i giochi in cui suoni tu è meglio il cavo o l’altoparlante.' : ''}</p><button class="big" id="ok">Continua</button>`;
+      $('#ok').onclick = go;
+    }
+  };
+}
+view.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]'); if (go) { location.hash = go.dataset.go; return; }
+  const f = e.target.closest('[data-fav]');
+  if (f) { const s = new Set(store.get('fav', [])), id = f.dataset.fav; s.has(id) ? s.delete(id) : s.add(id); store.set('fav', [...s]); if (filter === 'pref') list(); else f.setAttribute('aria-pressed', s.has(id)); }
+});
+
+/* ---------- palco ---------- */
+async function launch(meta, opt) {
+  if (launch.busy) return; launch.busy = true;
+  try {
+    const [mod] = await Promise.all([import(`../games/${meta.id}/game.js`), audio.unlock(), document.fonts.load('800 20px Display')]);
+    if (!matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
+    start(meta, { ...opt }, mod.default);
+    if (!location.hash.startsWith('#/gioca')) location.hash = '#/gioca/' + meta.id;
+  } catch (e) { console.error(e); toast('Il gioco non si è caricato. Riprova.'); } finally { launch.busy = false; }
+}
+function start(meta, opt, Game) {
+  run?.game.stop?.(); cancelAnimationFrame(run?.raf);
+  stage.hidden = false; view.hidden = true; over.className = ''; over.innerHTML = '';
+  const me = run = { meta, opt, Game, paused: false, done: false };
+  const api = me.api = {
+    g: cv.getContext('2d'), W: 0, H: 0, opt, fx: new Fx(), audio,
+    buzz: ms => { if (store.get('vibra', true)) navigator.vibrate?.(ms); },
+    load: k => store.get(`g:${meta.id}:${k}`), save: (k, v) => store.set(`g:${meta.id}:${k}`, v),
+    // Mostra delle scelte sopra il gioco: choose(titolo, [[nome, descrizione]]) → indice
+    choose: (title, items) => new Promise(res => {
+      over.innerHTML = `<div><h2>${esc(title)}</h2>${items.map((x, i) => `<button class="pick" data-i="${i}"><b>${esc(x[0])}</b>${esc(x[1])}</button>`).join('')}</div>`; over.classList.add('on');
+      over.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; over.classList.remove('on'); over.onclick = null; res(+b.dataset.i); };
+    }),
+    finish: r => { if (run === me && !me.done) { me.done = true; results(me, r); } },
+  };
+  me.fit = () => {
+    const d = Math.min(devicePixelRatio || 1, 2), r = stage.getBoundingClientRect(); api.W = r.width; api.H = r.height;
+    cv.width = r.width * d; cv.height = r.height * d; api.g.setTransform(d, 0, 0, d, 0, 0); me.game?.resize?.();
+  };
+  me.fit(); me.game = new Game(api);
+  const loop = () => {
+    if (run !== me || me.paused || me.done) return;
+    const g = api.g; g.globalAlpha = 1; g.lineCap = 'butt'; me.game.frame(audio.heard(performance.now())); me.raf = requestAnimationFrame(loop);
+  };
+  me.loop = loop; loop(); wake();
+}
+function results(me, r) {
+  me.game.stop?.(); const score = Math.round(r.score), stars = clamp(r.stars | 0, 0, 3);
+  const isBest = store.record(me.meta.id, keyOf(me.opt), { score, stars });
+  over.innerHTML = `<div><h2>${esc(r.title || me.meta.title)}</h2><div class="num score">${num(score)}</div><div class="starrow" aria-label="${stars} stelle su 3">${starStr(stars)}</div>${isBest && score > 0 ? '<p class="new">Nuovo record</p>' : ''}
+  <dl>${(r.stats || []).map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+  <div class="stack"><button class="big" data-a="again">Ancora</button><button class="big alt" data-a="quit">Esci</button></div></div>`;
+  over.classList.add('on'); over.onclick = act;
+}
+function act(e) {
+  const a = e.target.closest('[data-a]')?.dataset.a, me = run; if (!a || !me) return;
+  if (a === 'quit') history.back();
+  else if (a === 'again') audio.unlock().then(() => start(me.meta, me.opt, me.Game));
+  else if (a === 'resume') audio.unlock().then(() => { me.paused = false; over.className = ''; over.innerHTML = ''; if (me.saved) { over.append(...me.saved); over.className = 'on'; over.onclick = me.savedClick; me.saved = null; } me.loop(); });
+}
+function pause() {
+  if (!run || run.paused || run.done) return; run.paused = true; cancelAnimationFrame(run.raf); audio.suspend(); run.game.cancel?.();
+  if (over.classList.contains('on')) { run.saved = [...over.childNodes]; run.savedClick = over.onclick; }
+  over.innerHTML = `<div><h2>In pausa</h2><div class="stack"><button class="big" data-a="resume">Riprendi</button><button class="big alt" data-a="again">Ricomincia</button><button class="big alt" data-a="quit">Esci</button></div></div>`;
+  over.className = 'on'; over.onclick = act;
+}
+function endRun() {
+  const me = run; run = null; cancelAnimationFrame(me.raf); if (!me.done) me.game.stop?.(); audio.resume();
+  stage.hidden = true; view.hidden = false; lock?.release().catch(() => {}); lock = null;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+let lock = null;
+async function wake() { try { lock = await navigator.wakeLock?.request('screen'); } catch { /* non disponibile */ } }
+$('#pause').onclick = pause;
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (run) wake(); });
+addEventListener('resize', () => run?.fit());
+const pt = e => ({ id: e.pointerId, x: e.clientX, y: e.clientY - stage.offsetTop, t: audio.heard(e.timeStamp) });
+const on = (ev, m) => cv.addEventListener(ev, e => { e.preventDefault(); if (run && !run.paused && !run.done) run.game[m]?.(pt(e)); });
+on('pointerdown', 'down'); on('pointermove', 'move'); on('pointerup', 'up'); on('pointercancel', 'up');
+cv.addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('keydown', e => { if (!run || run.paused || run.done) return; if (e.key === 'Escape') pause(); else run.game.key?.(e.key, audio.heard(e.timeStamp), e.repeat); });
+
+/* ---------- avvio ---------- */
+addEventListener('hashchange', route);
+games = await (await fetch('games/index.json')).json();
+if (location.hash.startsWith('#/gioca')) history.replaceState(null, '', '#/');
+route();
+window.__mille = { get run() { return run; }, audio, store };
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    const offer = w => toast('C’è una nuova versione.', 'Aggiorna', () => { navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true }); w.postMessage('aggiorna'); });
+    if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
+    reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'installed') navigator.serviceWorker.controller ? offer(w) : toast('Pronto anche senza connessione.'); }); });
+  }).catch(() => {});
+}
