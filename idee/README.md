@@ -25,14 +25,15 @@ Aggiunti ai roguelike, con mondo proprio:
 
 **Difesa (T):** 7 Creeper World · 8 Kingdom · 11 Rampart · 25 Save the Doge (una linea con un peso per proteggere) · 26 Magic Cat Academy (fantasmi da cancellare disegnando simboli; stesso riconoscitore di S5)
 
-**Sala giochi (R), categoria nuova.** Regola: mai copie esatte; ogni gioco è cambiato e reso più godibile oggi (prove brevi, ripartenza immediata, niente trucchi da gettone). Modifiche approvate solo per 13 e 16; per gli altri l'utente ha scartato le prime proposte, da ripensare:
-- 1 Qix (ex T27)
-- 3 Spara-bolle, non una copia di Puzzle Bobble
-- 12 Metal Slug
+**Sala giochi (R), categoria nuova.** Regola: mai copie esatte; ogni gioco è cambiato e reso più godibile oggi (prove brevi, ripartenza immediata, niente trucchi da gettone). Le modifiche devono allargare ciò che il gioco fa già, non aggiungere regole estranee. Approvate:
+- 1 Qix (ex T27): più resti fuori dal bordo più si moltiplica il punteggio, chiudi quando vuoi; ogni livello ha una creatura che si muove a modo suo
+- 3 Spara-bolle, non una copia di Puzzle Bobble: la bolla resta tua dopo il lancio, un tocco in volo la scoppia, divide o curva (una volta); strutture da smontare, non un muro che scende
+- 12 Metal Slug: ogni arma e mezzo si ruba e si guida, compresi i pezzi dei boss; percorsi che si dividono, livelli brevi
 - 13 Sly Spy: spia con copertura e travestimenti, ogni livello un'azione diversa
-- 14 Circus Charlie
-- 15 Bull Fight (la corrida, Sega 1984)
+- 14 Circus Charlie: ogni numero si complica mentre lo fai, decidi tu quando inchinarti e incassare; se cadi perdi il numero, non lo spettacolo
+- 15 Bull Fight (la corrida, Sega 1984): duello di nervi quasi da picchiaduro, ogni toro ha un carattere, finge e ti studia; il finale è la stoccata con la spada, contano TEMPO e ANGOLO (è la parte che l'utente ama)
 - 16 Windjammers: disco con effetti disegnati col dito
-- 17 Avenging Spirit
+- 17 Avenging Spirit: meccanica come l'originale, nessun twist; tanta fantasia nei personaggi da possedere
+- 18 Pigskin 621 A.D. (rugby medievale a botte): modifica da confermare
 
 Gusti: ADOM, PernAngband, vampiri, Game of Thrones, Chica Vampiro (poteri e situazioni assurde).
