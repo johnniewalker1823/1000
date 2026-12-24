@@ -2709,5 +2709,286 @@
     ]
    }
   ]
+ },
+ {
+  "id": "coppie",
+  "order": 300,
+  "title": "Memory",
+  "family": "memoria",
+  "tags": [
+   "carte",
+   "coppie",
+   "classico"
+  ],
+  "blurb": "Trova le coppie. Da soli, in sfida, o con le carte che si muovono.",
+  "how": [
+   "Scopri due carte alla volta: se sono uguali restano tue.",
+   "In sfida giochi contro il telefono, che ogni tanto dimentica.",
+   "In «Si muovono», dopo ogni errore due carte si scambiano di posto davanti a te."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Come si gioca",
+    "values": [
+     [
+      "solo",
+      "Da soli"
+     ],
+     [
+      "sfida",
+      "Contro il telefono"
+     ],
+     [
+      "mobile",
+      "Si muovono"
+     ]
+    ]
+   },
+   {
+    "id": "mazzo",
+    "label": "Mazzo",
+    "values": [
+     [
+      "animali",
+      "Animali"
+     ],
+     [
+      "cibo",
+      "Cibo"
+     ],
+     [
+      "bandiere",
+      "Bandiere"
+     ],
+     [
+      "semi",
+      "Lettere"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "8 coppie"
+     ],
+     [
+      "medio",
+      "12 coppie"
+     ],
+     [
+      "difficile",
+      "15 coppie"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "coppiesonore",
+  "order": 301,
+  "title": "Memory sonoro",
+  "family": "memoria",
+  "tags": [
+   "suoni",
+   "orecchio",
+   "coppie"
+  ],
+  "blurb": "Carte tutte uguali. Le coppie si trovano a orecchio.",
+  "how": [
+   "Tocca una carta e ascoltala, poi cerca la sua gemella.",
+   "Con «Note» e «Accordi» diventa un esercizio per l’orecchio.",
+   "Meno mosse usi, più stelle prendi."
+  ],
+  "options": [
+   {
+    "id": "suoni",
+    "label": "Suoni",
+    "values": [
+     [
+      "vari",
+      "Vari"
+     ],
+     [
+      "note",
+      "Note"
+     ],
+     [
+      "accordi",
+      "Accordi"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "6 coppie"
+     ],
+     [
+      "medio",
+      "8 coppie"
+     ],
+     [
+      "difficile",
+      "10 coppie"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "indietro",
+  "order": 302,
+  "title": "N indietro",
+  "family": "memoria",
+  "tags": [
+   "attenzione",
+   "allenamento"
+  ],
+  "blurb": "È uguale a quella di prima? E a quella di tre fa?",
+  "how": [
+   "Le figure passano una alla volta. Premi «Uguale» se è la stessa di N passi prima.",
+   "Non premere quando non lo è: anche quello è un errore.",
+   "In «Doppio» segui insieme la figura e il posto in cui compare."
+  ],
+  "options": [
+   {
+    "id": "passi",
+    "label": "Quanti passi indietro",
+    "values": [
+     [
+      "1",
+      "1"
+     ],
+     [
+      "2",
+      "2"
+     ],
+     [
+      "3",
+      "3"
+     ],
+     [
+      "4",
+      "4"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Cosa segui",
+    "values": [
+     [
+      "solo",
+      "Solo la figura"
+     ],
+     [
+      "doppio",
+      "Doppio"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Calmo"
+     ],
+     [
+      "medio",
+      "Normale"
+     ],
+     [
+      "difficile",
+      "Veloce"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "cambiato",
+  "order": 303,
+  "title": "Cosa è cambiato",
+  "family": "memoria",
+  "tags": [
+   "osservazione",
+   "oggetti"
+  ],
+  "blurb": "Si spegne la luce, si riaccende. Qualcosa non torna.",
+  "how": [
+   "Guarda la stanza finché c’è tempo, oppure spegni tu la luce quando sei pronto.",
+   "Quando si riaccende, tocca il punto che è cambiato.",
+   "Più vai avanti, più oggetti ci sono e più i cambiamenti sono piccoli. Tre errori."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "cameriere",
+  "order": 304,
+  "title": "Il cameriere",
+  "family": "memoria",
+  "tags": [
+   "ristorante",
+   "ordinazioni"
+  ],
+  "blurb": "Niente taccuino. Solo la tua testa.",
+  "how": [
+   "Ascolta le ordinazioni una alla volta. Qualcuno cambierà idea.",
+   "Poi tocca un piatto e il cliente a cui portarlo.",
+   "I tavoli crescono, e dopo un po’ i clienti si scambiano di posto."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]

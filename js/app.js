@@ -7,7 +7,9 @@ import { paginaMusica } from './musica.js';
 
 const $ = s => document.querySelector(s), view = $('#view'), stage = $('#stage'), cv = $('#cv'), over = $('#over');
 const FAM = { arcade: ['Arcade musicale', '--red'], suonare: ['Suonare', '--ora'], orecchio: ['Orecchio', '--yel'], ritmo: ['Ritmo puro', '--mint'], proiettili: ['Bullet hell', '--pink'], roguelike: ['Roguelike', '--sky'], fps: ['Sparatutto', '--ink'], sala: ['Sala giochi', '--red'], corse: ['Corse', '--sky'], difesa: ['Difesa', '--ora'], mazzi: ['Mazzi di carte', '--yel'], gdr: ['Giochi di ruolo', '--viola'], storie: ['Storie', '--pink'], politica: ['Politica e strategia', '--ora'], disegno: ['Disegni e gesti', '--mint'], memoria: ['Memoria', '--sky'], parole: ['Parole', '--ink'] };
-let games = [], filter = 'tutti', query = '', run = null;
+// il menu ricorda categoria, ricerca e punto anche dopo la chiusura
+const menu = store.get('menu', {});
+let games = [], filter = menu.f || 'tutti', query = menu.q || '', run = null;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const fam = g => FAM[g.family] || [g.family, '--ink'];
 const starStr = n => '★★★'.slice(0, n) + '☆☆☆'.slice(n);
@@ -30,9 +32,12 @@ const nav = {
 };
 
 /* ---------- pagine ---------- */
-let homeY = 0, lascia = null;
+let homeY = menu.y || 0, lascia = null, inCasa = false;
+const ricorda = () => { if (inCasa && !run) homeY = scrollY; store.set('menu', { f: filter, q: query, y: homeY }); };
+addEventListener('scroll', () => { if (!inCasa || run) return; clearTimeout(ricorda.t); ricorda.t = setTimeout(ricorda, 150); }, { passive: true });
+addEventListener('pagehide', ricorda); document.addEventListener('visibilitychange', () => document.hidden && ricorda());
 function route() {
-  const [, page, id] = nav.at.split('/'); lascia?.(); lascia = null;
+  const [, page, id] = nav.at.split('/'); lascia?.(); lascia = null; clearTimeout(ricorda.t); inCasa = false;
   if (run && page !== 'gioca') endRun();
   const g = games.find(x => x.id === id);
   if (page === 'g' && g) detail(g);
@@ -41,19 +46,21 @@ function route() {
   else if (page === 'calibra') calibrate();
   else if (page === 'musica') lascia = paginaMusica({ view, nav, toast, esc, id, games: games.filter(conBrano) });
   else home();
-  scrollTo(0, page ? 0 : homeY);
+  const casa = !['g', 'gioca', 'opzioni', 'calibra', 'musica'].includes(page); scrollTo(0, casa ? homeY : 0); inCasa = casa;
 }
 function home() {
+  if (!['tutti', 'pref'].includes(filter) && !games.some(g => g.family === filter)) filter = 'tutti';
   view.innerHTML = `<div class="top"><h1>Mille</h1><div><button class="link" id="rnd">A caso</button> <button class="link" data-go="#/opzioni">Opzioni</button></div></div>
   <input class="search" type="search" placeholder="Cerca fra ${games.length} giochi" aria-label="Cerca un gioco" value="${esc(query)}">
   <button class="fai" data-go="#/musica"><b>Fai musica</b><span>Scegli un genere, l’app compone il brano e tu lo cambi. Poi lo giochi.</span></button>
   <div class="chips"></div><div id="list"></div>`;
-  $('.search').oninput = e => { query = e.target.value; list(); };
+  $('.search').oninput = e => { query = e.target.value; list(); ricorda(); };
   $('#rnd').onclick = () => nav.go('#/g/' + games[Math.floor(Math.random() * games.length)].id);
   const has = new Set(games.map(g => g.family)), fams = [...Object.keys(FAM).filter(f => has.has(f)), ...[...has].filter(f => !FAM[f])];
   $('.chips').innerHTML = [['tutti', 'Tutti'], ['pref', 'Preferiti'], ...fams.map(f => [f, fam({ family: f })[0]])]
     .map(([v, l]) => `<button class="chip" data-f="${v}" aria-pressed="${v === filter}">${l}</button>`).join('');
-  $('.chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); };
+  $('.chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); ricorda(); };
+  const sc = $('.chips [aria-pressed=true]'); if (sc) $('.chips').scrollLeft = sc.offsetLeft - innerWidth / 2 + sc.offsetWidth / 2;
   list();
 }
 function list() {
@@ -63,7 +70,7 @@ function list() {
   <button class="fav" data-fav="${g.id}" aria-label="Preferito: ${esc(g.title)}" aria-pressed="${favs.includes(g.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button></div>`; };
   const groups = Object.keys(FAM).map(f => [f, out.filter(g => g.family === f)]).concat([[null, out.filter(g => !FAM[g.family])]]).filter(x => x[1].length);
   $('#list').innerHTML = groups.map(([f, gs]) => `${groups.length > 1 ? `<h2 class="fh">${esc(fam(gs[0])[0])} <span>${gs.length}</span></h2>` : ''}<div class="grid">${gs.map(tile).join('')}</div>`).join('')
-    || `<p class="empty">${filter === 'pref' && !q ? 'Tocca il cuore su un gioco per ritrovarlo qui.' : 'Nessun gioco trovato.'}</p>`;
+    || `<p class="empty">${filter === 'pref' && !q ? 'Tieni premuto un gioco, o toccane il cuore, per ritrovarlo qui.' : 'Nessun gioco trovato.'}</p>`;
 }
 // Scelta del brano: quelli del gioco, i tuoi e quelli registrati
 let registrati = [];
@@ -147,8 +154,21 @@ function calibrate() {
 view.addEventListener('click', e => {
   const go = e.target.closest('[data-go]'); if (go) { if (go.classList.contains('go')) homeY = scrollY; nav.go(go.dataset.go); return; }
   const f = e.target.closest('[data-fav]');
-  if (f) { const s = new Set(store.get('fav', [])), id = f.dataset.fav; s.has(id) ? s.delete(id) : s.add(id); store.set('fav', [...s]); if (filter === 'pref') list(); else f.setAttribute('aria-pressed', s.has(id)); }
+  if (f) preferito(f.dataset.fav);
 });
+function preferito(id) {
+  const s = new Set(store.get('fav', [])), via = s.has(id), g = games.find(x => x.id === id); via ? s.delete(id) : s.add(id); store.set('fav', [...s]);
+  if (filter === 'pref' && inCasa) list(); else view.querySelector(`[data-fav="${id}"]`)?.setAttribute('aria-pressed', !via);
+  if (store.get('vibra', true)) navigator.vibrate?.(30); toast(`${g.title}: ${via ? 'tolto dai' : 'aggiunto ai'} preferiti.`);
+}
+// tenere premuto un gioco lo mette o lo toglie dai preferiti
+let lungo = null;
+const molla = () => { clearTimeout(lungo?.t); lungo = null; };
+view.addEventListener('pointerdown', e => { molla(); const t = e.target.closest('.tile .go'); if (!t || e.button) return; const l = lungo = { x: e.clientX, y: e.clientY }; l.t = setTimeout(() => { view.addEventListener('click', stop1, { capture: true, once: true }); setTimeout(() => view.removeEventListener('click', stop1, true), 900); preferito(t.dataset.go.split('/')[2]); lungo = null; }, 480); });
+const stop1 = e => { e.stopPropagation(); e.preventDefault(); };
+view.addEventListener('pointermove', e => { if (lungo && Math.hypot(e.clientX - lungo.x, e.clientY - lungo.y) > 10) molla(); });
+for (const ev of ['pointerup', 'pointercancel']) view.addEventListener(ev, molla);
+view.addEventListener('contextmenu', e => { if (e.target.closest('.tile')) e.preventDefault(); });
 
 /* ---------- palco ---------- */
 async function launch(meta, opt, nuova) {

@@ -22,9 +22,9 @@ h1,h2,.num{font-family:Display,sans-serif;font-weight:800;line-height:.95;text-t
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
 .fh{font-size:32px;margin:30px 0 12px}.fh:first-child{margin-top:4px}.fh span{color:var(--dim)}
 .top .link{margin-left:14px}
-.tile{position:relative;border-radius:10px;background:var(--c);color:var(--bg);display:flex}
+.tile{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:relative;border-radius:10px;background:var(--c);color:var(--bg);display:flex}
 .tile .go{flex:1;display:flex;flex-direction:column;text-align:left;padding:12px 12px 14px;min-height:212px;color:inherit}
-.tile img{width:92px;height:92px;margin-bottom:auto}
+.tile img{pointer-events:none;width:92px;height:92px;margin-bottom:auto}
 .tile h2{font-size:27px;margin-top:14px}
 .tile .st{font-weight:700;font-size:15px;margin-top:6px}
 .fav{position:absolute;top:4px;right:4px;width:48px;height:48px;display:grid;place-items:center}
