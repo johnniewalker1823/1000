@@ -7,8 +7,9 @@ export default class extends Lanes {
   constructor(api) { super(api); this.list = api.load('livelli') || []; this.mode = 'elenco'; this.total = 1; this.fl = [0, 0, 0, 0]; }
   save() { this.api.save('livelli', this.list); }
   close2() { this.pl?.stop(); this.pl = null; this.grip = {}; }
-  fresh(s) { const nm = SONGS.find(x => x[0] === s)[1]; this.cur = { s, v: `${nm} ${this.list.filter(l => l.s === s).length + 1}`, n: [] }; this.list.push(this.cur); this.save(); this.open(this.cur); }
-  open(l) { this.close2(); this.cur = l; this.mode = 'scheda'; this.sg = getSong(l.s); this.page = 0; }
+  get songs() { return [...SONGS, ...this.api.brani()]; }
+  fresh(s) { const nm = this.songs.find(x => x[0] === s)[1]; this.cur = { s, v: `${nm} ${this.list.filter(l => l.s === s).length + 1}`, n: [] }; this.list.push(this.cur); this.save(); this.open(this.cur); }
+  open(l) { this.close2(); this.cur = l; this.mode = 'carico'; this.api.loadSong(l.s).then(() => { if (this.over || this.cur !== l) return; this.sg = getSong(l.s); this.mode = 'scheda'; this.page = 0; }, () => { this.mode = 'elenco'; this.fx.say('SERVE LA CONNESSIONE', this.W / 2, this.H / 2, C.red, 30); }); }
   record() { this.mode = 'registra'; this.startSong(this.cur.s); this.rec = []; this.on = {}; }
   test() { this.mode = 'gioca'; this.startSong(this.cur.s); this.score = this.combo = this.hits = this.perf = this.maxCombo = 0; this.setNotes(this.cur.n.map(([b, lane, d]) => ({ t: b / 4 * this.spb, lane, hold: d > 2 ? d / 4 * this.spb : 0, color: LANE[lane] }))); }
   get yl() { return this.H * .8; } at(n) { return [this.W * (n.lane + .5) / 4, this.yl]; }
@@ -18,8 +19,9 @@ export default class extends Lanes {
   byAcc() { const l = this.cur; this.total = Math.max(1, l.n.length); super.byAcc(); }
   frame(now) {
     this.begin(now); const { W, H, g } = this, w = Math.min(W - 24, 620), x0 = (W - w) / 2;
+    if (this.mode === 'carico') { this.say('Carico il brano', H * .45, 34); this.fx.draw(g, now); return; }
     if (this.mode === 'elenco') { this.say('I tuoi livelli', 50, 40); const h = Math.min(58, (H - 200) / 8 - 8); this.list.slice(-7).forEach((l, i) => this.btn(`${l.v}  ·  ${l.n.length} note`, x0, 92 + i * (h + 8), w, h, () => this.open(l), { px: 24 })); if (!this.list.length) this.say('Ancora nessun livello.', H * .4, 20, C.dim, 400); this.btn('Nuovo livello', x0, H - 84, w, 66, () => { this.mode = 'brano'; }, { bg: C.yel }); }
-    else if (this.mode === 'brano') { this.say('Su quale brano?', 50, 40); this.grid(SONGS.map(s => s[1]), 100, 1, Math.min(60, (H - 200) / 8 - 8), i => this.fresh(SONGS[i][0]), () => ({ px: 24 })); this.btn('Indietro', x0, H - 70, w, 54, () => { this.mode = 'elenco'; }, { bg: C.up, fg: C.ink }); }
+    else if (this.mode === 'brano') { this.say('Su quale brano?', 50, 40); const S = this.songs, np = Math.ceil(S.length / 14), pg = (this.pg || 0) % np, V = S.slice(pg * 14, pg * 14 + 14); this.grid(V.map(s => s[1].length > 17 ? s[1].slice(0, 16) + '…' : s[1]), 92, 2, Math.min(60, (H - 240) / 7 - 8), i => this.fresh(V[i][0]), () => ({ px: 19 })); if (np > 1) this.btn(`Altri brani (${pg + 1} di ${np})`, x0, H - 132, w, 54, () => { this.pg = pg + 1; }, { bg: C.yel }); this.btn('Indietro', x0, H - 70, w, 54, () => { this.mode = 'elenco'; }, { bg: C.up, fg: C.ink }); }
     else if (this.mode === 'scheda') {
       this.say(this.cur.v, 34, 28); const bar = this.sg.bar * 4, pages = Math.ceil(this.sg.beats * 4 / bar), top = 118, gh = H - top - 212, ch = gh / bar, cw = w / 4; this.grid(['‹', `Battuta ${this.page + 1} di ${pages}`, '›'], 62, 3, 46, i => { this.page = clamp(this.page + i - 1, 0, pages - 1); }, i => ({ bg: C.up, fg: C.ink, px: 22 }));
       for (let r = 0; r < bar; r++) for (let l = 0; l < 4; l++) { const b = this.page * bar + bar - 1 - r, y = top + r * ch, i = this.cur.n.findIndex(n => n[1] === l && b >= n[0] && b <= n[0] + n[2]), on = i >= 0; this.btn('', x0 + l * cw + 2, y + 1, cw - 4, ch - 2, () => { if (on) this.cur.n.splice(i, 1); else { this.cur.n.push([b, l, 0]); this.cur.n.sort((a, c) => a[0] - c[0]); } this.save(); }, { bg: on ? LANE[l] : b % 4 ? C.up : C.mid }); }
