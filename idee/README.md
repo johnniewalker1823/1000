@@ -95,3 +95,5 @@ FACCE: mai la stessa immagine due volte; la stessa persona torna con altra angol
 
 **Regola generale (utente):** ogni volta che un gioco fa offline una cosa che un modello online farebbe meglio, aggiungere l'opzione AI (chiave sul telefono, spenta di partenza, sempre giocabile offline).
 **All'ingresso, aggiunte:** opzione «facce fatte dall'AI» (modello di immagini: la stessa persona in più scatti diversi partendo da un ritratto di riferimento; preparate prima, salvate sul telefono e poi usabili offline; avvisare del costo). Gente a gruppi e a coppie; chi paga per un altro o per chi deve ancora arrivare («paga la mia amica», «siamo in cinque, due arrivano dopo»), gruppi che si dividono, si mescolano e rientrano con persone diverse, nomi lasciati alla cassa.
+
+**Musica, chiesti dall'utente (tastiera larga che si sposta e tolleranza come in Pianista):** (1) Accordi: creare accordi sulla tastiera; (2) Due mani: melodia e armonia insieme, più linee; (3) Piano e batteria insieme.
