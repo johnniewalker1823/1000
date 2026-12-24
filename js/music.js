@@ -127,12 +127,13 @@ export function compose({ seed, bpm, form }) {
     if (sing) for (let i = 0; i < bars; i += 4) for (const [b, d, m, v] of mel) T.lead.notes.push([at + i * 4 + b, d, m, v]);
     at += bars * 4;
   }
-  return { title: r.pick(NAMES[0]) + ' ' + r.pick(NAMES[1]), by: 'composta dall’app', bpm: bpm || r.int(108, 136), bar: 4, beats: at, sections, tracks: T };
+  return { title: r.pick(NAMES[0]) + ' ' + r.pick(NAMES[1]), by: 'composta dall’app', bpm: bpm || r.int(108, 136), bar: 4, beats: at, sections, tracks: T, tonic: key, min: mode !== 'maggiore' };
 }
 
 // id del brano → brano. "nuovo" cambia ogni volta, "giorno" una volta al giorno
 export function getSong(id) {
   if (CLASSICS[id]) return CLASSICS[id]();
+  if (id.startsWith('seme:')) return compose({ seed: +id.slice(5) });
   const d = new Date();
   return compose({ seed: id === 'giorno' ? d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate() : (Math.random() * 1e9) | 0 });
 }

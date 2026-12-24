@@ -10,9 +10,12 @@ Collezione di minigiochi di musica e ritmo, da telefono e anche offline: https:/
 2. `game.js` esporta una classe: `constructor(api)`, `frame(now)`, `stop()` e, se servono, `down/move/up(p)`, `key(tasto, t)`, `resize()`, `cancel()`.
 3. Lancia `node tools/build.mjs`, che aggiorna l'elenco dei giochi e i file offline.
 
+Per non ripartire da zero ci sono delle basi pronte: `js/base.js` (punteggio, pulsanti, tastiera, prove d'orecchio), `js/lanes.js` (note che cadono), `js/dan.js` (proiettili), `js/ray.js` (3D), `js/staff.js` (pentagramma). Il metodo facoltativo `demo(now)` fa giocare il gioco da solo nelle prove.
+
 Il tempo passato ai giochi (`now`, `p.t`) è quello dell'audio, già corretto con la calibrazione: usa sempre quello, così pausa e sincronia funzionano da sole.
 `js/music.js` contiene i brani, `js/audio.js` gli strumenti e il riproduttore.
 
 ## Provare
 
-`node tests/smoke.mjs [cartella-screenshot]` gioca automaticamente tutti i giochi (serve Playwright). Lancia `tools/build.mjs` prima di ogni pubblicazione.
+`node tests/smoke.mjs [cartella-screenshot]` gioca automaticamente tutti i giochi (serve Playwright). `node tests/quick.mjs [cartella]` fa una prova rapida (`ONLY=id,id`, `PART=0/3`, `LV=difficile`, `FINE=1 T=170000` per arrivare in fondo).
+Lancia `tools/build.mjs` prima di ogni pubblicazione.
