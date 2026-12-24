@@ -1,0 +1,31 @@
+// Base dei giochi a turni fatti di testo, carte e pulsanti: una pagina HTML sopra il palco.
+// Il gioco definisce nuova() → stato JSON, html() → pagina, e a_nome(valore) per ogni data-a="nome" data-v="valore".
+import { Base, C } from './base.js';
+export { C }; export { clamp } from './util.js';
+export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// Pulsante, barra e icona pronti da mettere nella pagina
+export const bt = (label, a, v = '', o = {}) => `<button class="tb ${o.c || ''}" data-a="${a}" data-v="${esc(v)}"${o.off ? ' disabled' : ''}${o.s ? ` style="${o.s}"` : ''}>${label}</button>`;
+export const barra = (v, max, col = 'var(--red)', t = '') => `<span class="barra"><i style="width:${Math.max(0, Math.min(100, v / max * 100))}%;background:${col}"></i><em>${t || `${Math.max(0, Math.round(v))}/${max}`}</em></span>`;
+export class Tavolo extends Base {
+  constructor(api) {
+    super(api); this.el = document.createElement('div'); this.el.className = 'foglio'; document.querySelector('#pause').before(this.el); this.vola = [];
+    this.el.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled && !this.over) { api.buzz(8); this.fai(b.dataset.a, b.dataset.v, b); } });
+    const m = this.constructor.musica; if (m) { const r = this.r; this.startSong(`gen:${m}:${[0, 0, 0, 0].map(() => r.int(1, 46000)).join(':')}`, { loop: true, delay: .6, count: 0 }); this.pl.out.gain.value *= this.constructor.vol ?? .4; }
+  }
+  get chiave() { return 'partita:' + Object.values(this.api.opt).join('/'); }
+  // da chiamare alla fine del costruttore del gioco
+  avvia() { const v = !this.api.nuova && this.api.load(this.chiave); if (v) { this.s = v; this.ripresa = true; } else this.s = this.nuova(); this.disegna(); }
+  salva() { if (!this.over && this.s) this.api.save(this.chiave, this.s); }
+  fai(a, v = '', b) { this['a_' + a]?.(v, b); if (this.over) return; this.salva(); this.disegna(); }
+  disegna() { if (this.over) return; const top = this.el.scrollTop, p = this.pagina; this.el.innerHTML = this.html(); this.el.scrollTop = p === this.s?.pagina ? top : 0; this.pagina = this.s?.pagina; this.dopo?.(); for (const [q, t, c] of this.vola.splice(0)) this.volo(q, t, c); }
+  // numero che sale da un elemento: num('#n0', '-6', 'red')
+  num(q, t, c = 'ink') { this.vola.push([q, t, c]); }
+  volo(q, t, c) { const e = this.el.querySelector(q); if (!e) return; const r = e.getBoundingClientRect(), p = this.el.getBoundingClientRect(), n = document.createElement('span'); n.className = 'volo'; n.textContent = t; n.style.cssText = `left:${r.left + r.width / 2 - p.left}px;top:${r.top + r.height * .35 - p.top + this.el.scrollTop}px;color:var(--${c})`; const same = this.el.querySelectorAll(`.volo[data-q="${q}"]`).length; n.dataset.q = q; n.style.marginTop = -same * 24 + 'px'; this.el.append(n); setTimeout(() => n.remove(), 1000); }
+  suono(n) { const S = { si: ['pluck', 76], no: ['pluck', 48], colpo: ['snare', 0], forte: ['kick', 0], carta: ['hat', 0], oro: ['pluck', 88], vinci: ['piano', 72] }[n]; if (S) this.play(S[0], S[1], 0, .2, .55); if (n === 'vinci') [76, 79, 84].forEach((m, i) => this.play('piano', m, this.ct + .1 * (i + 1), .4, .6)); }
+  fine(stelle, stats, titolo) { this.api.save(this.chiave, null); this.end(stelle, stats, titolo); }
+  frame(now) { this.begin(now); this.tempo?.(now); }
+  // giocatore automatico: mossa() può suggerire [azione, valore], altrimenti un pulsante a caso
+  passo() { const m = this.mossa?.(); if (m) return this.fai(m[0], m[1] ?? ''); const b = [...this.el.querySelectorAll('[data-a]:not(:disabled):not([data-no])')]; if (b.length) b[Math.floor(Math.random() * b.length)].click(); }
+  demo(now) { if (this.ready(now, .12)) this.passo(); }
+  stop() { this.salva(); super.stop(); this.el.remove(); }
+}

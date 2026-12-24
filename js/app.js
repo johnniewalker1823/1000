@@ -6,7 +6,7 @@ import { loadSong } from './music.js';
 import { paginaMusica } from './musica.js';
 
 const $ = s => document.querySelector(s), view = $('#view'), stage = $('#stage'), cv = $('#cv'), over = $('#over');
-const FAM = { arcade: ['Arcade musicale', '--red'], suonare: ['Suonare', '--ora'], orecchio: ['Orecchio', '--yel'], ritmo: ['Ritmo puro', '--mint'], proiettili: ['Bullet hell', '--pink'], roguelike: ['Roguelike', '--sky'], fps: ['Sparatutto', '--ink'] };
+const FAM = { arcade: ['Arcade musicale', '--red'], suonare: ['Suonare', '--ora'], orecchio: ['Orecchio', '--yel'], ritmo: ['Ritmo puro', '--mint'], proiettili: ['Bullet hell', '--pink'], roguelike: ['Roguelike', '--sky'], fps: ['Sparatutto', '--ink'], sala: ['Sala giochi', '--red'], corse: ['Corse', '--sky'], difesa: ['Difesa', '--ora'], mazzi: ['Mazzi di carte', '--yel'], gdr: ['Giochi di ruolo', '--viola'], storie: ['Storie', '--pink'], politica: ['Politica e strategia', '--ora'], disegno: ['Disegni e gesti', '--mint'], memoria: ['Memoria', '--sky'], parole: ['Parole', '--ink'] };
 let games = [], filter = 'tutti', query = '', run = null;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const fam = g => FAM[g.family] || [g.family, '--ink'];
@@ -81,17 +81,18 @@ function detail(g) {
   <div class="hero" style="--c:var(${fam(g)[1]})"><img src="games/${g.id}/icon.svg" alt=""><div><h1>${esc(g.title)}</h1><p>${esc(g.blurb)}</p></div></div>
   <ul class="how">${g.how.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
   ${(g.options || []).map(o => `<div class="opt" role="radiogroup" aria-label="${esc(o.label)}"><b>${esc(o.label)}</b>${(o.groups || [['', o.values]]).map(([t, vs]) => `${t ? `<small>${t}</small>` : ''}<div>${vs.map(([v, l]) => `<button class="chip" role="radio" data-o="${o.id}" data-v="${v}" aria-checked="${opt[o.id] === v}">${esc(l)}</button>`).join('')}</div>`).join('')}</div>`).join('')}
-  <p class="best"></p><div class="stick"><button class="big" id="play">Gioca</button></div>`;
-  const best = () => { const b = store.best(g.id, keyOf(opt)); $('.best').innerHTML = b ? `Record <span class="num">${num(b.score)}</span> ${starStr(b.stars)}` : 'Nessun record con queste scelte.'; };
+  <p class="best"></p><div class="stick"><button class="big" id="play">Gioca</button><button class="big alt" id="nuova" hidden>Nuova partita</button></div>`;
+  const inCorso = () => store.get(`g:${g.id}:partita:${Object.values(opt).join('/')}`);
+  const best = () => { const c = !!inCorso(); $('#play').textContent = c ? 'Continua' : 'Gioca'; $('#nuova').hidden = !c; const b = store.best(g.id, keyOf(opt)); $('.best').innerHTML = b ? `Record <span class="num">${num(b.score)}</span> ${starStr(b.stars)}` : 'Nessun record con queste scelte.'; };
   best();
   view.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
     opt[b.dataset.o] = b.dataset.v; store.set('opt:' + g.id, opt); best();
     view.querySelectorAll(`[data-o="${b.dataset.o}"]`).forEach(x => x.setAttribute('aria-checked', x === b));
   });
-  $('#play').onclick = () => {
-    if (store.get('latency') === null && !store.get('skipcal')) { store.set('after', g.id); nav.go('#/calibra'); return; }
-    launch(g, opt);
-  };
+  const via = nuova => {
+    if (!g.muto && store.get('latency') === null && !store.get('skipcal')) { store.set('after', g.id); nav.go('#/calibra'); return; }
+    launch(g, opt, nuova);
+  }; $('#play').onclick = () => via(); $('#nuova').onclick = () => via(true);
 }
 function settings() {
   view.innerHTML = `<div class="top"><button class="link" data-go="#/">Tutti i giochi</button></div><h1 style="font-size:52px;margin:10px 0">Opzioni</h1>
@@ -150,22 +151,22 @@ view.addEventListener('click', e => {
 });
 
 /* ---------- palco ---------- */
-async function launch(meta, opt) {
+async function launch(meta, opt, nuova) {
   if (launch.busy) return; launch.busy = true;
   try {
     const [mod] = await Promise.all([import(`../games/${meta.id}/game.js`), audio.unlock(), document.fonts.load('800 20px Display')]);
     if (opt.brano?.startsWith('reg:')) { const b = $('#play'); if (b) b.textContent = 'Carico il brano'; try { await loadSong(opt.brano); } catch { toast('Per scaricare questo brano la prima volta serve la connessione.'); return; } finally { if (b) b.textContent = 'Gioca'; } }
     if (!matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
-    start(meta, { ...opt }, mod.default);
+    start(meta, { ...opt }, mod.default, nuova);
     if (!nav.at.startsWith('#/gioca')) nav.go('#/gioca/' + meta.id);
   } catch (e) { console.error(e); toast('Il gioco non si è caricato. Riprova.'); } finally { launch.busy = false; }
 }
-function start(meta, opt, Game) {
+function start(meta, opt, Game, nuova) {
   run?.game.stop?.(); cancelAnimationFrame(run?.raf);
   stage.hidden = false; view.hidden = true; over.className = ''; over.innerHTML = '';
   const me = run = { meta, opt, Game, paused: false, done: false };
   const api = me.api = {
-    g: cv.getContext('2d'), W: 0, H: 0, opt, fx: new Fx(), audio,
+    g: cv.getContext('2d'), W: 0, H: 0, opt, nuova, fx: new Fx(), audio,
     loadSong, brani: () => { completa(); return [...store.get('musica', []).map(x => [x.id, x.n]), ...registrati.map(x => ['reg:' + x.id, x.title])]; },
     buzz: ms => { if (store.get('vibra', true)) navigator.vibrate?.(ms); },
     load: k => store.get(`g:${meta.id}:${k}`), save: (k, v) => store.set(`g:${meta.id}:${k}`, v),
@@ -198,7 +199,7 @@ function results(me, r) {
 function act(e) {
   const a = e.target.closest('[data-a]')?.dataset.a, me = run; if (!a || !me) return;
   if (a === 'quit') nav.back();
-  else if (a === 'again') audio.unlock().then(() => start(me.meta, me.opt, me.Game));
+  else if (a === 'again') audio.unlock().then(() => start(me.meta, me.opt, me.Game, true));
   else if (a === 'resume') audio.unlock().then(() => { me.paused = false; over.className = ''; over.innerHTML = ''; if (me.saved) { over.append(...me.saved); over.className = 'on'; over.onclick = me.savedClick; me.saved = null; } me.loop(); });
 }
 function pause() {
