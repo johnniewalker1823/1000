@@ -23,6 +23,8 @@ Aggiunti ai roguelike, con mondo proprio:
 
 **Memoria (M):** 1 Memory classico (con variante: carte che si scambiano di posto dopo un errore) · 2 Memory sonoro · 7 Il testimone · 8 Cosa è cambiato · 9 Il cameriere · 10 Il bugiardo · 11 Il palazzo della memoria · 12 N indietro
 
-**Difesa (T):** 7 Creeper World · 8 Kingdom · 11 Rampart
+**Difesa (T):** 7 Creeper World · 8 Kingdom · 11 Rampart · 25 Save the Doge (una linea con un peso per proteggere) · 26 Magic Cat Academy (fantasmi da cancellare disegnando simboli; stesso riconoscitore di S5)
+
+**Sala giochi (R), categoria nuova:** 1 Qix (ex T27): ritagli il campo e scopri un'immagine nascosta; quadri famosi di pubblico dominio, niente nudi
 
 Gusti: ADOM, PernAngband, vampiri, Game of Thrones, Chica Vampiro (poteri e situazioni assurde).
