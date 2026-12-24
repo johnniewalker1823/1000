@@ -1,5 +1,5 @@
 // Gioca molte partite intere dei giochi a turni col giocatore automatico, senza attese.
-// Uso: ONLY=scalata,poker N=6 LV=medio node tests/turni.mjs [cartella-screenshot]
+// Uso: ONLY=scalata,poker N=6 LV=medio OPT='{"giocatori":"4"}' node tests/turni.mjs [cartella-screenshot]
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join, extname } from 'node:path';
@@ -12,7 +12,7 @@ const all = JSON.parse(await readFile(join(root, 'games/index.json'), 'utf8')), 
 const br = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }), jobs = [...games]; let bad = 0;
 await Promise.all(Array.from({ length: +process.env.JOBS || 3 }, async () => { while (jobs.length) {
   const g = jobs.shift(), cx = await br.newContext({ viewport: { width: 393, height: 780 }, hasTouch: true, serviceWorkers: 'block', deviceScaleFactor: 1 }), pg = await cx.newPage(), err = []; pg.on('pageerror', e => err.push(e.stack.split('\n').slice(0, 4).join(' '))); pg.on('console', m => m.type() === 'error' && err.push(m.text()));
-  await pg.goto(url); await pg.waitForSelector('.tile'); await pg.evaluate(([id, lv]) => { __mille.store.set('latency', .02); if (lv) __mille.store.set('opt:' + id, { livello: lv }); }, [g.id, process.env.LV || '']); await pg.goto(url + '#/g/' + g.id); await pg.click('#play');
+  await pg.goto(url); await pg.waitForSelector('.tile'); await pg.evaluate(([id, lv, o]) => { __mille.store.set('latency', .02); __mille.store.set('opt:' + id, { ...(lv && { livello: lv }), ...o }); }, [g.id, process.env.LV || '', JSON.parse(process.env.OPT || '{}')]); await pg.goto(url + '#/g/' + g.id); await pg.click('#play');
   const res = [];
   try {
     await pg.waitForFunction(() => __mille.run, null, { timeout: 8000 }); await pg.waitForTimeout(400); if (out) await pg.screenshot({ path: join(out, g.id + '-0.png') });

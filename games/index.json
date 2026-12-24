@@ -4115,5 +4115,386 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "scopa",
+  "order": 700,
+  "title": "Scopa",
+  "family": "carte",
+  "tags": [
+   "carte italiane",
+   "settebello",
+   "napoletane"
+  ],
+  "blurb": "Settebello, primiera e il tavolo da ripulire.",
+  "how": [
+   "Prendi dal tavolo una carta dello stesso valore, o più carte che sommate fanno il valore della tua.",
+   "Se svuoti il tavolo fai scopa: un punto.",
+   "Alla fine contano più carte, più denari, il settebello e la primiera."
+  ],
+  "options": [
+   {
+    "id": "giocatori",
+    "label": "Giocatori",
+    "values": [
+     [
+      "2",
+      "In due"
+     ],
+     [
+      "4",
+      "In quattro, a coppie"
+     ]
+    ]
+   },
+   {
+    "id": "meta",
+    "label": "Si arriva a",
+    "values": [
+     [
+      "11",
+      "11"
+     ],
+     [
+      "16",
+      "16"
+     ],
+     [
+      "21",
+      "21"
+     ]
+    ]
+   },
+   {
+    "id": "regole",
+    "label": "Regole",
+    "values": [
+     [
+      "classica",
+      "Classica"
+     ],
+     [
+      "assi",
+      "Scopa d’assi"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "scopone",
+  "order": 701,
+  "title": "Scopone",
+  "family": "carte",
+  "tags": [
+   "carte italiane",
+   "coppie",
+   "scientifico"
+  ],
+  "blurb": "Tutte le carte in mano. Qui si conta.",
+  "how": [
+   "Quattro giocatori, a coppie. Il compagno siede di fronte a te.",
+   "Nello scientifico si parte con dieci carte a testa e il tavolo vuoto.",
+   "Prese e punti sono quelli della scopa: ricorda che cosa è già uscito."
+  ],
+  "options": [
+   {
+    "id": "regole",
+    "label": "Regole",
+    "values": [
+     [
+      "scientifico",
+      "Scientifico"
+     ],
+     [
+      "classico",
+      "Con quattro carte in tavola"
+     ]
+    ]
+   },
+   {
+    "id": "meta",
+    "label": "Si arriva a",
+    "values": [
+     [
+      "11",
+      "11"
+     ],
+     [
+      "21",
+      "21"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "briscola",
+  "order": 702,
+  "title": "Briscola",
+  "family": "carte",
+  "tags": [
+   "carte italiane",
+   "prese"
+  ],
+  "blurb": "Un seme comanda su tutti. Il resto è faccia tosta.",
+  "how": [
+   "Non sei obbligato a rispondere al seme. La briscola batte gli altri semi.",
+   "Dall’alto: asso (11 punti), tre (10), re (4), cavallo (3), fante (2), poi 7, 6, 5, 4 e 2.",
+   "Vince la mano chi fa almeno 61 punti su 120."
+  ],
+  "options": [
+   {
+    "id": "giocatori",
+    "label": "Giocatori",
+    "values": [
+     [
+      "2",
+      "In due"
+     ],
+     [
+      "4",
+      "In quattro, a coppie"
+     ]
+    ]
+   },
+   {
+    "id": "meta",
+    "label": "Mani da vincere",
+    "values": [
+     [
+      "2",
+      "2"
+     ],
+     [
+      "1",
+      "1"
+     ],
+     [
+      "3",
+      "3"
+     ],
+     [
+      "5",
+      "5"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "tressette",
+  "order": 703,
+  "title": "Tressette",
+  "family": "carte",
+  "tags": [
+   "carte italiane",
+   "prese",
+   "accuse"
+  ],
+  "blurb": "Si risponde al seme, e il tre comanda.",
+  "how": [
+   "Devi rispondere al seme, se puoi. Dall’alto: tre, due, asso, re, cavallo, fante, 7, 6, 5, 4.",
+   "L’asso vale un punto; tre, due e figure un terzo. L’ultima presa vale un punto.",
+   "Con «Busso» chiedi al compagno la sua carta più alta. Le accuse si contano da sole."
+  ],
+  "options": [
+   {
+    "id": "giocatori",
+    "label": "Giocatori",
+    "values": [
+     [
+      "4",
+      "In quattro, a coppie"
+     ],
+     [
+      "2",
+      "In due, si pesca"
+     ]
+    ]
+   },
+   {
+    "id": "meta",
+    "label": "Si arriva a",
+    "values": [
+     [
+      "11",
+      "11"
+     ],
+     [
+      "21",
+      "21"
+     ],
+     [
+      "31",
+      "31"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "ultima",
+  "order": 704,
+  "title": "Ultima!",
+  "family": "carte",
+  "tags": [
+   "uno",
+   "colori",
+   "in compagnia"
+  ],
+  "blurb": "Stesso colore o stesso numero. E ricordati di dirlo.",
+  "how": [
+   "Gioca una carta dello stesso colore o dello stesso segno, oppure pesca.",
+   "Prima di restare con una carta sola premi «Ultima!», o ne prendi due. Vale anche per gli altri: beccali.",
+   "Nelle regole di casa i «più» si accumulano, il 7 scambia le mani e lo 0 le fa girare."
+  ],
+  "options": [
+   {
+    "id": "giocatori",
+    "label": "Giocatori",
+    "values": [
+     [
+      "4",
+      "4"
+     ],
+     [
+      "3",
+      "3"
+     ],
+     [
+      "2",
+      "2"
+     ]
+    ]
+   },
+   {
+    "id": "meta",
+    "label": "Partita",
+    "values": [
+     [
+      "0",
+      "Una mano"
+     ],
+     [
+      "200",
+      "A 200 punti"
+     ],
+     [
+      "500",
+      "A 500 punti"
+     ]
+    ]
+   },
+   {
+    "id": "regole",
+    "label": "Regole",
+    "values": [
+     [
+      "classiche",
+      "Classiche"
+     ],
+     [
+      "casa",
+      "Di casa"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
