@@ -36,6 +36,8 @@ Aggiunti ai roguelike, con mondo proprio:
 - 15 Bull Fight (la corrida, Sega 1984): duello di nervi quasi da picchiaduro, ogni toro ha un carattere, finge e ti studia; il finale è la stoccata con la spada, contano TEMPO e ANGOLO (è la parte che l'utente ama)
 - 16 Windjammers: disco con effetti disegnati col dito
 - 17 Avenging Spirit: meccanica come l'originale, nessun twist; personaggi da possedere credibili nel mondo del gioco (malavita, laboratori, soprannaturale), distinti da come si muovono e combattono; niente personaggi buffi
-- 18 Pigskin 621 A.D. (rugby medievale a botte): modifica da confermare
+- 18 Pigskin 621 A.D.: rugby violento fra popoli del tempo (sassoni, vichinghi, pitti, franchi), armi e modo di giocare propri, campo con fossati e fango, partite brevi in un campionato
+
+**Parole (V):** lingue: italiano, inglese, tedesco, russo, cinese. 1 Ruzzle (sicuro); altri da scegliere
 
 Gusti: ADOM, PernAngband, vampiri, Game of Thrones, Chica Vampiro (poteri e situazioni assurde).
