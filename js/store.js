@@ -16,12 +16,12 @@ export const store = {
   export() {
     const data = {};
     for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i); if (k.startsWith(P)) data[k.slice(P.length)] = read(k.slice(P.length));
+      const k = localStorage.key(i); if (k.startsWith(P) && k !== P + 'ai') data[k.slice(P.length)] = read(k.slice(P.length));
     }
     return JSON.stringify({ app: 'mille', v: 1, data });
   },
   import(txt) {
     const o = JSON.parse(txt); if (o?.app !== 'mille' || typeof o.data !== 'object') throw new Error('formato');
-    for (const [k, v] of Object.entries(o.data)) this.set(k, v);
+    for (const [k, v] of Object.entries(o.data)) if (k !== 'ai') this.set(k, v);
   },
 };
