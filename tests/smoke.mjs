@@ -77,4 +77,4 @@ if (want('calibrazione')) await calibration();
 const jobs = [...(want('completa') ? [full] : []), ...games.filter(g => want(g.id)).flatMap(g => ['facile', 'difficile'].map(lv => () => play(g, lv)))];
 await Promise.all(Array.from({ length: +process.env.JOBS || 4 }, async () => { while (jobs.length) await jobs.shift()(); }));
 if (want('offline')) await offline();
-ok(!errors.length, 'nessun errore' + errors.map(e => '\n' + e).join('')); await br.close();
+ok(!errors.length, 'nessun errore' + errors.map(e => '\n' + e).join('')); await br.close(); srv.close(); srv.closeAllConnections();
