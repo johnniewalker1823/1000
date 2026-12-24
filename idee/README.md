@@ -25,14 +25,14 @@ Aggiunti ai roguelike, con mondo proprio:
 
 **Difesa (T):** 7 Creeper World · 8 Kingdom · 11 Rampart · 25 Save the Doge (una linea con un peso per proteggere) · 26 Magic Cat Academy (fantasmi da cancellare disegnando simboli; stesso riconoscitore di S5)
 
-**Sala giochi (R), categoria nuova.** Regola: mai copie esatte; ogni gioco è cambiato e reso più godibile oggi (prove brevi, ripartenza immediata, niente trucchi da gettone). Proposte di modifica da confermare:
-- 1 Qix (ex T27): quadri di pubblico dominio da scoprire, niente nudi; il pezzo ritagliato si stacca e cade sui nemici
-- 3 Spara-bolle, non una copia di Puzzle Bobble: grappoli appesi che hanno peso e dondolano
-- 12 Metal Slug: squadra di salvataggio, chi liberi combatte con te
+**Sala giochi (R), categoria nuova.** Regola: mai copie esatte; ogni gioco è cambiato e reso più godibile oggi (prove brevi, ripartenza immediata, niente trucchi da gettone). Modifiche approvate solo per 13 e 16; per gli altri l'utente ha scartato le prime proposte, da ripensare:
+- 1 Qix (ex T27)
+- 3 Spara-bolle, non una copia di Puzzle Bobble
+- 12 Metal Slug
 - 13 Sly Spy: spia con copertura e travestimenti, ogni livello un'azione diversa
-- 14 Circus Charlie: circo senza animali, numeri concatenati e pubblico da scaldare
-- 15 Bullfighter: DA CHIARIRE, Bull Fighter (hockey, Alpha Denshi 1984) o Bull Fight (corrida, Sega 1984)
+- 14 Circus Charlie
+- 15 Bull Fight (la corrida, Sega 1984)
 - 16 Windjammers: disco con effetti disegnati col dito
-- 17 Avenging Spirit: fantasma che possiede i nemici, ognuno con ricordi e capacità
+- 17 Avenging Spirit
 
 Gusti: ADOM, PernAngband, vampiri, Game of Thrones, Chica Vampiro (poteri e situazioni assurde).
