@@ -46,6 +46,7 @@ Aggiunti ai roguelike, con mondo proprio:
 
 **Giochi di ruolo da soli (Q):** si sceglie e si tirano dadi, non si scrive mai niente (l'utente non ha voglia di scrivere). Regole, testi e mondi nostri, mai copiati. 1 Thousand Year Old Vampire a scelte (memoria limitata: scegli quale ricordo perdere) · 2 Ironsworn (giuramenti, tre esiti) · 3 Barbarian Prince (settanta giorni, mappa a esagoni) · 4 Fabled Lands (librogame a mondo aperto) · 5 Lupo Solitario (paragrafi, discipline, personaggio che passa da un libro all'altro)
 
-**Da tavolo (B):** Risiko (obiettivi segreti, avversari con caratteri diversi, dadi in blocco) · Monopoli (aste, scambi, prestiti) · Mensch ärgere Dich nicht (anche in 2-4 sullo stesso telefono). Altri proposti: Catan, Carcassonne, scacchi, dama italiana, backgammon, go, Cluedo, forza 4, reversi, battaglia navale, mahjong, scopa, briscola, tressette, burraco, poker
+**Da tavolo (B), scelti:** Risiko (obiettivi segreti, avversari con caratteri diversi, dadi in blocco) · Monopoli (aste, scambi, prestiti) · Mensch ärgere Dich nicht (anche in 2-4 sullo stesso telefono) · Scotland Yard (fuggitivo o polizia) · Stratego · Cluedo · Perudo, con l'opzione Tokyo (due dadi coperti, si dichiara un valore più alto o si smaschera; 2-1 batte tutto) · Mahjong a quattro (più regolamenti, compresi quelli diffusi in Cina e in Italia; tutorial interattivo graduale) · Burraco (più regolamenti; tutorial interattivo graduale) · Poker (Texas Hold'em, all'italiana, teresina e altre varianti)
+**Bullet hell, sparatutto in prima persona:** idee proposte, in attesa della scelta.
 
 Gusti: ADOM, PernAngband, vampiri, Game of Thrones, Chica Vampiro (poteri e situazioni assurde).
