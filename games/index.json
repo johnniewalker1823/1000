@@ -1,0 +1,300 @@
+[
+ {
+  "id": "autostrada",
+  "order": 1,
+  "title": "Autostrada di note",
+  "family": "arcade",
+  "tags": [
+   "guitar hero",
+   "corsie"
+  ],
+  "blurb": "Le note arrivano, tu le prendi.",
+  "how": [
+   "Tocca la corsia quando la nota arriva sulla linea.",
+   "Per le note con la coda, tieni premuto fino alla fine.",
+   "Se sbagli, la melodia sparisce finché non torni a tempo."
+  ],
+  "options": [
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "antro",
+      "Re della montagna"
+     ],
+     [
+      "cancan",
+      "Can-can"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cerchi",
+  "order": 2,
+  "title": "Cerchi",
+  "family": "arcade",
+  "tags": [
+   "osu",
+   "mira"
+  ],
+  "blurb": "Tocca, segui, gira. Sempre a tempo.",
+  "how": [
+   "Tocca il cerchio quando l’anello esterno si chiude.",
+   "Se c’è un percorso, segui la palla senza staccare il dito.",
+   "Quando compare la ruota, falla girare più che puoi."
+  ],
+  "options": [
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "antro",
+      "Re della montagna"
+     ],
+     [
+      "cancan",
+      "Can-can"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "risposta",
+  "order": 3,
+  "title": "Domanda e risposta",
+  "family": "orecchio",
+  "tags": [
+   "tastiera",
+   "melodia"
+  ],
+  "blurb": "Ascolta la frase e ripetila a orecchio.",
+  "how": [
+   "Il telefono suona una frase: la prima nota è illuminata.",
+   "Ripetila sulla tastiera, senza fretta.",
+   "Se rispetti anche il ritmo prendi punti in più. Hai tre errori."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Note usate",
+    "values": [
+     [
+      "facile",
+      "Cinque note"
+     ],
+     [
+      "medio",
+      "Scala intera"
+     ],
+     [
+      "difficile",
+      "Cromatico"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metronomo",
+  "order": 4,
+  "title": "Metronomo fantasma",
+  "family": "ritmo",
+  "tags": [
+   "tempo",
+   "precisione"
+  ],
+  "blurb": "Il battito sparisce. Il tempo no.",
+  "how": [
+   "Tocca lo schermo a ogni battito.",
+   "Dopo un po’ il metronomo tace: continua tu.",
+   "Cinque prove. Il punteggio perfetto è 1000."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sparano",
+  "order": 5,
+  "title": "Sparano a tempo",
+  "family": "proiettili",
+  "tags": [
+   "bullet hell",
+   "schivare"
+  ],
+  "blurb": "Ogni strumento spara a modo suo.",
+  "how": [
+   "Trascina il dito ovunque: la nave segue il movimento e spara da sola.",
+   "Conta solo il puntino al centro. Sfiorare i proiettili dà punti e carica la bomba.",
+   "Bomba carica? Tocca con un secondo dito."
+  ],
+  "options": [
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "giorno",
+      "Brano del giorno"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dungeon",
+  "order": 6,
+  "title": "Dungeon a tempo",
+  "family": "roguelike",
+  "tags": [
+   "necrodancer",
+   "mostri"
+  ],
+  "blurb": "Una mossa per ogni battito.",
+  "how": [
+   "Scorri il dito in una direzione sul battito per muoverti.",
+   "Vai contro i mostri per colpirli e contro i muri per scavare.",
+   "Restare a tempo moltiplica l’oro. Trova la scala."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Ritmo",
+    "values": [
+     [
+      "facile",
+      "Calmo"
+     ],
+     [
+      "medio",
+      "Normale"
+     ],
+     [
+      "difficile",
+      "Frenetico"
+     ]
+    ]
+   }
+  ]
+ }
+]
