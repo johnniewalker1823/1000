@@ -21,4 +21,6 @@ Aggiunti ai roguelike, con mondo proprio:
 
 **Disegni e gesti (S):** 1 Crayon Physics · 3 La tua creatura (da confermare: andatura trovata per prove ed errori sul telefono, senza servizi esterni) · 5 Magia a segni · 10 Il falsario · 11 A memoria · 12 Calligrafia · 13 Indovina il disegno, da soli, nei due ruoli: tu disegni e il telefono indovina, il telefono disegna e tu indovini (dati possibili: Quick, Draw!, CC BY 4.0) · 15 Cinque secondi (WarioWare)
 
+**Memoria (M):** 1 Memory classico (con variante: carte che si scambiano di posto dopo un errore) · 2 Memory sonoro · 7 Il testimone · 8 Cosa è cambiato · 9 Il cameriere · 10 Il bugiardo · 11 Il palazzo della memoria · 12 N indietro
+
 Gusti: ADOM, PernAngband, vampiri, Game of Thrones, Chica Vampiro (poteri e situazioni assurde).
