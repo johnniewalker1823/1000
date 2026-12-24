@@ -2,6 +2,8 @@
 
 **Regola per tutti i giochi:** niente stranezza o ironia fine a sé stessa, niente trovate "da hipster". Personaggi, armi e ambienti credibili dentro il loro mondo, presi sul serio: prima l'immersione. L'umorismo solo dove il gioco è una commedia, e nasce dalla situazione. Rileggere con questo metro anche i testi del Risveglio.
 
+**Avanzamento:** i giochi già fatti stanno in `games/`; qui sotto resta la lista completa. Fatti: G.
+
 **Deck builder (G):** 1 La scalata (Slay the Spire) · 2 Poker truccato (Balatro) · 3 Il mercato (Dominion) · 4 Tre corsie (Monster Train, Inscryption) · 5 Slot machine (Luck be a Landlord) · 6 Mazzo di dadi (Dicey Dungeons, Slice & Dice) · 10 Processo (Griftlands) · 12 Colonia · 13 Giro armonico
 
 **Corse (H):** 1 Kart classico · 2 Corsa futuristica (F-Zero) · 3 Micro macchinine · 4 Battaglia tra kart · 5 Viaggio al tramonto (OutRun) · 6 Rally col navigatore · 7 Contromano · 8 Fuga dalla polizia · 9 Un dito solo (Sling Drift) · 10 Moto e salti (Trials) · 11 Contro i tuoi fantasmi · 14 Corsa roguelike
@@ -21,7 +23,7 @@ Aggiunti ai roguelike, con mondo proprio:
 
 **Politica e strategia (P):** 2 Balance of Power · 3 Hidden Agenda · 5 Democracy · 6 Diplomacy (avversari guidati dall'app) · 7 Floor 13 · 8 King of Dragon Pass · 9 Prima Repubblica (Italia 1948-1992, sei un capocorrente: fai cadere governi, spartisci ministeri, conti le tessere)
 
-**Disegni e gesti (S):** 1 Crayon Physics · 3 La tua creatura (da confermare: andatura trovata per prove ed errori sul telefono, senza servizi esterni) · 5 Magia a segni · 10 Il falsario · 11 A memoria · 12 Calligrafia · 13 Indovina il disegno, da soli, nei due ruoli: tu disegni e il telefono indovina, il telefono disegna e tu indovini (dati possibili: Quick, Draw!, CC BY 4.0) · 15 Cinque secondi (WarioWare)
+**Disegni e gesti (S):** 1 Crayon Physics · 3 La tua creatura (sì: andatura trovata per prove ed errori sul telefono, senza servizi esterni) · 5 Magia a segni · 10 Il falsario · 11 A memoria · 12 Calligrafia · 13 Indovina il disegno, da soli, nei due ruoli: tu disegni e il telefono indovina, il telefono disegna e tu indovini (dati possibili: Quick, Draw!, CC BY 4.0) · 15 Cinque secondi (WarioWare)
 
 **Memoria (M):** 1 Memory classico (con variante: carte che si scambiano di posto dopo un errore) · 2 Memory sonoro · 7 Il testimone · 8 Cosa è cambiato · 9 Il cameriere · 10 Il bugiardo · 11 Il palazzo della memoria · 12 N indietro
 
@@ -43,5 +45,7 @@ Aggiunti ai roguelike, con mondo proprio:
 - 1 Ruzzle (in cinese caselle = caratteri, parole da 2 a 4 caratteri) · 2 Wordle · 3 Scarabeo · 4 Paroliere a catena (jielong) · 5 Anagrammi · 6 Cruciverba, con schema e senza schema (le caselle nere le trovi tu), definizioni scritte prima · 8 Connections, gruppi scritti prima · 9 Codenames (vicinanza fra parole precalcolata) · 10 Dattilografo
 
 **Giochi di ruolo da soli (Q):** si sceglie e si tirano dadi, non si scrive mai niente (l'utente non ha voglia di scrivere). Regole, testi e mondi nostri, mai copiati. 1 Thousand Year Old Vampire a scelte (memoria limitata: scegli quale ricordo perdere) · 2 Ironsworn (giuramenti, tre esiti) · 3 Barbarian Prince (settanta giorni, mappa a esagoni) · 4 Fabled Lands (librogame a mondo aperto) · 5 Lupo Solitario (paragrafi, discipline, personaggio che passa da un libro all'altro)
+
+**Da tavolo (B):** Risiko (obiettivi segreti, avversari con caratteri diversi, dadi in blocco) · Monopoli (aste, scambi, prestiti) · Mensch ärgere Dich nicht (anche in 2-4 sullo stesso telefono). Altri proposti: Catan, Carcassonne, scacchi, dama italiana, backgammon, go, Cluedo, forza 4, reversi, battaglia navale, mahjong, scopa, briscola, tressette, burraco, poker
 
 Gusti: ADOM, PernAngband, vampiri, Game of Thrones, Chica Vampiro (poteri e situazioni assurde).

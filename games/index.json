@@ -2368,5 +2368,346 @@
     ]
    }
   ]
+ },
+ {
+  "id": "scalata",
+  "order": 200,
+  "title": "La scalata",
+  "family": "mazzi",
+  "tags": [
+   "carte",
+   "slay the spire",
+   "roguelike"
+  ],
+  "blurb": "Sali la torre e costruisci il mazzo a ogni passo.",
+  "how": [
+   "Ogni carta costa energia. Sopra ogni nemico leggi cosa farà al prossimo turno.",
+   "Dopo ogni scontro aggiungi una carta, o nessuna: un mazzo piccolo è più affidabile.",
+   "Tre piani, tre signori. La partita si salva da sola."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "poker",
+  "order": 201,
+  "title": "Poker truccato",
+  "family": "mazzi",
+  "tags": [
+   "carte",
+   "balatro",
+   "roguelike"
+  ],
+  "blurb": "Mani di poker, e trucchi che stravolgono le regole.",
+  "how": [
+   "Scegli fino a cinque carte: gettoni per moltiplicatore, e devi raggiungere il punteggio richiesto.",
+   "Gli scarti servono a cercare la mano giusta. Nella bottega compri trucchi, livelli e carte speciali.",
+   "Ogni terza sfida ha una regola contro di te. Otto giri per vincere."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "mercato",
+  "order": 202,
+  "title": "Il mercato",
+  "family": "mazzi",
+  "tags": [
+   "carte",
+   "dominion"
+  ],
+  "blurb": "Parti con dieci carte misere e compra le altre dal banco.",
+  "how": [
+   "A turno: giochi un’azione, poi compri una carta. Quello che compri finirà nella tua mano più avanti.",
+   "Le carte verdi danno i punti, ma nel mazzo occupano posto.",
+   "Finisce quando terminano le Contee o tre pile. Ogni partita ha dieci carte diverse."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "trecorsie",
+  "order": 203,
+  "title": "Tre corsie",
+  "family": "mazzi",
+  "tags": [
+   "carte",
+   "creature",
+   "monster train",
+   "inscryption"
+  ],
+  "blurb": "Le bestie del bosco contro un esercito in marcia.",
+  "how": [
+   "Metti le creature nelle tre corsie: ognuna colpisce chi ha davanti. Se la corsia è vuota, il colpo arriva a te.",
+   "Evocare costa anime. Le ottieni a ogni turno, uccidendo, o sacrificando una tua creatura.",
+   "Vedi sempre chi sta per arrivare. Tra gli assalti rinforzi e fondi le creature."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "slot",
+  "order": 204,
+  "title": "La slot",
+  "family": "mazzi",
+  "tags": [
+   "slot machine",
+   "luck be a landlord",
+   "combinazioni"
+  ],
+  "blurb": "Costruisci tu la macchinetta. L’affitto non aspetta.",
+  "how": [
+   "Ogni giro mette i tuoi simboli a caso nella griglia. Molti cambiano valore secondo i vicini.",
+   "Dopo il giro ne aggiungi uno. Cerca simboli che si aiutano tra loro.",
+   "Paga l’affitto prima che finiscano i giri: ogni volta costa di più."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "dadi",
+  "order": 205,
+  "title": "Mazzo di dadi",
+  "family": "mazzi",
+  "tags": [
+   "dadi",
+   "slice and dice",
+   "squadra"
+  ],
+  "blurb": "Cinque eroi, cinque dadi. Le facce le scegli tu.",
+  "how": [
+   "Tira i dadi, tieni quelli buoni e rilancia gli altri due volte.",
+   "Vedi già cosa faranno i nemici e chi colpiranno: scudi, cure e colpi vanno decisi su quello.",
+   "Dopo ogni scontro cambi una faccia di un dado. Quattordici scontri, poi il drago."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "processo",
+  "order": 206,
+  "title": "Processo",
+  "family": "mazzi",
+  "tags": [
+   "carte",
+   "avvocato",
+   "griftlands"
+  ],
+  "blurb": "Sei giurati, sei udienze, un cliente da salvare.",
+  "how": [
+   "Ogni giurato pesa in modo diverso prove, testimoni, emozioni e procedura. Osserva come reagisce.",
+   "Leggi cosa prepara l’accusa: puoi anticiparla o bloccarla con un’obiezione.",
+   "Alla fine servono quattro giurati sopra lo zero. Tra una causa e l’altra migliori il repertorio."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "colonia",
+  "order": 207,
+  "title": "Colonia",
+  "family": "mazzi",
+  "tags": [
+   "carte",
+   "costruire",
+   "inverno"
+  ],
+  "blurb": "Otto inverni, e solo quello che avete costruito.",
+  "how": [
+   "Ogni stagione giochi due carte: edifici da mettere sulla mappa. Contano le quattro caselle vicine.",
+   "Quando scegli una carta, sulla mappa leggi quanto renderebbe in ogni punto.",
+   "Dopo l’autunno arriva l’inverno: sotto ogni risorsa c’è scritto quanto ne serve."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "armonico",
+  "order": 208,
+  "title": "Giro armonico",
+  "family": "mazzi",
+  "tags": [
+   "carte",
+   "accordi",
+   "musica"
+  ],
+  "blurb": "Ogni carta è un accordo. Il punteggio è come suona.",
+  "how": [
+   "Componi giri di otto accordi. Verde è riposo, azzurro movimento, rosso tensione.",
+   "La tensione si accumula: se la risolvi nel posto giusto vale molto, se la lasci cadere perdi.",
+   "Alla fine di ogni giro lo ascolti suonato. Otto giri fanno un brano intero."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
  }
 ]
