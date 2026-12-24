@@ -38,6 +38,8 @@ Aggiunti ai roguelike, con mondo proprio:
 - 17 Avenging Spirit: meccanica come l'originale, nessun twist; personaggi da possedere credibili nel mondo del gioco (malavita, laboratori, soprannaturale), distinti da come si muovono e combattono; niente personaggi buffi
 - 18 Pigskin 621 A.D.: rugby violento fra popoli del tempo (sassoni, vichinghi, pitti, franchi), armi e modo di giocare propri, campo con fossati e fango, partite brevi in un campionato
 
-**Parole (V):** lingue: italiano, inglese, tedesco, russo, cinese. 1 Ruzzle (sicuro); altri da scegliere
+**Parole (V):** lingue: italiano, inglese, tedesco, russo, cinese. Tutto offline, nessun servizio AI durante il gioco.
+- Cinese: opzione "livello massimo" HSK 3.0, programma 2026 (totali 300, 500, 1000, 2000, 3600, 5400, poi 7-9 insieme circa 11000). Attenzione: molti elenchi in giro sono quelli del 2021, con altri numeri. Da guardare: pacchetto pypi `hsk30`, licenza compresa.
+- 1 Ruzzle (in cinese caselle = caratteri, parole da 2 a 4 caratteri) · 2 Wordle · 3 Scarabeo · 4 Paroliere a catena (jielong) · 5 Anagrammi · 6 Cruciverba, con schema e senza schema (le caselle nere le trovi tu), definizioni scritte prima · 8 Connections, gruppi scritti prima · 9 Codenames (vicinanza fra parole precalcolata) · 10 Dattilografo
 
 Gusti: ADOM, PernAngband, vampiri, Game of Thrones, Chica Vampiro (poteri e situazioni assurde).
