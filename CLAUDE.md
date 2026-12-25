@@ -36,3 +36,6 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 - **Prima di creare o riscrivere un file comune in `js/`, guardare se esiste già e chi lo usa.** Dopo una modifica comune si provano tutti i giochi che la usano, non solo quello nuovo.
 - Le decisioni già prese non si richiedono; le idee non scelte non si ripropongono. L'elenco è in `idee/README.md`.
 - Dopo ogni modifica: guardare le schermate, `node tests/pezzi.mjs` (nessun gioco usa un pezzo che non c'è più), `node tests/quick.mjs`, `node tests/stabile.mjs`, `node tests/menu.mjs`; poi `node tools/build.mjs`.
+- **Chi cammina usa `js/passo.js`** (passi, gambe che si alternano, svolte graduali): mai gambe mosse a mano nei singoli giochi.
+- **Difficoltà:** dove si allena una capacità il livello sale e scende da solo (`js/sali.js`, 60 livelli), si parte facile, e il massimo deve essere davvero difficile. Le prove si generano a parte dal disegno, così si controllano a migliaia con node.
+- Prove a orecchio: `js/sentire.js` (ascolti contati, tasti, ritmi, file di suoni, tempo nel silenzio). Chiedere di **rifare**, non solo di riconoscere.

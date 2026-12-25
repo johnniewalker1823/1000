@@ -266,3 +266,7 @@ Ricordarsi o indovinare le parole delle canzoni. Solo canzoni di pubblico domini
 ### Cartella di mp3 dell'utente (chiesto)
 Una scelta unica (nelle opzioni generali) di una cartella di mp3, usata da TUTTI i giochi musicali che hanno bisogno di tracce. L'analisi (tempo, battute, sezioni, tonalità, titolo e cantante) si fa una volta sola e resta sul telefono. Prima guardare che cosa c'è già (`js/musica.js`, `js/pacchi.js`).
 Il gioco delle parole usa anche quei brani: testo scaricato in base a titolo e cantante, l'audio si ferma e si continua a memoria. Canzoni famose, non filastrocche (detto dall'utente).
+
+**RPG veri** (chiesti con «Sezione rpg?»): li vuole «old school»: lista `idee/rpg-classici.md` O1–O14, in attesa dei numeri. (La prima lista P1–P16 è superata.)
+
+**Fatti:** L'occhio della mente (`girate`), Orchestra interiore a livelli, L'orecchio della mente (`orecchiomente`).
