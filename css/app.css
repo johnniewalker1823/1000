@@ -118,3 +118,5 @@ a{color:var(--ink)}
 .gu-p{position:relative;text-align:center;overflow:hidden;min-height:68px;touch-action:none;user-select:none;-webkit-user-select:none}.gu-p i{position:absolute;inset:0;background:#fff8;transform:scaleX(0);transform-origin:left}.gu-p.giu_ i{transform:none;transition:transform .85s linear}.gu-p span{position:relative;width:100%}.foglio{isolation:isolate}
 
 dialog.esperto{margin:auto;width:min(92vw,460px);max-height:86vh;overflow:auto;padding:0;border:0;border-radius:16px;background:var(--bg,#17292b);color:var(--ink)}dialog.esperto::backdrop{background:rgba(0,0,0,.6)}
+.tile h2.lungo{font-size:21px}
+.tile h2.piu{font-size:17px}

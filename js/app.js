@@ -71,7 +71,7 @@ function home() {
 function list() {
   const favs = store.get('fav', []), q = query.trim().toLowerCase();
   const out = games.filter(g => (filter === 'tutti' || (filter === 'pref' ? favs.includes(g.id) : g.family === filter)) && (!q || [g.title, g.blurb, fam(g)[0], g.sotto || '', ...g.tags].join(' ').toLowerCase().includes(q)));
-  const tile = g => { const s = store.stars(g.id); return `<div class="tile" style="--c:var(${col(g)})"><button class="go" data-go="#/g/${g.id}"><img src="games/${g.id}/icon.svg" alt=""><h2>${esc(g.title)}</h2><span class="st">${s ? starStr(s) : esc(g.sotto || fam(g)[0])}</span></button>
+  const tile = g => { const s = store.stars(g.id); return `<div class="tile" style="--c:var(${col(g)})"><button class="go" data-go="#/g/${g.id}"><img src="games/${g.id}/icon.svg" alt=""><h2${/\S{17}/.test(g.title) ? ' class="lungo piu"' : /\S{12}/.test(g.title) ? ' class="lungo"' : ''}>${esc(g.title)}</h2><span class="st">${s ? starStr(s) : esc(g.sotto || fam(g)[0])}</span></button>
   <button class="fav" data-fav="${g.id}" aria-label="Preferito: ${esc(g.title)}" aria-pressed="${favs.includes(g.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button></div>`; };
   const gruppi = [...new Set(out.map(g => g.sotto || ''))], divisi = FAM[filter] && gruppi.length > 1, titolo = gs => divisi ? gs[0].sotto || 'Altri' : fam(gs[0])[0];
   $('.fai').hidden = !['ritmici', 'musica'].includes(filter);
