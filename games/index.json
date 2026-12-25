@@ -300,6 +300,16 @@
       "Frenetico"
      ]
     ]
+   },
+   {
+    "id": "traccia",
+    "label": "Musica",
+    "values": [
+     [
+      "nuovo",
+      "Sempre nuova"
+     ]
+    ]
    }
   ]
  },
@@ -2470,6 +2480,16 @@
       "Difficile"
      ]
     ]
+   },
+   {
+    "id": "traccia",
+    "label": "Musica",
+    "values": [
+     [
+      "nuovo",
+      "Sempre nuova"
+     ]
+    ]
    }
   ]
  },
@@ -2664,6 +2684,16 @@
       "Difficile"
      ]
     ]
+   },
+   {
+    "id": "traccia",
+    "label": "Musica",
+    "values": [
+     [
+      "nuovo",
+      "Sempre nuova"
+     ]
+    ]
    }
   ]
  },
@@ -2699,6 +2729,16 @@
      [
       "difficile",
       "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "traccia",
+    "label": "Musica",
+    "values": [
+     [
+      "nuovo",
+      "Sempre nuova"
      ]
     ]
    }
@@ -2813,6 +2853,16 @@
       "Difficile"
      ]
     ]
+   },
+   {
+    "id": "traccia",
+    "label": "Musica",
+    "values": [
+     [
+      "nuovo",
+      "Sempre nuova"
+     ]
+    ]
    }
   ]
  },
@@ -2848,6 +2898,16 @@
      [
       "difficile",
       "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "traccia",
+    "label": "Musica",
+    "values": [
+     [
+      "nuovo",
+      "Sempre nuova"
      ]
     ]
    }
@@ -8993,7 +9053,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "rifatto": 1
  },
  {
   "id": "evasione",
@@ -11599,7 +11660,8 @@
   "scorta": {
    "sempre": "figure e passaggi creati al momento"
   },
-  "dritto": true
+  "dritto": true,
+  "rifatto": 1
  },
  {
   "id": "orecchiomente",
@@ -12200,7 +12262,8 @@
   "scorta": {
    "sempre": "brani composti al momento"
   },
-  "dritto": true
+  "dritto": true,
+  "rifatto": 1
  },
  {
   "id": "telefonata",

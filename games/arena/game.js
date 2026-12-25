@@ -1,11 +1,11 @@
 import { Base, C, clamp, text } from '../../js/base.js';
 import { Ray, monster, gun } from '../../js/ray.js';
-import { compose } from '../../js/music.js';
+import { traccia } from '../../js/music.js';
 const N = 16;
 export default class extends Base {
   constructor(api) {
     super(api); const m = Array.from({ length: N }, (_, y) => Array.from({ length: N }, (_, x) => x && y && x < N - 1 && y < N - 1 ? 0 : 1)); for (const [x, y] of [[4, 4], [11, 4], [4, 11], [11, 11], [7, 7], [8, 8], [7, 2], [8, 13], [2, 8], [13, 7]]) m[y][x] = 2; this.v = new Ray(m); this.v.x = 8; this.v.y = 5.5; this.v.a = 1.57;
-    this.startSong(compose({ seed: this.r.int(1, 1e9), bpm: this.by(108, 124, 138), form: [['A', 8, 2, 1], ['B', 8, 3, 1]] }), { loop: true, delay: 2 }); this.hp = this.max = this.by(12, 9, 7); this.en = []; this.orbs = []; this.wave = 0; this.kick = 0; this.lb = 0; this.kills = 0; this.pt = {}; this.next = this.now + 2;
+    this.startSong(traccia(this.api, { seed: this.r.int(1, 1e9), bpm: this.by(108, 124, 138), form: [['A', 8, 2, 1], ['B', 8, 3, 1]] }), { loop: true, delay: 2 }); this.hp = this.max = this.by(12, 9, 7); this.en = []; this.orbs = []; this.wave = 0; this.kick = 0; this.lb = 0; this.kills = 0; this.pt = {}; this.next = this.now + 2;
   }
   spawn() { this.wave++; const n = 2 + this.wave + this.lv; for (let i = 0; i < n; i++) { let x, y; do { x = this.r.int(1, N - 2) + .5; y = this.r.int(1, N - 2) + .5; } while (this.v.solid(x, y) || Math.hypot(x - this.v.x, y - this.v.y) < 5); const k = this.wave > 1 && i % 3 === 1 ? 'occhio' : this.wave > 3 && i % 5 === 4 ? 'bruto' : 'diavolo'; this.en.push({ x, y, k, hp: { occhio: 2, bruto: 6, diavolo: 2 }[k], hit: 0, c: this.r.int(0, 3) }); } this.fx.say(`ONDATA ${this.wave} DI 6`, this.W / 2, this.H * .3, C.yel, 40); }
   get fire() { return { x: this.W - 74, y: this.H - 110, r: 58 }; }

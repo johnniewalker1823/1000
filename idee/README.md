@@ -270,3 +270,20 @@ Il gioco delle parole usa anche quei brani: testo scaricato in base a titolo e c
 **RPG veri** (chiesti con «Sezione rpg?»): li vuole «old school»: lista `idee/rpg-classici.md` O1–O14, in attesa dei numeri. (La prima lista P1–P16 è superata.)
 
 **Fatti:** L'occhio della mente (`girate`), Orchestra interiore a livelli, L'orecchio della mente (`orecchiomente`).
+
+**RPG, scelte:** O11 (azione alla Zelda) · tennis con la storia (come Mario Tennis per GBA) · uno alla Pokémon. Le altre O non si ripropongono. **Non piace personalizzare i personaggi** (schede, punti, vestiti): protagonisti già fatti. Seconda lista originale `idee/rpg-2.md` A1–A13, in attesa dei numeri. Famiglia `gdr`; il tennis usa il motore di `js/rete.js`.
+
+**Scacchiera 3D (segnalato, da fare subito dopo la musica):** occupa meno di metà schermo; deve riempirlo, si deve poter ruotare col dito e cambiare punto di vista.
+
+**RPG seconda lista, scelte:** A1 L'isola che si ripete · A6 Il torneo di scherma · A7 Il calcetto di quartiere · A8 La cuoca itinerante · A12 Il duello è un discorso · A13 Tutto scoperto. Le altre A non si ripropongono.
+
+**Visual novel (chieste):** lista `idee/visual-novel.md` B1–B15, in attesa dei numeri. Famiglia nuova `visual` o dentro `storie`.
+
+**Novità** (chiesto): categoria nel menu con i giochi arrivati dall'ultima versione; quando un gioco viene rifatto da capo si alza `"rifatto"` nel suo meta.json. **Storie = visual novel** (detto dall'utente): le nuove vanno lì, con la stessa impostazione di quelle che ci sono.
+
+**Visual novel, scelte:** B1 L'avvocato · B8 Il bar vicino alla stazione · B9 L'ultimo anno · B14 La compagnia del re d'inverno. Le altre B non si ripropongono. **Si leggono nella lingua scelta** (opzione Lingua): russo livello B1, cinese HSK 4, tedesco normale, inglese normale, più l'italiano. Ogni frase scritta apposta in ogni lingua (non tradotta parola per parola), tocco su una frase = traduzione in italiano, tocco su una parola = significato (cinese: pinyin; russo: accento).
+
+**Bullet hell con avversarie giganti** (chiesto, tipo Deep Space Waifu ma senza spogliare nessuno: mai contenuti sessuali): navicella dal basso, dietro lo schermo la comandante nemica a figura intera, adulta, in armatura; si rompono i pezzi dell'armatura-corazza (sotto c'è la tuta di volo completa), ogni pezzo cambia lo schema dei colpi; parla e reagisce in faccia. Famiglia `proiettili`.
+**Lingue anche nelle storie che ci sono già** (Il risveglio, Mezzosangue, Cena con i suoceri, L'immortale del liceo, Sangue reale). Le visual novel nuove vanno nella stessa famiglia `storie`.
+
+**Trova nel testo** (chiesto, accanto alla lettura veloce): trovare in fretta le informazioni dentro testi realistici, con tipi di ricerca molto vari presi dalla vita vera, che chiedono lettura rapida, scorrere con intelligenza, riconoscere forme. Livelli con `js/sali.js`, testi generati e controllati.

@@ -1,8 +1,8 @@
 import { Base, C, clamp, text } from '../../js/base.js';
-import { compose } from '../../js/music.js';
+import { traccia } from '../../js/music.js';
 const N = 6, D = { su: [0, -1], giu: [0, 1], sx: [-1, 0], dx: [1, 0] }, AR = { su: -Math.PI / 2, giu: Math.PI / 2, sx: Math.PI, dx: 0 };
 export default class extends Base {
-  constructor(api) { super(api); this.startSong(compose({ seed: this.r.int(1, 1e9), bpm: this.by(84, 100, 120), form: [['A', 8, 1, 1], ['B', 8, 2, 1]] }), { loop: true, delay: 1, count: 0 }); this.room = 0; this.hp = this.max = this.by(8, 6, 5); this.next(); }
+  constructor(api) { super(api); this.startSong(traccia(this.api, { seed: this.r.int(1, 1e9), bpm: this.by(84, 100, 120), form: [['A', 8, 1, 1], ['B', 8, 2, 1]] }), { loop: true, delay: 1, count: 0 }); this.room = 0; this.hp = this.max = this.by(8, 6, 5); this.next(); }
   next() { this.room++; const n = Math.min(5, 1 + (this.room + 1 >> 1)), r = this.r; this.s = { p: [2, 4], hp: this.hp, en: [], k: 0 }; while (this.s.en.length < n) { const x = r.int(0, N - 1), y = r.int(0, 2); if (this.s.en.some(e => e.x === x && e.y === y)) continue; const i = this.s.en.length, t = this.room > 2 && i % 3 === 1 ? 'arciere' : this.room > 4 && i % 3 === 2 ? 'mago' : 'fante'; this.s.en.push({ x, y, t, hp: t === 'fante' && this.room > 3 ? 2 : 1 }); } this.plan_(); }
   // i nemici scrivono la loro battuta prima di te: quello che vedi è quello che faranno
   plan_() {

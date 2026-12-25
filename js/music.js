@@ -136,11 +136,15 @@ export function composeBase({ seed, bpm, form }) {
 
 // Brani registrati: vanno caricati prima di giocare
 const REG = {}; let ultimo;
-export async function loadSong(id) {
+export async function loadSong(id, dice) {
+  if (id?.startsWith('mio:') && !REG[id]) { const d = await (await import('./miei.js')).braniMio(id.slice(4), dice); if (ultimo) delete REG[ultimo]; ultimo = id; REG[id] = d; return; }
   if (!id?.startsWith('reg:') || REG[id]) return;
   const f = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r; }, n = id.slice(4), [d, a] = await Promise.all([f(`music/${n}.json`).then(r => r.json()), f(`music/${n}.ogg`).then(r => r.arrayBuffer())]);
   d.audio = await audio.ctx.decodeAudioData(a); if (ultimo) delete REG[ultimo]; ultimo = id; REG[id] = d; // uno alla volta: decodificati pesano molto
 }
+
+// nei giochi che si compongono la musica da soli: il brano scelto al suo posto, se ce n'è uno
+export const traccia = (api, f) => api.opt.traccia && api.opt.traccia !== 'nuovo' ? getSong(api.opt.traccia) : compose(f);
 
 // id del brano → brano. "nuovo" cambia ogni volta, "giorno" una volta al giorno
 export function getSong(id) {

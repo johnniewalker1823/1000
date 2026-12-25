@@ -1,5 +1,5 @@
 import { Player } from '../../js/audio.js';
-import { compose } from '../../js/music.js';
+import { traccia } from '../../js/music.js';
 import { text, clamp, rng, lerp, TAU } from '../../js/util.js';
 
 const LV = { facile: { bpm: 88, win: .2 }, medio: { bpm: 108, win: .165 }, difficile: { bpm: 132, win: .14 } };
@@ -31,7 +31,7 @@ export default class {
   }
   descend() {
     this.floor++; this.shield = this.s.shieldMax; this.pl?.stop();
-    this.pl = new Player(compose({ seed: this.r.int(1, 1e9), bpm: this.bpm + (this.floor - 1) * 4, form: [['A', 8, 2, 1], ['B', 8, 2, 1], ['A', 4, 1, 0], ['B', 8, 3, 1]] }), { loop: true, delay: 1.6 }); this.pl.level('lead', .7);
+    this.pl = new Player(traccia(this.api, { seed: this.r.int(1, 1e9), bpm: this.bpm + (this.floor - 1) * 4, form: [['A', 8, 2, 1], ['B', 8, 2, 1], ['A', 4, 1, 0], ['B', 8, 3, 1]] }), { loop: true, delay: 1.6 }); this.pl.level('lead', .7);
     this.turn = 0; this.gen(); this.busy = false; this.api.fx.say('PIANO ' + this.floor, this.api.W / 2, this.api.H * .4, '#ffc233', 60);
   }
   gen() {
