@@ -10002,5 +10002,257 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "caffetteria",
+  "order": 1201,
+  "title": "Caffetteria",
+  "family": "mestieri",
+  "tags": [
+   "espresso",
+   "latte",
+   "barista"
+  ],
+  "blurb": "Regolare la macina, montare il latte, tenere a mente le comande.",
+  "how": [
+   "Nell’estrazione fai scendere il caffè e lo fermi tu. Dal sapore capisci se macinare più fine o più grosso.",
+   "Per il latte il dito è il beccuccio del vapore: aria all’inizio, poi giù a scaldare.",
+   "Le comande si vedono per poco: poi le scegli a memoria."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "scuola",
+      "Scuola"
+     ],
+     [
+      "estrai",
+      "Regolare la macina"
+     ],
+     [
+      "latte",
+      "Montare il latte"
+     ],
+     [
+      "comande",
+      "Comande a memoria"
+     ],
+     [
+      "guasti",
+      "Che cosa non va"
+     ],
+     [
+      "esame",
+      "Esame"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "cucina",
+  "order": 1202,
+  "title": "In cucina",
+  "family": "mestieri",
+  "tags": [
+   "cottura",
+   "tempi",
+   "ricette"
+  ],
+  "blurb": "Bistecche al punto giusto e una cena pronta tutta insieme.",
+  "how": [
+   "Nella cena scegli quando cominciare ogni passo: i piatti devono finire nello stesso momento.",
+   "Nella bistecca regoli il fuoco, giri e togli prima che sia pronta: fuori dal fuoco continua a cuocere.",
+   "La scuola insegna perché le cose riescono o no."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "scuola",
+      "Scuola"
+     ],
+     [
+      "cena",
+      "Tutto pronto insieme"
+     ],
+     [
+      "carne",
+      "La bistecca"
+     ],
+     [
+      "esame",
+      "Esame"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "pane",
+  "order": 1203,
+  "title": "Pane e pizza",
+  "family": "mestieri",
+  "tags": [
+   "impasto",
+   "lievito",
+   "conti"
+  ],
+  "blurb": "Conti del panettiere, lievitazione, stendere e incidere.",
+  "how": [
+   "La scuola insegna i perché. I conti allenano le percentuali sulla farina.",
+   "Nella lievitazione fai passare le ore e inforni al momento giusto: conta il volume, non l’orologio.",
+   "Per stendere premi e trascina dal centro verso fuori, senza schiacciare il bordo."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "scuola",
+      "Scuola"
+     ],
+     [
+      "conti",
+      "Conti del panettiere"
+     ],
+     [
+      "mani",
+      "Con le mani"
+     ],
+     [
+      "esame",
+      "Esame"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "vino",
+  "order": 1204,
+  "title": "Vino",
+  "family": "mestieri",
+  "tags": [
+   "degustazione",
+   "abbinamenti",
+   "vitigni"
+  ],
+  "blurb": "Riconoscere, abbinare, servire. E assaggiare davvero.",
+  "how": [
+   "Alla cieca vedi il colore e chiedi indizi: meno ne usi, più vale.",
+   "A tavola scegli che cosa versare con ogni piatto.",
+   "L’assaggio vero ti guida quando hai un bicchiere davanti."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "scuola",
+      "Scuola"
+     ],
+     [
+      "cieco",
+      "Alla cieca"
+     ],
+     [
+      "tavola",
+      "A tavola"
+     ],
+     [
+      "vera",
+      "Assaggio vero"
+     ],
+     [
+      "esame",
+      "Esame"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
