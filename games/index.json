@@ -17438,5 +17438,92 @@
    "mai": "sentite",
    "ai": 60
   }
+ },
+ {
+  "id": "morra",
+  "order": 2705,
+  "title": "La morra",
+  "family": "feste",
+  "tags": [
+   "dita",
+   "tradizione",
+   "riflessi"
+  ],
+  "blurb": "Dita e voce insieme. Ogni parente ha un’abitudine da scoprire.",
+  "how": [
+   "Scegli quante dita mettere e che somma gridare, prima che finisca la barra.",
+   "Prende il punto chi indovina la somma, se l’altro sbaglia.",
+   "La fila mostra le ultime dita: chi hai davanti segue quasi sempre la stessa abitudine."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Partita",
+    "values": [
+     [
+      "serata",
+      "Tre parenti, a 6"
+     ],
+     [
+      "uno",
+      "Uno solo, a 11"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Ritmo",
+    "values": [
+     [
+      "normale",
+      "Normale"
+     ],
+     [
+      "calma",
+      "Calmo"
+     ],
+     [
+      "svelta",
+      "Svelto"
+     ]
+    ]
+   },
+   {
+    "id": "voce",
+    "label": "Voce del telefono",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Grida la somma"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "parenti, dita e grida non si ripetono"
+  }
  }
 ]
