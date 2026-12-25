@@ -50,3 +50,5 @@ Lancia `tools/build.mjs` prima di ogni pubblicazione.
 
 - `js/parole.js` carica i dizionari, `js/vicine.js` misura la vicinanza di significato, `js/crucigen.js` compone gli schemi dei cruciverba, `js/mosse.js` cerca le mosse dello Scarabeo.
 - I giochi a turni usano `js/tavolo.js`, quelli in tempo reale `js/base.js`.
+
+`js/tracciati.js` contiene le sagome di [game-icons.net](https://game-icons.net) (Lorc, Delapouite e altri autori), licenza [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.it). Colori, ombre e sfondi sono aggiunti da `js/figure.js`.

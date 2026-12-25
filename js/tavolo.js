@@ -19,7 +19,7 @@ export class Tavolo extends Base {
   avvia() { const v = !this.api.nuova && this.api.load(this.chiave); if (v) { this.s = v; this.ripresa = true; } else this.s = this.nuova(); this.disegna(); }
   salva() { if (!this.over && this.s) this.api.save(this.chiave, this.s); }
   fai(a, v = '', b) { this['a_' + a]?.(v, b); if (this.over) return; this.salva(); this.disegna(); }
-  disegna() { if (this.over) return; const top = this.el.scrollTop, p = this.pagina, era = prima(this.el); this.el.innerHTML = this.html(); this.el.scrollTop = p === this.s?.pagina ? top : 0; this.pagina = this.s?.pagina;
+  disegna() { if (this.over) return; const top = this.el.scrollTop, p = this.pagina, era = prima(this.el); this.el.innerHTML = this.html(); this.el.lastElementChild?.classList.add('ult'); this.el.scrollTop = p === this.s?.pagina ? top : 0; this.pagina = this.s?.pagina;
     // spazi stabili: data-f="nome" non si restringe mai finché si resta nella stessa pagina, così ciò che si tocca non cambia posto
     if (p !== this.pagina) this.alti = {}; for (const e of this.el.querySelectorAll('[data-f]')) { const k = e.dataset.f, h = Math.max(this.alti?.[k] || 0, e.offsetHeight); (this.alti ??= {})[k] = h; e.style.minHeight = h + 'px'; }
     this.ferme(); this.dopo?.(); if (p === this.pagina) dopo(this.el, era, { chi: this.chiMuove, verso: this.versoChi }); for (const [q, t, c] of this.vola.splice(0)) this.volo(q, t, c); }
@@ -28,7 +28,7 @@ export class Tavolo extends Base {
   ferme() {
     if (!this.el.children) return;
     const per = {}, B = [...this.el.querySelectorAll('[data-a]')]; for (const b of B) (per[b.dataset.a] ??= []).push(b); const g = Object.values(per).filter(x => x.length > 2).sort((a, b) => b.length - a.length)[0] || (B.length ? B : null), v = this.anc; if (!g) { this.anc = null; return; }
-    const F = [...this.el.children].filter(e => !e.classList.contains('volo')), n = g.map(b => b.textContent), p = [this.pagina, this.s?.fase, this.s?.i].join(), a = g[0].dataset.a, c = {}, nomi = F.map(e => { const k = e.tagName + '.' + (e.getAttribute('class') || '').replace(/\bon\b/, ''); return k + (c[k] = (c[k] || 0) + 1); });
+    const F = [...this.el.children].filter(e => !e.classList.contains('volo') && !e.classList.contains('palco')), n = g.map(b => b.textContent), p = [this.pagina, this.s?.fase, this.s?.i].join(), a = g[0].dataset.a, c = {}, nomi = F.map(e => { const k = e.tagName + '.' + (e.getAttribute('class') || '').replace(/\bon\b/, ''); return k + (c[k] = (c[k] || 0) + 1); });
     const uguali = v && v.p === p && v.a === a && Math.abs(v.n.length - n.length) < 3 && n.filter(x => v.n.includes(x)).length >= Math.min(n.length, v.n.length) * .5, h = uguali ? v.h : {};
     F.forEach((e, i) => { const k = nomi[i]; if (h[k] > e.offsetHeight + .5 && !/^H\d/.test(e.tagName) && h[k] - e.offsetHeight < 150) { e.style.minHeight = h[k] + 'px'; if (getComputedStyle(e).display === 'grid') e.style.alignContent = 'start'; } h[k] = Math.max(h[k] || 0, e.offsetHeight); });
     let t = g[0]; while (t.parentElement && t.parentElement !== this.el) t = t.parentElement; const su = t.offsetTop; if (uguali && su < v.su - .5 && v.su - su < 170 && !t.classList.contains('giu')) { t.style.marginTop = v.su - su + 'px'; this.anc = { p, a, n, h, su: v.su }; } else this.anc = { p, a, n, h, su };
