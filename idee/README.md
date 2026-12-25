@@ -155,3 +155,5 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - 2207 `spirito`: fatto. **Sala giochi completa.** Ora GDR.
 - 2300 `millenni`, 2301 `giuramenti`: fatti.
 - 2302 `settanta`, 2303 `terre`: fatti.
+- **Chiesto dall'utente (25 dic): interfacce stabili in tutti i giochi.** In Ruzzle lo schema si alzava e si abbassava col timer; nella composizione dei caratteri cinesi la griglia cambiava posto e si toccava quello sbagliato. Regola: ciò che si tocca non si sposta mai mentre si gioca (messaggi, timer, elenchi hanno spazio riservato).
+- 2304 `custode`: fatto. Con questo i giochi di ruolo sono completi. Controllo automatico delle interfacce: `node tests/stabile.mjs`.
