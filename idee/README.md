@@ -171,3 +171,4 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - **Cruciverba, regola generale:** «È stupido portarsi dietro le limitazioni del foglio di carta»: i classici da carta sfruttano lo schermo (fatto: tutte le definizioni della riga scelta più l'incrocio, sotto la griglia).
 - **Destra o sinistra: scelti 1 L'interrogatorio (2601), 3 La cena (2602), 10 Il giudice (2603), 16 Da zero a cento (2604), 18 Il villaggio (2605).** Famiglia nuova `scelte`. Gli altri non si ripropongono. Chiesto di «Yes, Your Majesty» = Yes, Your Grace: risposto in `yes-your-grace.md`, proposto un sesto «La sala del trono», in attesa di sì/no.
 - Fatti e pubblicati: Via libera (2504, 240 parcheggi verificati), Caduta libera (2505), Esagono (2506), Torri impossibili (2503, 120 torri risolte da un giocatore automatico, impossibili senza le illusioni).
+- Fatti: Fino all’alba (2507, Vampire Survivors), Il cucciolo (2508, Tamagotchi).

@@ -13782,103 +13782,6 @@
   "muto": true
  },
  {
-  "id": "alba",
-  "order": 1700,
-  "title": "Prima dell’alba",
-  "family": "roguelike",
-  "tags": [
-   "astronave",
-   "strategia"
-  ],
-  "blurb": "Una nave, pochi uomini e le carte del fronte. La flotta nemica è dietro di voi e non si ferma.",
-  "how": [
-   "Negli scontri tocca un’arma e poi una stanza nemica: S scudi, A armi, M motori, P plancia.",
-   "Tocca un uomo e poi una stanza per mandarlo a riparare, spegnere o combattere. In pausa puoi dare tutti gli ordini.",
-   "Tocca una stanza vuota per aprire il portello: senza aria gli incendi muoiono."
-  ],
-  "options": [
-   {
-    "id": "livello",
-    "label": "Livello",
-    "values": [
-     [
-      "facile",
-      "Facile"
-     ],
-     [
-      "medio",
-      "Medio"
-     ],
-     [
-      "difficile",
-      "Difficile"
-     ]
-    ]
-   },
-   {
-    "id": "nave",
-    "label": "Nave",
-    "values": [
-     [
-      "corriere",
-      "Corriere: equilibrata"
-     ],
-     [
-      "rompighiaccio",
-      "Rompighiaccio: robusta, con fascio"
-     ],
-     [
-      "ombra",
-      "Ombra: veloce, con ioni"
-     ]
-    ]
-   },
-   {
-    "id": "durata",
-    "label": "Viaggio",
-    "values": [
-     [
-      "normale",
-      "5 settori"
-     ],
-     [
-      "breve",
-      "3 settori"
-     ]
-    ]
-   },
-   {
-    "id": "fuoco",
-    "label": "Fuoco",
-    "values": [
-     [
-      "auto",
-      "Continua sul bersaglio scelto"
-     ],
-     [
-      "mano",
-      "Un colpo per ogni ordine"
-     ]
-    ]
-   },
-   {
-    "id": "pausa",
-    "label": "Inizio scontro",
-    "values": [
-     [
-      "si",
-      "In pausa"
-     ],
-     [
-      "no",
-      "Subito"
-     ]
-    ]
-   }
-  ],
-  "muto": true
- },
- {
   "id": "base9",
   "order": 1701,
   "title": "Base Nove",
@@ -16785,6 +16688,103 @@
      [
       "difficile",
       "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "alba",
+  "order": 2507,
+  "title": "Fino all’alba",
+  "family": "telefonino",
+  "tags": [
+   "vampire survivors",
+   "sopravvivenza",
+   "orde",
+   "roguelite"
+  ],
+  "blurb": "Centinaia di mostri, un dito solo. Resisti fino all’alba.",
+  "how": [
+   "Trascina un dito per camminare: le armi colpiscono da sole.",
+   "Raccogli le gemme per salire di livello e scegliere armi e doni. Il rombo giallo segna le coppie che si trasformano.",
+   "Un’arma al livello 8 con il suo dono si trasforma nel prossimo forziere.",
+   "Le monete restano: spendile nel santuario."
+  ],
+  "options": [
+   {
+    "id": "durata",
+    "label": "Notte",
+    "values": [
+     [
+      "10",
+      "10 minuti"
+     ],
+     [
+      "5",
+      "5 minuti"
+     ],
+     [
+      "15",
+      "15 minuti"
+     ],
+     [
+      "20",
+      "20 minuti"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "cucciolo",
+  "order": 2508,
+  "title": "Il cucciolo",
+  "family": "telefonino",
+  "tags": [
+   "tamagotchi",
+   "pou",
+   "animale",
+   "accudire"
+  ],
+  "blurb": "Un uovo, poi una bestia vera e propria. Come cresce dipende da te.",
+  "how": [
+   "Trascinagli il cibo alla bocca, accarezzalo col dito, passagli la spugna.",
+   "Il tempo passa anche ad app chiusa. Non muore mai, ma se lo trascuri si ammala e cambia carattere.",
+   "I giochi danno monete per il negozio. Quattro uova, dodici forme da grande."
+  ],
+  "options": [
+   {
+    "id": "crescita",
+    "label": "Crescita",
+    "values": [
+     [
+      "vera",
+      "Di giorno in giorno"
+     ],
+     [
+      "svelta",
+      "Svelta"
      ]
     ]
    }
