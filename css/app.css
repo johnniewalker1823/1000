@@ -75,7 +75,7 @@ a{color:var(--ink)}
 #nuova{margin-top:10px}
 /* giochi a turni: pagina sopra il palco */
 .foglio{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:12px 14px env(safe-area-inset-bottom);touch-action:pan-y;background:var(--bg);display:flex;flex-direction:column;gap:10px}
-.foglio>*{width:100%;max-width:560px;margin-inline:auto;flex:none}
+.foglio{font-variant-numeric:tabular-nums}.foglio>*{width:100%;max-width:560px;margin-inline:auto;flex:none}
 .foglio h2{font-size:32px}.foglio h3{font:800 22px/1 Display,sans-serif;text-transform:uppercase}
 .foglio p{line-height:1.42}.foglio .dim{color:var(--dim)}.foglio .pic{font-size:15px}
 .testa{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;min-height:40px;padding-right:52px;font-weight:700}
