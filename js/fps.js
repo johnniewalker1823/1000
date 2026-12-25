@@ -2,7 +2,7 @@
 import { Base, C, clamp, text } from './base.js';
 import { rumore } from './rumori.js';
 import { Tre, Mondo, m0, mt, mx, my, mz, ms, rgb } from './tre.js';
-import * as F3 from './figure.js';
+import * as F3 from './figure3d.js';
 export { C, clamp, text, rumore, Tre, Mondo, m0, mt, mx, my, mz, ms, rgb, F3 };
 const { sin, cos, atan2, hypot, min, max, abs, PI, floor, random, sqrt } = Math, NORM = a => atan2(sin(a), cos(a));
 export class Fps extends Base {
