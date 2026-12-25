@@ -40,6 +40,7 @@ const PIATTI = [['Pollo arrosto', [['Condisci il pollo', 5, 1, '-'], ['Pollo in 
 const COTT = { 'al sangue': [50, 53], media: [55, 58], 'cotta': [62, 66] };
 scorta.banca('cucina', SA);
 export default class extends Mestiere {
+  get maestro() { return 'allo chef'; }
   get tutti() { return [...new Set(SA.map(x => x[0]))]; }
   d(n) { const i = this.r.pick(scorta.prima('cucina', SA.map((_, i) => i).filter(i => SA[i][0] === n))), x = SA[i]; scorta.segna('cucina', i); return this.dom(n, x[1], x[2], x[3], x[4]); }
   cena(n) { const r = this.r; let P; do P = r.shuffle([...PIATTI]).slice(0, n); while (P.flatMap(p => p[1]).filter(s => s[2]).reduce((a, s) => a + s[1], 0) > 34); const cam = Math.max(...P.map(p => p[1].reduce((a, s) => a + s[1], 0))), T = Math.max(cam, P.flatMap(p => p[1]).filter(s => s[2]).reduce((a, s) => a + s[1], 0)) + this.by(16, 10, 6); return { k: 'cena', T, m: 0, P: P.map(p => ({ n: p[0], s: p[1], att: p[2], i: -1, res: 0, fine: null, vuoto: 0 })) }; }

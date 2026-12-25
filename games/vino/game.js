@@ -48,6 +48,7 @@ const SA = [
 const PR = ['poco', 'scarso', 'medio', 'alto', 'altissimo'];
 scorta.banca('vino', SA);
 export default class extends Mestiere {
+  get maestro() { return 'al sommelier'; }
   get tutti() { return [...Object.keys(V), ...new Set(SA.map(x => x[0]))]; }
   d(n) {
     const r = this.r; if (!V[n]) { const i = r.pick(scorta.prima('vino', SA.map((_, i) => i).filter(i => SA[i][0] === n))), x = SA[i]; scorta.segna('vino', i); return this.dom(n, x[1], x[2], x[3], x[4]); } const x = V[n], K = Object.keys(V).filter(k => k !== n), vic = r.shuffle(K.filter(k => V[k][0] === x[0])), t = r.int(0, 2);

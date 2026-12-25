@@ -10986,7 +10986,11 @@
   ],
   "muto": true,
   "scorta": {
-   "sempre": "percorsi e abitudini nuovi ogni volta"
+   "n": 14,
+   "tanti": "incarichi",
+   "f": 0,
+   "mai": "visti",
+   "ai": 6
   }
  },
  {
@@ -11207,7 +11211,11 @@
   ],
   "muto": true,
   "scorta": {
-   "sempre": "volti, gruppi e trucchi nuovi ogni sera"
+   "n": 18,
+   "tanti": "scuse all’ingresso",
+   "f": 1,
+   "mai": "viste",
+   "ai": 8
   }
  },
  {

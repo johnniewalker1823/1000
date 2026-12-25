@@ -32,6 +32,7 @@ export class Tavolo extends Base {
     F.forEach((e, i) => { const k = nomi[i]; if (h[k] > e.offsetHeight + .5 && !/^H\d/.test(e.tagName) && h[k] - e.offsetHeight < 150) { e.style.minHeight = h[k] + 'px'; if (getComputedStyle(e).display === 'grid') e.style.alignContent = 'start'; } h[k] = Math.max(h[k] || 0, e.offsetHeight); });
     let t = g[0]; while (t.parentElement && t.parentElement !== this.el) t = t.parentElement; const su = t.offsetTop; if (uguali && su < v.su - .5 && v.su - su < 170 && !t.classList.contains('giu')) { t.style.marginTop = v.su - su + 'px'; this.anc = { p, a, n, h, su: v.su }; } else this.anc = { p, a, n, h, su };
   }
+  a_esperto(v) { import('./esperto.js').then(m => this.over || m.apri(v)); }
   // numero che sale da un elemento: num('#n0', '-6', 'red')
   num(q, t, c = 'ink') { this.vola.push([q, t, c]); }
   volo(q, t, c) { const e = this.el.querySelector(q); if (!e) return; const r = e.getBoundingClientRect(), p = this.el.getBoundingClientRect(), n = document.createElement('span'); n.className = 'volo'; n.textContent = t; n.style.cssText = `left:${r.left + r.width / 2 - p.left}px;top:${r.top + r.height * .35 - p.top + this.el.scrollTop}px;color:var(--${c})`; const same = this.el.querySelectorAll(`.volo[data-q="${q}"]`).length; n.dataset.q = q; n.style.marginTop = -same * 24 + 'px'; this.el.append(n); setTimeout(() => n.remove(), 1000); }

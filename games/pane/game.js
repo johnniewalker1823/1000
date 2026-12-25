@@ -29,6 +29,7 @@ const FOR = { tondo: 'Tondo', lungo: 'Filone' };
 const vel = (T, l) => .52 * Math.pow(l, .7) * Math.max(.02, Math.exp(-(((T - 33) / 13) ** 2)));
 scorta.banca('pane', SA);
 export default class extends Mestiere {
+  get maestro() { return 'al fornaio'; }
   get tutti() { return [...new Set(SA.map(x => x[0]))]; }
   d(n) { const i = this.r.pick(scorta.prima('pane', SA.map((_, i) => i).filter(i => SA[i][0] === n))), x = SA[i]; scorta.segna('pane', i); return this.dom(n, x[1], x[2], x[3], x[4]); }
   conto() { const r = this.r, [n, f0, id, sa, li] = r.pick(RIC), f = this.by(r.pick([500, 1000]), f0, r.pick([350, 450, 650, 850])), t = r.int(0, this.by(1, 3, 4)), pq = v => `${num1(v)} g`, q = (ok, L) => [pq(ok), L.map(pq)];
