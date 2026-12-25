@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aggiorna Mille</title>
+<style>body{margin:0;background:#0f2628;color:#f6ecd6;font:18px/1.45 system-ui,sans-serif;padding:32px 20px;max-width:480px;margin:auto}h1{font-size:38px;line-height:1.05;margin:0 0 14px}#n{font-size:58px;font-weight:800;color:#ffc233}#b{height:16px;border-radius:9px;background:#17393b;overflow:hidden;margin:8px 0 14px}#b i{display:block;height:100%;width:0;background:#ffc233}button{width:100%;min-height:56px;border:0;border-radius:11px;background:#f6ecd6;color:#17292b;font:800 20px system-ui,sans-serif}[hidden]{display:none}</style></head>
+<body><h1>Aggiorna Mille</h1><div id="n">0%</div><div id="b"><i></i></div><p id="t" aria-live="polite">Cerco l’ultima versione…</p><p>Record, preferiti e chiavi restano. Tieni questa pagina aperta fino al 100%.</p><button id="r" hidden>Riprova</button>
+<script type="module">
+// Aggiornamento a mano, col progresso: fuori dalla copia offline, quindi questa pagina arriva sempre dalla rete. Non tocca i salvataggi.
+const $ = s => document.querySelector(s), sw = navigator.serviceWorker, di = (t, p) => { $('#t').textContent = t; if (p !== undefined) { const v = Math.floor(p * 100) + '%'; $('#n').textContent = v; $('#b i').style.width = v; } }, attesa = ms => new Promise(f => setTimeout(f, ms));
+const impronta = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].slice(0, 6).map(x => x.toString(16).padStart(2, '0')).join('');
+$('#r').onclick = () => location.reload();
+try {
+  if (!sw || !window.caches) throw new Error('Questo browser non può tenere la copia offline.');
+  const r0 = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).catch(() => null); if (!r0?.ok) throw new Error('Non riesco a collegarmi. Controlla la connessione.');
+  const src = await r0.text(), nome = /CACHE = '([^']+)'/.exec(src)[1], F = JSON.parse(/FILES = (\[.*?\]\]);/s.exec(src)[1]);
+  // la copia vecchia risponderebbe al posto della rete: si mette da parte e si riapre la pagina
+  if (sw.controller) { for (const r of await sw.getRegistrations()) if (r.scope === new URL('./', location.href).href) await r.unregister(); if (sessionStorage.agg !== '1') { sessionStorage.agg = '1'; location.reload(); await attesa(1e5); } throw new Error('Mille è aperto altrove: chiudilo, anche dalle app recenti, e riprova.'); }
+  sessionStorage.removeItem('agg');
+  const c = await caches.open(nome), vecchie = await Promise.all((await caches.keys()).filter(k => k.startsWith('mille-') && k !== nome).map(k => caches.open(k))), coda = [...F]; let fatti = 0, byte = 0, err = null;
+  const uno = async ([f, h]) => {
+    for (const v of [c, ...vecchie]) { const r = await v.match(f); if (!r) continue; if (r.headers.get('x-h') === h) { if (v !== c) await c.put(f, r); return; } if (!r.headers.has('x-h')) { const b = await r.arrayBuffer(); if (await impronta(b) === h) { await c.put(f, new Response(b, { headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream', 'x-h': h } })); return; } } }
+    for (let k = 0; ; k++) try { const r = await fetch(`${f}?v=${h}`, { cache: 'reload', signal: AbortSignal.timeout(60000) }); if (!r.ok) throw 0; const b = await r.arrayBuffer(); if (await impronta(b) !== h) throw 0; byte += b.byteLength; await c.put(f, new Response(b, { headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream', 'x-h': h } })); return; } catch (e) { if (e?.name === 'QuotaExceededError') throw new Error('Il telefono non ha abbastanza spazio libero.'); if (k > 3) throw new Error('La connessione si è interrotta. Quello che hai già scaricato resta: tocca Riprova.'); await attesa(900 * (k + 1)); }
+  };
+  await Promise.all(Array.from({ length: 6 }, async () => { while (coda.length && !err) { try { await uno(coda.shift()); fatti++; di(`${fatti} file su ${F.length}, ${(byte / 1e6).toFixed(1).replace('.', ',')} MB scaricati`, fatti / F.length * .99); } catch (e) { err = e; } } })); if (err) throw err;
+  di('Installo…'); const reg = await sw.register('sw.js', { updateViaCache: 'none' }); for (let i = 0; i < 300; i++) { reg.waiting?.postMessage('aggiorna'); if (reg.active?.state === 'activated' && !reg.installing && !reg.waiting) break; await attesa(200); }
+  if (reg.active?.state !== 'activated') throw new Error('L’installazione non si è conclusa. Tocca Riprova.');
+  di('Fatto: hai l’ultima versione.', 1); $('#r').textContent = 'Apri Mille'; $('#r').onclick = () => location.replace('./'); $('#r').hidden = false;
+} catch (e) { di(e.message || 'Qualcosa non ha funzionato.'); $('#r').hidden = false; }
+</script></body></html>
