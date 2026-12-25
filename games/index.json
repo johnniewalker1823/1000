@@ -11464,5 +11464,375 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "bocca",
+  "order": 1310,
+  "title": "In bocca",
+  "family": "immaginazione",
+  "tags": [
+   "cucina",
+   "sapori"
+  ],
+  "blurb": "Cucini a mente. Poi assaggi: che cosa non va?",
+  "how": [
+   "Segui la ricetta un passo alla volta, sentendo profumi e sapori.",
+   "Alla fine assaggi con l’immaginazione: che cosa domina, che cosa manca?",
+   "Poi scegli come rimediare. Le regole sono quelle vere della cucina."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "voce",
+    "label": "Le istruzioni",
+    "values": [
+     [
+      "no",
+      "Scritte"
+     ],
+     [
+      "si",
+      "A voce"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "missaggio",
+  "order": 1311,
+  "title": "Il missaggio",
+  "family": "immaginazione",
+  "tags": [
+   "musica",
+   "suono"
+  ],
+  "blurb": "Sposta gli strumenti in testa. Poi ascolta se avevi ragione.",
+  "how": [
+   "Ti dico dove metti ogni strumento, quanto forte, con che suono.",
+   "Costruisci il missaggio nella tua testa e rispondi.",
+   "Alla fine ascolti due versioni: una è la tua. Con le cuffie è molto meglio."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "voce",
+    "label": "Le istruzioni",
+    "values": [
+     [
+      "no",
+      "Scritte"
+     ],
+     [
+      "si",
+      "A voce"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "atavola",
+  "order": 1312,
+  "title": "A tavola con loro",
+  "family": "immaginazione",
+  "tags": [
+   "persone",
+   "posti"
+  ],
+  "blurb": "Chi siede dove, chi sa che cosa. Tutto a mente.",
+  "how": [
+   "Tieni in testa il tavolo mentre la gente si siede, si scambia di posto, si alza.",
+   "Un segreto lo sa solo chi l’ha sentito: chi era in cucina, no.",
+   "Dopo ogni risposta vedi il tavolo com’è davvero."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "voce",
+    "label": "Le istruzioni",
+    "values": [
+     [
+      "no",
+      "Scritte"
+     ],
+     [
+      "si",
+      "A voce"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "scena",
+  "order": 1313,
+  "title": "La scena",
+  "family": "immaginazione",
+  "tags": [
+   "teatro",
+   "spazio"
+  ],
+  "blurb": "Dirigi una scena che esiste solo nella tua testa.",
+  "how": [
+   "Sei in platea: ti dico mobili, attori, passi e sguardi.",
+   "Poi riconosci la scena giusta fra quattro, e rispondi mettendoti nei panni di chi è sul palco."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "voce",
+    "label": "Le istruzioni",
+    "values": [
+     [
+      "no",
+      "Scritte"
+     ],
+     [
+      "si",
+      "A voce"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "villaggio",
+  "order": 1314,
+  "title": "Le regole del villaggio",
+  "family": "immaginazione",
+  "tags": [
+   "regole",
+   "logica"
+  ],
+  "blurb": "Ogni paese ha le sue usanze. E le sue eccezioni.",
+  "how": [
+   "Tieni a mente le usanze: quelle dette dopo valgono più di quelle dette prima.",
+   "Poi arriva una persona: che cosa succede?",
+   "Ogni tanto si aggiunge una regola nuova, e cambia tutto."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "voce",
+    "label": "Le istruzioni",
+    "values": [
+     [
+      "no",
+      "Scritte"
+     ],
+     [
+      "si",
+      "A voce"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "ragionamento",
+  "order": 1315,
+  "title": "Il ragionamento",
+  "family": "immaginazione",
+  "tags": [
+   "logica",
+   "indagini"
+  ],
+  "blurb": "Un indizio si rivela falso. Che cosa resta in piedi?",
+  "how": [
+   "Ascolta gli indizi e che cosa se ne ricava, e costruisci il ragionamento in testa.",
+   "Poi un indizio cade: quali conclusioni cadono con lui?",
+   "A volte c’è un’altra strada che porta allo stesso punto."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "voce",
+    "label": "Le istruzioni",
+    "values": [
+     [
+      "no",
+      "Scritte"
+     ],
+     [
+      "si",
+      "A voce"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Casi nuovi con l’AI",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "promessa",
+  "order": 1316,
+  "title": "La promessa",
+  "family": "immaginazione",
+  "tags": [
+   "persone",
+   "memoria"
+  ],
+  "blurb": "Chi deve che cosa a chi, dopo una settimana di promesse.",
+  "how": [
+   "Segui le promesse giorno per giorno: alcune hanno una condizione o una scadenza.",
+   "Si mantengono, si sciolgono, si passano ad altri.",
+   "Alla fine dimmi chi è davvero in debito."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "voce",
+    "label": "Le istruzioni",
+    "values": [
+     [
+      "no",
+      "Scritte"
+     ],
+     [
+      "si",
+      "A voce"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
