@@ -6234,6 +6234,86 @@
   "muto": true
  },
  {
+  "id": "volley",
+  "order": 620,
+  "title": "Volley",
+  "family": "sport",
+  "tags": [
+   "visto di lato",
+   "sei contro sei",
+   "torneo"
+  ],
+  "blurb": "Sei contro sei, dalla ricezione alla schiacciata.",
+  "how": [
+   "Tocca quando la palla arriva: più sei preciso, migliore è la ricezione. Poi scegli a chi alzare.",
+   "In attacco tieni premuto per saltare e lascia per colpire. Trascinando scegli dove tirare, lontano dal muro; senza trascinare è un pallonetto.",
+   "Quando attaccano loro, tocca nell’istante della schiacciata per saltare a muro."
+  ],
+  "options": [
+   {
+    "id": "partita",
+    "label": "Partita",
+    "values": [
+     [
+      "torneo",
+      "Torneo, quattro partite"
+     ],
+     [
+      "una",
+      "Una partita"
+     ]
+    ]
+   },
+   {
+    "id": "punti",
+    "label": "Punti del set",
+    "values": [
+     [
+      "15",
+      "15"
+     ],
+     [
+      "25",
+      "25"
+     ]
+    ]
+   },
+   {
+    "id": "mov",
+    "label": "Movimento",
+    "values": [
+     [
+      "aiuto",
+      "Si muovono da soli"
+     ],
+     [
+      "mano",
+      "Li sposti tu"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "scopa",
   "order": 700,
   "title": "Scopa",
