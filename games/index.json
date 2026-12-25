@@ -8547,5 +8547,1366 @@
   ],
   "options": [],
   "muto": true
+ },
+ {
+  "id": "componenti",
+  "order": 1100,
+  "title": "Componenti",
+  "family": "parole",
+  "tags": [
+   "cinese",
+   "hanzi",
+   "combinazioni"
+  ],
+  "blurb": "Pochi pezzi, tanti caratteri cinesi da comporre.",
+  "how": [
+   "Tocca due o più pezzi e componi un carattere che esiste davvero. Un pezzo si può usare più volte.",
+   "Le forme diverse dello stesso pezzo, come 水 e 氵, stanno su una sola tessera: quella giusta la sceglie il gioco.",
+   "Più pezzi usi, più punti. Dopo ogni carattere leggi pronuncia e significato."
+  ],
+  "options": [
+   {
+    "id": "hsk",
+    "label": "Livello di cinese",
+    "values": [
+     [
+      "3",
+      "Fino a HSK 3"
+     ],
+     [
+      "1",
+      "HSK 1"
+     ],
+     [
+      "2",
+      "Fino a HSK 2"
+     ],
+     [
+      "4",
+      "Fino a HSK 4"
+     ],
+     [
+      "5",
+      "Fino a HSK 5"
+     ],
+     [
+      "6",
+      "Fino a HSK 6"
+     ],
+     [
+      "7",
+      "Fino a HSK 9"
+     ]
+    ]
+   },
+   {
+    "id": "tessere",
+    "label": "Pezzi",
+    "values": [
+     [
+      "8",
+      "8"
+     ],
+     [
+      "12",
+      "12"
+     ],
+     [
+      "16",
+      "16"
+     ]
+    ]
+   },
+   {
+    "id": "rari",
+    "label": "Anche caratteri fuori dagli elenchi",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   },
+   {
+    "id": "disposizione",
+    "label": "Disposizione",
+    "values": [
+     [
+      "aiutata",
+      "La trova il gioco"
+     ],
+     [
+      "sempre",
+      "La scelgo io"
+     ]
+    ]
+   },
+   {
+    "id": "tempo",
+    "label": "Tempo",
+    "values": [
+     [
+      "0",
+      "Senza limite"
+     ],
+     [
+      "180",
+      "3 minuti"
+     ],
+     [
+      "300",
+      "5 minuti"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "ruzzle",
+  "order": 1101,
+  "title": "Griglia di parole",
+  "family": "parole",
+  "tags": [
+   "ruzzle",
+   "velocità",
+   "lettere"
+  ],
+  "blurb": "Unisci lettere vicine e trova più parole che puoi.",
+  "how": [
+   "Passa il dito sulle lettere vicine, anche in diagonale, senza ripassare sulla stessa casella.",
+   "Tre giri contro un avversario. Le caselle colorate moltiplicano la lettera (L) o la parola (P).",
+   "Alla fine tocchi le parole per sapere che cosa vogliono dire. In cinese le caselle sono caratteri."
+  ],
+  "options": [
+   {
+    "id": "lingua",
+    "label": "Lingua",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "Inglese"
+     ],
+     [
+      "de",
+      "Tedesco"
+     ],
+     [
+      "ru",
+      "Russo"
+     ],
+     [
+      "zh",
+      "Cinese"
+     ]
+    ]
+   },
+   {
+    "id": "hsk",
+    "label": "Se scegli il cinese: livello massimo",
+    "values": [
+     [
+      "3",
+      "HSK 3"
+     ],
+     [
+      "1",
+      "HSK 1"
+     ],
+     [
+      "2",
+      "HSK 2"
+     ],
+     [
+      "4",
+      "HSK 4"
+     ],
+     [
+      "5",
+      "HSK 5"
+     ],
+     [
+      "6",
+      "HSK 6"
+     ],
+     [
+      "7",
+      "HSK 7-9"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Partita",
+    "values": [
+     [
+      "sfida",
+      "Tre giri contro un avversario"
+     ],
+     [
+      "libero",
+      "Una griglia da solo"
+     ]
+    ]
+   },
+   {
+    "id": "tempo",
+    "label": "Tempo",
+    "values": [
+     [
+      "120",
+      "2 minuti"
+     ],
+     [
+      "60",
+      "1 minuto"
+     ],
+     [
+      "180",
+      "3 minuti"
+     ],
+     [
+      "0",
+      "Senza limite"
+     ]
+    ]
+   },
+   {
+    "id": "griglia",
+    "label": "Griglia",
+    "values": [
+     [
+      "4",
+      "4 × 4"
+     ],
+     [
+      "5",
+      "5 × 5"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "wordle",
+  "order": 1102,
+  "title": "Parola nascosta",
+  "family": "parole",
+  "tags": [
+   "wordle",
+   "indovina",
+   "lettere"
+  ],
+  "blurb": "Indovina la parola in sei tentativi.",
+  "how": [
+   "Scrivi una parola vera. Verde: lettera al posto giusto. Giallo: c’è, ma altrove.",
+   "Con due o quattro parole insieme ogni tentativo vale per tutte.",
+   "Alla fine leggi che cosa vuol dire. In cinese si indovina il pinyin, senza toni."
+  ],
+  "options": [
+   {
+    "id": "lingua",
+    "label": "Lingua",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "Inglese"
+     ],
+     [
+      "de",
+      "Tedesco"
+     ],
+     [
+      "ru",
+      "Russo"
+     ],
+     [
+      "zh",
+      "Cinese"
+     ]
+    ]
+   },
+   {
+    "id": "hsk",
+    "label": "Se scegli il cinese: livello massimo",
+    "values": [
+     [
+      "3",
+      "HSK 3"
+     ],
+     [
+      "1",
+      "HSK 1"
+     ],
+     [
+      "2",
+      "HSK 2"
+     ],
+     [
+      "4",
+      "HSK 4"
+     ],
+     [
+      "5",
+      "HSK 5"
+     ],
+     [
+      "6",
+      "HSK 6"
+     ],
+     [
+      "7",
+      "HSK 7-9"
+     ]
+    ]
+   },
+   {
+    "id": "lunghezza",
+    "label": "Lettere",
+    "values": [
+     [
+      "5",
+      "5"
+     ],
+     [
+      "4",
+      "4"
+     ],
+     [
+      "6",
+      "6"
+     ],
+     [
+      "7",
+      "7"
+     ],
+     [
+      "8",
+      "8"
+     ]
+    ]
+   },
+   {
+    "id": "quante",
+    "label": "Parole insieme",
+    "values": [
+     [
+      "1",
+      "Una"
+     ],
+     [
+      "2",
+      "Due"
+     ],
+     [
+      "4",
+      "Quattro"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Parole",
+    "values": [
+     [
+      "facile",
+      "Comuni"
+     ],
+     [
+      "medio",
+      "Anche meno comuni"
+     ],
+     [
+      "difficile",
+      "Tutte"
+     ]
+    ]
+   },
+   {
+    "id": "regole",
+    "label": "Regole",
+    "values": [
+     [
+      "normali",
+      "Normali"
+     ],
+     [
+      "dure",
+      "Gli indizi trovati vanno usati"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "scarabeo",
+  "order": 1103,
+  "title": "Scarabeo",
+  "family": "parole",
+  "tags": [
+   "scrabble",
+   "tabellone",
+   "incroci"
+  ],
+  "blurb": "Parole incrociate sul tabellone, una lettera alla volta.",
+  "how": [
+   "Tocca una lettera, poi la casella dove metterla. Il pulsante ti dice i punti prima di giocare.",
+   "Ogni parola nuova deve toccare quelle già scritte, e tutte devono esistere. Le caselle 2L, 3L, 2P e 3P valgono solo la prima volta.",
+   "Sette lettere in un colpo danno 50 punti. Vince chi ne ha di più quando il sacchetto è vuoto. In cinese si gioca con il pinyin."
+  ],
+  "options": [
+   {
+    "id": "lingua",
+    "label": "Lingua",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "Inglese"
+     ],
+     [
+      "de",
+      "Tedesco"
+     ],
+     [
+      "ru",
+      "Russo"
+     ],
+     [
+      "zh",
+      "Cinese"
+     ]
+    ]
+   },
+   {
+    "id": "hsk",
+    "label": "Se scegli il cinese: livello massimo",
+    "values": [
+     [
+      "3",
+      "HSK 3"
+     ],
+     [
+      "1",
+      "HSK 1"
+     ],
+     [
+      "2",
+      "HSK 2"
+     ],
+     [
+      "4",
+      "HSK 4"
+     ],
+     [
+      "5",
+      "HSK 5"
+     ],
+     [
+      "6",
+      "HSK 6"
+     ],
+     [
+      "7",
+      "HSK 7-9"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "avversari",
+    "label": "Avversari",
+    "values": [
+     [
+      "1",
+      "Uno"
+     ],
+     [
+      "2",
+      "Due"
+     ],
+     [
+      "3",
+      "Tre"
+     ]
+    ]
+   },
+   {
+    "id": "tabellone",
+    "label": "Tabellone",
+    "values": [
+     [
+      "15",
+      "15 × 15"
+     ],
+     [
+      "11",
+      "11 × 11, più breve"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "catena",
+  "order": 1104,
+  "title": "Parole a catena",
+  "family": "parole",
+  "tags": [
+   "shiritori",
+   "jielong",
+   "a turno"
+  ],
+  "blurb": "Ogni parola comincia dove finisce quella prima.",
+  "how": [
+   "La tua parola deve cominciare con le lettere in giallo, le ultime di quella prima.",
+   "Chi non trova niente in tempo perde una vita. Le parole non si ripetono.",
+   "Se scegli parole con finali rari metti in difficoltà gli altri. In cinese conta l’ultimo carattere, oppure solo il suo suono."
+  ],
+  "options": [
+   {
+    "id": "lingua",
+    "label": "Lingua",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "Inglese"
+     ],
+     [
+      "de",
+      "Tedesco"
+     ],
+     [
+      "ru",
+      "Russo"
+     ],
+     [
+      "zh",
+      "Cinese"
+     ]
+    ]
+   },
+   {
+    "id": "hsk",
+    "label": "Se scegli il cinese: livello massimo",
+    "values": [
+     [
+      "3",
+      "HSK 3"
+     ],
+     [
+      "1",
+      "HSK 1"
+     ],
+     [
+      "2",
+      "HSK 2"
+     ],
+     [
+      "4",
+      "HSK 4"
+     ],
+     [
+      "5",
+      "HSK 5"
+     ],
+     [
+      "6",
+      "HSK 6"
+     ],
+     [
+      "7",
+      "HSK 7-9"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "lettere",
+    "label": "Lettere in comune",
+    "values": [
+     [
+      "2",
+      "Due"
+     ],
+     [
+      "1",
+      "Una"
+     ],
+     [
+      "3",
+      "Tre"
+     ]
+    ]
+   },
+   {
+    "id": "cinese",
+    "label": "In cinese",
+    "values": [
+     [
+      "carattere",
+      "Stesso carattere"
+     ],
+     [
+      "suono",
+      "Basta lo stesso suono"
+     ]
+    ]
+   },
+   {
+    "id": "avversari",
+    "label": "Avversari",
+    "values": [
+     [
+      "1",
+      "Uno"
+     ],
+     [
+      "2",
+      "Due"
+     ],
+     [
+      "3",
+      "Tre"
+     ]
+    ]
+   },
+   {
+    "id": "tempo",
+    "label": "Tempo per parola",
+    "values": [
+     [
+      "25",
+      "25 secondi"
+     ],
+     [
+      "12",
+      "12 secondi"
+     ],
+     [
+      "0",
+      "Senza limite"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "anagrammi",
+  "order": 1105,
+  "title": "Anagrammi",
+  "family": "parole",
+  "tags": [
+   "lettere",
+   "rimescola"
+  ],
+  "blurb": "Rimetti in ordine le lettere.",
+  "how": [
+   "Tocca le lettere nell’ordine giusto.",
+   "Tre modi: trovare tutte le parole che ci stanno, rimettere in ordine una parola alla volta, o trasformare una parola in un’altra.",
+   "L’aiuto dà il significato, poi le prime lettere."
+  ],
+  "options": [
+   {
+    "id": "lingua",
+    "label": "Lingua",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "Inglese"
+     ],
+     [
+      "de",
+      "Tedesco"
+     ],
+     [
+      "ru",
+      "Russo"
+     ],
+     [
+      "zh",
+      "Cinese"
+     ]
+    ]
+   },
+   {
+    "id": "hsk",
+    "label": "Se scegli il cinese: livello massimo",
+    "values": [
+     [
+      "3",
+      "HSK 3"
+     ],
+     [
+      "1",
+      "HSK 1"
+     ],
+     [
+      "2",
+      "HSK 2"
+     ],
+     [
+      "4",
+      "HSK 4"
+     ],
+     [
+      "5",
+      "HSK 5"
+     ],
+     [
+      "6",
+      "HSK 6"
+     ],
+     [
+      "7",
+      "HSK 7-9"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Gioco",
+    "values": [
+     [
+      "tutte",
+      "Tutte le parole"
+     ],
+     [
+      "una",
+      "Una parola alla volta"
+     ],
+     [
+      "coppia",
+      "Da una parola a un’altra"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "cruciverba",
+  "order": 1106,
+  "title": "Cruciverba",
+  "family": "parole",
+  "tags": [
+   "definizioni",
+   "enigmistica",
+   "incroci"
+  ],
+  "blurb": "Schemi sempre nuovi, con o senza le caselle nere già segnate.",
+  "how": [
+   "Tocca una casella e scrivi. Tocca di nuovo per passare da orizzontale a verticale.",
+   "Senza schema le caselle nere le trovi tu: le definizioni sono divise per riga e per colonna.",
+   "Nelle altre lingue la definizione è la traduzione o una spiegazione nella lingua, secondo il livello. In cinese si scelgono i caratteri."
+  ],
+  "options": [
+   {
+    "id": "lingua",
+    "label": "Lingua",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "Inglese"
+     ],
+     [
+      "de",
+      "Tedesco"
+     ],
+     [
+      "ru",
+      "Russo"
+     ],
+     [
+      "zh",
+      "Cinese"
+     ]
+    ]
+   },
+   {
+    "id": "hsk",
+    "label": "Se scegli il cinese: livello massimo",
+    "values": [
+     [
+      "3",
+      "HSK 3"
+     ],
+     [
+      "1",
+      "HSK 1"
+     ],
+     [
+      "2",
+      "HSK 2"
+     ],
+     [
+      "4",
+      "HSK 4"
+     ],
+     [
+      "5",
+      "HSK 5"
+     ],
+     [
+      "6",
+      "HSK 6"
+     ],
+     [
+      "7",
+      "HSK 7-9"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Definizioni",
+    "values": [
+     [
+      "facile",
+      "Facili"
+     ],
+     [
+      "medio",
+      "Medie"
+     ],
+     [
+      "difficile",
+      "Difficili"
+     ]
+    ]
+   },
+   {
+    "id": "lato",
+    "label": "Griglia",
+    "values": [
+     [
+      "9",
+      "9 × 9"
+     ],
+     [
+      "7",
+      "7 × 7"
+     ],
+     [
+      "11",
+      "11 × 11"
+     ]
+    ]
+   },
+   {
+    "id": "schema",
+    "label": "Schema",
+    "values": [
+     [
+      "normale",
+      "Con le caselle nere"
+     ],
+     [
+      "cieco",
+      "Senza schema"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Definizioni nuove scritte dall’AI",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "connessioni",
+  "order": 1107,
+  "title": "Connections",
+  "family": "parole",
+  "tags": [
+   "gruppi",
+   "legami",
+   "logica"
+  ],
+  "blurb": "Sedici parole da dividere in quattro gruppi.",
+  "how": [
+   "Scegli quattro parole che hanno qualcosa in comune e tocca Prova.",
+   "Alcune parole starebbero bene in due gruppi, ma la soluzione è una sola.",
+   "Hai quattro errori. Alla fine tocca una parola per sapere che cosa vuol dire."
+  ],
+  "options": [
+   {
+    "id": "lingua",
+    "label": "Lingua",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "Inglese"
+     ],
+     [
+      "de",
+      "Tedesco"
+     ],
+     [
+      "ru",
+      "Russo"
+     ],
+     [
+      "zh",
+      "Cinese"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "partita",
+    "label": "Partita",
+    "values": [
+     [
+      "1",
+      "Uno schema"
+     ],
+     [
+      "3",
+      "Tre schemi"
+     ],
+     [
+      "5",
+      "Cinque schemi"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Schemi nuovi inventati dall’AI",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "codici",
+  "order": 1108,
+  "title": "Codenames",
+  "family": "parole",
+  "tags": [
+   "indizi",
+   "associazioni",
+   "squadre"
+  ],
+  "blurb": "Una parola sola per farne trovare tre.",
+  "how": [
+   "Il compagno dà una parola e un numero: quante parole del tavolo c’entrano. Toccale due volte per scoprirle.",
+   "Attento alle parole dei rivali e soprattutto a quella proibita, che fa perdere subito.",
+   "Puoi anche dare tu gli indizi, scrivendoli: il compagno sceglie per vicinanza di significato."
+  ],
+  "options": [
+   {
+    "id": "lingua",
+    "label": "Lingua",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "Inglese"
+     ],
+     [
+      "de",
+      "Tedesco"
+     ],
+     [
+      "ru",
+      "Russo"
+     ],
+     [
+      "zh",
+      "Cinese"
+     ]
+    ]
+   },
+   {
+    "id": "hsk",
+    "label": "Se scegli il cinese: livello massimo",
+    "values": [
+     [
+      "3",
+      "HSK 3"
+     ],
+     [
+      "1",
+      "HSK 1"
+     ],
+     [
+      "2",
+      "HSK 2"
+     ],
+     [
+      "4",
+      "HSK 4"
+     ],
+     [
+      "5",
+      "HSK 5"
+     ],
+     [
+      "6",
+      "HSK 6"
+     ],
+     [
+      "7",
+      "HSK 7-9"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "ruolo",
+    "label": "Il tuo compito",
+    "values": [
+     [
+      "indovina",
+      "Indovinare"
+     ],
+     [
+      "indizio",
+      "Dare gli indizi"
+     ],
+     [
+      "alterna",
+      "A turno"
+     ]
+    ]
+   },
+   {
+    "id": "avversari",
+    "label": "Squadra rivale",
+    "values": [
+     [
+      "si",
+      "Sì"
+     ],
+     [
+      "no",
+      "No, con pochi indizi"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Compagno con l’AI",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "dattilografo",
+  "order": 1109,
+  "title": "Dattilografo",
+  "family": "parole",
+  "tags": [
+   "tastiera",
+   "velocità",
+   "difesa"
+  ],
+  "blurb": "Difendi il porto scrivendo le parole prima che arrivino le navi.",
+  "how": [
+   "Ogni nave porta una parola: scrivila tutta per affondarla. La prima lettera sceglie la nave.",
+   "Tocca il mare per lasciare una parola a metà e cambiare bersaglio.",
+   "In cinese si scrive il pinyin senza toni. C’è anche la prova di velocità, senza navi."
+  ],
+  "options": [
+   {
+    "id": "lingua",
+    "label": "Lingua",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "Inglese"
+     ],
+     [
+      "de",
+      "Tedesco"
+     ],
+     [
+      "ru",
+      "Russo"
+     ],
+     [
+      "zh",
+      "Cinese"
+     ]
+    ]
+   },
+   {
+    "id": "hsk",
+    "label": "Se scegli il cinese: livello massimo",
+    "values": [
+     [
+      "3",
+      "HSK 3"
+     ],
+     [
+      "1",
+      "HSK 1"
+     ],
+     [
+      "2",
+      "HSK 2"
+     ],
+     [
+      "4",
+      "HSK 4"
+     ],
+     [
+      "5",
+      "HSK 5"
+     ],
+     [
+      "6",
+      "HSK 6"
+     ],
+     [
+      "7",
+      "HSK 7-9"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "navi",
+      "Le navi"
+     ],
+     [
+      "velocita",
+      "Prova di velocità"
+     ]
+    ]
+   },
+   {
+    "id": "durata",
+    "label": "Durata della prova",
+    "values": [
+     [
+      "60",
+      "Un minuto"
+     ],
+     [
+      "120",
+      "Due minuti"
+     ],
+     [
+      "30",
+      "Mezzo minuto"
+     ]
+    ]
+   },
+   {
+    "id": "pinyin",
+    "label": "Pinyin (cinese)",
+    "values": [
+     [
+      "si",
+      "Sempre visibile"
+     ],
+     [
+      "errore",
+      "Solo dopo un errore"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
