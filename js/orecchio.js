@@ -1,6 +1,6 @@
-// Musica sempre nuova da ricordare a orecchio: frasi con melodia, controcanto, basso, arpeggio e accordi, variazioni quasi uguali, e domande.
+// Musica sempre nuova da ricordare a orecchio: frasi con melodia, controcanto, basso, arpeggio e accordi. Chi le rifà: js/rifai.js.
 import { audio } from './audio.js';
-const { max, min, abs, floor } = Math, cp = x => JSON.parse(JSON.stringify(x));
+const { max, min, abs, floor } = Math;
 export const LINEE = { mel: 'La melodia', basso: 'Il basso', contro: 'La seconda voce', arp: 'L’arpeggio', acc: 'Gli accordi' }, ORDINE = ['mel', 'basso', 'contro', 'arp'];
 const MAGG = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10];
 // giri per difficoltà dell'armonia: gradi (0 = tonica); con la settima, prestati e modulazioni ai livelli alti
@@ -22,31 +22,7 @@ export function genera(r, { mel = 0, arm = 0, lin = 1, bat = 2 }) {
     if (lin > 3) b.L.arp = Array.from({ length: 8 }, (_, k) => [k / 2, .5, A[[0, 1, 2, 1, A.length - 1, 2, 1, 2][k]] + 12]); if (arm) b.L.acc = A.map(m => [0, 4, m > 62 ? m - 12 : m]); p.B.push(b);
   } p.lin = [...ORDINE.slice(0, lin), ...(arm ? ['acc'] : [])]; p.arm = arm; p.mel = mel; return p;
 }
-export const pezzo = (p, a, n = 1, linee) => ({ ...p, B: p.B.slice(a, a + n), lin: linee || p.lin });
-const firma = p => JSON.stringify(p.B.map(b => p.lin.map(k => b.L[k])));
-// una variazione quasi uguale: dove = battuta, linea = quale parte. Più è difficile, più la nota è vicina
-export function muta(r, p0, i, k = 'mel', liv = 0) {
-  for (let q = 0; q < 40; q++) {
-    const p = cp(p0), b = p.B[i], N = b.L[k]; if (!N) return p;
-    if (k === 'acc') { const G = [0, 1, 2, 3, 4, 5].filter(g => abs(g - b.c.g) !== 0 && (liv < 2 ? abs(g - b.c.g) !== 2 : true)); b.c = { ...b.c, g: r.pick(G), v: 0 }; const A = accordo(p, b.c); b.L.acc = A.map(m => [0, 4, m > 62 ? m - 12 : m]); } else if (k === 'arp') { const d = r.pick([-5, -3, 3, 5]); b.L.arp = N.map(n => [n[0], n[1], n[2] + d]); } else if (k === 'mel' && liv > 0 && r() < .3 && N.length > 2) { const j = r.int(0, N.length - 2); if (N[j][1] === N[j + 1][1]) continue;[N[j][1], N[j + 1][1]] = [N[j + 1][1], N[j][1]]; N[j + 1][0] = N[j][0] + N[j][1]; }
-    else { const j = r.int(0, N.length - 1), m = N[j][2], X = []; for (let g = -24; g < 24; g++) { const z = nota(p, g) + (b.c.m || 0), d = abs(z - m); if (d >= [3, 2, 1][liv] && d <= [7, 5, 3][liv]) X.push(z); } N[j][2] = r.pick(X); }
-    if (firma(p) !== firma(p0)) return p;
-  } return cp(p0);
-}
 // ---- suono: un solo brano alla volta
 let ora = null; export const taci = () => { if (!ora) return; const o = ora; ora = null; try { o.bus.gain.setTargetAtTime(0, audio.ctx.currentTime, .03); setTimeout(() => o.bus.disconnect(), 250); } catch { } };
 export function suona(p, id = '') { taci(); if (!audio.ctx) return null; const spb = 60 / p.bpm, bus = audio.bus(1), t0 = audio.ctx.currentTime + .12, V = { mel: .85, basso: .75, contro: .5, arp: .3, acc: .85 }; p.B.forEach((b, i) => { for (const k of p.lin) for (const [t, d, m] of b.L[k] || []) audio.play(p.st[k], m, t0 + (i * 4 + t) * spb, d * spb * .95, V[k], bus); }); return ora = { id, bus, t0, spb, n: p.B.length, dur: p.B.length * 4 * spb }; }
 export function stato() { if (!ora) return null; const t = audio.ctx.currentTime - audio.latency - ora.t0; if (t > ora.dur + .15) { ora = null; return null; } return { id: ora.id, b: max(0, min(ora.n - 1, floor(t / ora.spb / 4))), f: max(0, min(1, t / ora.dur)) }; }
-// ---- domande: { k: 'scegli' | 'battuta' | 'linea' | 'ordine' | 'fine', t, ... }
-export function domande(r, p, liv, n = 4) {
-  const N = p.B.length, melod = p.lin.filter(k => k !== 'acc' && k !== 'arp'), Q = [], tre = (g, f) => { const L = [g], S = new Set([firma(g)]); for (let q = 0; q < 60 && L.length < 3; q++) { const x = f(); if (!S.has(firma(x))) { S.add(firma(x)); L.push(x); } } const O = r.shuffle([...L]); return { o: O, g: O.indexOf(g) }; };
-  const T = {
-    melodia: () => { const k = min(N, liv ? 2 : 1), a = r.int(0, N - k), g = pezzo(p, a, k, ['mel']); return { k: 'scegli', t: N > k ? `Quale di queste era nella melodia${a === 0 ? ', all’inizio' : a + k === N ? ', alla fine' : ''}?` : 'Qual era la melodia?', ...tre(g, () => muta(r, g, r.int(0, k - 1), 'mel', liv)) }; },
-    battuta: () => { const i = r.int(0, N - 1), k = r.pick(melod); return { k: 'battuta', t: 'La riascolti con una battuta cambiata. Quale?', p: muta(r, p, i, k, liv), g: i, n: N }; },
-    linea: () => { const k = r.pick(p.lin); let q = p; for (let i = 0; i < N; i++) if (r() < .5 || i === N - 1 && q === p) q = muta(r, q, i, k, liv); return { k: 'linea', t: 'Adesso una parte sola è diversa. Quale?', p: q, o: p.lin, g: p.lin.indexOf(k) }; },
-    voce: () => { const k = r.pick(melod.filter(x => x !== 'mel')), m = min(N, 2), a = r.int(0, N - m), g = pezzo(p, a, m, [k]); return { k: 'scegli', t: `${LINEE[k]}, da ${k === 'contro' ? 'sola' : 'solo'}. Qual era?`, ...tre(g, () => muta(r, g, r.int(0, m - 1), k, liv)) }; },
-    accordi: () => { const m = min(N, 4), g = pezzo(p, 0, m, ['acc']); return { k: 'scegli', t: `${N > m ? 'I primi quattro accordi' : 'Gli accordi'}, senza melodia. Quali erano?`, ...tre(g, () => { let x = muta(r, g, r.int(0, m - 1), 'acc', liv); if (liv < 2) x = muta(r, x, r.int(0, m - 1), 'acc', liv); return x; }) }; },
-    ordine: () => { const m = min(N, liv + 3), a = r.int(0, N - m), P = Array.from({ length: m }, (_, i) => pezzo(p, a + i, 1, ['mel'])), S = new Set(P.map(firma)); if (S.size < m) return null; const O = r.shuffle(P.map((_, i) => i)); return { k: 'ordine', t: `Rimetti in ordine le battute${N > m ? ` dalla ${a + 1} alla ${a + m}` : ''}`, o: O.map(i => P[i]), g: P.map((_, i) => O.indexOf(i)) }; },
-  };
-  const B = r.shuffle(['battuta', ...(N > 2 ? ['ordine'] : []), ...(p.lin.length > 1 ? ['linea'] : []), ...(melod.length > 1 ? ['voce'] : []), ...(p.lin.includes('acc') && N > 1 ? ['accordi'] : [])]); const F = ['melodia', ...B, 'melodia', 'battuta', 'melodia']; for (const f of F) { if (Q.length >= n) break; const q = T[f](); if (q && (q.k !== 'scegli' || q.o.length === 3)) Q.push(q); } return Q;
-}

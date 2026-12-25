@@ -1,5 +1,7 @@
 # Sezione Go: idee
 
+Scelti solo circolo, scuola e problemi tattici. Le idee qui sotto non sono state scelte.
+
 **Le faccio comunque** (sono la base):
 - Partita vera contro otto avversari di forza diversa, su 9, 13 o 19 linee, con i punti di svolta alla fine.
 - Imparare da zero, giocando.

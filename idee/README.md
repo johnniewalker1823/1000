@@ -222,7 +222,8 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - **Regola generale:** ogni difetto segnalato in un gioco va cercato e corretto in tutti gli altri che ce l'hanno.
 - Poker: i giocatori vanno seduti in tondo attorno a un tavolo, non in righe. Vedere tutti i giochi con piu' persone al tavolo.
 - ~~Burraco: manca il regolamento ABI.~~ Fatto, primo della lista, dal codice di gara ABI, prima edizione 2026 (abiburraco.it).
-- **Sezione Go** (chiesta): partita vera, imparare, problemi; per gli altri un elenco da cui scegliere.
+- **Sezione Strategia** (tempo reale e a turni): lista mandata, `idee/strategia.md` (R1–R8, T1–T12). Si aspettano i numeri.
+- **Sezione Go**: solo tre giochi, scelti: circolo come per gli scacchi, scuola (corso progressivo con regole, strategie, tattiche), problemi tattici. Le idee G1–G17 non sono state scelte: non riproporle.
 - ~~Fatto~~ Scacchi veri (tipo Circolo, non gli arcade): poter scegliere anche una scacchiera in 3D, in tutti i giochi di scacchi.
 - ~~Fatto~~ Eserciti a sorte: pedoni dove capita (come nel gioco d’origine) o sempre davanti.
 - ~~Fatto~~ Il mondo diviso (Risiko): «Elimina Orsini» senza sapere chi è. Regola generale: chi è nominato si riconosce (volto, nome e colore sempre in vista; luoghi accesi sulla carta).
@@ -241,3 +242,6 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - **25 dic, scacchi popolari DECISI:** S1, S2, S5, S9, S10 (da `idee/scacchi-popolari.md`). Non scelti, non riproporli: S3, S4, S6, S7, S8, S11, S12.
 - **25 dic, intelligenza emotiva:** rifiutate E1–E9 e R1–R8, non riproporle. L'utente ne ha volute altre: mandate V1–V10 (`idee/intelligenza-emotiva-3.md`), si aspettano i numeri.
 - **FATTO (25 dic): categoria Scacchi, 17 giochi**: circolo, sorte, trentanove, mentemano, nebbia, duescacchiere, seipersei, resolo, rearmato, diventa, tuttinsieme, tattica, minaccia, quantovale, maestri, finali, piano. Motore comune `js/motore.js`, scacchiera comune `js/scacchiera.js`, posizioni in `dati/scacchi-*.json` (se ne creano altre con `tools/scacchi-*.mjs`).
+
+- **DECISO (25 dic): Strategia, da fare: R1, R2, R3, R4, R7 (tempo reale) e T1, T2, T4, T5, T6, T7, T9 (a turni)** (`idee/strategia.md`). Non scelte, non riproporle: R5, R6, R8, T3, T8, T10, T11, T12. Famiglia nuova `strategia`; ci si spostano anche L'ultima diga, Consiglio di guerra, Tribù, Ordini segreti, Il mondo diviso.
+- **Musica a memoria (25 dic, utente):** «lo voglio più diretto, bisogna proprio ricordare la musica, non rispondere a domande semplificate». Rifatto: si ascolta e si rifà tutta, sui tasti o cantando (`js/rifai.js`); stessa cosa nella prova di Gare di memoria. Regola: un gioco di memoria chiede di rifare, non di riconoscere.

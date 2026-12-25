@@ -57,14 +57,15 @@ typedef struct { i32 f; i16 m; u16 n; f32 v, w, av, aw, pv, pw; } NO;
 #define MAXN 700000
 static NO A[MAXN]; static int na; static f32 komi = 7.5f; static int tot; static f32 sp, vinte; static i16 vicino[T];
 static void lontano(const B *b, int p) { for (int i = 0; i < T; i++) vicino[i] = 99; if (!p) return; int Q[T], a = 0, z = 0; Q[z++] = p; vicino[p] = 0; while (a < z) { int q = Q[a++]; if (vicino[q] > 3) break; for (int k = 0; k < 4; k++) { int r = q + O4[k]; if (b->c[r] == 3) continue; int d = vicino[q] + (b->c[q] && b->c[r] == b->c[q] ? 0 : 1); if (d < vicino[r]) { vicino[r] = d; if (z < T) Q[z++] = r; } } } }
+static f32 kf = 1, kv = 1, kp = 1; EX(stile) void stile(f32 forme, f32 vic, f32 pres) { kf = forme; kv = vic; kp = pres; }
 static f32 PG[T], PN[T]; // spinte a favore e contro, in partite finte
 static u8 vietate[T];
 static void apri(NO *o, const B *b) { int c = b->to, e = ALTRO(c); o->f = na; o->n = 0; for (int i = 0; i < b->nv; i++) { PG[b->v[i]] = 0; PN[b->v[i]] = 0; } lontano(b, b->ul);
   for (int y = 1; y <= N; y++) for (int x = 1; x <= N; x++) { int p = y * S + x; if ((b->c[p] == 1 || b->c[p] == 2) && b->g[p] == p) { int L[4], n = libere(b, p, L, 3); if (n > 2) continue; int f = b->sz[p] > 1 ? 34 : 17; if (b->c[p] == e) { if (n == 1) { if (lecita(b, L[0], c)) PG[L[0]] += f; } else { int m = 0; if (scala(b, p, 1, 0, &m)) PG[m] += f; } } else if (n == 1) { int m = 0; if (!scala(b, p, 0, 0, &m) && m) PG[m] += f; else if (b->c[L[0]] == 0) PN[L[0]] += 12; } else { int m = 0; if (scala(b, p, 1, 0, &m)) { for (int j = 0; j < 2; j++) if (!b->c[L[j]] && lecita(b, L[j], c)) { B *q = &X; static B Y; q = &Y; memcpy(q, b, sizeof(B)); posa(q, L[j], c); if (!scala(q, p, 1, 0, 0)) PG[L[j]] += f * .8f; } } } } }
-  for (int i = 0; i < b->nv && na < MAXN - 2; i++) { int p = b->v[i]; if (occhio(b, p, c) || !lecita(b, p, c)) continue; if (o == A && vietate[p]) continue; NO *q = &A[na++]; memset(q, 0, sizeof *q); q->m = p; o->n++; f32 pv = 10, pw = 5; if (pat[codice(b, p)]) { pv += 10; pw += 10; } int d = vicino[p]; if (d >= 1 && d <= 3) { static const f32 V[4] = {0, 24, 22, 8}; pv += V[d]; pw += V[d]; } int x = p % S, y = p / S, l = x; if (y < l) l = y; if (N + 1 - x < l) l = N + 1 - x; if (N + 1 - y < l) l = N + 1 - y;
+  for (int i = 0; i < b->nv && na < MAXN - 2; i++) { int p = b->v[i]; if (occhio(b, p, c) || !lecita(b, p, c)) continue; if (o == A && vietate[p]) continue; NO *q = &A[na++]; memset(q, 0, sizeof *q); q->m = p; o->n++; f32 pv = 10, pw = 5; if (pat[codice(b, p)]) { pv += 10 * kf; pw += 10 * kf; } int d = vicino[p]; if (d >= 1 && d <= 3) { static const f32 V[4] = {0, 24, 22, 8}; pv += V[d] * kv; pw += V[d] * kv; } int x = p % S, y = p / S, l = x; if (y < l) l = y; if (N + 1 - x < l) l = N + 1 - x; if (N + 1 - y < l) l = N + 1 - y;
     if (l <= 4) { int vuoto = 1; for (int yy = y - 3; yy <= y + 3 && vuoto; yy++) for (int xx = x - 3; xx <= x + 3; xx++) { int ax = xx - x, ay = yy - y; if (ax < 0) ax = -ax; if (ay < 0) ay = -ay; if (ax + ay > 3 || xx < 1 || yy < 1 || xx > N || yy > N) continue; if (b->c[yy * S + xx]) { vuoto = 0; break; } } if (vuoto) { if (l <= 2) pv += 10; else if (l == 3 || (l == 4 && N > 9)) { pv += 10; pw += 10; } } }
     if (N > 9 && b->nv > N * N - N * 2) { /* apertura: prima gli angoli */ int xx = x < N + 1 - x ? x : N + 1 - x, yy = y < N + 1 - y ? y : N + 1 - y; if (xx >= 3 && xx <= 4 && yy >= 3 && yy <= 4) { int vu = 1; for (int j = -4; j <= 4; j++) for (int k = -4; k <= 4; k++) { int X1 = x + j, Y1 = y + k; if (X1 > 0 && Y1 > 0 && X1 <= N && Y1 <= N && b->c[Y1 * S + X1]) vu = 0; } if (vu) { pv += 40; pw += 40; } } if (l == 1) pv += 20; else if (l == 2) pv += 6; else if (l > 5) pv += 5; }
-    pv += PG[p] + PN[p]; pw += PG[p]; if (autoatari(b, p, c)) pv += 12; q->pv = pv; q->pw = pw; }
+    pv += PG[p] * kp + PN[p]; pw += PG[p] * kp; if (autoatari(b, p, c)) pv += 12; q->pv = pv; q->pw = pw; }
   if (na < MAXN - 1 && (o->n < 1 || b->ul == 0 || b->nv < N * N / 2)) { NO *q = &A[na++]; memset(q, 0, sizeof *q); q->pv = 10; q->pw = o->n ? 2 : 5; o->n++; } }
 static int migliore(const NO *o) { f32 mx = -1e9; int k = -1; for (int i = 0; i < o->n; i++) { const NO *q = &A[o->f + i]; f32 v = q->v + q->pv, u = (q->w + q->pw) / v, val; if (q->av < .5f) val = u; else { f32 be = q->av / (q->av + v + v * q->av / 3000.f); val = be * q->aw / q->av + (1 - be) * u; } val += (cas() & 1023) * 1e-7f; if (val > mx) { mx = val; k = i; } } return k; }
 EX(cerca) int cerca(int n) { static u8 AM[2][T]; for (int s = 0; s < n && na < MAXN - 800; s++) { memcpy(&X, &R, sizeof(B)); int cam[400], nc = 0, pas = 0; NO *o = A; cam[nc++] = 0; nseq = 0; col0 = R.to; while (o->n && nc < 390 && pas < 2) { int k = migliore(o); if (k < 0) break; o = &A[o->f + k]; cam[nc++] = o - A; posa(&X, o->m, X.to); seq[nseq++] = o->m; pas = o->m ? 0 : pas + 1; if (!o->n && o->v >= 6 && pas < 2) apri(o, &X); }
@@ -73,6 +74,21 @@ EX(cerca) int cerca(int n) { static u8 AM[2][T]; for (int s = 0; s < n && na < M
     memset(AM, 0, sizeof AM); int i = nseq - 1; for (; i >= nc - 1; i--) if (seq[i]) { int c = (i & 1) ? ALTRO(col0) : col0; AM[c - 1][seq[i]] = 1; AM[ALTRO(c) - 1][seq[i]] = 0; }
     for (int j = nc - 1; j >= 0; j--) { NO *q = &A[cam[j]]; int c = (j & 1) ? ALTRO(col0) : col0; /* a chi tocca nel nodo j */ q->v++; q->w += c == 1 ? 1 - pr : pr; f32 r = c == 1 ? pr : 1 - pr; for (int k = 0; k < q->n; k++) { NO *f = &A[q->f + k]; if (f->m && AM[c - 1][f->m]) { f->av++; f->aw += r; } } if (j) { int m = seq[j - 1], cc = ALTRO(c); if (m) { AM[cc - 1][m] = 1; AM[c - 1][m] = 0; } } } }
   return tot; }
+// ---------- cattura: chi attacca prende il gruppo p entro pf mosse sue, qualunque cosa faccia l'altro?
+static B VM[64], VM_[64];
+#define HB 19
+static u64 HK[1 << HB]; static u8 HV[1 << HB];
+static u32 cp, clim; static u64 CK[1 << 18]; static i16 CV[1 << 18];
+static int vicini(const B *b, int g, int *M, int att) { /* respiri, respiri dei respiri, e respiri delle pietre intorno se sono pochi */ int L[8], nl = libere(b, g, L, 6), n = 0; if (nl > 5) nl = 5; for (int i = 0; i < nl; i++) M[n++] = L[i]; int r = g, vis[12], nv = 0, e = ALTRO(b->c[g]); do { for (int k = 0; k < 4; k++) { int q = r + O4[k]; if (b->c[q] == e) { int h = b->g[q], i = 0; while (i < nv && vis[i] != h) i++; if (i < nv || nv >= 12) continue; vis[nv++] = h; int K[4], m = libere(b, h, K, 4); if (m < (att ? 3 : 4)) for (int j = 0; j < m; j++) { int z = 0; while (z < n && M[z] != K[j]) z++; if (z == n && n < 40) M[n++] = K[j]; } } } r = b->nx[r]; } while (r != g); if (nl < 4) for (int i = 0; i < nl; i++) for (int k = 0; k < 8; k++) { int q = L[i] + (k < 4 ? O4[k] : D4[k - 4]); if (b->c[q]) continue; int z = 0; while (z < n && M[z] != q) z++; if (z == n && n < 40) M[n++] = q; } return n; }
+static int catt(int pr, int p, int c, int pf, int *mossa) { const B *b = &VM_[pr]; int d = b->c[p], e = ALTRO(d); if (++cp > clim || pr > 60) return 0; int g = b->g[p], L[6], nl = libere(b, g, L, 5); if (c == e) { if (nl == 1 && lecita(b, L[0], e)) { if (mossa) *mossa = L[0]; return 1; } if (pf <= 1 || nl > pf) return 0; } else if (nl > pf) return 0;
+  u64 k = b->h ^ (c == 1 ? 0x5bd1e9955bd1e995ULL : 0) ^ ((u64)b->ko * 0x9E3779B97F4A7C15ULL) ^ ((u64)p << 50); u32 ix = (u32)(k >> 22) & ((1 << 18) - 1); if (!mossa && CK[ix] == k) { int v = CV[ix]; if (v > 0 && pf >= v) return 1; if (v < 0 && pf <= -v) return 0; }
+  int M[48], n = vicini(b, g, M, c == e), res = c != e;
+  for (int i = 0; i < n; i++) { int m = M[i]; if (!lecita(b, m, c)) continue; if (c == d && nl > 1 && autoatari(b, m, c)) continue; memcpy(&VM_[pr + 1], b, sizeof(B)); posa(&VM_[pr + 1], m, c); int x = VM_[pr + 1].c[p] != d ? 1 : catt(pr + 1, p, ALTRO(c), c == e ? pf - 1 : pf, 0); if (cp > clim) return 0; if (x == (c == e)) { if (mossa) *mossa = m; res = x; goto f; } }
+  if (c == d) { memcpy(&VM_[pr + 1], b, sizeof(B)); posa(&VM_[pr + 1], 0, c); res = catt(pr + 1, p, e, pf, 0); }
+f: if (cp <= clim) { CK[ix] = k; CV[ix] = res ? pf : -pf; } return res; }
+// 1 = si prende (fuori[0] la prima mossa), 0 = no, -1 = troppo lungo. c = a chi tocca
+EX(cattura) int cattura(int p, int c, int pf, int lim) { cp = 0; clim = lim; memcpy(&VM_[0], &R, sizeof(B)); int m = 0, r = catt(0, p, c, pf, &m); fuori[0] = m; fuori[1] = cp; return cp > clim ? -1 : r; }
+EX(scorda) void scorda(void) { memset(CK, 0, sizeof CK); memset(HK, 0, sizeof HK); }
 // ---------- comandi
 EX(nuova) void nuova(int n) { N = n; vuota(&R, n); nst = 0; storia[nst++] = R.h; }
 EX(gioca) int gioca(int p, int c) { if (p && !lecita(&R, p, c)) return -1; R.to = c; int k = posa(&R, p, c); if (nst < 1200) storia[nst++] = R.h; return k; }
@@ -82,8 +98,7 @@ EX(esito) int esito(void) { int n = 0; for (int i = 0; i < A->n && n < 380; i++)
 EX(presa) int presa(int p, int att) { int m = 0; if (R.c[p] != 1 && R.c[p] != 2) return -1; int r = scala(&R, R.g[p], att, 0, &m); return r * 1000 + m; }
 // ---------- vita e morte: zona chiusa, chi attacca vuole prendere il gruppo segnato
 static u8 zona[T]; static int bers, nz, zz[64]; static u32 passi, limite; static int fk; // fk: a chi è vietato riprendere un ko
-#define HB 20
-static u64 HK[1 << HB]; static u8 HV[1 << HB]; static B VM[64];
+ 
 // vero = il gruppo muore. c = a chi tocca, pas = passaggi di fila
 static int muore(int pr, int c, int pas, int *mossa) { const B *b = &VM[pr]; int dif = b->c[bers], att = ALTRO(dif); if (++passi > limite) return 0; if (pr > 46) return 0; u64 k = b->h ^ (c == 1 ? 0x5bd1e9955bd1e995ULL : 0) ^ ((u64)b->ko * 0x9E3779B97F4A7C15ULL) ^ (pas * 0xD6E8FEB86659FD93ULL) ^ ((u64)fk << 60); u32 ix = (u32)(k >> 20) & ((1 << HB) - 1); if (!mossa && HK[ix] == k) return HV[ix]; int vuole = c == att, r = !vuole; int g = b->g[bers], L[6], nl = libere(b, g, L, 6);
   if (c == att && nl == 1 && lecita(b, L[0], c)) { if (mossa) *mossa = L[0]; r = 1; goto fine; }

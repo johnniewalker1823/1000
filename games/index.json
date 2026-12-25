@@ -4080,11 +4080,12 @@
    "ascolto",
    "audio"
   ],
-  "blurb": "Solo a orecchio: ascolta, ricorda, riconosci.",
+  "blurb": "Ascolta una frase e rifalla a memoria, sui tasti o cantando.",
   "how": [
-   "Ascolta una frase musicale sempre nuova. Non c’è niente da leggere.",
-   "Riconoscila fra versioni quasi uguali, trova la battuta o la parte cambiata, rimettila in ordine.",
-   "Scegli tu quanto sono difficili la melodia, l’armonia e quante linee suonano insieme."
+   "Ascolta una frase musicale sempre nuova e imparala. Gli ascolti sono contati.",
+   "Poi rifalla tutta: cercala sui tasti, registra, riascolta la tua, e quando è quella la confronti con l’originale nota per nota. Oppure cantala, in qualsiasi tonalità.",
+   "Se la ricordi, la prossima è più lunga. Alla fine ti chiedo di nuovo la prima.",
+   "Scegli tu quanto sono difficili la melodia, l’armonia e quante linee suonano insieme: si rifanno una alla volta."
   ],
   "options": [
    {
@@ -4164,6 +4165,48 @@
      [
       "4",
       "Quattro"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Come la rifai",
+    "values": [
+     [
+      "tasti",
+      "Sui tasti"
+     ],
+     [
+      "voce",
+      "Con la voce"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Conta anche il ritmo",
+    "values": [
+     [
+      "si",
+      "Sì"
+     ],
+     [
+      "no",
+      "No, solo le note"
+     ]
+    ]
+   },
+   {
+    "id": "prima",
+    "label": "Prima nota sui tasti",
+    "values": [
+     [
+      "si",
+      "Segnata"
+     ],
+     [
+      "no",
+      "Da trovare"
      ]
     ]
    }
@@ -15998,6 +16041,105 @@
      [
       "maestro",
       "Fortissima"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "circologo",
+  "order": 1720,
+  "title": "Il circolo del Go",
+  "family": "go",
+  "tags": [
+   "go",
+   "baduk",
+   "weiqi",
+   "igo",
+   "partita",
+   "computer"
+  ],
+  "blurb": "Otto persone, otto modi di giocare a Go. Dopo, i momenti che hanno deciso la partita.",
+  "how": [
+   "Si posa una pietra per volta sugli incroci. Un gruppo senza più incroci liberi accanto viene tolto. Vince chi circonda più spazio.",
+   "Sulle tavole grandi si mira col dito e poi si tocca «Posa qui». «Chi è avanti?» fa vedere di chi è lo spazio adesso.",
+   "Quando non c’è più niente da prendere si passa. Se passano tutti e due, si conta. Non hai mai giocato? Comincia dalla Scuola di Go."
+  ],
+  "options": [
+   {
+    "id": "tavola",
+    "label": "Tavola",
+    "values": [
+     [
+      "9",
+      "9 per 9, corta"
+     ],
+     [
+      "13",
+      "13 per 13"
+     ],
+     [
+      "19",
+      "19 per 19, quella grande"
+     ]
+    ]
+   },
+   {
+    "id": "vantaggio",
+    "label": "Pietre di vantaggio",
+    "values": [
+     [
+      "0",
+      "Nessuna"
+     ],
+     [
+      "2",
+      "Due"
+     ],
+     [
+      "3",
+      "Tre"
+     ],
+     [
+      "4",
+      "Quattro"
+     ],
+     [
+      "5",
+      "Cinque"
+     ]
+    ]
+   },
+   {
+    "id": "colore",
+    "label": "Giochi con",
+    "values": [
+     [
+      "alterna",
+      "Una volta per colore"
+     ],
+     [
+      "nero",
+      "Il nero"
+     ],
+     [
+      "bianco",
+      "Il bianco"
+     ]
+    ]
+   },
+   {
+    "id": "conteggio",
+    "label": "Conteggio",
+    "values": [
+     [
+      "cinese",
+      "Cinese: spazio e pietre"
+     ],
+     [
+      "giapponese",
+      "Giapponese: spazio e prigionieri"
      ]
     ]
    }

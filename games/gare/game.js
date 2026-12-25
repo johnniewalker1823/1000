@@ -5,7 +5,7 @@ import { luoghi } from './luoghi.js';
 import { corpo } from './corpo.js';
 import { discorsi } from './discorsi.js';
 import { riserva, preparaStile, ferma, costoStile, STILIAI } from '../../js/facceai.js';
-import { orecchio, suona, taci, stato, accendi } from './orecchio.js';
+import { Rifai } from '../../js/rifai.js'; import { orecchio, suona, taci, stato, accendi } from './orecchio.js';
 import { generali, FON, numero } from './scuola.js';
 import { svgFr, svgIt, SF, RF, kc } from '../../js/carte.js';
 import { disegnaCose } from '../../js/cose.js';
@@ -15,7 +15,7 @@ export const scacchiera = (pos, a = '') => `<div style="display:grid;grid-templa
 export default class extends Tavolo {
   abbellisci() { disegnaCose(this.el); }
   static async prepara(opt) { if (opt.volti === 'ai') await riserva.carica(); }
-  constructor(api) { super(api); S.nomi.stile = api.opt.volti || 'dipinto'; S.nomi.stai = api.opt.stai || 'foto'; this.vo = { n: 6 }; this.avvia(); this.score = this.s.tot || 0; if (this.s.fase === 'attesa') { this.s.fase = 'pronti'; this.disegna(); } }
+  constructor(api) { super(api); S.nomi.stile = api.opt.volti || 'dipinto'; S.nomi.stai = api.opt.stai || 'foto'; this.vo = { n: 6 }; this.rif = new Rifai(this); this.avvia(); this.score = this.s.tot || 0; if (this.s.fase === 'attesa') { this.s.fase = 'pronti'; this.disegna(); } }
   nuova() { return { fase: 'menu', sel: this.api.load('sel') || [], tot: 0 }; }
   gr(id) { const g = this.api.load('gradi') || {}; return g[id] ?? this.by(1, 3, 5); }
   get ripassi() { return (this.api.load('ripassi') || []).filter(x => S[x.id]); }
@@ -30,10 +30,11 @@ export default class extends Tavolo {
   a_visto() { const s = this.s; S[s.l[s.k]].ferma?.(this); if (s.insieme && s.l.length > 1) { if (s.k + 1 < s.l.length) { s.k++; s.fase = 'pronti'; return; } s.k = 0; } s.fase = 'pausa'; s.conti = this.r.int(23, 79); s.f = 0; }
   a_conta(v) { const s = this.s, ok = +v === s.conti + s.f * 7 + 7; this.suono(ok ? 'si' : 'no'); if (ok && ++s.f > 1) this.provaVia(); }
   provaVia() { const s = this.s, id = s.l[s.k]; s.fase = 'prova'; s.dm = S[id].prova(s.dati[s.k], this.r, s.rip ? s.rip.g : this.gr(id)); s.i = 0; s.v = []; this.prepara(); }
-  prepara() { const s = this.s; s.mia = []; s.sel1 = null; s.fatto = false; s.es = null; s.pos = {}; s.mano = null; }
+  prepara() { const s = this.s; s.mia = []; s.sel1 = null; s.fatto = false; s.es = null; s.pos = {}; s.mano = null; s.rf = null; const q = s.dm[s.i]; if (q?.k === 'suono') orecchio.prepara(q, s, this); }
+  a_rf(v) { return this.rif.fa(v); } rifatta(v) { this.chiudi(v); }
   // ---- risposte
   chiudi(v, es) { const s = this.s; if (s.fatto) return; s.fatto = true; s.es = es; s.v.push(v); this.suono(v > .99 ? 'si' : v > .5 ? 'oro' : 'no'); }
-  a_tutto() { const s = this.s; if (stato()?.id === 'tutto') return taci(); const p = s.fase === 'prova' ? s.dm[s.i].p : s.dati[s.k]?.p; if (p) suona(p, 'tutto'); } a_ascolta(v) { if (stato()?.id === String(v)) return taci(); suona(this.s.dm[this.s.i].o[+v], String(v)); }
+  a_tutto() { const s = this.s; if (stato()?.id === 'tutto') return taci(); const p = s.fase === 'prova' ? s.dm[s.i].p : s.dati[s.k]?.p; if (p) suona(p, 'tutto'); }
   a_scelgo(v) { const s = this.s, q = s.dm[s.i]; if (s.fatto) return; s.mia = [+v]; this.chiudi(+v === q.g ? 1 : 0); }
   a_zona(v) { const s = this.s, q = s.dm[s.i]; if (s.fatto) return; s.mia = [v]; this.chiudi(q.g.includes(v) ? 1 : 0); }
   a_tile(v) { const s = this.s, q = s.dm[s.i]; if (s.fatto) return; const i = s.mia.indexOf(+v); if (i >= 0) s.mia.splice(i); else s.mia.push(+v); if (s.mia.length === q.g.length) this.chiudi(q.g.filter((x, j) => s.mia[j] === x).length / q.g.length); }
@@ -57,9 +58,9 @@ export default class extends Tavolo {
   a_menu() { this.s.fase = 'menu'; this.s.rip = null; } a_scuola(v) { this.s.fase = 'scuola'; this.s.sc = v || ''; } a_num() { const s = this.s; s.fase = 'numeri'; s.nq = this.domNum(); s.nok = s.nok || 0; }
   domNum() { const r = this.r, n = r.int(0, 99), al = [n]; while (al.length < 4) { const x = r.int(0, 99); if (!al.includes(x)) al.push(x); } return { n, o: r.shuffle(al), giu: r() < .5, mia: null }; } a_nris(v) { const q = this.s.nq; if (q.mia !== null) return; q.mia = +v; if (+v === q.n) { this.s.nok++; this.suono('si'); } else { this.s.nok = 0; this.suono('no'); } } a_nav() { this.s.nq = this.domNum(); }
   // ---- tempo dello studio, senza ridisegnare la pagina
-  tempo(now) { const s = this.s, dt = Math.min(.25, now - (this.ora ?? now)); this.ora = now; if (S[s.l?.[s.k]] === orecchio && this.el.querySelectorAll) accendi(this.el, now); if (s.fase !== 'studio') return; s.rest -= dt; const lib = this.api.opt.tempo === 'no'; const b = this.el.querySelector('#tb'); if (b) b.style.width = Math.max(0, s.rest / s.max * 100) + '%'; const n = this.el.querySelector('#tn'); if (n) n.textContent = Math.ceil(Math.max(0, s.rest)); S[s.l[s.k]].anima?.(s.dati[s.k], this, s.max - s.rest); if (s.rest <= 0 && !lib) { this.a_visto(); this.salva(); this.disegna(); } }
+  tempo(now) { const s = this.s, dt = Math.min(.25, now - (this.ora ?? now)); this.ora = now; if (S[s.l?.[s.k]] === orecchio && this.el.querySelectorAll) accendi(this.el, now); if (s.fase === 'prova' && s.rf && s.dm?.[s.i]?.k === 'suono') this.rif.tempo(); if (s.fase !== 'studio') return; s.rest -= dt; const lib = this.api.opt.tempo === 'no'; const b = this.el.querySelector('#tb'); if (b) b.style.width = Math.max(0, s.rest / s.max * 100) + '%'; const n = this.el.querySelector('#tn'); if (n) n.textContent = Math.ceil(Math.max(0, s.rest)); S[s.l[s.k]].anima?.(s.dati[s.k], this, s.max - s.rest); if (s.rest <= 0 && !lib) { this.a_visto(); this.salva(); this.disegna(); } }
   dopo() { const s = this.s; if (s.fase === 'studio') S[s.l[s.k]].dopo?.(s.dati[s.k], this); if (s.fase === 'esito') S[s.l[s.k]].dopo?.(s.dati[s.k], this, true); }
-  stop() { for (const x of SP) x.ferma?.(this); super.stop(); }
+  stop() { this.rif.via?.(); for (const x of SP) x.ferma?.(this); super.stop(); }
   // ---- pagine
   html() {
     const s = this.s, testa = (t, d = '') => `<div style="padding-right:56px;min-height:46px"><h3>${t}</h3><span class="dim pic">${d}</span></div>`;
@@ -79,7 +80,7 @@ export default class extends Tavolo {
   domanda(q) {
     const s = this.s, f = s.fatto, av = `<div class="giu fondo">${f ? `${q.sp ? `<p style="margin-bottom:8px">${q.sp}</p>` : ''}${bt('Avanti', 'avanti', '', { c: 'c y' })}` : ''}</div>`, T = `<p style="font-size:20px">${q.t}</p>${q.html || ''}`;
     if (q.k === 'scelta') return T + `<div class="${q.col || 'col'}">${q.o.map((o, i) => `<button class="tb ${q.cen ? 'c' : ''} ${f ? i === q.g ? 'm' : i === s.mia[0] ? 'r' : '' : ''}" data-a="scelgo" data-v="${i}">${o}</button>`).join('')}</div>` + av;
-    if (q.k === 'suono') return orecchio.domanda(q, s, av);
+    if (q.k === 'suono') { if (!s.rf) orecchio.prepara(q, s, this); return orecchio.domanda(q, s, av, this); }
     if (q.k === 'zona') return T + (f ? q.ris : q.svg) + (f ? `<p>${s.v.at(-1) ? 'Giusto.' : `No: ${q.dice}.`}</p>` : '') + av;
     if (q.k === 'ordine') return T + `<div class="${q.col || 'col'}">${q.o.map((o, i) => { const p = s.mia.indexOf(i), giu = q.g.indexOf(i); return `<button class="tb ${f ? s.mia[giu] === i ? 'm' : 'r' : p >= 0 ? 'p' : ''}" data-a="tile" data-v="${i}" style="display:flex;gap:10px;align-items:center"><b style="font:800 24px/1 Display,sans-serif;min-width:24px">${f ? giu + 1 : p >= 0 ? p + 1 : ''}</b><span>${o}</span></button>`; }).join('')}</div>` + av;
     if (q.k === 'fila') { const fatte = q.g.map((x, i) => { const m = s.mia[i]; return `<span style="display:inline-block;min-width:${q.l || 30}px;padding:4px 3px;margin:2px;border-radius:6px;text-align:center;font:800 24px/1.1 Display,sans-serif;background:${f ? m === x ? 'var(--mint)' : 'var(--red)' : 'var(--up)'};${!f && i === s.mia.length ? 'outline:2px solid var(--yel);' : ''}color:${f ? 'var(--bg)' : 'var(--ink)'}">${f ? q.o[x] : m === undefined ? '&nbsp;' : q.o[m]}</span>${q.gr && (i + 1) % q.gr === 0 ? '&nbsp; ' : ''}`; }).join(''); return T + `<div>${fatte}</div>` + (f ? '' : `<div style="display:grid;grid-template-columns:repeat(${q.n || 3},1fr);gap:7px;margin-top:auto">${q.o.map((o, i) => bt(o, 'fila', i, { c: 'c' })).join('')}</div><div class="riga">${bt('Cancella', 'canc', '', { c: 'c', off: !s.mia.length })}${bt('Mi fermo qui', 'nonso', '', { c: 'c' })}</div>`) + (f ? av : ''); }
@@ -92,6 +93,6 @@ export default class extends Tavolo {
   // ---- giocatore automatico: ricorda circa quattro cose su cinque
   mossa() {
     const s = this.s, r = this.r; if (s.fase === 'menu') { if (!s.prov) { s.prov = 1; return ['deca']; } return ['deca']; } if (s.fase === 'pronti') return ['pronti']; if (s.fase === 'studio') { const n = S[s.l[s.k]].pagine?.(s.dati[s.k]) || 1; return s.pg < n - 1 ? ['pg', 1] : ['visto']; } if (s.fase === 'pausa') return ['conta', s.conti + s.f * 7 + 7]; if (s.fase === 'esito') return ['poi']; if (s.fase === 'fine') return ['fine']; if (s.fase !== 'prova') return ['menu']; if (s.fatto) return ['avanti']; const q = s.dm[s.i], ok = r() < .85;
-    if (q.k === 'scelta') return ['scelgo', ok ? q.g : 0]; if (q.k === 'suono') return q.tipo === 'ordine' ? ['tile', q.g[s.mia.length]] : ['scelgo', ok ? q.g : 0]; if (q.k === 'zona') return ['zona', ok ? q.g[0] : 'x']; if (q.k === 'ordine') return ['tile', q.g[s.mia.length]]; if (q.k === 'fila') return ['fila', ok ? q.g[s.mia.length] : 0]; if (q.k === 'carte') { const c = q.g[s.mia.length], b = q.it ? 10 : 13; return s.sel1 === null ? ['seme', Math.floor((c - 1) / b)] : ['valore', (c - 1) % b + 1]; } if (q.k === 'pezzi') { const m = Object.keys(q.g).find(c => !s.pos[c]); return m === undefined ? ['consegna'] : s.mano !== q.g[m] ? ['mano', q.g[m]] : ['casa', m]; } if (q.k === 'auto') return s.mano !== 'si' ? ['scopri'] : ['autofine']; if (q.k === 'testo') return ['dasolo'];
+    if (q.k === 'scelta') return ['scelgo', ok ? q.g : 0]; if (q.k === 'suono') return s.rf.fase === 'pronta' ? ['rf', 'ok'] : ['rf', 'bot']; if (q.k === 'zona') return ['zona', ok ? q.g[0] : 'x']; if (q.k === 'ordine') return ['tile', q.g[s.mia.length]]; if (q.k === 'fila') return ['fila', ok ? q.g[s.mia.length] : 0]; if (q.k === 'carte') { const c = q.g[s.mia.length], b = q.it ? 10 : 13; return s.sel1 === null ? ['seme', Math.floor((c - 1) / b)] : ['valore', (c - 1) % b + 1]; } if (q.k === 'pezzi') { const m = Object.keys(q.g).find(c => !s.pos[c]); return m === undefined ? ['consegna'] : s.mano !== q.g[m] ? ['mano', q.g[m]] : ['casa', m]; } if (q.k === 'auto') return s.mano !== 'si' ? ['scopri'] : ['autofine']; if (q.k === 'testo') return ['dasolo'];
   }
 }
