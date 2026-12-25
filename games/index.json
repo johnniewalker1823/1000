@@ -10558,5 +10558,57 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "pedinamenti",
+  "order": 1209,
+  "title": "Pedinamenti",
+  "family": "mestieri",
+  "tags": [
+   "spie",
+   "a piedi",
+   "osservare"
+  ],
+  "blurb": "Seguire senza farsi vedere, in una città degli anni Sessanta. O capire chi ti segue.",
+  "how": [
+   "Tieni il dito dove vuoi andare: più è lontano, più cammini in fretta. Correre si nota.",
+   "Vicino nella folla, lontano nelle strade vuote. Quando si ferma davanti a una vetrina guarda il riflesso: passa oltre o fingi anche tu.",
+   "Alla fine fai rapporto: chi ha visto, che cosa ha consegnato, dov’è entrato."
+  ],
+  "options": [
+   {
+    "id": "ruolo",
+    "label": "Il tuo ruolo",
+    "values": [
+     [
+      "segui",
+      "Segui qualcuno"
+     ],
+     [
+      "fuga",
+      "Sei tu il pedinato"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
