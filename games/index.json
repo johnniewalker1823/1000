@@ -1489,7 +1489,7 @@
   "blurb": "Ascolta e scrivi sul pentagramma.",
   "how": [
    "Una cadenza fissa la tonalità, poi arriva la frase.",
-   "Riscrivila con la tastiera: la prima nota è illuminata.",
+   "Riscrivila con la tastiera: il punto segna la tonica.",
    "Puoi risentire tutto. Le alterazioni sono scritte accanto alle note."
   ],
   "options": [
@@ -1669,9 +1669,9 @@
   ],
   "blurb": "Segui solo le note più gravi.",
   "how": [
-   "Quattro battute girano in continuazione.",
+   "Prima una cadenza e il nome della tonalità, poi quattro battute che girano in continuazione.",
    "Trova la prima nota del basso di ogni battuta.",
-   "«Solo il basso» lo isola, ma costa punti."
+   "«Tonalità» fa risentire la cadenza. «Solo il basso» lo isola, ma costa punti."
   ],
   "options": [
    {

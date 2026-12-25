@@ -57,7 +57,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--yel)}
 dl{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:14px}dd{font-weight:700;text-align:right}
 .pick{display:block;width:100%;text-align:left;background:var(--up);border-radius:10px;padding:14px 16px;margin-top:10px}
 .pick b{display:block;font:800 25px/1.1 Display,sans-serif;text-transform:uppercase}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:14px 16px;display:none}
+#toast{pointer-events:none;position:fixed;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:14px 16px;display:none}
 #toast.on{display:block}#toast button{font-weight:700;text-decoration:underline;margin-left:10px;min-height:32px}
 
 .opt small{display:block;color:var(--dim);margin:14px 0 8px}
@@ -120,3 +120,4 @@ a{color:var(--ink)}
 dialog.esperto{margin:auto;width:min(92vw,460px);max-height:86vh;overflow:auto;padding:0;border:0;border-radius:16px;background:var(--bg,#17292b);color:var(--ink)}dialog.esperto::backdrop{background:rgba(0,0,0,.6)}
 .tile h2.lungo{font-size:21px}
 .tile h2.piu{font-size:17px}
+#toast button{pointer-events:auto}body:has(.stick) #toast{bottom:calc(150px + env(safe-area-inset-bottom))}

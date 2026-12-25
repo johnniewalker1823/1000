@@ -15,7 +15,7 @@ export default class extends Quiz {
     this.ph.forEach((q, i) => { const x = x0 + s * 4.6 + dx * (i + .5), mine = this.mine[i]; if (this.shown) { if (mine !== q.m) mine && note(g, x - s * .1, y, s, mine, q.d, '#c22c12', 'violino', this.tonic, this.min); note(g, x, y, s, q.m, q.d, mine === q.m ? C.bg : 'rgba(13,37,38,.45)', 'violino', this.tonic, this.min); } else if (mine) note(g, x, y, s, mine, q.d, C.bg, 'violino', this.tonic, this.min); else { g.fillStyle = 'rgba(13,37,38,.18)'; g.fillRect(x - dx * .3, y - 4 * s, dx * .6, 4 * s); } });
     const lo = 60, hi = this.lv ? 76 : 72, kh = clamp(this.H * .26, 110, 210), ky = this.H - kh - 12, on = this.state === 'scrivi';
     this.grid(['Riascolta', 'Tonalità', 'Cancella', 'Controlla'], ky - 112, 2, 46, i => { if (i === 0) { this.used++; this.listen(); } else if (i === 1) this.cadence(this.tonic, this.min); else if (i === 2) this.mine.pop(); else this.check(); }, i => ({ bg: C.bg, fg: C.ink, off: !on || (i === 3 && this.mine.length < n) || (i === 2 && !this.mine.length) }));
-    this.kb(lo, hi, { h: kh, dot: this.tonic, fill: m => on && !this.mine.length && m === this.ph[0].m ? C.mint : null }); this.fx.draw(g, now);
+    this.kb(lo, hi, { h: kh, dot: this.tonic }); this.fx.draw(g, now);
   }
   demo(now) { if (this.state === 'scrivi' && this.ready(now)) this.mine.length < this.ph.length ? this.tapKey(this.ph[this.mine.length].m, now) : this.check(); }
 }

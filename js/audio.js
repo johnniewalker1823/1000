@@ -2,7 +2,7 @@
 // Il tempo di gioco è sempre quello dell'audio: sospendendo il contesto si mette tutto in pausa.
 import { store } from './store.js';
 
-let ctx, master, wet, noise, offset = null, lat = null, giri = 0, fuori = 0;
+let ctx, master, wet, noise, offset = null, lat = null, giri = 0, fuori = 0, slitta = 0, libero = false; // slitta: secondi passati mentre l'audio del telefono non era ancora partito
 const freq = m => 440 * 2 ** ((m - 69) / 12);
 
 export const audio = {
@@ -24,12 +24,24 @@ export const audio = {
     await this.resume();
   },
   async resume() { if (ctx && ctx.state !== 'running') await ctx.resume(); offset = null; lat = null; },
+  // Accende l'audio senza far aspettare chi gioca: i giochi non musicali partono comunque e il suono arriva appena può (soloSuono = false).
+  // Quelli musicali hanno bisogno dell'audio: si aspetta, e se resta bloccato lo si riapre da capo. Risponde se si può partire.
+  async pronto(soloSuono) {
+    const entro = ms => Promise.race([this.unlock().then(() => true, () => false), new Promise(f => setTimeout(f, ms, false))]);
+    if (await entro(soloSuono ? 2500 : 400)) { slitta = 0; libero = false; offset = null; return true; }
+    if (!soloSuono) return !!ctx;
+    try { ctx?.close().catch(() => {}); } catch { /* già chiuso */ } ctx = null; const ok = await entro(2500); slitta = 0; libero = false; offset = null; return ok;
+  },
+  get ora() { return ctx.currentTime + slitta; },
   async suspend() { if (ctx && ctx.state === 'running') await ctx.suspend(); },
   setVolume(v) { store.set('volume', v); if (master) master.gain.value = v; },
   get latency() { const fissa = store.get('latency', null); if (fissa !== null) return fissa; const l = ctx ? ctx.outputLatency || 0.05 : 0.05; if (lat === null || Math.abs(l - lat) > 0.12) lat = l; else lat += (l - lat) * 0.004; return lat; },
   // Istante audio (ctx) corrispondente a un timestamp del browser, smussato
   raw(perf = performance.now()) {
-    const d = ctx.currentTime - performance.now() / 1000;
+    const adesso = performance.now() / 1000;
+    if (ctx.state !== 'running') { offset ??= ctx.currentTime + slitta - adesso; libero = true; return offset + perf / 1000; }
+    if (libero) { libero = false; if (offset !== null) slitta = Math.max(0, offset + adesso - ctx.currentTime); }
+    const d = ctx.currentTime + slitta - adesso;
     // il telefono aggiorna l'orologio del suono a gradini: ci si avvicina in fretta all'inizio e poi pianissimo, così il movimento non trema
     if (offset === null) { offset = d; giri = 0; fuori = 0; } else if (Math.abs(d - offset) > 0.09) { if (++fuori > 12) { offset = d; giri = 0; fuori = 0; } } else { fuori = 0; giri++; offset += (d - offset) * Math.max(0.004, 1 / (giri + 1)); }
     return offset + perf / 1000;
@@ -38,7 +50,8 @@ export const audio = {
   heard(perf) { return this.raw(perf) - this.latency; },
   bus(gain = 1) { const g = ctx.createGain(); g.gain.value = gain; g.connect(master); return g; },
   play(inst, midi, when, dur = 0.3, vel = 0.8, dest = master) {
-    when = Math.max(when ?? 0, ctx.currentTime);
+    if (ctx.state !== 'running') return; // niente mucchio di suoni arretrati quando l'audio si accende
+    when = Math.max((when ?? 0) - slitta, ctx.currentTime);
     (INST[inst] || INST.lead)(midi, when, dur, vel, dest);
   },
 };
