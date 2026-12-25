@@ -13802,5 +13802,88 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "diga",
+  "order": 1703,
+  "title": "L’ultima diga",
+  "family": "roguelike",
+  "tags": [
+   "strategia",
+   "a turni"
+  ],
+  "blurb": "Tre macchine difendono la costa dalle bestie del mare. Sai già dove colpiranno: spostale prima.",
+  "how": [
+   "Le linee tratteggiate mostrano gli attacchi in arrivo. Spingi una bestia e colpirà altrove, magari una sua simile.",
+   "Ogni macchina muove e poi usa un’arma. Chi finisce in acqua affoga, chi sbatte si fa male.",
+   "Se l’energia della costa arriva a zero, è finita. Dura solo pochi turni: resisti."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "squadra",
+    "label": "Squadra",
+    "values": [
+     [
+      "acciaio",
+      "Acciaio: pugno, cannone, obice"
+     ],
+     [
+      "tuono",
+      "Tuono: frusta, arpione, razzo"
+     ],
+     [
+      "vento",
+      "Vento: carica, onda, raggio"
+     ]
+    ]
+   },
+   {
+    "id": "durata",
+    "label": "Campagna",
+    "values": [
+     [
+      "normale",
+      "7 notti"
+     ],
+     [
+      "breve",
+      "4 notti"
+     ]
+    ]
+   },
+   {
+    "id": "conferma",
+    "label": "Attacco",
+    "values": [
+     [
+      "si",
+      "Mostra l’effetto, poi conferma"
+     ],
+     [
+      "no",
+      "Al primo tocco"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
