@@ -3807,6 +3807,62 @@
     ]
    },
    {
+    "id": "volti",
+    "label": "Stile dei volti",
+    "values": [
+     [
+      "dipinto",
+      "Dipinto"
+     ],
+     [
+      "tondo",
+      "Cartone tondo"
+     ],
+     [
+      "china",
+      "Fumetto a inchiostro"
+     ],
+     [
+      "carta",
+      "Ritagli di carta"
+     ],
+     [
+      "reale",
+      "Realistico"
+     ],
+     [
+      "misto",
+      "Un po’ di tutto"
+     ],
+     [
+      "ai",
+      "Fatti dall’AI"
+     ]
+    ]
+   },
+   {
+    "id": "stai",
+    "label": "Se li fa l’AI",
+    "values": [
+     [
+      "foto",
+      "Fotografia"
+     ],
+     [
+      "fumetto",
+      "Fumetto"
+     ],
+     [
+      "animato",
+      "Cartone in 3D"
+     ],
+     [
+      "acquerello",
+      "Acquerello"
+     ]
+    ]
+   },
+   {
     "id": "ai",
     "label": "Testi nuovi e giudizi con l’AI",
     "values": [

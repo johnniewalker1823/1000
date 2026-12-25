@@ -176,3 +176,5 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - Seconda tabella inviata: `idee/destra-o-sinistra-2.md` (19–32), in attesa dei numeri da tenere.
 - **Utente: facce nelle sfide di memoria** con opzione AI, e interruttore per lo stile (più stili di cartone e uno realistico). DA FARE in `gare` e negli altri giochi di memoria con facce.
 - Fatti: Tribù (2509), Focolaio (2510, gioco originale: ceppi in concorrenza, si può stare dalla parte della sanità). Telefonino completo.
+- **25 dic, immaginazione: brainstorm in corso** (`idee/immaginazione-ricette.md`): storia a passi, lettura o audio (voce del telefono, o AI espressiva), prima di ogni passo una «ricetta» (immagine, suono, emozione, dubbio…) da immaginare; il giocatore dice quando ha finito, in audio con un gesto a schermo nero ma acceso. Era solo un esempio: aspettare i numeri scelti prima di costruire.
+- Fatto: stili dei volti nelle Gare di memoria (js/ritratti.js: dipinto, tondo, china, carta, reale, misto, AI in 4 stili).
