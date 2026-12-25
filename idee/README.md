@@ -201,3 +201,4 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - Fatto: Musica a memoria (312, id amemoria, js/orecchio.js): solo audio, opzioni melodia/armonia/linee; e prova «Musica a orecchio» dentro Gare di memoria.
 - Fatto: Il mazzo del re (2611, id decreti).
 - Fatto: Al contrario (2612, id rovina).
+- Fatto: Consiglio di guerra (2613, id consiglio). Famiglia «Destra o sinistra» completa.

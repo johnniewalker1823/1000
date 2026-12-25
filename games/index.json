@@ -17762,6 +17762,49 @@
   }
  },
  {
+  "id": "consiglio",
+  "order": 2613,
+  "title": "Consiglio di guerra",
+  "family": "scelte",
+  "tags": [
+   "battaglia",
+   "strategia",
+   "generali",
+   "tattica",
+   "esercito"
+  ],
+  "blurb": "Due generali, due ordini. La battaglia non aspetta.",
+  "how": [
+   "Scegli quali due generali portare al consiglio: ognuno ragiona a modo suo.",
+   "La battaglia va avanti da sola. Tocca l’ordine da seguire: le frecce colorate mostrano che cosa succederà.",
+   "Chi non ascolti mai, prima o poi non torna. Tre battaglie per tenere il confine."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "Campi, eserciti e ordini cambiano a ogni battaglia."
+  }
+ },
+ {
   "id": "tombola",
   "order": 2701,
   "title": "Tombola",
