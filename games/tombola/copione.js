@@ -1,5 +1,6 @@
 // Quello che si dice a tavola. # = quando può capitare. Chi parla: n Titina, p Peppe, c Carmela, g Gaetano, l Lello, s Sara, k Nico, f Franco,
 // T chi tira i numeri, X la persona di cui si parla ({x} il suo nome), U chi gioca ({u}). {v} chi ha vinto, {p} il premio, {n} il numero.
+import { copione } from '../../js/tavolata.js';
 const T = `#inizio
 n: Allora, tutti seduti? Chi manca? > c: Nessuno, mamma. > n: E perché c’è tutto questo silenzio?
 c: Chi ha i fagioli? > k: Io! > c: Tutti? > k: Mi servono.
@@ -277,7 +278,4 @@ f: {u}, ma tu hai fiducia in chi tira?|Totale|T: Grazie, {u}. Il prossimo te lo 
 c: {u}, che ne pensi del mio centrotavola?|Bellissimo|c: L’ho fatto io! > s: L’hai comprato. > c: L’ho scelto io!|Copre i numeri|c: E sposta la cartella, no? Il centrotavola resta lì.
 k: {u}, se vinci mi dai un euro?|Affare fatto|k: {u} deve vincere! Tutti tifano {u}!|Mezzo|k: Sessanta centesimi. > f: Questo ragazzo farà strada.
 g: {u}, che numero è uscito?|L’ultimo che hanno detto|g: Ah, quello! Non ce l’ho.|Il novanta|g: Mamma mia. La paura! > n: Non fategli gli scherzi.`;
-export const NOMI = { n: 'Nonna Titina', p: 'Zio Peppe', c: 'Zia Carmela', g: 'Nonno Gaetano', l: 'Lello', s: 'Sara', k: 'Nico', f: 'Franco' };
-export const taglia = t => t.split(' > ').map(x => { const m = x.match(/^([a-zA-Z]|\{x\}): (.*)$/s); return m ? [m[1] === '{x}' ? 'X' : m[1], m[2]] : ['l', x]; });
-export const COP = {}; { let k = '', i = 0; for (const x of T.trim().split('\n')) { if (x[0] === '#') { k = x.slice(1); i = 0; COP[k] = []; } else COP[k].push({ id: k + i++, b: x }); } }
-COP.domanda = D.split('\n').map((x, i) => { const [q, a, ra, b, rb] = x.split('|'); return { id: 'domanda' + i, b: q, r: [[a, ra], [b, rb]] }; });
+export const COP = copione(T, D);
