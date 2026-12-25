@@ -4305,79 +4305,6 @@
   "muto": true
  },
  {
-  "id": "fantasmi",
-  "order": 407,
-  "title": "Contro i tuoi fantasmi",
-  "family": "corse",
-  "tags": [
-   "giri",
-   "solitario"
-  ],
-  "blurb": "Il traffico sei tu, un giro fa.",
-  "how": [
-   "Corri un giro: al prossimo lo ritrovi in pista, identico, come un’auto vera.",
-   "A ogni giro se ne aggiunge uno. Non toccarli: hai tre urti.",
-   "Scegli traiettorie pulite, perché dovrai conviverci."
-  ],
-  "options": [
-   {
-    "id": "pista",
-    "label": "Pista",
-    "values": [
-     [
-      "ovale",
-      "Ovale stretto"
-     ],
-     [
-      "otto",
-      "Curve larghe"
-     ],
-     [
-      "serpe",
-      "Serpentina"
-     ]
-    ]
-   },
-   {
-    "id": "livello",
-    "label": "Livello",
-    "values": [
-     [
-      "facile",
-      "Facile"
-     ],
-     [
-      "medio",
-      "Medio"
-     ],
-     [
-      "difficile",
-      "Difficile"
-     ]
-    ]
-   },
-   {
-    "id": "guida",
-    "label": "Sterzo",
-    "values": [
-     [
-      "dito",
-      "L’auto va dove punta il dito"
-     ],
-     [
-      "volante",
-      "Destra e sinistra, come al volante"
-     ],
-     [
-      "inclina",
-      "Inclinando il telefono"
-     ]
-    ]
-   }
-  ],
-  "muto": true
- },
- {
   "id": "battaglia",
   "order": 408,
   "title": "Battaglia kart",
@@ -15299,6 +15226,117 @@
    "Tieni premuto a destra o a sinistra per cavalcare. Il tasto al centro lascia cadere una moneta.",
    "Una moneta a chi non ha niente, e lavora per te. Le monete comprano archi, martelli, mura.",
    "Di notte arrivano dai due portali. Se ti prendono la corona è finita: spegni i portali."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "bastioni",
+  "order": 2102,
+  "title": "Bastioni",
+  "family": "difesa",
+  "tags": [
+   "cannoni",
+   "incastri"
+  ],
+  "blurb": "Spari alle navi, poi ricuci le mura prima che scada il tempo.",
+  "how": [
+   "Scegli una torre. Metti i cannoni dentro le mura.",
+   "Tocca il mare un po’ davanti alle navi: la palla ci mette a volare.",
+   "Poi trascina i pezzi e chiudi almeno una torre. Un varco in diagonale basta a perderla."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "riparo",
+  "order": 2103,
+  "title": "Riparo",
+  "family": "difesa",
+  "tags": [
+   "disegna una linea",
+   "fisica"
+  ],
+  "blurb": "Una sola linea per proteggere il cane. La linea ha un peso, e cade.",
+  "how": [
+   "Disegna un tratto solo, senza staccare il dito. Appena lo lasci diventa solido e cade.",
+   "Deve reggere finché il conto arriva a zero.",
+   "Meno inchiostro usi, più stelle prendi."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "fantasmi",
+  "order": 2104,
+  "title": "Fantasmi in biblioteca",
+  "family": "difesa",
+  "tags": [
+   "disegna",
+   "riflessi"
+  ],
+  "blurb": "Ogni fantasma porta dei segni sulla testa. Disegnali, e sparisce.",
+  "how": [
+   "Disegna in qualunque punto dello schermo il primo segno di un fantasma.",
+   "Se più fantasmi hanno lo stesso segno, vanno via insieme.",
+   "Il fantasma rosa vuole un cuore: ti ridà una vita. Cinque sale, ognuna col suo guardiano."
   ],
   "options": [
    {
