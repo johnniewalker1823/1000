@@ -29,7 +29,10 @@ export class Prese extends Carte {
   ritardo() { const s = this.s; return s.fase === 'presa' ? 1.15 : s.fase === 'gioca' && s.tu ? .55 : null; }
   avanza() { const s = this.s; if (s.fase === 'presa') return this.risolvi(); this.butta(s.tu, this.scegli(s.tu)); }
   a_carta(v) { const s = this.s, c = +v; if (s.fase === 'gioca' && !s.tu && this.lecite(s.mani[0], s.ban).includes(c)) this.butta(0, c); }
-  banco() { const s = this.s, w = s.fase === 'presa' ? (s.primo + this.vince(s.ban, s.sb)) % s.n : -1; return `<div class="cz" style="grid-template-columns:repeat(${s.n},minmax(0,78px))">${Array.from({ length: s.n }, (_, i) => { const g = (s.primo + i) % s.n, c = s.ban[i]; return `<div style="text-align:center;font-size:14px;line-height:1.3">${c ? it(c, { c: g === w ? 'on' : '' }) : '<span style="display:block;aspect-ratio:60/98;border:2px dashed #ffffff30;border-radius:7px"></span>'}<span style="display:block;margin-top:6px">${s.nomi[g]}</span></div>`; }).join('')}</div>`; }
+  // la carta giocata sta davanti a chi l'ha messa
+  giocata(g) { const s = this.s, i = (g - s.primo + s.n) % s.n, w = s.fase === 'presa' ? (s.primo + this.vince(s.ban, s.sb)) % s.n : -1, c = s.ban[i]; return `<span style="display:block;width:${s.n > 2 ? 54 : 72}px">${c ? it(c, { c: g === w ? 'on' : '' }) : '<span style="display:block;aspect-ratio:60/98"></span>'}</span>`; }
+  // P: righe sotto i nomi; si gira in senso antiorario, come da tradizione
+  cerchio(P, centro = '') { const s = this.s; return this.tavolone(P.map((p, i) => ({ ...p, sotto: this.giocata(i + 1) })), centro, { anti: 1, mio: this.giocata(0), cy: s.n > 2 ? 56 : 57, h: 'clamp(330px,50vh,430px)' }); }
   manoHtml() { const s = this.s, m = s.mani[0], ok = s.fase === 'gioca' && !s.tu, L = ok ? this.lecite(m, s.ban) : m; return `<div class="fondo">${griglia(m.length > 5 ? 5 : Math.max(3, m.length), m.length > 5 ? 66 : 88, m.map(c => it(c, { a: 'carta', v: c, c: L.includes(c) ? '' : 'no', off: !ok || !L.includes(c) })).join(''))}</div>`; }
   mossa() { const s = this.s; return s.fase === 'conti' ? ['poi'] : ['carta', this.scegli(0)]; }
 }
