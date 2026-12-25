@@ -1,0 +1,45 @@
+import { Partita, Motore, bt, esc, pensa, tavola, cap, da, a, tipo, viso, UM, INIZIO, passoLento } from '../../js/scacchiera.js';
+import { apertura } from '../../js/aperture.js';
+// Le persone del circolo: come pensano (forza), come giocano (stile), come usano il tempo
+const SOCI = [
+  { n: 'Pietro', eta: 19, chi: 'Ha imparato il mese scorso. Dimentica i pezzi in presa.', o: { prof: 1, err: 80, svista: .3, ms: 80 }, liv: 1, svelto: 1.2 },
+  { n: 'Ornella', eta: 63, chi: 'Gioca per compagnia. Cambia volentieri i pezzi.', o: { prof: 2, err: 50, svista: .14, ms: 100 }, st: { mat: .1 }, liv: 2, svelto: 1 },
+  { n: 'Samir', eta: 27, chi: 'Attacca sempre il re, anche quando non dovrebbe.', o: { prof: 3, err: 34, svista: .08, ms: 150 }, st: { att: 3 }, liv: 3, svelto: .7 },
+  { n: 'Agnese', eta: 45, chi: 'Si chiude e aspetta un tuo errore.', o: { prof: 3, err: 18, svista: .03, ms: 200 }, st: { att: .4 }, liv: 4, svelto: 1.2 },
+  { n: 'Corrado', eta: 58, chi: 'Forte, ma quando il tempo stringe si perde.', o: { prof: 5, err: 12, svista: .02, ms: 300 }, liv: 5, svelto: 2.1, crolla: true },
+  { n: 'Livia', eta: 33, chi: 'Veloce e precisa. Vede tutte le tattiche brevi.', o: { prof: 6, err: 6, ms: 450 }, st: { att: 1.6 }, liv: 6, svelto: .5 },
+  { n: 'Achille', eta: 71, chi: 'Cinquant’anni di finali. Ti cambia tutto e poi vince.', o: { prof: 8, err: 3, ms: 900 }, st: { att: .7, mat: .18 }, liv: 7, svelto: 1.1 },
+  { n: 'Nadia', eta: 38, chi: 'La più forte del circolo. Non regala niente.', o: { prof: 30, err: 0, ms: 1800 }, liv: 8, svelto: 1 }];
+const mmss = t => { t = Math.max(0, Math.ceil(t)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+export default class extends Partita {
+  constructor(api) { super(api); this.min = { no: 0, dieci: 10, cinque: 5, tre: 3 }[api.opt.tempo] || 0; this.avvia(); if (this.s.fin && !this.s.mom) this.finita(); }
+  get chiave() { return 'partita'; }
+  nuova() { return { pagina: 'scegli' }; }
+  get reg() { return this.api.load('registro') || {}; }
+  get soc() { return SOCI[this.s.av]; }
+  a_siedi(i) { const R = this.reg[i] || [0, 0, 0], n = R[0] + R[1] + R[2], c = this.api.opt.colore, lato = c === 'bianco' ? 1 : c === 'nero' ? -1 : n % 2 ? -1 : 1; this.s = { ...this.comincia({ lato }), pagina: 'gioco', av: +i, u: 'neutro', T: this.min ? [this.min * 60, this.min * 60] : null, vs: [] }; this.apri(); }
+  a_altri() { this.s = this.nuova(); } a_ancora() { this.a_siedi(this.s.av); }
+  forza() { const o = { ...this.soc.o }; if (this.soc.crolla && this.s.T && this.s.T[1] < 45) Object.assign(o, { prof: 2, err: 50, svista: .2 }); return o; }
+  stile() { return this.soc.st; }
+  sceglie(H) { const ap = H.length < 12 && this.soc.liv > 2 && apertura(this.s.N || [], this.r); if (ap) { const m = this.LL.find(m => this.M.scrivi(m, this.LL) === ap); if (m) return Promise.resolve(m); } return super.sceglie(H); }
+  attesa() { return (.5 + this.r() * .9) * this.soc.svelto * (.5 + passoLento() * .5) * (this.s.H.length < 12 ? .6 : 1); }
+  passo_(now) { const s = this.s; if (!s?.T || s.fin || !s.H?.length || this.over) return; const i = this.mio ? 0 : 1; s.T[i] -= this.dt; const e = this.el.querySelectorAll('.scx-o')[i ? 0 : 1]; if (e) { const t = mmss(s.T[i]); if (e.textContent !== t) { e.textContent = t; e.classList.toggle('poco', s.T[i] < 20); } } if (s.T[i] <= 0) { this.gn++; this.pensando = false; this.chiudi(i ? s.lato : -s.lato, 'tempo'); this.salva(); this.disegna(); } }
+  fatta(m, chi, x) { const s = this.s, v = this.M.mg * s.lato; (s.vs ||= []).push(v); const d = v - (s.vs.at(-3) ?? v); if (chi === s.lato) s.u = x && d > 90 ? 'male' : this.M.scacco() ? 'stupore' : v > 250 ? 'incerto' : 'neutro'; else s.u = d < -200 ? 'ghigno' : v < -300 ? 'sicuro' : v > 400 ? 'male' : 'neutro'; }
+  finita() { const s = this.s, R = this.api.load('registro') || {}, q = R[s.av] ||= [0, 0, 0]; if (!s.scritta) { q[s.fin.v > 0 ? 0 : s.fin.v ? 2 : 1]++; this.api.save('registro', R); s.scritta = 1; } s.u = s.fin.v > 0 ? 'male' : s.fin.v < 0 ? 'ride' : 'neutro'; if (s.H.length < 8) { s.mom = []; return; } const g = this.gn; s.mom = null;
+    // riguarda la partita: le tre mosse in cui è cambiato di più il giudizio
+    pensa({ k: 'serie', f: s.f0, H: s.H, o: { ms: Math.max(60, Math.min(180, 9000 / s.H.length)) } }).then(V => this.after(0, () => { if (g !== this.gn || this.over || !V) return; const L = []; for (let i = 0; i < s.H.length; i++) { const A = V[i]?.[0], B = V[i + 1]?.[0]; if (!A) continue; const lim = v => Math.max(-900, Math.min(900, v)), p = lim(A.v), d = B ? lim(-B.v) : s.fin.come === 'matto' ? 900 : 0, per = 1 / (1 + 10 ** (-p / 300)) - 1 / (1 + 10 ** (-d / 300)); if (A.m !== s.H[i]) L.push({ i, per, m: A.m, L: A.L.slice(0, 5), da: p, a: d }); } s.mom = L.sort((x, y) => y.per - x.per).filter(x => x.per > .12).slice(0, 3).sort((x, y) => x.i - y.i); s.cur = V.map((x, i) => x?.[0] ? x[0].v * (i % 2 ? -1 : 1) * s.lato : 0); this.salva(); this.disegna(); })); }
+  a_mom(i) { const s = this.s; s.vedi = +i; s.pro = 0; this.mostra(); } a_chiudimom() { this.s.vedi = null; this.apri(); }
+  mostra() { const s = this.s, q = s.mom[s.vedi], M = new Motore(s.f0); for (const m of s.H.slice(0, q.i)) M.fa(m); this.tv.b = M.b; const u = s.H[q.i - 1]; this.tv.ult = u ? [da(u), a(u)] : null; this.tv.fr = [[da(s.H[q.i]), a(s.H[q.i]), '#ff5a3cd0'], [da(q.m), a(q.m), '#1f9d6cd8']]; this.tv.L = []; this.Mm = M; this.ridis(); }
+  giud(v) { const x = Math.abs(v), s = v > 0 ? 'in vantaggio' : 'in svantaggio'; return x < 60 ? 'alla pari' : x > 600 ? `con la partita ${v > 0 ? 'vinta' : 'persa'}` : `${x > 200 ? 'nettamente' : 'un po’'} ${s}`; }
+  ultime(q) { const M = this.Mm; let o = []; let n = 0; for (const m of q.L) { o.push(M.scrivi(m)); M.fa(m); n++; } while (n--) M.disfa(); return o; }
+  abbellisci() { }
+  html() {
+    const s = this.s; if (s.pagina === 'scegli') { const R = this.reg; return `<h2>Con chi giochi?</h2><div class="g2 circ">${SOCI.map((p, i) => { const q = R[i] || [0, 0, 0]; return bt(`<span class="cv">${viso(p.n, 58, { eta: p.eta, es: UM.neutro })}<span><b>${p.n}</b><small>${'●'.repeat(p.liv)}<span style="opacity:.25">${'●'.repeat(8 - p.liv)}</span></small></span></span><small>${p.chi}</small><small>${q[0] + q[1] + q[2] ? `Vinte ${q[0]}, patte ${q[1]}, perse ${q[2]}` : 'Mai incontrat' + (/a$|Agnese/.test(p.n) ? 'a' : 'o')}</small>`, 'siedi', i); }).join('')}</div>`; }
+    const p = this.soc, f = s.fin, su = this.striscia(p.n, { eta: p.eta, u: this.pensando && !f ? 'pensa' : s.u, t: !f && !this.mio, d: f ? p.chi : this.pensando ? 'Sta pensando' : p.chi, x: this.presi(this.b0, this.M.b, -s.lato) + (s.T ? `<span class="scx-o ${s.T[1] < 20 ? 'poco' : ''}">${mmss(s.T[1])}</span>` : '') }), giu = `<div class="riga" style="flex-wrap:nowrap;align-items:center">${s.T ? `<span class="scx-o ${s.T[0] < 20 ? 'poco' : ''}">${mmss(s.T[0])}</span>` : ''}<span style="flex:1;min-width:0">${this.mosseScritte(s.T ? 4 : 6)}</span>${this.presi(this.b0, this.M.b, s.lato)}</div>`;
+    if (!f) return this.campo(su, giu + this.tastiPartita());
+    if (s.vedi != null) { const q = s.mom[s.vedi], mio = (q.i % 2 ? -1 : 1) === s.lato, N = this.Mm || (this.mostra(), this.Mm), L = this.ultime(q); return this.campo(su, `<h3>Mossa ${Math.floor(q.i / 2) + 1}: ${mio ? 'la tua' : 'di ' + p.n}</h3><p><span style="color:var(--red)">■</span> Giocata: <b>${s.N[q.i]}</b> &nbsp; <span style="color:var(--mint)">■</span> Migliore: <b>${L[0]}</b></p><p>Con la mossa migliore si restava ${this.giud(q.da)}; così ci si trova ${this.giud(q.a)}. Seguito: ${L.join(', ')}.</p><div class="fondo giu"><div class="g3">${s.mom.map((x, i) => bt(`Mossa ${Math.floor(x.i / 2) + 1}`, 'mom', i, { c: 'c' + (i === s.vedi ? ' on' : '') })).join('')}</div><div style="height:8px"></div>${bt('Torna alla fine', 'chiudimom', '', { c: 'c p', s: 'width:100%' })}</div>`); }
+    const [t, c] = this.comeFinita(); return this.campo(su, `<h3>${t}</h3><p>${c}.</p>${s.mom ? s.mom.length ? `<p>I momenti che l’hanno decisa:</p><div class="g3">${s.mom.map((x, i) => bt(`Mossa ${Math.floor(x.i / 2) + 1}<small>${(x.i % 2 ? -1 : 1) === s.lato ? 'tua' : p.n}</small>`, 'mom', i, { c: 'c' })).join('')}</div>` : '<p class="dim">Nessuna mossa ha cambiato molto la partita.</p>' : '<p class="dim">Riguardo la partita per trovare i momenti decisivi…</p>'}<div class="fondo giu"><div class="g3">${bt('Rivincita', 'ancora', '', { c: 'c y' })}${bt('Altri soci', 'altri', '', { c: 'c' })}${bt('Finisci', 'esci', '', { c: 'c' })}</div></div>`);
+  }
+  a_esci() { const s = this.s, v = s.fin.v; this.score = Math.round((v > 0 ? 1 : v ? .15 : .5) * this.soc.liv * 125); this.fine(v > 0 ? 3 : v ? 1 : 2, [['Avversario', this.soc.n], ['Mosse', Math.ceil(s.H.length / 2)], ...(s.tolte ? [['Mosse riprese', s.tolte]] : [])], this.comeFinita()[0]); }
+  mossa() { const s = this.s; return s.pagina === 'scegli' ? ['siedi', this.r.int(0, 3)] : s.fin ? s.mom ? s.vedi != null || !s.mom.length || this.visto ? ['esci'] : (this.visto = 1, ['mom', 0]) : ['nulla'] : ['nulla']; }
+}

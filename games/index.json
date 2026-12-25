@@ -14912,6 +14912,67 @@
   "muto": true
  },
  {
+  "id": "circolo",
+  "order": 1700,
+  "title": "Il circolo",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "partita",
+   "computer",
+   "chess"
+  ],
+  "blurb": "Otto soci, otto modi di giocare a scacchi. Dopo, i tre momenti che hanno deciso la partita.",
+  "how": [
+   "Tocca un pezzo e poi la casella, oppure trascinalo.",
+   "Ogni socio ha la sua forza e il suo carattere: chi attacca sempre, chi aspetta, chi crolla quando il tempo stringe.",
+   "Alla fine rivedi solo le mosse che hanno cambiato la partita, con quella migliore."
+  ],
+  "options": [
+   {
+    "id": "tempo",
+    "label": "Tempo a testa",
+    "values": [
+     [
+      "no",
+      "Senza orologio"
+     ],
+     [
+      "dieci",
+      "10 minuti"
+     ],
+     [
+      "cinque",
+      "5 minuti"
+     ],
+     [
+      "tre",
+      "3 minuti"
+     ]
+    ]
+   },
+   {
+    "id": "colore",
+    "label": "I tuoi pezzi",
+    "values": [
+     [
+      "alterna",
+      "Un po’ bianchi, un po’ neri"
+     ],
+     [
+      "bianco",
+      "Bianchi"
+     ],
+     [
+      "nero",
+      "Neri"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "base9",
   "order": 1701,
   "title": "Base Nove",
@@ -14962,6 +15023,24 @@
   ],
   "muto": true,
   "dritto": true
+ },
+ {
+  "id": "sorte",
+  "order": 1701,
+  "title": "Eserciti a sorte",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "pezzi casuali",
+   "really bad chess"
+  ],
+  "blurb": "Sei cavalli e nessuna torre? Si gioca con quello che capita. E più vinci, meno capita bene.",
+  "how": [
+   "Le regole sono quelle degli scacchi, ma i due eserciti sono estratti a sorte. Non c’è l’arrocco.",
+   "La barra dice quanto vale ogni esercito.",
+   "Si parte in vantaggio. A ogni vittoria sali di grado: pezzi peggiori per te, migliori per l’avversario."
+  ],
+  "muto": true
  },
  {
   "id": "squarci",
@@ -15022,6 +15101,67 @@
      [
       "si",
       "Mostra l’area, poi conferma"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "trentanove",
+  "order": 1702,
+  "title": "Trentanove punti",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "esercito",
+   "chess evolved",
+   "punti"
+  ],
+  "blurb": "Tre donne? Sette cavalli? L’esercito lo componi tu. L’avversario fa lo stesso, di nascosto.",
+  "how": [
+   "Scegli un pezzo e tocca le tue due file per schierarlo. Toccalo di nuovo per toglierlo.",
+   "Oltre ai pezzi normali ci sono la guardia, la lancia e tre pezzi che uniscono due movimenti: hanno un cavallo nel tondo giallo.",
+   "Poi si gioca con le regole degli scacchi, senza arrocco."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Avversario",
+    "values": [
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "difficile",
+      "Forte"
+     ],
+     [
+      "maestro",
+      "Fortissimo"
+     ]
+    ]
+   },
+   {
+    "id": "punti",
+    "label": "Punti",
+    "values": [
+     [
+      "39",
+      "39, come negli scacchi"
+     ],
+     [
+      "24",
+      "24, partita corta"
+     ],
+     [
+      "60",
+      "60, eserciti enormi"
      ]
     ]
    }
@@ -15112,6 +15252,66 @@
   "muto": true
  },
  {
+  "id": "mentemano",
+  "order": 1703,
+  "title": "Mente e mano",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "a coppie",
+   "hand and brain"
+  ],
+  "blurb": "In coppia: uno dice quale pezzo muovere, l’altro sceglie dove. Senza spiegarsi.",
+  "how": [
+   "Marta gioca con te. Chi fa la mente nomina solo il pezzo: «il cavallo».",
+   "Chi fa la mano decide quale, e dove. Bisogna capire che cosa aveva in mente l’altro.",
+   "L’intesa conta le mosse che avevate pensato uguale."
+  ],
+  "options": [
+   {
+    "id": "ruolo",
+    "label": "Il tuo compito",
+    "values": [
+     [
+      "mente",
+      "Dico quale pezzo"
+     ],
+     [
+      "mano",
+      "Scelgo dove"
+     ],
+     [
+      "alterna",
+      "Una volta per uno"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello di tutti",
+    "values": [
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "difficile",
+      "Forte"
+     ],
+     [
+      "maestro",
+      "Fortissimo"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "pozzo",
   "order": 1704,
   "title": "Il pozzo",
@@ -15193,6 +15393,108 @@
   "muto": true
  },
  {
+  "id": "nebbia",
+  "order": 1704,
+  "title": "Scacchi nella nebbia",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "dark chess",
+   "nebbia",
+   "deduzione"
+  ],
+  "blurb": "Vedi solo le caselle che i tuoi pezzi possono raggiungere. Il resto va dedotto.",
+  "how": [
+   "Le caselle scure sono nella nebbia: lì può esserci di tutto.",
+   "Nessuno ti avvisa dello scacco. Vince chi prende il re.",
+   "Le ombre chiare ricordano dove hai visto un pezzo l’ultima volta. Potrebbe essersi già spostato.",
+   "Anche l’avversario vede solo quello che raggiungono i suoi pezzi."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Avversario",
+    "values": [
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "difficile",
+      "Forte"
+     ],
+     [
+      "maestro",
+      "Fortissimo"
+     ]
+    ]
+   },
+   {
+    "id": "appunti",
+    "label": "Ombre dei pezzi visti",
+    "values": [
+     [
+      "si",
+      "Sì"
+     ],
+     [
+      "no",
+      "No, le tengo a mente"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "duescacchiere",
+  "order": 1705,
+  "title": "Due scacchiere",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "due contro due",
+   "quadriglia",
+   "bughouse"
+  ],
+  "blurb": "Due contro due. I pezzi che prendi passano alla tua compagna, e i suoi a te.",
+  "how": [
+   "Tu giochi sulla scacchiera grande, Marta su quella piccola. Avanzano insieme, una mossa per uno.",
+   "Quello che prende Marta finisce nella tua mano. Al tuo turno puoi posarlo su una casella libera, invece di muovere.",
+   "I pedoni non si posano sulla prima e sull’ultima fila.",
+   "Puoi chiedere a Marta un pezzo che ti serve. Il primo matto, su una delle due scacchiere, decide per tutti."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello di tutti",
+    "values": [
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "difficile",
+      "Forte"
+     ],
+     [
+      "maestro",
+      "Fortissimo"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "guarnigione",
   "order": 1705,
   "title": "La guarnigione",
@@ -15245,6 +15547,46 @@
   "scorta": {
    "sempre": "persone, colpe e fatti si combinano in ogni inverno"
   }
+ },
+ {
+  "id": "seipersei",
+  "order": 1706,
+  "title": "Sei per sei",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "mazzo",
+   "carte",
+   "campagna",
+   "roguelike"
+  ],
+  "blurb": "Partite corte su una scacchiera piccola. A ogni vittoria il tuo esercito cambia, e anche il loro.",
+  "how": [
+   "Otto avversari, uno più forte dell’altro. Puoi perdere una partita sola.",
+   "Dopo ogni vittoria scegli una carta su tre: un pezzo nuovo, un pezzo che ne diventa un altro, una riserva da posare.",
+   "Prende una carta anche chi viene dopo. Prima di giocare puoi scambiare di posto i tuoi pezzi."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  },
  {
   "id": "corva",
@@ -15361,6 +15703,336 @@
   ],
   "muto": true,
   "dritto": true
+ },
+ {
+  "id": "resolo",
+  "order": 1707,
+  "title": "Il re solo",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "sopravvivenza",
+   "ondate"
+  ],
+  "blurb": "Un re contro ondate di pezzi. Niente armi: solo leggere le caselle minacciate.",
+  "how": [
+   "Il re cammina di un passo. Prende i pezzi che nessuno difende.",
+   "I nemici si muovono uno per turno, sempre secondo le regole. Quelli in arrivo sono annunciati in alto.",
+   "Ogni ondata superata dà un salto da cavallo, da usare quando serve.",
+   "Finisce con lo scacco matto."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "aiuto",
+    "label": "Caselle minacciate",
+    "values": [
+     [
+      "no",
+      "Le trovo da me"
+     ],
+     [
+      "si",
+      "Colorate"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "rearmato",
+  "order": 1708,
+  "title": "Il re armato",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "doppietta",
+   "shotgun king",
+   "roguelike"
+  ],
+  "blurb": "Un re, una doppietta e un esercito intero contro. A ogni turno: un passo o uno sparo.",
+  "how": [
+   "Trascina dal re per mirare e solleva per sparare. Riporta il dito sul re per annullare.",
+   "Tocca una casella vicina per fare un passo: ricarica una cartuccia. Puoi anche prendere un pezzo, se nessuno lo difende.",
+   "Si muovono solo i pezzi che tremano. Le caselle rosse sono quelle che controllano.",
+   "Abbatti il loro re per vincere l’assalto. Poi scegli un vantaggio per te, ma ne arriva uno anche a loro."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "diventa",
+  "order": 1709,
+  "title": "Diventa ciò che prendi",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "rompicapo",
+   "echo chess",
+   "logica"
+  ],
+  "blurb": "Sei un pezzo solo. Prendi un cavallo, e diventi un cavallo. Prendili tutti.",
+  "how": [
+   "Tocca una casella segnata per muoverti. Quando prendi un pezzo, da quel momento ti muovi come lui.",
+   "Puoi anche andare su caselle vuote, ma le mosse sono contate.",
+   "Il pedone avanza verso l’alto e prende in diagonale. In cima diventa donna.",
+   "I livelli sono sempre nuovi e non finiscono."
+  ],
+  "muto": true
+ },
+ {
+  "id": "tuttinsieme",
+  "order": 1710,
+  "title": "Tutti insieme",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "tempo reale",
+   "kung fu chess"
+  ],
+  "blurb": "Scacchi senza turni. Muovi quando vuoi, ma ogni pezzo mosso deve riposare.",
+  "how": [
+   "Tocca un pezzo e poi la casella: parte subito, e ci mette il tempo del viaggio.",
+   "Dopo la mossa il pezzo riposa: la casella colorata si svuota, e poi può ripartire.",
+   "Si può schivare: se il bersaglio si sposta in tempo, la presa va a vuoto.",
+   "Non c’è scacco. Vince chi prende il re."
+  ],
+  "options": [
+   {
+    "id": "passo",
+    "label": "Velocità",
+    "values": [
+     [
+      "lenta",
+      "Tranquilla"
+     ],
+     [
+      "media",
+      "Media"
+     ],
+     [
+      "svelta",
+      "Rapida"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Avversaria",
+    "values": [
+     [
+      "medio",
+      "Media"
+     ],
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "difficile",
+      "Forte"
+     ],
+     [
+      "maestro",
+      "Fortissima"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "tattica",
+  "order": 1720,
+  "title": "Tattica",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "problemi",
+   "puzzle",
+   "matto"
+  ],
+  "blurb": "L’avversario ha appena sbagliato. Una mossa sola lo punisce.",
+  "how": [
+   "Guarda la mossa dell’avversario, poi trova la risposta. A volte ne servono due o tre di fila.",
+   "Se sbagli, vedi subito che cosa ti avrebbero risposto.",
+   "Il valore sale e scende: le posizioni sono sempre un po’ sopra il tuo livello.",
+   "Quando stanno per finire, il telefono ne prepara altre da solo."
+  ],
+  "options": [
+   {
+    "id": "tema",
+    "label": "Tema",
+    "values": [
+     [
+      "tutti",
+      "Tutti, senza dirlo"
+     ],
+     [
+      "forchetta",
+      "Forchette"
+     ],
+     [
+      "infilata",
+      "Infilate"
+     ],
+     [
+      "inchiodatura",
+      "Inchiodature"
+     ],
+     [
+      "scoperta",
+      "Scoperte"
+     ],
+     [
+      "sacrificio",
+      "Sacrifici"
+     ],
+     [
+      "matto",
+      "Matti"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "minaccia",
+  "order": 1721,
+  "title": "Che cosa minaccia?",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "difesa",
+   "allenamento"
+  ],
+  "blurb": "Prima di rispondere, capisci che cosa vuole fare. È l’errore più comune di tutti.",
+  "how": [
+   "L’avversario ha appena mosso. Indica la sua prossima mossa, quella che farebbe se tu non facessi niente.",
+   "A volte non minaccia niente: anche questo va capito.",
+   "Poi rispondi tu, e vedi se la mossa regge."
+  ],
+  "muto": true
+ },
+ {
+  "id": "quantovale",
+  "order": 1722,
+  "title": "Quanto vale?",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "giudizio",
+   "posizione"
+  ],
+  "blurb": "Guarda una posizione: chi sta meglio, di quanto, e con quanta certezza?",
+  "how": [
+   "Scegli una casella fra tutto nero e tutto bianco: più è chiara, meglio sta il bianco.",
+   "Poi di’ quanta certezza hai. Chi ne ha tanta e sbaglia, perde più punti.",
+   "Dopo vedi il giudizio del motore e le ragioni che si vedono sulla scacchiera."
+  ],
+  "muto": true
+ },
+ {
+  "id": "maestri",
+  "order": 1723,
+  "title": "Indovina la mossa",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "partite celebri",
+   "campioni",
+   "maestri"
+  ],
+  "blurb": "Trentuno partite celebri, da Greco a Kasparov. A ogni mossa: tu che cosa avresti fatto?",
+  "how": [
+   "Giochi dalla parte di chi ha vinto. Le prime mosse scorrono da sole.",
+   "Dici la tua mossa, poi vedi quella vera. Dieci punti se è uguale, meno se è più debole.",
+   "Una mossa diversa ma altrettanto buona vale quasi quanto quella giusta."
+  ],
+  "scorta": {
+   "n": 31,
+   "uno": "partita",
+   "tanti": "partite",
+   "mai": "giocate"
+  },
+  "muto": true
+ },
+ {
+  "id": "finali",
+  "order": 1724,
+  "title": "Finali",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "finali",
+   "matto",
+   "allenamento"
+  ],
+  "blurb": "Tredici finali contro chi si difende al meglio. Appena una mossa butta via il risultato, lo sai.",
+  "how": [
+   "Scegli un finale: matto con la donna, pedone da portare in fondo, torri…",
+   "Se la vittoria o la patta scappa, il gioco si ferma lì: riprovi da quel punto o guardi la mossa.",
+   "Con tre soli pezzi il giudizio è esatto, perché ogni posizione è stata calcolata fino in fondo.",
+   "Molti finali sono sorteggiati: la posizione cambia ogni volta."
+  ],
+  "muto": true
+ },
+ {
+  "id": "piano",
+  "order": 1725,
+  "title": "Qual è il piano?",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "strategia",
+   "piano"
+  ],
+  "blurb": "Nessuna mossa vince subito. Scegli un piano, giocalo per cinque mosse, e guarda che cosa è cambiato.",
+  "how": [
+   "Tocca un piano: sulla scacchiera si accende la parte che riguarda.",
+   "Giocalo per cinque mosse contro un avversario forte.",
+   "Contano due cose: quanto è avanzato il piano, e quanto erano buone le mosse.",
+   "Poi puoi guardare che cosa avrebbe fatto il motore dalla stessa posizione."
+  ],
+  "muto": true
  },
  {
   "id": "risveglio",
