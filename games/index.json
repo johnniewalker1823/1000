@@ -5512,6 +5512,94 @@
   "muto": true
  },
  {
+  "id": "pigskin",
+  "order": 611,
+  "title": "Pigskin 621",
+  "family": "sport",
+  "tags": [
+   "medioevo",
+   "mischia",
+   "campionato"
+  ],
+  "blurb": "Anno 621. Le regole arriveranno più tardi.",
+  "how": [
+   "Porta la palla di pelle oltre la linea avversaria, in alto. Leva a sinistra per correre; attento ai fossi, al fango e ai massi.",
+   "Con la palla: tocco breve lancia al compagno in quella direzione, tenuto dà una spallata. Senza palla: breve colpisce, tenuto ti butta addosso.",
+   "Mazze e scudi finiscono in campo: passaci sopra per prenderli. Chi crolla resta fuori per qualche secondo."
+  ],
+  "options": [
+   {
+    "id": "squadra",
+    "label": "Squadra",
+    "values": [
+     [
+      "sas",
+      "Sassoni, equilibrati"
+     ],
+     [
+      "vik",
+      "Vichinghi, forti"
+     ],
+     [
+      "pit",
+      "Pitti, veloci"
+     ],
+     [
+      "fra",
+      "Franchi, bravi a lanciare"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "campionato",
+      "Campionato"
+     ],
+     [
+      "amichevole",
+      "Una partita"
+     ]
+    ]
+   },
+   {
+    "id": "minuti",
+    "label": "Durata di un tempo",
+    "values": [
+     [
+      "1",
+      "1 minuto"
+     ],
+     [
+      "2",
+      "2 minuti"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "scopa",
   "order": 700,
   "title": "Scopa",
