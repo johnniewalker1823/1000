@@ -8351,6 +8351,135 @@
   "muto": true
  },
  {
+  "id": "cecchino",
+  "order": 1002,
+  "title": "Cecchino",
+  "family": "omini",
+  "tags": [
+   "mira",
+   "osservazione"
+  ],
+  "blurb": "Leggi la descrizione, trova la persona giusta, un solo colpo.",
+  "how": [
+   "Trascina per guardare la scena, poi apri il mirino e trascina per puntare.",
+   "Tieni premuto Fiato per fermare la mano, poi Spara.",
+   "Da lontano il colpo scende e il vento lo sposta: usa le tacche del mirino. Chi cammina va anticipato."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "bici",
+  "order": 1003,
+  "title": "Bicicletta e slitta",
+  "family": "omini",
+  "tags": [
+   "equilibrio",
+   "percorsi"
+  ],
+  "blurb": "Salti, assi in bilico e tronchi: arriva in fondo in piedi.",
+  "how": [
+   "Pedala e frena a destra; a sinistra sposti il peso avanti o indietro.",
+   "In aria usa il peso per atterrare con le due ruote insieme.",
+   "Le bandierine salvano il punto raggiunto. Se tocchi terra con la testa cadi."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "mezzo",
+    "label": "Con che cosa",
+    "values": [
+     [
+      "misto",
+      "Tutte e due"
+     ],
+     [
+      "bici",
+      "Solo bicicletta"
+     ],
+     [
+      "slitta",
+      "Solo slitta"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "aiuto",
+  "order": 1004,
+  "title": "Fallo passare",
+  "family": "omini",
+  "tags": [
+   "disegno",
+   "rompicapo"
+  ],
+  "blurb": "L’omino cammina da solo: tu disegni quello che gli manca.",
+  "how": [
+   "Disegna ponti, scale e scivoli col dito, poi premi Via.",
+   "Ogni linea deve toccare il terreno o un’altra linea. L’inchiostro è poco.",
+   "Puoi disegnare anche mentre cammina. Contro un muro si gira e torna indietro."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "fotogrammi",
   "order": 1005,
   "title": "Mezzo secondo",
