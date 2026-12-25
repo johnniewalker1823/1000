@@ -3,6 +3,7 @@ import { store } from './store.js';
 export const SERVIZI = {
   claude: { n: 'Claude (Anthropic)', dove: 'https://platform.claude.com/settings/keys', nota: 'A pagamento: con Opus una partita con le foto costa qualche centesimo, con Haiku molto meno.', mod: [['claude-opus-5-6', 'Opus, più preciso'], ['claude-haiku-5-5', 'Haiku, più economico']] },
   gemini: { n: 'Gemini (Google)', dove: 'https://aistudio.google.com/apikey', nota: 'Ha un uso gratuito con limiti. Nell’uso gratuito Google può usare ciò che invii per migliorare i suoi prodotti.', mod: [['gemini-flash-latest', 'Flash']] },
+  openrouter: { n: 'OpenRouter', dove: 'https://openrouter.ai/settings/keys', nota: 'Una sola chiave per molti modelli, a credito prepagato. Quando crei la chiave metti un tetto di spesa: finito quello, la chiave smette di funzionare.', mod: [['opus', 'Claude Opus'], ['haiku', 'Claude Haiku, economico'], ['flash', 'Gemini Flash']] },
 };
 const leggi = () => store.get('ai', {});
 export const ai = {
@@ -13,16 +14,21 @@ export const ai = {
   // chiede una risposta che rispetti lo schema; immagini = [base64 jpeg]
   async chiedi(testo, immagini, schema) {
     if (!this.chiave) throw new Error('Manca la chiave AI.'); if (!navigator.onLine) throw new Error('Sei senza connessione. Le foto restano qui: riprova appena torna la rete.');
-    const t = this.servizio === 'claude' ? await claude(testo, immagini, schema) : await gemini(testo, immagini, schema);
+    const t = this.servizio === 'claude' ? await claude(testo, immagini, schema) : this.servizio === 'openrouter' ? await openrouter(testo, immagini, schema) : await gemini(testo, immagini, schema);
     try { return JSON.parse(t); } catch { throw new Error('La risposta è arrivata incompleta. Riprova.'); }
   },
-  async prova() { if (this.servizio === 'claude') await manda('https://api.anthropic.com/v1/models/' + this.modello, { headers: testa() }); else await manda(G + 'models?pageSize=1', { headers: { 'x-goog-api-key': this.chiave } }); },
+  // controlla la chiave senza spendere; OpenRouter dice anche il tetto rimasto
+  async prova() {
+    if (this.servizio === 'openrouter') { const d = (await manda(R + 'key', { headers: { authorization: 'Bearer ' + this.chiave } })).data || {}; return d.limit == null ? 'Attenzione: questa chiave non ha un tetto di spesa.' : `Restano ${Number(d.limit_remaining ?? d.limit).toFixed(2).replace('.', ',')} dollari su questa chiave.`; }
+    if (this.servizio === 'claude') await manda('https://api.anthropic.com/v1/models/' + this.modello, { headers: testa() }); else await manda(G + 'models?pageSize=1', { headers: { 'x-goog-api-key': this.chiave } });
+  },
 };
 const testa = () => ({ 'x-api-key': ai.chiave, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' });
+const R = 'https://openrouter.ai/api/v1/';
 const G = 'https://generativelanguage.googleapis.com/v1beta/';
 async function manda(url, o) {
   let r; try { r = await fetch(url, { ...o, signal: AbortSignal.timeout(180000) }); } catch (e) { throw new Error(e.name === 'TimeoutError' ? 'Il servizio AI non ha risposto in tempo. Riprova.' : 'Non riesco a raggiungere il servizio AI. Controlla la connessione.'); }
-  if (r.ok) return r.json(); const j = await r.json().catch(() => null), m = j?.error?.message || '', e = new Error([401, 403].includes(r.status) || /api key/i.test(m) ? 'Il servizio AI non accetta la chiave. Controllala nelle Opzioni.' : r.status === 429 ? 'Hai raggiunto il limite del servizio AI. Riprova fra un po’.' : r.status >= 500 ? 'Il servizio AI è sovraccarico. Riprova fra un minuto.' : `Il servizio AI ha rifiutato la richiesta: ${m || r.status}`); e.stato = r.status; throw e;
+  if (r.ok) return r.json(); const j = await r.json().catch(() => null), m = j?.error?.message || '', e = new Error([401, 403].includes(r.status) || /api key/i.test(m) ? 'Il servizio AI non accetta la chiave. Controllala nelle Opzioni.' : r.status === 402 ? 'Il credito del servizio AI è finito.' : r.status === 429 ? 'Hai raggiunto il limite del servizio AI. Riprova fra un po’.' : r.status >= 500 ? 'Il servizio AI è sovraccarico. Riprova fra un minuto.' : `Il servizio AI ha rifiutato la richiesta: ${m || r.status}`); e.stato = r.status; throw e;
 }
 async function claude(testo, immagini, schema) {
   const haiku = ai.modello.includes('haiku'), corpo = { model: ai.modello, max_tokens: 16000, output_config: { effort: 'medium', format: { type: 'json_schema', schema } }, messages: [{ role: 'user', content: [...immagini.flatMap((d, i) => [{ type: 'text', text: `Fotogramma ${i + 1}:` }, { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: d } }]), { type: 'text', text: testo }] }], ...(haiku ? {} : { fallbacks: 'default' }) };
@@ -36,4 +42,12 @@ async function gemini(testo, immagini, schema) {
   const h = { 'x-goog-api-key': ai.chiave, 'content-type': 'application/json' }, body = JSON.stringify({ contents: [{ role: 'user', parts: [...immagini.flatMap((d, i) => [{ text: `Fotogramma ${i + 1}:` }, { inlineData: { mimeType: 'image/jpeg', data: d } }]), { text: testo }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: google(schema) } }), va = m => manda(`${G}models/${m}:generateContent`, { method: 'POST', headers: h, body });
   let j; try { j = await va(ai.modello); } catch (e) { if (e.stato !== 404) throw e; const l = (await manda(G + 'models?pageSize=200', { headers: h })).models || [], m = l.filter(x => /models\/gemini-[\d.]+-flash$/.test(x.name) && x.supportedGenerationMethods?.includes('generateContent')).map(x => x.name.slice(7)).sort().at(-1); if (!m) throw e; j = await va(m); }
   const c = j.candidates?.[0]; if (!c?.content?.parts) throw new Error('L’AI ha preferito non rispondere su queste immagini. Prova con altre.'); return c.content.parts.filter(p => !p.thought).map(p => p.text || '').join('');
+}
+// OpenRouter: il nome preciso del modello si prende dall'elenco del momento
+const FAM = { opus: /^anthropic\/claude-opus-[\d.]+$/, haiku: /^anthropic\/claude-haiku-[\d.]+$/, flash: /^google\/gemini-[\d.]+-flash$/ };
+async function openrouter(testo, immagini, schema) {
+  const l = (await manda(R + 'models', {})).data || [], m = l.filter(x => FAM[ai.modello].test(x.id)).sort((a, b) => (b.created || 0) - (a.created || 0))[0]; if (!m) throw new Error('Su OpenRouter non trovo questo modello. Scegline un altro nelle Opzioni.');
+  const content = [...immagini.flatMap((d, i) => [{ type: 'text', text: `Fotogramma ${i + 1}:` }, { type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + d } }]), { type: 'text', text: testo }];
+  const j = await manda(R + 'chat/completions', { method: 'POST', headers: { authorization: 'Bearer ' + ai.chiave, 'content-type': 'application/json' }, body: JSON.stringify({ model: m.id, max_tokens: 16000, messages: [{ role: 'user', content }], response_format: { type: 'json_schema', json_schema: { name: 'risposta', strict: true, schema } }, provider: { require_parameters: true, data_collection: 'deny' } }) });
+  const c = j.choices?.[0]; if (c?.finish_reason === 'length') throw new Error('La risposta è arrivata incompleta. Riprova.'); if (!c?.message?.content) throw new Error(j.error ? 'Il servizio AI ha avuto un problema. Riprova.' : 'L’AI ha preferito non rispondere su queste immagini. Prova con altre.'); return c.message.content;
 }

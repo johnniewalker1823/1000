@@ -123,7 +123,7 @@ function settings() {
   $('#vol').oninput = async e => { audio.setVolume(+e.target.value); };
   $('#vol').onchange = async () => { await audio.unlock(); audio.play('pluck', 72); };
   view.querySelectorAll('[data-ai]').forEach(b => b.onclick = () => { ai.metti({ s: b.dataset.ai }); settings(); }); view.querySelectorAll('[data-mod]').forEach(b => b.onclick = () => { ai.metti({ m: b.dataset.mod }); settings(); });
-  $('#aisalva').onclick = async () => { const k = $('#aik').value.trim(); if (k) ai.metti({ ['k_' + ai.servizio]: k }); if (!ai.chiave) return toast('Incolla prima la chiave.'); $('#aisalva').disabled = true; try { await ai.prova(); toast('La chiave funziona.'); } catch (e) { toast(e.message); } if ($('#aisalva')) settings(); };
+  $('#aisalva').onclick = async () => { const k = $('#aik').value.trim(); if (k) ai.metti({ ['k_' + ai.servizio]: k }); if (!ai.chiave) return toast('Incolla prima la chiave.'); $('#aisalva').disabled = true; try { toast(['La chiave funziona.', await ai.prova()].filter(Boolean).join(' ')); } catch (e) { toast(e.message); } if ($('#aisalva')) settings(); };
   if ($('#aitogli')) $('#aitogli').onclick = () => { ai.metti({ ['k_' + ai.servizio]: '' }); settings(); toast('Chiave tolta da questo telefono.'); };
   $('#sfo').onclick = () => { store.set('sottofondo', !store.get('sottofondo', false)); settings(); };
   if ($('#int')) $('#int').onclick = () => { store.set('intero', !store.get('intero', false)); settings(); };
