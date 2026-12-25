@@ -149,3 +149,4 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - «Bull Fight non era così» → rifare `corrida` come l'originale: si gira liberi per l'arena vista dall'alto di tre quarti, un tasto per la cappa e uno per la spada, si colpisce il segno sulla schiena; poi un secondo toro da evitare, e prove bonus senza armi. Restano il carattere dei tori, il duello di nervi, tempo e angolo della spada.
 - Bici/slitta e moto: i comandi non servivano → tolto il raddrizzamento automatico, atterraggi che danno o tolgono velocità, tempi da oro, argento e bronzo. Fatto.
 - Regola per tutti: con un solo tasto premuto non si deve arrivare, e la grafica deve essere quella usata per i contatti.
+- Fatti e pubblicati il 25 dicembre: `corrida` rifatta come l’originale, `ascolta` (Memoria), `voci` (Concentrazione).
