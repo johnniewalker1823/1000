@@ -86,8 +86,9 @@ const completa = () => games.forEach(g => (g.options || []).forEach(o => {
   if (o.id !== 'brano') return; o.base ||= o.values; const miei = store.get('musica', []).map(x => [x.id, x.n]), reg = g.registrati === false ? [] : registrati.map(x => ['reg:' + x.id, x.title]);
   o.groups = [['', o.base], ['Fatti da te', miei], ['Registrati, di Kevin MacLeod', reg]].filter(x => x[1].length); o.values = o.groups.flatMap(x => x[1]);
 }));
-const optsOf = g => { const saved = store.get('opt:' + g.id, {}); return Object.fromEntries((g.options || []).map(o => [o.id, o.values.some(v => v[0] === saved[o.id]) ? saved[o.id] : o.values[0][0]])); };
-const keyOf = o => Object.values(o).join('/') || '-';
+const optsOf = g => { const saved = store.get('opt:' + g.id, {}); return Object.fromEntries((g.options || []).map(o => [o.id, (q => o.values.some(v => v[0] === q) ? q : o.values[0][0])((o.comune && store.get('comune:' + o.comune)) || saved[o.id])])); };
+// la vista non cambia il gioco: record e partite in corso sono gli stessi
+const scelte = o => Object.entries(o).filter(x => x[0] !== 'vista').map(x => x[1]).join('/'), keyOf = o => scelte(o) || '-';
 function detail(g) {
   completa();
   const opt = optsOf(g);
@@ -96,11 +97,11 @@ function detail(g) {
   <ul class="how">${g.how.map(h => `<li>${esc(h)}</li>`).join('')}</ul><div id="scorta">${riquadro(g)}</div>
   ${(g.options || []).map(o => `<div class="opt" role="radiogroup" aria-label="${esc(o.label)}"><b>${esc(o.label)}</b>${(o.groups || [['', o.values]]).map(([t, vs]) => `${t ? `<small>${t}</small>` : ''}<div>${vs.map(([v, l]) => `<button class="chip" role="radio" data-o="${o.id}" data-v="${v}" aria-checked="${opt[o.id] === v}">${esc(l)}</button>`).join('')}</div>`).join('')}</div>`).join('')}
   <p class="best"></p><div class="stick"><button class="big" id="play">Gioca</button><button class="big alt" id="nuova" hidden>Nuova partita</button></div>`;
-  const inCorso = () => store.get(`g:${g.id}:partita:${Object.values(opt).join('/')}`);
+  const inCorso = () => store.get(`g:${g.id}:partita:${scelte(opt)}`);
   const best = () => { const c = !!inCorso(); $('#play').textContent = c ? 'Continua' : 'Gioca'; $('#nuova').hidden = !c; const b = store.best(g.id, keyOf(opt)); $('.best').innerHTML = b ? `Record <span class="num">${num(b.score)}</span> ${starStr(b.stars)}` : 'Nessun record con queste scelte.'; };
   best();
   view.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
-    opt[b.dataset.o] = b.dataset.v; store.set('opt:' + g.id, opt); best();
+    opt[b.dataset.o] = b.dataset.v; const cm = g.options.find(o => o.id === b.dataset.o)?.comune; if (cm) store.set('comune:' + cm, b.dataset.v); store.set('opt:' + g.id, opt); best();
     view.querySelectorAll(`[data-o="${b.dataset.o}"]`).forEach(x => x.setAttribute('aria-checked', x === b));
   });
   const legaSc = () => { const b = $('#scnuove'); if (b) b.onclick = async () => { b.disabled = true; $('#scmsg').textContent = 'L’AI sta scrivendo. Può volerci un minuto o due.'; let t; try { t = `Aggiunti al telefono: ${await crea(g)}. Si giocano anche senza rete.`; } catch (e) { t = e.message; } const q = $('#scorta'); if (!q || !location.hash.includes(g.id)) return; q.innerHTML = riquadro(g); legaSc(); $('#scmsg').textContent = t; }; }; legaSc();

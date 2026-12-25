@@ -14973,6 +14973,21 @@
       "Neri"
      ]
     ]
+   },
+   {
+    "id": "vista",
+    "label": "Scacchiera",
+    "comune": "scacchi",
+    "values": [
+     [
+      "piana",
+      "Dall’alto"
+     ],
+     [
+      "3d",
+      "In 3D"
+     ]
+    ]
    }
   ],
   "muto": true
@@ -15041,11 +15056,42 @@
   ],
   "blurb": "Sei cavalli e nessuna torre? Si gioca con quello che capita. E più vinci, meno capita bene.",
   "how": [
-   "Le regole sono quelle degli scacchi, ma i due eserciti sono estratti a sorte. Non c’è l’arrocco.",
+   "Le regole sono quelle degli scacchi, ma i due eserciti sono estratti a sorte e messi dove capita, pedoni compresi. Dalle opzioni i pedoni possono stare sempre davanti. Non c’è l’arrocco.",
    "La barra dice quanto vale ogni esercito.",
    "Si parte in vantaggio. A ogni vittoria sali di grado: pezzi peggiori per te, migliori per l’avversario."
   ],
-  "muto": true
+  "muto": true,
+  "options": [
+   {
+    "id": "pedoni",
+    "label": "Pedoni",
+    "values": [
+     [
+      "sparsi",
+      "Dove capita"
+     ],
+     [
+      "davanti",
+      "Sempre davanti"
+     ]
+    ]
+   },
+   {
+    "id": "vista",
+    "label": "Scacchiera",
+    "comune": "scacchi",
+    "values": [
+     [
+      "piana",
+      "Dall’alto"
+     ],
+     [
+      "3d",
+      "In 3D"
+     ]
+    ]
+   }
+  ]
  },
  {
   "id": "squarci",
@@ -15167,6 +15213,21 @@
      [
       "60",
       "60, eserciti enormi"
+     ]
+    ]
+   },
+   {
+    "id": "vista",
+    "label": "Scacchiera",
+    "comune": "scacchi",
+    "values": [
+     [
+      "piana",
+      "Dall’alto"
+     ],
+     [
+      "3d",
+      "In 3D"
      ]
     ]
    }
@@ -15312,6 +15373,21 @@
       "Fortissimo"
      ]
     ]
+   },
+   {
+    "id": "vista",
+    "label": "Scacchiera",
+    "comune": "scacchi",
+    "values": [
+     [
+      "piana",
+      "Dall’alto"
+     ],
+     [
+      "3d",
+      "In 3D"
+     ]
+    ]
    }
   ],
   "muto": true
@@ -15451,6 +15527,21 @@
       "No, le tengo a mente"
      ]
     ]
+   },
+   {
+    "id": "vista",
+    "label": "Scacchiera",
+    "comune": "scacchi",
+    "values": [
+     [
+      "piana",
+      "Dall’alto"
+     ],
+     [
+      "3d",
+      "In 3D"
+     ]
+    ]
    }
   ],
   "muto": true
@@ -15493,6 +15584,21 @@
      [
       "maestro",
       "Fortissimo"
+     ]
+    ]
+   },
+   {
+    "id": "vista",
+    "label": "Scacchiera",
+    "comune": "scacchi",
+    "values": [
+     [
+      "piana",
+      "Dall’alto"
+     ],
+     [
+      "3d",
+      "In 3D"
      ]
     ]
    }
@@ -15587,6 +15693,21 @@
      [
       "difficile",
       "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "vista",
+    "label": "Scacchiera",
+    "comune": "scacchi",
+    "values": [
+     [
+      "piana",
+      "Dall’alto"
+     ],
+     [
+      "3d",
+      "In 3D"
      ]
     ]
    }
@@ -15935,6 +16056,21 @@
       "Matti"
      ]
     ]
+   },
+   {
+    "id": "vista",
+    "label": "Scacchiera",
+    "comune": "scacchi",
+    "values": [
+     [
+      "piana",
+      "Dall’alto"
+     ],
+     [
+      "3d",
+      "In 3D"
+     ]
+    ]
    }
   ],
   "muto": true
@@ -15955,7 +16091,24 @@
    "A volte non minaccia niente: anche questo va capito.",
    "Poi rispondi tu, e vedi se la mossa regge."
   ],
-  "muto": true
+  "muto": true,
+  "options": [
+   {
+    "id": "vista",
+    "label": "Scacchiera",
+    "comune": "scacchi",
+    "values": [
+     [
+      "piana",
+      "Dall’alto"
+     ],
+     [
+      "3d",
+      "In 3D"
+     ]
+    ]
+   }
+  ]
  },
  {
   "id": "quantovale",
@@ -15973,7 +16126,24 @@
    "Poi di’ quanta certezza hai. Chi ne ha tanta e sbaglia, perde più punti.",
    "Dopo vedi il giudizio del motore e le ragioni che si vedono sulla scacchiera."
   ],
-  "muto": true
+  "muto": true,
+  "options": [
+   {
+    "id": "vista",
+    "label": "Scacchiera",
+    "comune": "scacchi",
+    "values": [
+     [
+      "piana",
+      "Dall’alto"
+     ],
+     [
+      "3d",
+      "In 3D"
+     ]
+    ]
+   }
+  ]
  },
  {
   "id": "maestri",
@@ -15998,7 +16168,24 @@
    "tanti": "partite",
    "mai": "giocate"
   },
-  "muto": true
+  "muto": true,
+  "options": [
+   {
+    "id": "vista",
+    "label": "Scacchiera",
+    "comune": "scacchi",
+    "values": [
+     [
+      "piana",
+      "Dall’alto"
+     ],
+     [
+      "3d",
+      "In 3D"
+     ]
+    ]
+   }
+  ]
  },
  {
   "id": "finali",
@@ -16018,7 +16205,24 @@
    "Con tre soli pezzi il giudizio è esatto, perché ogni posizione è stata calcolata fino in fondo.",
    "Molti finali sono sorteggiati: la posizione cambia ogni volta."
   ],
-  "muto": true
+  "muto": true,
+  "options": [
+   {
+    "id": "vista",
+    "label": "Scacchiera",
+    "comune": "scacchi",
+    "values": [
+     [
+      "piana",
+      "Dall’alto"
+     ],
+     [
+      "3d",
+      "In 3D"
+     ]
+    ]
+   }
+  ]
  },
  {
   "id": "piano",
@@ -16037,7 +16241,24 @@
    "Contano due cose: quanto è avanzato il piano, e quanto erano buone le mosse.",
    "Poi puoi guardare che cosa avrebbe fatto il motore dalla stessa posizione."
   ],
-  "muto": true
+  "muto": true,
+  "options": [
+   {
+    "id": "vista",
+    "label": "Scacchiera",
+    "comune": "scacchi",
+    "values": [
+     [
+      "piana",
+      "Dall’alto"
+     ],
+     [
+      "3d",
+      "In 3D"
+     ]
+    ]
+   }
+  ]
  },
  {
   "id": "risveglio",
