@@ -1,0 +1,27 @@
+// Prove a mente con un livello che sale e scende da solo (o fermo dove si vuole). La sottoclasse dà prova(l) → una pagina o più, con l'ultima da rispondere.
+import { Mente, bt, esc, clamp, scelte, ai, parla, zitto } from './mente.js';
+export { bt, esc, clamp, scelte, ai, parla, zitto };
+export class Sali extends Mente {
+  get cima() { return 60; } get quante() { return 14; } get via() { return 5; }
+  // passi verso l'alto prima del primo errore: si trova in fretta il proprio posto
+  get slancio() { return [2, 3, 4, 5]; }
+  chiaveL() { return 'salita:' + (this.modo || 'misto'); }
+  nuova() { const o = this.api.opt.livello, au = !+o, q = this.api.load(this.chiaveL()), l = au ? clamp(q?.l ?? this.via, 1, this.cima) : +o; const s = { C: [], i: 0, punti: [], err: [], l, au, G: [], fila: 0, tar: au ? !!q?.tar : 1, l0: l, max: l }; this.s = s; s.C.push(...this.gruppo()); return s; }
+  gruppo() { const a = this.prova(Math.round(this.s.l), this.s.G.length); return (Array.isArray(a) ? a : [a]).filter(Boolean); }
+  voto(v) {
+    super.voto(v); const s = this.s, ok = v > .7; s.G.push([Math.round(s.l), ok ? 1 : 0]); if (ok) s.max = Math.max(s.max, Math.round(s.l)); if (!s.au) return; s.fila = ok ? s.fila + 1 : 0; const p = s.l; s.l = clamp(s.l + (ok ? s.tar ? s.fila > 3 ? 2 : 1 : this.slancio[Math.min(s.fila - 1, this.slancio.length - 1)] : v > .4 ? -1 : -2), 1, this.cima); if (!ok) s.tar = 1; s.d = s.l - p; const q = this.api.load(this.chiaveL()) || {}; this.api.save(this.chiaveL(), { l: s.l, tar: s.tar, max: Math.max(q.max || 0, ok ? Math.round(p) : 0) });
+  }
+  a_ok() { const s = this.s; if (s.i + 1 >= s.C.length && s.G.length < this.quante) { s.C.push(...this.gruppo()); if (s.i > 6) { const n = s.i; s.C.splice(0, n); s.i -= n; } } super.a_ok(); }
+  // livello e andamento, sempre nello stesso posto
+  testa() {
+    const s = this.s, e = s.esito, d = e && s.au ? s.d : 0; return `<div style="display:flex;align-items:center;gap:10px;padding-right:58px;height:44px"><div style="flex:0 0 auto;font-size:20px;font-weight:800;min-width:104px">Livello ${Math.round(e ? s.G.at(-1)?.[0] ?? s.l : s.l)}${d ? `<span style="color:var(--${d > 0 ? 'mint' : 'red'})"> ${d > 0 ? '+' + d : '−' + -d}</span>` : ''}</div><div style="flex:1;min-width:0">${this.G((g, w, h) => { const n = this.quante, G = s.G, lo = Math.min(...G.map(q => q[0]), s.l) - 2, hi = Math.max(...G.map(q => q[0]), s.l) + 2, X = i => 6 + (w - 12) * i / (n - 1), Y = l => h - 6 - (h - 12) * (l - lo) / (hi - lo); g.strokeStyle = 'rgba(246,236,214,.35)'; g.lineWidth = 2; g.beginPath(); G.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](X(i), Y(q[0]))); g.stroke(); for (let i = 0; i < n; i++) { const q = G[i]; g.fillStyle = q ? q[1] ? '#5fe0b0' : '#ff5a3c' : 'rgba(246,236,214,.16)'; g.beginPath(); g.arc(X(i), q ? Y(q[0]) : h / 2, q ? 4.5 : 2.5, 0, 7); g.fill(); } }, 4.6, 'max-height:42px;background:none;')}</div></div>`;
+  }
+  chiudi() { const s = this.s, n = s.G.length, m = s.G.filter(q => q[1]).length / Math.max(1, n), b = this.api.load(this.chiaveL())?.max || 0; this.score = s.au ? s.max * 100 : Math.round(m * 100 * Math.sqrt(n)) + s.l * 10; const d = Math.round(s.l) - s.l0; this.fine(s.au ? d >= 4 ? 3 : d >= 1 ? 2 : d >= -2 ? 1 : 0 : m > .87 ? 3 : m > .7 ? 2 : m > .45 ? 1 : 0, [['Giuste', `${Math.round(m * n)} su ${n}`], ['Livello più alto superato', s.G.some(q => q[1]) ? s.max : '—'], ...(s.au ? [['La prossima volta riparti da', Math.round(s.l)], ['Il tuo massimo', b || '—']] : [])], s.au ? d > 0 ? `Sei al livello ${Math.round(s.l)}: ${d === 1 ? 'uno' : d} più su` : d < 0 ? `Livello ${Math.round(s.l)}` : 'Stesso livello' : ''); }
+  // guida: passi uno alla volta, a parole o disegnati { k: 'guida', t, P: [{ t, d, v }] }. d = disegno (dato), v = secondi in cui resta visibile
+  pag_guida(c) { const i = this.s.pp || 0, p = c.P[i], sc = this.api.opt.voce !== 'si' || this.leggi || !p.t; return `<p class="dim" style="margin:0">${esc(c.t || '')}</p><div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:200px">${p.d ? `<div style="width:min(${p.largo || 74}%,42vh);margin:0 auto">${this.G((g, w, h, now) => this.vela(p, g, w, h, now - (this.t0 ?? now)), p.k || 1, '', 1)}</div>` : ''}${p.t ? `<p style="font-size:${p.d ? 20 : 26}px;line-height:1.3;text-align:center;margin:0">${sc ? esc(p.t) : 'Ascolta e immagina.'}</p>` : ''}${sc ? '' : `<div style="text-align:center">${bt('Leggi la frase', 'leggi', '', { c: 'c' })}</div>`}</div><div style="display:flex;gap:4px;justify-content:center">${c.P.map((_, j) => `<i style="width:${Math.min(14, 200 / c.P.length)}px;height:5px;border-radius:3px;background:${j <= i ? 'var(--yel)' : 'var(--up)'}"></i>`).join('')}</div><div class="fondo giu">${bt(p.b || 'Ce l’ho in mente, avanti', 'passo', '', { c: 'p c' })}</div>`; }
+  vela(p, g, w, h, t) { if (p.v && t > p.v) { g.fillStyle = 'rgba(246,236,214,.35)'; g.font = `800 ${w * .3}px Display, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', w / 2, h / 2); return; } this.fig(p.d, g, w, h, null, t); if (p.v) { g.fillStyle = '#ffc233'; g.fillRect(0, h - 5, w * (1 - t / p.v), 5); } }
+  a_passo() { const c = this.c; if (c.k !== 'guida') return super.a_passo(); const s = this.s; this.leggi = 0; s.pp = (s.pp || 0) + 1; if (s.pp >= c.P.length) { s.pp = 0; s.voto = null; this.a_ok(); } }
+  bot_guida() { return ['passo']; }
+  dopo() { const c = this.c; if (c?.k === 'guida') c.voce = c.P[this.s.pp || 0]?.t || ''; super.dopo(); }
+}
+export { cresce } from './numeri.js';
