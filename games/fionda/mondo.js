@@ -1,0 +1,49 @@
+// La fionda: castelli generati da un numero, danni, poteri degli uccelli. Niente grafica qui: serve anche a chi controlla i livelli.
+import { Cantiere, Pezzo } from '../../js/mattoni.js';
+import { rng } from '../../js/util.js';
+const { max, min, hypot, PI } = Math;
+export const S = [100, -88], VMAX = 660, GRAV = 520, FINE_X = 760;
+// resistenza e peso per area, energia ridata a chi sfonda
+export const MAT = { vetro: { hp: .012, dens: .9, mu: .35, su: .85 }, legno: { hp: .05, dens: .7, mu: .6, su: .5 }, pietra: { hp: .2, dens: 1.7, mu: .7, su: .15 } };
+export const UCC = { rosso: { n: 'Pettirosso', r: 13, d: 1.7, x: 'Nessun trucco: solo la mira.' }, blu: { n: 'Cinciarella', r: 10, d: 1.4, x: 'Tocca in volo: si divide in tre. Ottima col vetro.', vetro: 5 }, giallo: { n: 'Canarino', r: 11, d: 1.6, x: 'Tocca in volo: scatta in avanti. Ottimo col legno.', legno: 2.6 }, nero: { n: 'Merlo', r: 15, d: 1.8, x: 'Tocca quando vuoi: esplode.' }, bianco: { n: 'Gallina', r: 15, d: 1.2, x: 'Tocca in volo: sgancia l’uovo.' }, verde: { n: 'Gabbiano', r: 13, d: 1.6, x: 'Tocca in volo: torna indietro.', legno: 1.6 }, grosso: { n: 'Gufo reale', r: 21, d: 2, x: 'Pesa il triplo. Sfonda la pietra.', pietra: 2.5, legno: 1.5 } };
+const E6 = 1e6;
+export class Castello {
+  constructor(seme, liv) { this.liv = liv; this.seme = seme; this.C = new Cantiere(GRAV); this.C.urto = (a, b, e, v, x, y) => this.urto(a, b, e / E6, v, x, y); this.ev = []; this.punti = 0; this.volo = null; this.t = 0; this.terra = this.C.add(new Pezzo(400, 60, { w: 2400, h: 120, fisso: 1, mu: .85, k: 'terra' })); this.fai(rng(seme * 7919 + 13), liv); this.posa(); }
+  blocco(x, y, w, h, m, a) { const M = MAT[m], A = w * h; return this.C.add(new Pezzo(x, y, { w, h, a, k: 'b', m, dens: M.dens, mu: M.mu, hp: A * M.hp, e: .04 })); }
+  volpe(x, y, r = 14) { return this.C.add(new Pezzo(x, y - r, { r, k: 'volpe', dens: .9, mu: .8, hp: r > 16 ? 9 : 5, e: .1 })); }
+  cassa(x, y) { return this.C.add(new Pezzo(x, y - 14, { w: 28, h: 28, k: 'tnt', dens: .6, mu: .6, hp: 3 })); }
+  tetto(x, y, w, m) { const M = MAT[m], h = w * .42; return this.C.add(new Pezzo(x, y, { V: [[-w / 2, 0], [0, -h], [w / 2, 0]], k: 'b', m, dens: M.dens, mu: M.mu, hp: w * h * .5 * M.hp, e: .04 })); }
+  colle(x, w, h) { return this.C.add(new Pezzo(x, 0, { V: [[-w / 2 - h * .35, 2], [-w / 2, -h], [w / 2, -h], [w / 2 + h * .35, 2]], fisso: 1, mu: .85, k: 'colle' })); }
+  // livello: da 0 in su. I materiali duri, i piani e i poteri arrivano poco per volta
+  fai(r, L) {
+    const d = min(1, L / 45), mat = () => { const q = r(); return q < .42 - d * .16 ? 'vetro' : q < .86 - d * .3 ? 'legno' : 'pietra'; }, F = []; const nz = L < 3 ? 1 : L < 12 ? 2 : r() < .55 ? 2 : 3, Z = nz === 1 ? [[r.int(400, 560), 150]] : nz === 2 ? [[r.int(350, 400), 120], [r.int(545, 610), 130]] : [[338, 92], [478, 100], [622, 104]];
+    for (const [x, sp] of Z) {
+      const base = L > 5 && r() < .3 + d * .2 ? r.int(36, 60 + 60 * d) : 0; if (base) this.colle(x, sp + 6, base); let y = -base; const tipo = r.pick(L < 2 ? ['torre'] : ['torre', 'torre', 'torre', 'doppia', 'muro', 'piramide', 'capanna']), m0 = mat();
+      if (tipo === 'torre' || tipo === 'doppia') { const w = tipo === 'doppia' ? sp - 8 : r.int(62, min(92, sp - 10)), n = L < 2 ? 1 + (L > 0) : r.int(2, base ? 2 + (d > .5) : 3 + (d > .6)); for (let f = 0; f < n; f++) { const h = r.int(40, 54), m = r() < .65 ? m0 : mat(), P = tipo === 'doppia' ? [-w / 2 + 7, 0, w / 2 - 7] : [-w / 2 + 7, w / 2 - 7]; P.forEach(p => this.blocco(x + p, y - h / 2, 14, h, m)); const po = tipo === 'doppia' ? [-w / 4, w / 4] : [0]; for (const p of po) if (r() < (f ? .45 : .6) || !F.length && f === n - 1 && p === po.at(-1)) { if (tipo === 'doppia' && w / 2 - 14 < 32) continue; F.push(this.volpe(x + p, y)); } else if (L > 7 && r() < .22) this.cassa(x + p, y); y -= h; this.blocco(x, y - 6, w + 8, 12, r() < .5 ? 'legno' : m); y -= 12; } if (r() < .4) this.tetto(x, y, w * .8, r.pick(['legno', 'pietra'])); else if (r() < .55) F.push(this.volpe(x, y, L > 14 && r() < .3 ? 18 : 14)); else if (L > 9 && r() < .4) { this.C.add(new Pezzo(x, y - 13, { r: 13, k: 'b', m: 'pietra', dens: 1.7, mu: .7, hp: 90 })); } }
+      else if (tipo === 'muro') { const n = r.int(3, 4 + 2 * d), q = 26; for (let i = 0; i < n; i++) this.blocco(x - 26, y - q / 2 - i * q, q, q, i < 2 ? 'pietra' : m0); F.push(this.volpe(x + 8, y)); if (sp > 100 && r() < .6) F.push(this.volpe(x + 42, y)); this.blocco(x - 26, y - n * q - 6, 40, 12, 'legno'); }
+      else if (tipo === 'piramide') { const n = sp > 110 ? 4 : 3, q = 26; for (let i = 0; i < n; i++) for (let j = 0; j < n - i; j++) this.blocco(x + (j - (n - i - 1) / 2) * (q + 1), y - q / 2 - i * q, q, q, i === 0 ? 'pietra' : m0); F.push(this.volpe(x, y - n * q)); }
+      else { const h = 46, w = 66; this.blocco(x - w / 2 + 7, y - h / 2, 14, h, m0); this.blocco(x + w / 2 - 7, y - h / 2, 14, h, m0); F.push(this.volpe(x, y, L > 14 && r() < .4 ? 17 : 14)); this.blocco(x, y - h - 6, w + 12, 12, 'pietra'); this.tetto(x, y - h - 12, w + 4, 'legno'); }
+    }
+    if (F.length < 1) this.volpe(Z[0][0], 0); const T = L < 2 ? ['rosso'] : L < 5 ? ['rosso', 'blu'] : L < 9 ? ['rosso', 'blu', 'giallo'] : L < 14 ? ['rosso', 'blu', 'giallo', 'nero'] : L < 20 ? ['rosso', 'blu', 'giallo', 'nero', 'bianco'] : Object.keys(UCC); this.fila = Array.from({ length: 9 }, (_, i) => i === 0 && L > 1 && [2, 5, 9, 14, 20, 24].includes(L) ? T.at(-1) : r.pick(T));
+  }
+  // il castello si assesta prima di cominciare, poi dorme finché non lo si tocca
+  posa() { this.fermo = 1; const P = this.C.B.map(b => [b, b.x, b.y]); for (let i = 0; i < 260; i++) this.C.passo(1 / 120); this.storto = max(...P.map(([b, x, y]) => hypot(b.x - x, b.y - y))); for (const b of this.C.B) { b.vx = b.vy = b.w = 0; b.dorme = !!b.im; } this.fermo = 0; this.ev = []; this.alto = min(...this.C.B.filter(b => b.im).map(b => b.y0)); }
+  get volpi() { return this.C.B.filter(b => b.o.k === 'volpe'); }
+  lancia(t, vx, vy) { const U = UCC[t]; this.volo = this.C.add(new Pezzo(S[0], S[1], { r: U.r, dens: U.d, k: 'ucc', t, e: .28, mu: .5, insonne: 1, gr: 'u' })); this.volo.vx = vx; this.volo.vy = vy; this.volo.t0 = this.t; this.usato = false; this.toccato = 0; this.stormo = [this.volo]; return this.volo; }
+  potere() {
+    const b = this.volo; if (!b || this.usato || b.o.t === 'rosso' || b.o.t === 'grosso' || this.toccato && b.o.t !== 'nero') return false; this.usato = true; const t = b.o.t;
+    if (t === 'blu') for (const s of [-1, 1]) { const c = this.C.add(new Pezzo(b.x, b.y + s * 6, { ...b.o })); const a = Math.atan2(b.vy, b.vx) + s * .17, v = hypot(b.vx, b.vy); c.vx = Math.cos(a) * v; c.vy = Math.sin(a) * v; c.t0 = b.t0; this.stormo.push(c); }
+    if (t === 'giallo') { const v = hypot(b.vx, b.vy) || 1, k = max(1.75, 820 / v); b.vx *= k; b.vy *= k; } if (t === 'nero') { this.botto(b.x, b.y, 125, 560, 1.3); this.C.via(b); this.volo = null; this.stormo = []; } if (t === 'bianco') { const u = this.C.add(new Pezzo(b.x, b.y + 20, { r: 9, dens: 1.5, k: 'uovo', mu: .5, gr: 'u' })); u.vy = 330; u.vx = b.vx * .1; b.vy = -420; b.vx *= .8; } if (t === 'verde') { b.vx = -b.vx * 1.15; b.vy = min(b.vy, 0) * .5 + 40; } this.ev.push(['potere', b.x, b.y, t]); return true;
+  }
+  botto(x, y, R, F, k) { this.ev.push(['botto', x, y, R]); this.C.scoppio(x, y, R, F); for (const b of this.C.B.slice()) if (b.im && b.hp < 1e9) { const D = hypot(b.x - x, b.y - y); if (D < R + b.R * .5) this.danno(b, 34 * k * max(.15, 1 - D / (R + b.R)) * (b.o.k === 'volpe' ? 1 : b.o.m === 'pietra' ? 1.6 : 1), null); } }
+  urto(a, b, e, v, x, y) { if (this.fermo) return; for (const [p, q] of [[a, b], [b, a]]) { if (p.o.k === 'ucc') { this.toccato = this.toccato || this.t; if (v > 120) this.ev.push(['tonfo', x, y, v]); } if (p.o.k === 'uovo') p.rotto = 1; if (p.hp < 1e9) { let k = 1; if (q.o.k === 'ucc') { k = UCC[q.o.t][p.o.m] || 1; if (p.o.k === 'volpe') k = 3; } this.danno(p, e * k, q); } } if (v > 90 && a.o.k === 'b' | b.o.k === 'b') this.ev.push(['colpo', x, y, v, a.o.m || b.o.m]); }
+  danno(p, e, da) { if (e < (p.o.k === 'volpe' ? .8 : 1.2)) return; if (p.hp <= 0) return; p.hp -= e; this.punti += p.o.k === 'volpe' ? 0 : min(80, Math.round(e * 4)); if (p.hp <= 0) { p.morto = da; } }
+  passo(dt) {
+    this.t += dt; const pre = this.stormo?.map(b => [b, b.vx, b.vy]) || []; this.C.passo(dt);
+    for (const p of this.C.B.slice()) { if (p.hp <= 0) { this.C.via(p); const k = p.o.k; if (k === 'volpe') { this.punti += 5000; this.ev.push(['volpe', p.x, p.y]); } else if (k === 'tnt') { this.ev.push(['rotto', p.x, p.y, 'legno', p]); this.botto(p.x, p.y, 105, 520, 1.2); } else { this.punti += 100 + Math.round(p.m / 10); this.ev.push(['rotto', p.x, p.y, p.o.m, p]); const q = pre.find(z => z[0] === p.morto); if (q) { const s = MAT[p.o.m].su; q[0].vx += (q[1] - q[0].vx) * s; q[0].vy += (q[2] - q[0].vy) * s; } } } else if (p.rotto) { this.C.via(p); this.botto(p.x, p.y, 85, 460, 1.1); } else if (p.im && (p.x > FINE_X + 60 || p.x < -260 || p.y > 40)) { this.C.via(p); if (p.o.k === 'volpe') { this.punti += 5000; this.ev.push(['volpe', FINE_X, -20]); } } }
+    if (this.volo) { const b = this.volo; if (b.o.t === 'nero' && this.toccato && !this.usato && this.t - this.toccato > 1.1) this.potere(); else if (!this.C.B.includes(b) || this.t - b.t0 > 7 || this.toccato && this.t - this.toccato > 1.4 && this.stormo.every(q => hypot(q.vx, q.vy) < 26) || this.toccato && this.t - this.toccato > 4) this.togli(); }
+  }
+  togli() { for (const b of this.stormo) if (this.C.B.includes(b)) { this.C.via(b); this.ev.push(['piume', b.x, b.y, b.o.t]); } this.volo = null; this.stormo = []; }
+}
+// tiro parabolico verso un punto: due angoli possibili
+export function mira(x, y, V = VMAX) { const dx = x - S[0], dy = S[1] - y, q = V ** 4 - GRAV * (GRAV * dx * dx + 2 * dy * V * V); if (q < 0) return []; return [-1, 1].map(s => Math.atan2(V * V + s * Math.sqrt(q), GRAV * dx)); }

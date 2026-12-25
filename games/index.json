@@ -15679,7 +15679,7 @@
   "id": "disco",
   "order": 2202,
   "title": "Disco",
-  "family": "sala",
+  "family": "sport",
   "tags": [
    "sport",
    "duello",
@@ -16410,6 +16410,184 @@
      [
       "no",
       "Da ricordare"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "villa",
+  "order": 2405,
+  "title": "Delitto in villa",
+  "family": "tavolo",
+  "tags": [
+   "deduzione",
+   "cluedo",
+   "indagine"
+  ],
+  "blurb": "Chi, con che cosa e in quale stanza: si scopre facendo le domande giuste.",
+  "how": [
+   "Entra in una stanza e fai un’ipotesi: chi può smentirla ti mostra una carta sola.",
+   "Il taccuino segna da solo ciò che è certo. Il resto lo deduci tu.",
+   "L’accusa si fa una volta sola. Se sbagli, il caso è chiuso."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "altri",
+    "label": "Avversari",
+    "values": [
+     [
+      "3",
+      "3"
+     ],
+     [
+      "2",
+      "2"
+     ],
+     [
+      "4",
+      "4"
+     ],
+     [
+      "5",
+      "5"
+     ]
+    ]
+   },
+   {
+    "id": "taccuino",
+    "label": "Taccuino",
+    "values": [
+     [
+      "auto",
+      "Segna il certo da solo"
+     ],
+     [
+      "mano",
+      "Tutto a mano"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "fionda",
+  "order": 2500,
+  "title": "La fionda",
+  "family": "telefonino",
+  "tags": [
+   "angry birds",
+   "castelli",
+   "fisica",
+   "uccelli"
+  ],
+  "blurb": "Le volpi hanno rubato le uova. Si butta giù tutto.",
+  "how": [
+   "Trascina il dito all’indietro e lascia. Vale da qualunque punto dello schermo.",
+   "Tocca mentre l’uccello vola: ognuno sa fare una cosa diversa.",
+   "Meno uccelli usi, più stelle prendi."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "castelli",
+      "60 castelli"
+     ],
+     [
+      "infinita",
+      "Sempre nuovi"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "battito",
+  "order": 2501,
+  "title": "Battito d’ali",
+  "family": "telefonino",
+  "tags": [
+   "flappy bird",
+   "volare",
+   "un tocco"
+  ],
+  "blurb": "Un tocco, un colpo d’ala. Un varco ancora.",
+  "how": [
+   "Tocca per salire, lascia per scendere.",
+   "Nel viaggio ogni dieci varchi cambia luogo, e arrivano vento e varchi che si muovono."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "viaggio",
+      "Viaggio"
+     ],
+     [
+      "classico",
+      "Classico"
      ]
     ]
    }
