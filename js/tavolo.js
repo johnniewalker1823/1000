@@ -21,7 +21,16 @@ export class Tavolo extends Base {
   disegna() { if (this.over) return; const top = this.el.scrollTop, p = this.pagina; this.el.innerHTML = this.html(); this.el.scrollTop = p === this.s?.pagina ? top : 0; this.pagina = this.s?.pagina;
     // spazi stabili: data-f="nome" non si restringe mai finché si resta nella stessa pagina, così ciò che si tocca non cambia posto
     if (p !== this.pagina) this.alti = {}; for (const e of this.el.querySelectorAll('[data-f]')) { const k = e.dataset.f, h = Math.max(this.alti?.[k] || 0, e.offsetHeight); (this.alti ??= {})[k] = h; e.style.minHeight = h + 'px'; }
-    this.dopo?.(); for (const [q, t, c] of this.vola.splice(0)) this.volo(q, t, c); }
+    this.ferme(); this.dopo?.(); for (const [q, t, c] of this.vola.splice(0)) this.volo(q, t, c); }
+  // ciò che si tocca non cambia posto: finché sullo schermo restano gli stessi tasti, ogni riga tiene l'altezza più grande avuta
+  // e la griglia, se sopra sparisce qualcosa, resta dov'era
+  ferme() {
+    const per = {}, B = [...this.el.querySelectorAll('[data-a]')]; for (const b of B) (per[b.dataset.a] ??= []).push(b); const g = Object.values(per).filter(x => x.length > 2).sort((a, b) => b.length - a.length)[0] || (B.length ? B : null), v = this.anc; if (!g) { this.anc = null; return; }
+    const F = [...this.el.children].filter(e => !e.classList.contains('volo')), n = g.map(b => b.textContent), p = [this.pagina, this.s?.fase, this.s?.i].join(), a = g[0].dataset.a, c = {}, nomi = F.map(e => { const k = e.tagName + '.' + (e.getAttribute('class') || '').replace(/\bon\b/, ''); return k + (c[k] = (c[k] || 0) + 1); });
+    const uguali = v && v.p === p && v.a === a && Math.abs(v.n.length - n.length) < 3 && n.filter(x => v.n.includes(x)).length >= Math.min(n.length, v.n.length) * .5, h = uguali ? v.h : {};
+    F.forEach((e, i) => { const k = nomi[i]; if (h[k] > e.offsetHeight + .5 && !/^H\d/.test(e.tagName) && h[k] - e.offsetHeight < 150) { e.style.minHeight = h[k] + 'px'; if (getComputedStyle(e).display === 'grid') e.style.alignContent = 'start'; } h[k] = Math.max(h[k] || 0, e.offsetHeight); });
+    let t = g[0]; while (t.parentElement && t.parentElement !== this.el) t = t.parentElement; const su = t.offsetTop; if (uguali && su < v.su - .5 && v.su - su < 170 && !t.classList.contains('giu')) { t.style.marginTop = v.su - su + 'px'; this.anc = { p, a, n, h, su: v.su }; } else this.anc = { p, a, n, h, su };
+  }
   // numero che sale da un elemento: num('#n0', '-6', 'red')
   num(q, t, c = 'ink') { this.vola.push([q, t, c]); }
   volo(q, t, c) { const e = this.el.querySelector(q); if (!e) return; const r = e.getBoundingClientRect(), p = this.el.getBoundingClientRect(), n = document.createElement('span'); n.className = 'volo'; n.textContent = t; n.style.cssText = `left:${r.left + r.width / 2 - p.left}px;top:${r.top + r.height * .35 - p.top + this.el.scrollTop}px;color:var(--${c})`; const same = this.el.querySelectorAll(`.volo[data-q="${q}"]`).length; n.dataset.q = q; n.style.marginTop = -same * 24 + 'px'; this.el.append(n); setTimeout(() => n.remove(), 1000); }
