@@ -12099,5 +12099,363 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "occhio",
+  "order": 1400,
+  "title": "Tenere d’occhio",
+  "family": "concentrazione",
+  "tags": [
+   "vista",
+   "seguire"
+  ],
+  "blurb": "Non perderli mai di vista. Poi ritrovali.",
+  "how": [
+   "Ogni volta una scena diversa: palline, gente in piazza, bicchieri, una valigetta, una porta.",
+   "Segui quello che ti viene indicato finché tutto si ferma.",
+   "Se indovini diventa più difficile, se sbagli più facile."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "misto",
+      "Di tutto"
+     ],
+     [
+      "palline",
+      "Palline"
+     ],
+     [
+      "piazza",
+      "La piazza"
+     ],
+     [
+      "bicchieri",
+      "I bicchieri"
+     ],
+     [
+      "valigetta",
+      "La valigetta"
+     ],
+     [
+      "porta",
+      "La porta"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "orecchioteso",
+  "order": 1401,
+  "title": "Orecchio teso",
+  "family": "concentrazione",
+  "tags": [
+   "ascolto",
+   "voce"
+  ],
+  "blurb": "Si sente una volta sola. E il compito cambia sempre.",
+  "how": [
+   "Leggi che cosa devi fare, poi ascolta: elenchi, notizie, dialoghi, indicazioni.",
+   "A volte rispondi alla fine, a volte devi toccare al momento giusto.",
+   "Senza voce, le frasi passano scritte."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "voce",
+    "label": "La voce",
+    "values": [
+     [
+      "si",
+      "Sì"
+     ],
+     [
+      "no",
+      "No, scritto"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Brani nuovi con l’AI",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "manoferma",
+  "order": 1402,
+  "title": "Mano ferma",
+  "family": "concentrazione",
+  "tags": [
+   "precisione",
+   "dito"
+  ],
+  "blurb": "Un filo, un ago, un bicchiere. Non tremare.",
+  "how": [
+   "La punta sta un po’ sopra il dito, così la vedi sempre.",
+   "Percorri il filo, tieni il centro, passa negli aghi, segui il punto, versa fino alla riga.",
+   "Respira piano: aiuta davvero."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "misto",
+      "Di tutto"
+     ],
+     [
+      "filo",
+      "Il filo"
+     ],
+     [
+      "fermo",
+      "Fermo"
+     ],
+     [
+      "cruna",
+      "Gli aghi"
+     ],
+     [
+      "insegui",
+      "Insegui il punto"
+     ],
+     [
+      "versa",
+      "Versare"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "allalettera",
+  "order": 1403,
+  "title": "Alla lettera",
+  "family": "concentrazione",
+  "tags": [
+   "istruzioni",
+   "attenzione"
+  ],
+  "blurb": "Fai esattamente quello che c’è scritto. Esattamente.",
+  "how": [
+   "Leggi tutte le istruzioni, anche l’ultima, poi tocca le forme giuste.",
+   "Se dice di non toccare niente, non toccare niente.",
+   "Le consegne si allungano e la barra del tempo scende."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "parolecorsa",
+  "order": 1404,
+  "title": "Parole in corsa",
+  "family": "concentrazione",
+  "tags": [
+   "lettura",
+   "velocità"
+  ],
+  "blurb": "Il testo corre. Tu gli stai dietro, e capisci tutto?",
+  "how": [
+   "Scegli il ritmo e leggi: una parola alla volta, un nastro, una gomma che cancella.",
+   "Poi rispondi alle domande.",
+   "Se capisci bene, la volta dopo il ritmo sale."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "misto",
+      "Di tutto"
+     ],
+     [
+      "una",
+      "Una parola alla volta"
+     ],
+     [
+      "gruppi",
+      "A gruppi"
+     ],
+     [
+      "gomma",
+      "La gomma"
+     ],
+     [
+      "nastro",
+      "Il nastro"
+     ],
+     [
+      "finestra",
+      "La finestra"
+     ],
+     [
+      "lampo",
+      "Frasi lampo"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Testi nuovi con l’AI",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "duecose",
+  "order": 1405,
+  "title": "Due cose insieme",
+  "family": "concentrazione",
+  "tags": [
+   "doppio",
+   "riflessi"
+  ],
+  "blurb": "Sopra una cosa, sotto un’altra. Tutte e due bene.",
+  "how": [
+   "Lo schermo è diviso in due, e ogni metà ha il suo compito.",
+   "Usa una mano per parte.",
+   "Il voto dipende soprattutto dalla metà andata peggio."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
