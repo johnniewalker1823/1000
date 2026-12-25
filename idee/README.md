@@ -152,3 +152,4 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - Fatti e pubblicati il 25 dicembre: `corrida` rifatta come l’originale, `ascolta` (Memoria), `voci` (Concentrazione).
 - 2206 `copertura` (Sotto copertura): fatto. Missioni: lancio, villa, moto, fondale, treno, base. `js/giro.js` trova la strada nelle carte di caselle e controlla che i livelli si finiscano.
 - Motore `js/lato.js`: i corpi vibravano di un punto a terra e risultavano in aria; corretto (vale per Assalto).
+- 2207 `spirito`: fatto. **Sala giochi completa.** Ora GDR.
