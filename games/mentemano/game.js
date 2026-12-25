@@ -1,0 +1,29 @@
+import { Partita, Motore, bt, da, a, tipo, cap, NOME, ARTI, pezzoSvg, FORZE, LIVELLI, pensa, casella, passoLento, clamp } from '../../js/scacchiera.js';
+// In coppia: la mente dice quale pezzo, la mano sceglie dove. Non ci si può spiegare.
+const CON = ['Marta', 'Gino'], SCELTE = { mente: 'Tu dici quale pezzo', mano: 'Tu scegli dove', alterna: 'Una mossa per uno' };
+export default class extends Partita {
+  constructor(api) { super(api); this.lv = Math.max(0, LIVELLI.indexOf(api.opt.livello ?? 'medio')); this.avvia(); }
+  get chiave() { return 'partita'; }
+  nuova() { return this.comincia({ u: 'neutro', uc: 'neutro', noind: 1, in: [0, 0] }); }
+  forza() { return FORZE[this.lv]; }
+  ruolo() { const r = this.api.opt.ruolo || 'mente'; return r === 'alterna' ? this.s.H.length % 4 < 2 ? 'mente' : 'mano' : r; }
+  // che cosa farebbe il compagno, a che cosa pensava
+  tuoTurno() { const s = this.s, v = this.tv; v.L = []; this.LT = this.LL; s.det = 0; s.msg ||= ''; this.idea = null; const g = this.gn, H = [...s.H]; this.riflette = true; pensa({ k: 'analizza', f: s.f0, H, o: { ms: [200, 350, 600, 900][this.lv], tante: 6, prof: [3, 5, 8, 20][this.lv] } }).then(R => this.after(0, () => { if (g !== this.gn || this.over || s.fin || s.H.length !== H.length) return; this.R = R; if (this.ruolo() === 'mano') this.after(.5 * passoLento(), () => { if (g !== this.gn || s.H.length !== H.length) return; this.riflette = false; s.det = Math.abs(this.M.b[da(R[0].m)]); this.idea = R[0].m; v.L = this.LT.filter(m => Math.abs(this.M.b[da(m)]) === s.det); s.uc = 'sicuro'; this.disegna(); }); else { this.riflette = false; this.disegna(); } })); }
+  tipi() { return [...new Set(this.LL.map(m => Math.abs(this.M.b[da(m)])))].sort((x, y) => x - y); }
+  a_dico(k) { const s = this.s; if (s.det || !this.R || this.ruolo() !== 'mente' || !this.mio) return; s.det = +k; const g = this.gn, L = this.LL.filter(m => Math.abs(this.M.b[da(m)]) === s.det); s.uc = 'pensa'; const n = s.H.length;
+    pensa({ k: 'analizza', f: s.f0, H: s.H, o: { ms: 300, solo: L, prof: [2, 4, 7, 14][this.lv] } }).then(R => this.after(.35 + .35 * passoLento(), () => { if (g !== this.gn || this.over || s.fin || s.H.length !== n) return; const m = R[0].m, per = this.R[0].v - R[0].v; s.uc = per > 180 ? 'incerto' : 'sicuro'; this.sint(s.det === Math.abs(this.M.b[da(this.R[0].m)]), per); this.gioca_(m); })); }
+  sint(ok, per) { const s = this.s; s.in[1]++; if (ok || per < 25) { s.in[0]++; s.msg = 'Pensavate la stessa cosa.'; } else s.msg = per > 180 ? 'Il pezzo giusto era un altro.' : 'Anche un altro pezzo andava bene.'; }
+  scelta(m, tr) { const s = this.s, ok = m === this.idea; s.in[1]++; if (ok) { s.in[0]++; s.msg = 'Era proprio la mossa che avevo in mente.'; s.uc = 'crede'; } else { const I = this.M.scrivi(this.idea, this.LL), v = this.R.find(x => x.m === m)?.v, d = v == null ? 200 : this.R[0].v - v; s.msg = d < 30 ? `Io pensavo a ${I}, ma anche questa va bene.` : `Io pensavo a ${I}.`; s.uc = d > 150 ? 'male' : 'neutro'; } super.scelta(m, tr); }
+  fatta(m, chi, x) { const s = this.s; if (chi !== s.lato) { s.msg = ''; s.u = x ? 'sicuro' : 'neutro'; if (x) s.uc = 'dubita'; } else s.u = x ? 'male' : 'neutro'; }
+  finita() { const s = this.s; s.u = s.fin.v > 0 ? 'male' : 'ride'; s.uc = s.fin.v > 0 ? 'ride' : 'male'; }
+  html() {
+    const s = this.s, f = s.fin, ru = this.ruolo(), su = this.striscia('Dino', { u: this.pensando && !f ? 'pensa' : s.u, t: !f && !this.mio, d: 'Gioca da solo contro di voi', x: this.presi(this.b0, this.M.b, -1) });
+    const dice = f ? this.comeFinita('Avete vinto', 'Avete perso').join('. ') + '.' : !this.mio ? s.msg || 'Vediamo che cosa risponde.' : ru === 'mano' ? s.det ? `Muovi ${ARTI[s.det]}.` : 'Ci penso…' : s.det ? cap(ARTI[s.det]) + '… vediamo dove.' : 'Quale pezzo muovo?';
+    const co = `<div class="scx-p">${this.striscia('Marta', { u: s.uc, d: `<span style="color:var(--ink);font-size:17px;line-height:20px">${dice}</span>`, x: s.det && ru === 'mano' && this.mio && !f ? `<span class="tb y" style="padding:3px 10px;min-height:0;display:grid">${pezzoSvg(s.det, 42)}</span>` : '' }).replace('scx-p', 'scx-p" style="flex:1')}</div>`;
+    if (f) return this.campo(su, `${co}<p>Intesa: ${s.in[0]} mosse su ${s.in[1]} pensate insieme.</p><div class="fondo giu"><div class="g2">${bt('Un’altra partita', 'ancora', '', { c: 'c y' })}${bt('Finisci', 'esci', '', { c: 'c' })}</div></div>`);
+    const T = this.mio && !s.det && this.R ? this.tipi() : []; return this.campo(su, `${co}${ru === 'mente' || this.api.opt.ruolo === 'alterna' ? `<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;${ru === 'mente' ? '' : 'visibility:hidden'}">${[1, 2, 3, 4, 5, 6].map(k => bt(pezzoSvg(k, 38), 'dico', k, { c: 'c ses' + (s.det === k && this.mio ? ' on' : ''), off: !T.includes(k) && s.det !== k }).replace('<button', `<button aria-label="${cap(NOME[k])}"`)).join('')}</div>` : ''}<p class="dim">Intesa ${s.in[0]} su ${s.in[1]}</p>${s.resa ? `<div class="fondo giu"><div class="g2">${bt('Sì, abbandono', 'resa', '', { c: 'c r' })}${bt('Continuo', 'nonresa', '', { c: 'c' })}</div></div>` : `<div class="fondo giu">${bt('Abbandona', 'resa', '', { c: 'c', s: 'width:100%' }).replace('<button', '<button data-no')}</div>`}`);
+  }
+  a_ancora() { this.R = null; this.s = this.nuova(); this.apri(); }
+  a_esci() { const s = this.s, v = s.fin.v, q = s.in[1] ? s.in[0] / s.in[1] : 0; this.score = Math.round((v > 0 ? 500 : v ? 80 : 250) * (1 + this.lv * .4) + q * 400); this.fine(v > 0 ? 3 : v ? 1 : 2, [['Intesa', `${Math.round(q * 100)}%`], ['Mosse', Math.ceil(s.H.length / 2)]], this.comeFinita('Avete vinto', 'Avete perso')[0]); }
+  mossa() { const s = this.s; if (s.fin) return ['esci']; if (this.mio && this.R && !s.det && this.ruolo() === 'mente' && !this.riflette) return ['dico', this.r.pick(this.tipi())]; return ['nulla']; }
+}

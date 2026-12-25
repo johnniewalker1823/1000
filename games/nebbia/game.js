@@ -1,0 +1,36 @@
+import { Partita, Motore, bt, da, a, pr, tipo, PED, CAV, RE, DON, MURO, PASSI, LET, LIVELLI, pensa, cap, ARTI, casella, pezzoSvg } from '../../js/scacchiera.js';
+// Vedi solo dove arrivano i tuoi pezzi. Non esiste lo scacco: si vince prendendo il re.
+export function vista(b, w) { const V = new Set(); for (let s = 0; s < 128; s++) { if (s & 0x88) continue; const p = b[s] * w; if (p <= 0 || b[s] === MURO) continue; V.add(s); if (p === PED) { const d = -16 * w; for (const t of [s + d, s + d - 1, s + d + 1]) if (!(t & 0x88)) V.add(t); if (!(s + d & 0x88) && !b[s + d] && s >> 4 === (w > 0 ? 6 : 1)) V.add(s + 2 * d); continue; } const [sc, sa] = PASSI[p]; for (const d of sc) { let t = s + d; while (!(t & 0x88)) { V.add(t); if (b[t]) break; t += d; } } for (const d of sa) if (!(s + d & 0x88)) V.add(s + d); } return V; }
+export default class extends Partita {
+  constructor(api) { super(api); this.lv = Math.max(0, LIVELLI.indexOf(api.opt.livello ?? 'medio')); this.avvia(); }
+  get chiave() { return 'partita'; }
+  oMot() { return { libero: true }; }
+  nuova() { const n = this.api.load('n') || 0; this.api.save('n', n + 1); return this.comincia({ lato: n % 2 ? -1 : 1, u: 'neutro', noind: 1, msg: '', mem: null, vis: null }); }
+  apri() { super.apri(); this.guarda(); }
+  // memoria dei pezzi avversari: chi = 1 la mia, -1 quella del telefono. Ogni voce: [casella, pezzo, vista adesso]
+  guarda() {
+    const s = this.s, b = this.M.b, V = this.V = vista(b, s.lato); s.mem ||= [[], []]; for (const [i, w] of [[0, s.lato], [1, -s.lato]]) { let L = s.mem[i]; if (!L.length && s.H.length < 2) for (let q = 0; q < 128; q++) if (!(q & 0x88) && this.b0[q] * w < 0) L.push([q, Math.abs(this.b0[q]), 0]); const O = i ? vista(b, w) : V, visti = []; for (const q of O) if (b[q] * w < 0) visti.push([q, Math.abs(b[q]), 0]); L = L.filter(([q, k]) => !(O.has(q) && !visti.some(x => x[0] === q)) || k).map(([q, k]) => O.has(q) && !visti.some(x => x[0] === q && x[1] === k) ? [q, k, 1] : [q, k, 0]);
+      for (const x of visti) { if (L.some(y => y[0] === x[0] && y[1] === x[1])) continue; let best = -1, bd = 1e9; L.forEach((y, j) => { if (y[1] !== x[1] && !(y[1] === PED && x[1] === DON) || visti.some(z => z[0] === y[0] && z[1] === y[1])) return; const d = Math.max(Math.abs((y[0] & 7) - (x[0] & 7)), Math.abs((y[0] >> 4) - (x[0] >> 4))) - (y[2] ? 3 : 0) + (y[1] !== x[1] ? 6 : 0); if (d < bd) { bd = d; best = j; } }); if (best >= 0) L[best] = x; else L.push(x); }
+      const n = {}; for (const y of L) n[y[1]] = 1; s.mem[i] = L.filter(([q]) => !(b[q] * w > 0) || true); }
+    const f = !!s.fin; this.tv.cop = f ? null : q => !this.V.has(q); this.tv.ult = this.tv.ult && !f ? this.tv.ult : this.tv.ult; this.tv.fine = f || this.api.opt.appunti === 'no' ? null : (g, u, X, Y) => { g.globalAlpha = .34; for (const [q, k, via] of s.mem[0]) if (!via && !this.V.has(q)) this.ombra(g, -s.lato * k, X(q), Y(q), u); g.globalAlpha = 1; }; this.ridis();
+  }
+  ombra(g, p, x, y, u) { (this.pz_ ||= import('../../js/scacchiera.js').then(m => { this.pz = m.pezzo; this.ridis(); })); this.pz?.(g, p, x, y, u); }
+  // via dalla memoria i pezzi appena presi
+  preso(q, i, k) { const L = this.s.mem[i]; let j = L.findIndex(y => y[0] === q && y[1] === k); if (j < 0) j = L.findIndex(y => y[1] === k); if (j >= 0) L.splice(j, 1); }
+  fatta(m, chi, x) { const s = this.s, mio = chi === s.lato; if (x) this.preso(a(m), mio ? 0 : 1, Math.abs(x)); this.guarda(); s.msg = mio ? x ? `Hai preso ${ARTI[Math.abs(x)]}.` : '' : x ? `In ${casella(a(m))} hai perso ${ARTI[Math.abs(x)]}.` : this.V.has(a(m)) ? 'Un movimento si è visto.' : 'Qualcosa si è mosso nella nebbia.'; if (!mio) s.u = x ? 'ghigno' : 'neutro'; else s.u = x ? 'male' : 'neutro'; }
+  esito_() { const K = this.M.K; if (K[0] < 0 || K[1] < 0) return 're'; return this.M.mosse().length ? this.M.r50 >= 100 ? 'patta' : '' : 'stallo'; }
+  // il telefono immagina la posizione da quello che ha visto, più volte, e sceglie la mossa che regge meglio
+  async sceglie() {
+    const s = this.s, b = this.M.b, w = -s.lato, LL = this.LL; const re = LL.find(m => Math.abs(b[a(m)]) === RE); if (re) return re; const O = vista(b, w), n = [1, 2, 3, 5][this.lv], r = this.r, L = [];
+    for (let j = 0; j < n; j++) { const c = new Int8Array(128); for (let q = 0; q < 128; q++) if (!(q & 0x88)) if (b[q] * w > 0 || O.has(q)) c[q] = b[q]; for (const [q, k, via] of s.mem[1].slice().sort((x, y) => x[2] - y[2])) { if (!via && !O.has(q) && !c[q]) { c[q] = -w * k; continue; } if (O.has(q) && !via) continue; const Z = []; const [sc, sa] = k === PED ? [[], [16 * w, 32 * w, 16 * w - 1, 16 * w + 1]] : PASSI[k]; for (const d of sc) { let t = q + d; while (!(t & 0x88)) { if (!O.has(t) && !c[t]) Z.push(t); if (c[t]) break; t += d; } } for (const d of sa) { const t = q + d; if (!(t & 0x88) && !O.has(t) && !c[t]) Z.push(t); } if (!Z.length) for (let t = 0; t < 128; t++) if (!(t & 0x88) && !O.has(t) && !c[t] && (k !== PED || t >> 4 > 0 && t >> 4 < 7)) Z.push(t); if (Z.length) c[r.pick(Z)] = -w * k; }
+      const M = new Motore('8/8/8/8/8/8/8/8 w - -'); M.b.set(c); M.t = w; M.c = this.M.c & (w > 0 ? 3 : 12); M.e = -1; M.conta(); if (M.K[w > 0 ? 1 : 0] < 0) { const Z = []; for (let t = 0; t < 128; t++) if (!(t & 0x88) && !O.has(t) && !c[t]) Z.push(t); if (Z.length) { M.b[r.pick(Z)] = -w * RE; M.conta(); } } if (M.K[0] >= 0 && M.K[1] >= 0 && !M.scacco(-w)) L.push({ f: M.fen() }); }
+    if (!L.length) return pensa({ k: 'molte', L: [], o: {} }).then(() => r.pick(LL)); const R = await pensa({ k: 'molte', L, o: { ms: [80, 160, 260, 320][this.lv], prof: [2, 3, 5, 12][this.lv], tante: 8, max: 8 } }), V = new Map(); for (const A of R || []) for (const x of A) { const e = V.get(x.m) || [0, 0]; e[0] += x.v; e[1]++; V.set(x.m, e); } const C = LL.filter(m => V.has(m)).map(m => { const [v, k] = V.get(m); return { m, v: v / k - (n - k) * 60 + r() * [90, 30, 12, 4][this.lv] }; }).sort((x, y) => y.v - x.v); return C.length ? C[0].m : r.pick(LL);
+  }
+  finita() { this.guarda(); this.s.u = this.s.fin.v > 0 ? 'stupore' : 'ride'; }
+  html() {
+    const s = this.s, f = s.fin, w = s.lato, su = this.striscia('Tullio', { u: this.pensando && !f ? 'pensa' : s.u, t: !f && !this.mio, d: 'Vede poco anche lui', x: this.presi(this.b0, this.M.b, -w) }), pr = `<div class="riga" style="min-height:26px;align-items:center;flex-wrap:nowrap"><b style="flex:1">${f ? '' : s.msg || (this.mio ? 'Tocca a te.' : '')}</b>${this.presi(this.b0, this.M.b, w)}</div>`; if (!f) return this.campo(su, pr + (s.resa ? this.tastiPartita() : `<div class="fondo giu">${bt('Abbandona', 'resa', '', { c: 'c', s: 'width:100%' }).replace('<button', '<button data-no')}</div>`)); const [t, c] = this.comeFinita(); return this.campo(su, `${pr}<h3>${t}</h3><p>${c}. La nebbia si alza: ecco dov’erano tutti.</p><div class="fondo giu"><div class="g2">${bt('Un’altra partita', 'ancora', '', { c: 'c y' })}${bt('Finisci', 'esci', '', { c: 'c' })}</div></div>`);
+  }
+  a_ancora() { this.s = this.nuova(); this.apri(); }
+  a_esci() { const s = this.s, v = s.fin.v; this.score = Math.round((v > 0 ? 1 : v ? .15 : .5) * (this.lv + 1) * 250); this.fine(v > 0 ? 3 : v ? 1 : 2, [['Mosse', Math.ceil(s.H.length / 2)]], this.comeFinita()[0]); }
+  mossa() { return this.s.fin ? ['esci'] : ['nulla']; }
+}
