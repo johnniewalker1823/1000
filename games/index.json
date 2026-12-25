@@ -11443,17 +11443,21 @@
  {
   "id": "girate",
   "order": 1301,
-  "title": "Lettere girate",
+  "title": "L’occhio della mente",
   "family": "immaginazione",
   "tags": [
    "forme",
-   "a mente"
+   "a mente",
+   "lettere girate",
+   "solidi",
+   "spazio",
+   "livelli"
   ],
-  "blurb": "Una D coricata sopra una J: che cosa vedi?",
+  "blurb": "Gira, taglia, estrudi e incrocia figure che vedi solo tu.",
   "how": [
-   "Leggi un passaggio alla volta e modifica la figura nella tua testa.",
-   "Non si torna indietro: passa oltre solo quando la vedi bene.",
-   "Alla fine vedi tutti i passaggi disegnati."
+   "Ricevi una figura e delle istruzioni, una alla volta: trasformala nella tua testa. Non si torna indietro.",
+   "Il livello sale quando rispondi bene e scende quando sbagli: trovi da solo la difficoltà giusta per te. Puoi anche fissarlo.",
+   "Dopo ogni risposta vedi disegnati tutti i passaggi."
   ],
   "options": [
    {
@@ -11465,8 +11469,48 @@
       "Un po’ di tutto"
      ],
      [
-      "lettere",
-      "Lettere che si trasformano"
+      "segni",
+      "Segni che si trasformano"
+     ],
+     [
+      "scie",
+      "Scie e incastri di caselle"
+     ],
+     [
+      "griglia",
+      "Griglia di colori"
+     ],
+     [
+      "solidi",
+      "Dal piano al solido"
+     ],
+     [
+      "incroci",
+      "Due viste, trova la terza"
+     ],
+     [
+      "giri",
+      "Profili che girano"
+     ],
+     [
+      "tagli",
+      "Tagli e piani"
+     ],
+     [
+      "dadi",
+      "Dadi e cubi da piegare"
+     ],
+     [
+      "coperta",
+      "Sotto il telo"
+     ],
+     [
+      "pezzi",
+      "Figure viste a pezzi"
+     ],
+     [
+      "strada",
+      "Strade a parole"
      ],
      [
       "cose",
@@ -11479,16 +11523,60 @@
     "label": "Livello",
     "values": [
      [
-      "facile",
-      "Facile"
+      "auto",
+      "Sale e scende da solo"
      ],
      [
-      "medio",
-      "Medio"
+      "1",
+      "Fermo a 1"
      ],
      [
-      "difficile",
-      "Difficile"
+      "5",
+      "Fermo a 5"
+     ],
+     [
+      "10",
+      "Fermo a 10"
+     ],
+     [
+      "15",
+      "Fermo a 15"
+     ],
+     [
+      "20",
+      "Fermo a 20"
+     ],
+     [
+      "25",
+      "Fermo a 25"
+     ],
+     [
+      "30",
+      "Fermo a 30"
+     ],
+     [
+      "35",
+      "Fermo a 35"
+     ],
+     [
+      "40",
+      "Fermo a 40"
+     ],
+     [
+      "45",
+      "Fermo a 45"
+     ],
+     [
+      "50",
+      "Fermo a 50"
+     ],
+     [
+      "55",
+      "Fermo a 55"
+     ],
+     [
+      "60",
+      "Fermo a 60"
      ]
     ]
    },
@@ -11508,6 +11596,9 @@
    }
   ],
   "muto": true,
+  "scorta": {
+   "sempre": "figure e passaggi creati al momento"
+  },
   "dritto": true
  },
  {

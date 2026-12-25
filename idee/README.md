@@ -252,3 +252,17 @@ Anche la difficoltà massima è facilissima. Allargare molto il range e generali
 
 ### Orchestra interiore (chiesto)
 L'idea piace, ma è difficile da subito: serve un inizio molto più facile, crescita graduale e livello che sale e scende da solo (come in Lettere girate). Guardare anche gli altri giochi di immaginazione: troppo facili o troppo difficili?
+
+### Il parallelo sonoro di Lettere girate (chiesto)
+Oltre a sistemare Orchestra interiore: un vero gemello sonoro della palestra visiva, con molti più oggetti sonori (note, melodie, ritmi, timbri, accordi, rumori, voci, spazio), modalità e operazioni (all'indietro, a testa in giù, più lento, trasporto, somma di strati, togliere una voce, cambiare strumento, spostare nello spazio…), livelli in salita e discesa automatica.
+
+**Difesa, seconda lista:** `idee/difesa-2.md` (D1–D10), in attesa dei numeri.
+
+### Parole delle canzoni (chiesto)
+Ricordarsi o indovinare le parole delle canzoni. Solo canzoni di pubblico dominio non avrebbe senso. Testi protetti MAI nel repo: il telefono li scarica al momento da un archivio pubblico (candidato: lrclib.net, da verificare: raggiungibilità, CORS, copertura italiana) e li tiene solo sul telefono. Si scelgono cantanti o canzoni. Modi: parola mancante, verso che segue, rimettere in ordine, completare a memoria. L'host va provato (da qui è bloccato: chiedere di permetterlo quando si comincia).
+
+**Difesa, scelte:** D5 (Due comandanti) e D9 (A turni, tutto scoperto). Le altre D non si ripropongono.
+
+### Cartella di mp3 dell'utente (chiesto)
+Una scelta unica (nelle opzioni generali) di una cartella di mp3, usata da TUTTI i giochi musicali che hanno bisogno di tracce. L'analisi (tempo, battute, sezioni, tonalità, titolo e cantante) si fa una volta sola e resta sul telefono. Prima guardare che cosa c'è già (`js/musica.js`, `js/pacchi.js`).
+Il gioco delle parole usa anche quei brani: testo scaricato in base a titolo e cantante, l'audio si ferma e si continua a memoria. Canzoni famose, non filastrocche (detto dall'utente).

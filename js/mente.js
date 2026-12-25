@@ -19,5 +19,4 @@ export class Mente extends Mestiere {
   a_fig(j) { const s = this.s, c = this.c; if (s.esito) return; const ok = +j === c.ok; s.esito = { j: +j, ok }; this.voto(ok ? 1 : 0); this.segna(c.n, ok); this.detto = null; }
   bot_fig(c) { return ['fig', Math.random() < .75 ? c.ok : 0]; }
 }
-// quattro scelte diverse: la giusta più le prime sbagliate con firma differente
-export function scelte(r, giusta, prove, firma, n = 4) { const F = new Set([firma(giusta)]), L = [giusta]; for (const x of prove) { if (L.length >= n) break; const f = firma(x); if (F.has(f)) continue; F.add(f); L.push(x); } const o = r.shuffle([...L]); return { o, ok: o.indexOf(giusta) }; }
+export { scelte } from './numeri.js';
