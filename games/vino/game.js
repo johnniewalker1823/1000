@@ -1,3 +1,4 @@
+import { scorta } from '../../js/scorta.js';
 import { Mestiere, bt, esc, clamp, num1 } from '../../js/mestiere.js';
 // vitigno/vino: [colore, corpo 1-5, acidità, tannino, zucchero 1-5, profumi, zona, gradi, colore in vetro, note]
 const V = {
@@ -45,10 +46,11 @@ const SA = [
   ['Rosé', 'Come si fa quasi sempre un vino rosato?', 'Uve rosse, poche ore sulle bucce', ['Mescolando bianco e rosso', 'Con uve rosa', 'Con un colorante'], 'La polpa è quasi sempre chiara: il colore è nella buccia. Mescolare si può nello Champagne.'], ['Orange', 'Un vino «orange» è…', 'uva bianca fermentata con le bucce', ['vino d’arancia', 'rosso scolorito', 'rosato vecchio'], 'Per questo ha un po’ di tannino, che nei bianchi di solito manca.'], ['Aperto', 'Quanto dura un vino aperto e ritappato in frigo?', '2-4 giorni', ['Un’ora', 'Due settimane', 'Un mese'], 'Anche il rosso va in frigo: il freddo rallenta l’ossidazione.'],
 ];
 const PR = ['poco', 'scarso', 'medio', 'alto', 'altissimo'];
+scorta.banca('vino', SA);
 export default class extends Mestiere {
   get tutti() { return [...Object.keys(V), ...new Set(SA.map(x => x[0]))]; }
   d(n) {
-    const r = this.r; if (!V[n]) { const x = r.pick(SA.filter(z => z[0] === n)); return this.dom(n, x[1], x[2], x[3], x[4]); } const x = V[n], K = Object.keys(V).filter(k => k !== n), vic = r.shuffle(K.filter(k => V[k][0] === x[0])), t = r.int(0, 2);
+    const r = this.r; if (!V[n]) { const i = r.pick(scorta.prima('vino', SA.map((_, i) => i).filter(i => SA[i][0] === n))), x = SA[i]; scorta.segna('vino', i); return this.dom(n, x[1], x[2], x[3], x[4]); } const x = V[n], K = Object.keys(V).filter(k => k !== n), vic = r.shuffle(K.filter(k => V[k][0] === x[0])), t = r.int(0, 2);
     if (t === 0) return this.dom(n, `${n}: da dove viene?`, x[6], vic.map(k => V[k][6]), x[9]); if (t === 1) { const al = K.filter(k => V[k][0] === x[0] && !V[k][5].some(p => x[5].includes(p))); return this.dom(n, `${n}: quali profumi lo tradiscono?`, x[5].join(', '), (al.length > 2 ? al : K).map(k => V[k][5].join(', ')), x[9]); } return this.dom(n, `${x[9]} Di quale parliamo?`.replace(new RegExp(n, 'g'), '…'), n, vic, `${n}, ${x[6]}.`);
   }
   abb() { const x = this.r.pick(AB.filter(z => !(this.usati ??= new Set()).has(z[0]))) || this.r.pick(AB); this.usati.add(x[0]); return this.dom(null, `${x[0]}: che cosa versi?`, x[1], x[2], x[3]); }

@@ -1,3 +1,4 @@
+import { scorta } from '../../js/scorta.js';
 import { Mestiere, bt, esc, clamp, num1 } from '../../js/mestiere.js';
 // [nome, domanda, giusta, sbagliate, perché]
 const SA = [
@@ -37,9 +38,10 @@ const SA = [
 // piatti per «Tutto pronto insieme»: passi [nome, minuti, mani, dove]; dove: f fornello, o forno, - tagliere. ultimo valore: quanto può aspettare finito
 const PIATTI = [['Pollo arrosto', [['Condisci il pollo', 5, 1, '-'], ['Pollo in forno', 45, 0, 'o'], ['Riposo', 8, 0, '-']], 8], ['Patate al forno', [['Pela e taglia', 8, 1, '-'], ['Patate in forno', 35, 0, 'o']], 4], ['Riso pilaf', [['Tosta il riso', 3, 1, 'f'], ['Riso coperto', 16, 0, 'f']], 8], ['Verdure saltate', [['Taglia le verdure', 7, 1, '-'], ['Salta in padella', 6, 1, 'f']], 2], ['Pasta al pomodoro', [['Metti l’acqua', 1, 1, '-'], ['L’acqua si scalda', 10, 0, 'f'], ['Cuoci la pasta', 9, 0, 'f'], ['Manteca', 2, 1, 'f']], 1], ['Sugo di pomodoro', [['Soffritto', 5, 1, 'f'], ['Sugo a fuoco basso', 25, 0, 'f']], 15], ['Bistecche', [['Scalda la padella', 3, 0, 'f'], ['Cuoci le bistecche', 6, 1, 'f'], ['Riposo', 4, 0, '-']], 3], ['Insalata', [['Lava e taglia', 6, 1, '-'], ['Condisci', 1, 1, '-']], 3], ['Torta salata', [['Prepara il ripieno', 10, 1, 'f'], ['Torta in forno', 30, 0, 'o'], ['Si assesta', 5, 0, '-']], 12], ['Salmone al forno', [['Condisci il salmone', 3, 1, '-'], ['Salmone in forno', 12, 0, 'o']], 2], ['Purè', [['Pela le patate', 6, 1, '-'], ['Patate a bollire', 20, 0, 'f'], ['Schiaccia e monta', 5, 1, 'f']], 7], ['Zuppa di lenticchie', [['Taglia gli odori', 6, 1, '-'], ['Rosola', 4, 1, 'f'], ['Cuoce piano', 30, 0, 'f']], 20], ['Uova sode', [['Uova nell’acqua che bolle', 9, 0, 'f'], ['Raffredda e sguscia', 4, 1, '-']], 20]];
 const COTT = { 'al sangue': [50, 53], media: [55, 58], 'cotta': [62, 66] };
+scorta.banca('cucina', SA);
 export default class extends Mestiere {
   get tutti() { return [...new Set(SA.map(x => x[0]))]; }
-  d(n) { const x = this.r.pick(SA.filter(z => z[0] === n)); return this.dom(n, x[1], x[2], x[3], x[4]); }
+  d(n) { const i = this.r.pick(scorta.prima('cucina', SA.map((_, i) => i).filter(i => SA[i][0] === n))), x = SA[i]; scorta.segna('cucina', i); return this.dom(n, x[1], x[2], x[3], x[4]); }
   cena(n) { const r = this.r; let P; do P = r.shuffle([...PIATTI]).slice(0, n); while (P.flatMap(p => p[1]).filter(s => s[2]).reduce((a, s) => a + s[1], 0) > 34); const cam = Math.max(...P.map(p => p[1].reduce((a, s) => a + s[1], 0))), T = Math.max(cam, P.flatMap(p => p[1]).filter(s => s[2]).reduce((a, s) => a + s[1], 0)) + this.by(16, 10, 6); return { k: 'cena', T, m: 0, P: P.map(p => ({ n: p[0], s: p[1], att: p[2], i: -1, res: 0, fine: null, vuoto: 0 })) }; }
   carne() { const r = this.r; return { k: 'carne', cot: r.pick(Object.keys(COTT)), h: r.pick([2.5, 3, 3.5, 4]), fu: 0, Tp: 24, su: 0, T: Array(9).fill(8), br: [0, 0], t: 0, st: 'fuori', gir: 0 }; }
   fila() {

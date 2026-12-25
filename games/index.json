@@ -3393,7 +3393,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "stanze composte al momento"
+  }
  },
  {
   "id": "cameriere",
@@ -3467,7 +3470,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "scene composte al momento"
+  }
  },
  {
   "id": "bugiardo",
@@ -3504,7 +3510,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "racconti composti al momento"
+  }
  },
  {
   "id": "palazzo",
@@ -3718,7 +3727,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "fotografie scelte ogni volta fra quelle di Wikimedia Commons"
+  }
  },
  {
   "id": "gare",
@@ -3884,7 +3896,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "materiale nuovo a ogni prova"
+  }
  },
  {
   "id": "ascolta",
@@ -7584,7 +7599,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 26,
+   "tanti": "insulti",
+   "f": 0,
+   "mai": "visti",
+   "ai": 8
+  }
  },
  {
   "id": "contro",
@@ -7883,7 +7905,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "merci, venditori e trattative cambiano ogni volta"
+  }
  },
  {
   "id": "interrogato",
@@ -8152,7 +8177,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "racconti composti ogni volta da pezzi diversi"
+  }
  },
  {
   "id": "ottostili",
@@ -8679,7 +8707,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "persone e descrizioni nuove ogni volta"
+  }
  },
  {
   "id": "bici",
@@ -8840,7 +8871,10 @@
    "Quello che prendi lungo la strada apre scelte nuove. I finali trovati restano salvati."
   ],
   "options": [],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "unica": "Tre fughe, con molti finali. Finite quelle, il gioco è finito."
+  }
  },
  {
   "id": "componenti",
@@ -10369,7 +10403,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 9,
+   "tanti": "difetti da riconoscere",
+   "f": 0,
+   "mai": "visti",
+   "ai": 5
+  }
  },
  {
   "id": "cucina",
@@ -10429,7 +10470,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 32,
+   "tanti": "domande",
+   "f": 1,
+   "mai": "viste",
+   "ai": 10
+  }
  },
  {
   "id": "pane",
@@ -10489,7 +10537,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 21,
+   "tanti": "domande",
+   "f": 1,
+   "mai": "viste",
+   "ai": 10
+  }
  },
  {
   "id": "vino",
@@ -10553,7 +10608,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 16,
+   "tanti": "domande",
+   "f": 1,
+   "mai": "viste",
+   "ai": 10
+  }
  },
  {
   "id": "nodi",
@@ -10617,7 +10679,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "unica": "Otto nodi in tutto: sono quelli che servono. Poi conta farli a memoria."
+  }
  },
  {
   "id": "dj",
@@ -10797,7 +10862,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "unica": "Dodici manovre in tutto: poi si rifanno in esame, o con altri mezzi."
+  }
  },
  {
   "id": "pulizie",
@@ -10857,7 +10925,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 14,
+   "tanti": "domande",
+   "f": 1,
+   "mai": "viste",
+   "ai": 10
+  }
  },
  {
   "id": "pedinamenti",
@@ -10909,7 +10984,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "percorsi e abitudini nuovi ogni volta"
+  }
  },
  {
   "id": "inmacchina",
@@ -11127,7 +11205,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "volti, gruppi e trucchi nuovi ogni sera"
+  }
  },
  {
   "id": "piega",
@@ -11182,7 +11263,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "pieghe e tagli nuovi ogni volta"
+  }
  },
  {
   "id": "girate",
@@ -11306,7 +11390,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "solidi e tagli nuovi ogni volta"
+  }
  },
  {
   "id": "ombre",
@@ -11442,7 +11529,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "strade nuove ogni volta"
+  }
  },
  {
   "id": "cieca",
@@ -11581,7 +11671,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "melodie composte al momento"
+  }
  },
  {
   "id": "orchestra",
@@ -11636,7 +11729,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "brani composti al momento"
+  }
  },
  {
   "id": "telefonata",
@@ -11770,7 +11866,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 12,
+   "tanti": "film",
+   "f": 0,
+   "mai": "visti",
+   "ai": 6
+  }
  },
  {
   "id": "bocca",
@@ -11821,7 +11924,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 13,
+   "tanti": "piatti",
+   "f": 0,
+   "mai": "visti",
+   "ai": 4
+  }
  },
  {
   "id": "missaggio",
@@ -11872,7 +11982,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "brani composti al momento"
+  }
  },
  {
   "id": "atavola",
@@ -11923,7 +12036,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "tavolate nuove ogni volta"
+  }
  },
  {
   "id": "scena",
@@ -11973,7 +12089,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "scene composte al momento"
+  }
  },
  {
   "id": "villaggio",
@@ -12024,7 +12143,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "usanze ed eccezioni inventate ogni volta"
+  }
  },
  {
   "id": "ragionamento",
@@ -12089,7 +12211,13 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 8,
+   "tanti": "casi",
+   "f": 0,
+   "mai": "visti"
+  }
  },
  {
   "id": "promessa",
@@ -12140,7 +12268,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "persone e promesse nuove ogni volta"
+  }
  },
  {
   "id": "nuvole",
@@ -12238,7 +12369,13 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 3,
+   "tanti": "viaggi",
+   "f": 0,
+   "mai": "visti"
+  }
  },
  {
   "id": "ricostruisci",
@@ -12412,7 +12549,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "carte pescate in combinazioni sempre diverse"
+  }
  },
  {
   "id": "cornice",
@@ -13172,7 +13312,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "annunci e compiti composti al momento"
+  }
  },
  {
   "id": "manoferma",
@@ -13276,7 +13419,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "istruzioni composte al momento"
+  }
  },
  {
   "id": "parolecorsa",
@@ -14945,7 +15091,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "persone, colpe e fatti si combinano in ogni inverno"
+  }
  },
  {
   "id": "corva",
@@ -15112,7 +15261,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "unica": "Una storia sola, con quattro verità possibili su chi vi ha sepolto: cambia a ogni partita."
+  }
  },
  {
   "id": "mezzosangue",
@@ -15223,7 +15375,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "unica": "Una situazione sola: ospiti, parenti e imprevisti si muovono in modo diverso a ogni partita."
+  }
  },
  {
   "id": "liceo",
@@ -15275,7 +15430,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "unica": "Una storia sola. A ogni anno cambiano la scuola, le persone e gli incontri, e il finale dipende da te."
+  }
  },
  {
   "id": "ottavia",
@@ -15696,7 +15854,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "gli altri sei decidono da capo a ogni partita"
+  }
  },
  {
   "id": "piano13",
@@ -16399,7 +16560,11 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "livelli": "st",
+   "n": 24
+  }
  },
  {
   "id": "fantasmi",
@@ -16798,7 +16963,13 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 48,
+   "tanti": "eventi",
+   "f": 0,
+   "mai": "visti"
+  }
  },
  {
   "id": "giuramenti",
@@ -16835,7 +17006,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "luoghi, incontri e giuramenti si combinano ogni volta"
+  }
  },
  {
   "id": "settanta",
@@ -16916,7 +17090,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "unica": "Un mondo solo, con 47 luoghi collegati. Non si allunga, ma non si vede tutto in una partita."
+  }
  },
  {
   "id": "custode",
@@ -16953,7 +17130,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "unica": "Un librogame scritto: la storia è una sola, le strade per attraversarla molte. Il personaggio e i duelli cambiano."
+  }
  },
  {
   "id": "dubito",
@@ -17332,7 +17512,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "colpevole, arma e stanza cambiano ogni volta"
+  }
  },
  {
   "id": "rioni",
@@ -17765,7 +17948,11 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "livelli": "stelle",
+   "n": 60
+  }
  },
  {
   "id": "battito",
@@ -17855,7 +18042,11 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "livelli": "stelle",
+   "n": 240
+  }
  },
  {
   "id": "torri",
@@ -17875,7 +18066,11 @@
    "Sui pezzi che girano in piano ci puoi salire e farti portare."
   ],
   "options": [],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "livelli": "fatti",
+   "n": 120
+  }
  },
  {
   "id": "vialibera",
@@ -17914,7 +18109,11 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "livelli": "stelle",
+   "n": 240
+  }
  },
  {
   "id": "caduta",
@@ -18251,7 +18450,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "la malattia e il mondo reagiscono in modo diverso ogni volta"
+  }
  },
  {
   "id": "confessione",

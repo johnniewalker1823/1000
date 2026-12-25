@@ -1,9 +1,11 @@
+import { scorta } from '../../js/scorta.js';
 import { Mente, bt, esc, ai, parla, zitto } from '../../js/mente.js';
 import { cè } from '../../js/voce.js';
 import { VIAGGI } from './viaggi.js';
 const NODO = { type: 'object', additionalProperties: false, required: ['id', 'testo', 'sinistra', 'vai_sinistra', 'destra', 'vai_destra', 'domanda', 'giusta', 'sbagliate'], properties: { id: { type: 'string' }, testo: { type: 'string' }, sinistra: { type: 'string' }, vai_sinistra: { type: 'string' }, destra: { type: 'string' }, vai_destra: { type: 'string' }, domanda: { type: 'string' }, giusta: { type: 'string' }, sbagliate: { type: 'array', items: { type: 'string' } } } }, S = { type: 'object', additionalProperties: false, required: ['titolo', 'passaggi'], properties: { titolo: { type: 'string' }, passaggi: { type: 'array', items: NODO } } };
+scorta.banca('viaggio', VIAGGI);
 export default class extends Mente {
-  fila() { if (this.api.opt.ai === 'si') return []; const n = ((this.api.load('turno') ?? -1) + 1) % VIAGGI.length; this.api.save?.('turno', n); return this.monta(VIAGGI[n]); }
+  fila() { if (this.api.opt.ai === 'si') return []; const n = scorta.ordine(this.r, 'viaggio', VIAGGI)[0]; scorta.segna('viaggio', n); return this.monta(VIAGGI[n]); }
   nuova() { const s = super.nuova(); if (this.api.opt.ai === 'si') s.att = 'Un viaggio nuovo'; return s; }
   monta(v) { return [{ k: 'via', v, p: v.ini, st: -1, fatti: [] }]; }
   get aVoce() { return this.api.opt.voce !== 'no' && cè(); }
