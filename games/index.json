@@ -16655,5 +16655,120 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "vialibera",
+  "order": 2504,
+  "title": "Via libera",
+  "family": "telefonino",
+  "tags": [
+   "rush hour",
+   "unblock me",
+   "incastri",
+   "parcheggio"
+  ],
+  "blurb": "Il parcheggio è pieno e la macchina rossa deve uscire.",
+  "how": [
+   "Le macchine vanno solo avanti e indietro. Trascinale per fare spazio alla rossa.",
+   "I parcheggi sono in ordine, dal più semplice al più bloccato.",
+   "Tre stelle con le mosse giuste e senza aiuti."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "caduta",
+  "order": 2505,
+  "title": "Caduta libera",
+  "family": "telefonino",
+  "tags": [
+   "downwell",
+   "pozzo",
+   "stivali",
+   "roguelike"
+  ],
+  "blurb": "Un pozzo senza fine e un paio di stivali che sparano.",
+  "how": [
+   "Pollice sinistro: scivola per spostarti. Pollice destro: salta, e in aria spara verso il basso.",
+   "I colpi tornano toccando terra o saltando in testa a un nemico.",
+   "Rosso vuol dire che scotta: a quelli non si salta addosso."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "pulsa",
+  "order": 2506,
+  "title": "Esagono",
+  "family": "telefonino",
+  "tags": [
+   "super hexagon",
+   "riflessi",
+   "geometria"
+  ],
+  "blurb": "Le pareti si stringono. Resta sempre un varco, per un attimo.",
+  "how": [
+   "Tieni premuto a sinistra o a destra per girare attorno al centro.",
+   "Quattro livelli. Resistere un minuto è un’impresa."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
