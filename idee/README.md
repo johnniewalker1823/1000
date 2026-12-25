@@ -117,3 +117,4 @@ FACCE: mai la stessa immagine due volte; la stessa persona torna con altra angol
 - Memoria già fatti: immagini nuove per i giochi con foto; numeri e carte non ne hanno bisogno. Concentrazione: brani nuovi per Alla lettera.
 - Non serve: musica, corse, sport, carte, sparatutto, difesa, sala giochi.
 Duelli di parole, altre idee proposte all'utente (in lista salvo che ne tolga qualcuna): (7) Il salotto, corte francese del Settecento, offese velate, chi si arrabbia perde; (8) L'interrogatorio, sei l'interrogato e devi restare coerente; (9) La trattativa, convincere un sequestratore ad arrendersi; (10) Il comizio, rispondere ai contestatori; (11) Il duello di indovinelli con sfinge, drago, vecchia al ponte. Con l'AI: avversari e battute nuovi, risposta con parole proprie.
+- L'utente non vede sempre il testo scritto a metà lavoro: le cose da leggere vanno mandate anche come scheda (SendUserFile).
