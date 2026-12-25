@@ -29,6 +29,10 @@ Aggiunti ai roguelike, con mondo proprio:
 
 **Difesa (T):** 7 Creeper World · 8 Kingdom · 11 Rampart · 25 Save the Doge (una linea con un peso per proteggere) · 26 Magic Cat Academy (fantasmi da cancellare disegnando simboli; stesso riconoscitore di S5)
 
+**Concentrazione, aggiunta del 25 dicembre:** diversi discorsi contemporaneamente, da seguire tutti (più voci insieme, scritte e parlate; domande su ognuno).
+
+**Memoria, aggiunta del 25 dicembre:** discorsi audio da ricordare, di qualsiasi tipo: istruzioni per raggiungere un posto, liste della spesa, procedure, cose da fare, storie, argomentazioni, esposizioni e così via.
+
 **Sala giochi (R), categoria nuova.** Regola: mai copie esatte; ogni gioco è cambiato e reso più godibile oggi (prove brevi, ripartenza immediata, niente trucchi da gettone). Le modifiche devono allargare ciò che il gioco fa già, non aggiungere regole estranee. Approvate:
 - 1 Qix (ex T27): più resti fuori dal bordo più si moltiplica il punteggio, chiudi quando vuoi; ogni livello ha una creatura che si muove a modo suo
 - 3 Spara-bolle, non una copia di Puzzle Bobble: la bolla resta tua dopo il lancio, un tocco in volo la scoppia, divide o curva (una volta); strutture da smontare, non un muro che scende
