@@ -14132,5 +14132,57 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "risveglio",
+  "order": 1800,
+  "title": "Il risveglio",
+  "family": "storie",
+  "tags": [
+   "vampiri",
+   "furtivo",
+   "a scelte"
+  ],
+  "blurb": "Vi svegliate nel vostro castello dopo tre secoli. Chi vi ha sepolto, e chi vi rivuole?",
+  "how": [
+   "Camminate di notte fra quindici stanze. Le guardie vedono davanti a sé: restate fuori dalla luce, e tornate alla cripta prima dell’alba.",
+   "Parlate con la gente, scoprite cosa nasconde, aiutatela o ricattatela. Un sorso vi dà forza e un ricordo.",
+   "Bere fino in fondo vi dà una capacità e un’ossessione. La verità e gli indizi cambiano a ogni partita."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "durata",
+    "label": "Notti",
+    "values": [
+     [
+      "normale",
+      "Sette"
+     ],
+     [
+      "breve",
+      "Cinque"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
