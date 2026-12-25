@@ -13064,5 +13064,239 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "fermo",
+  "order": 1602,
+  "title": "Fermo",
+  "family": "fps",
+  "tags": [
+   "tempo",
+   "riflessi"
+  ],
+  "blurb": "Il tempo scorre solo quando ti muovi. Un colpo basta: a loro, e a te.",
+  "how": [
+   "Se stai fermo si ferma quasi tutto: guarda, pensa, poi muoviti.",
+   "Le armi scariche si lanciano: chi le prende in faccia molla la sua.",
+   "Prendi al volo quella che cade. Le bottiglie vanno benissimo."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Gioco",
+    "values": [
+     [
+      "scene",
+      "Le scene, in fila"
+     ],
+     [
+      "infinito",
+      "Una stanza, finché resisti"
+     ]
+    ]
+   },
+   {
+    "id": "sens",
+    "label": "Velocità dello sguardo",
+    "values": [
+     [
+      "media",
+      "Media"
+     ],
+     [
+      "bassa",
+      "Lenta"
+     ],
+     [
+      "alta",
+      "Svelta"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "pedale",
+  "order": 1603,
+  "title": "Giù la testa",
+  "family": "fps",
+  "tags": [
+   "riflessi",
+   "ripari"
+  ],
+  "blurb": "Esci dal riparo, spara, torna giù a ricaricare. E l’orologio corre.",
+  "how": [
+   "Tieni il dito in basso per uscire dal riparo. Con l’altra mano tocca i bersagli.",
+   "Lascia per ripararti: al coperto si ricarica da soli.",
+   "Il cerchio rosso che si stringe è un tiratore che non sbaglia. Anticipalo o vai giù.",
+   "Chi scappa vestito di giallo regala secondi e un’arma migliore."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "pedale",
+    "label": "Uscire dal riparo",
+    "values": [
+     [
+      "tieni",
+      "Tenendo premuto"
+     ],
+     [
+      "alterna",
+      "Un tocco esce, un tocco rientra"
+     ]
+    ]
+   },
+   {
+    "id": "tappa",
+    "label": "Comincia da",
+    "values": [
+     [
+      "1",
+      "Il porto"
+     ],
+     [
+      "2",
+      "La villa"
+     ],
+     [
+      "3",
+      "La diga"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "irruzione",
+  "order": 1604,
+  "title": "Irruzione",
+  "family": "fps",
+  "tags": [
+   "squadra",
+   "strategia"
+  ],
+  "blurb": "Si entra piano, porta per porta, con due compagni. Meglio un arresto che uno sparo.",
+  "how": [
+   "«Mani su» fa arrendere molti, soprattutto se sono abbagliati o presi alle spalle.",
+   "Davanti a una porta: aprila piano, sfondala, o manda dentro i compagni.",
+   "Chi alza le mani va ammanettato. Gli ostaggi vanno accompagnati."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "luogo",
+    "label": "Dove",
+    "values": [
+     [
+      "caso",
+      "A caso"
+     ],
+     [
+      "villetta",
+      "Villetta"
+     ],
+     [
+      "uffici",
+      "Uffici"
+     ],
+     [
+      "magazzino",
+      "Magazzino"
+     ],
+     [
+      "albergo",
+      "Albergo"
+     ]
+    ]
+   },
+   {
+    "id": "aiuto",
+    "label": "Aiuto alla mira",
+    "values": [
+     [
+      "si",
+      "Sì"
+     ],
+     [
+      "no",
+      "No"
+     ]
+    ]
+   },
+   {
+    "id": "sens",
+    "label": "Velocità dello sguardo",
+    "values": [
+     [
+      "media",
+      "Media"
+     ],
+     [
+      "bassa",
+      "Lenta"
+     ],
+     [
+      "alta",
+      "Svelta"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
