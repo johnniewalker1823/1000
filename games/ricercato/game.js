@@ -50,10 +50,12 @@ export default class extends Tavolo {
   scappa() { const s = this.s; s.t = FINE; s.f = 'fine'; s.w = 'x'; s.msg = 'Ventidue turni: ha lasciato la città.'; this.suono(this.fug ? 'vinci' : 'no'); }
   a_esci() { const s = this.s, v = (s.w === 'x') === this.fug; this.score = this.fug ? s.t * 30 + (v ? 500 : 0) : v ? 300 + (FINE - s.t) * 50 : s.t; this.fine(v ? this.fug ? 3 : s.t < 19 ? 3 : 2 : this.fug ? s.t > 16 ? 2 : s.t > 8 ? 1 : 0 : 0, [['Turno', `${s.t} di ${FINE}`], ['Da', this.fug ? 'fuggitivo' : 'polizia']], v ? this.fug ? 'Sei fuori città' : 'Preso' : this.fug ? 'Ti hanno preso' : 'È scappato'); }
   // ---------- polizia automatica: stringe intorno ai posti possibili
+  // quanto sbaglia la polizia automatica: a facile e medio qualcuno prende la strada sbagliata
+  get svista() { return [2.6, 1.3, .6][this.lv]; }
   iaD() {
     const s = this.s, i = s.k, M = this.md(i), L = Object.keys(M).map(Number); if (!L.length) return this.fatto(i); const S = s.S.length ? s.S : [s.x], alt = s.P.filter((_, q) => q !== i), f = d => d ** .6; let best = null;
     // posti da cui potrebbe scappare al prossimo turno: contano di più i nodi con molte uscite
-    const peso = S.map(p => 1 + .08 * Object.values(this.V[p]).flat().length); for (const j of L) { let c = 0; S.forEach((p, q) => { if (p === j) { c -= peso[q] * 2.6; return; } const d = this.D[j][p], o = min(...alt.map(a => this.D[a][p])); c += peso[q] * (f(min(d, o)) + .35 * f(d)); }); c /= S.length; const k = M[j].sort((a, b) => ({ t: 0, b: 1, m: 2 }[a] - { t: 0, b: 1, m: 2 }[b]))[0]; c += k === 'm' ? .12 : k === 'b' ? .04 : 0; c += this.r() * [1.1, .3, .04][this.lv]; if (!best || c < best[0]) best = [c, j, k]; } this.muoviD(i, best[1], best[2]);
+    const peso = S.map(p => 1 + .08 * Object.values(this.V[p]).flat().length); for (const j of L) { let c = 0; S.forEach((p, q) => { if (p === j) { c -= peso[q] * 2.6; return; } const d = this.D[j][p], o = min(...alt.map(a => this.D[a][p])); c += peso[q] * (f(min(d, o)) + .35 * f(d)); }); c /= S.length; const k = M[j].sort((a, b) => ({ t: 0, b: 1, m: 2 }[a] - { t: 0, b: 1, m: 2 }[b]))[0]; c += k === 'm' ? .12 : k === 'b' ? .04 : 0; c += this.r() * this.svista; if (!best || c < best[0]) best = [c, j, k]; } this.muoviD(i, best[1], best[2]);
   }
   // ---------- fuggitivo automatico
   iaX() {
