@@ -13492,5 +13492,102 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "frontiera",
+  "order": 1607,
+  "title": "Frontiera",
+  "family": "fps",
+  "tags": [
+   "western",
+   "duelli"
+  ],
+  "blurb": "Dieci duelli al tramonto, uno più veloce dell’altro. Oppure il treno: prima a cavallo, poi vagone per vagone.",
+  "how": [
+   "Nel duello tieni il dito sulla fondina. Al segnale alzalo e tocca il bersaglio.",
+   "Chi muove la mano non sempre fa sul serio: se estrai prima, hai perso.",
+   "Sul treno i banditi hanno il cappello e la pistola in mano. I viaggiatori alzano le braccia."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Gioco",
+    "values": [
+     [
+      "duelli",
+      "I duelli"
+     ],
+     [
+      "treno",
+      "L’assalto al treno"
+     ]
+    ]
+   },
+   {
+    "id": "tiro",
+    "label": "Sparo",
+    "values": [
+     [
+      "auto",
+      "Da solo quando il mirino è sul bersaglio"
+     ],
+     [
+      "tasto",
+      "Solo col tasto Fuoco"
+     ]
+    ]
+   },
+   {
+    "id": "aiuto",
+    "label": "Aiuto alla mira",
+    "values": [
+     [
+      "si",
+      "Sì"
+     ],
+     [
+      "no",
+      "No"
+     ]
+    ]
+   },
+   {
+    "id": "sens",
+    "label": "Velocità dello sguardo",
+    "values": [
+     [
+      "media",
+      "Media"
+     ],
+     [
+      "bassa",
+      "Lenta"
+     ],
+     [
+      "alta",
+      "Svelta"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
