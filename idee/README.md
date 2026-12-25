@@ -205,3 +205,4 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - Fatto: Dentro (1323, id dentro), base js/guida.js: lettura, voce del telefono, voce AI (OpenRouter), schermo nero a gesti.
 - Fatto: L'istante prima (1332, id istante), Il sogno guidato (1331, id sogno).
 - Fatto: La trasformazione (1328, id trasforma, js/grani.js), L'intensità (1324, id intensita).
+- Fatto: L'attore (1326, id attore), Dal concreto all'astratto (1327, id astratto).

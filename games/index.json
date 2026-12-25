@@ -12517,6 +12517,143 @@
   }
  },
  {
+  "id": "attore",
+  "order": 1326,
+  "title": "L’attore",
+  "family": "immaginazione",
+  "tags": [
+   "recitazione",
+   "voce",
+   "emozioni"
+  ],
+  "blurb": "Una frase sola, ricette interiori diverse.",
+  "how": [
+   "Componi la ricetta: a chi parli, che cosa senti, che cosa non dici. Poi registra la battuta.",
+   "Stessa frase, altra ricetta.",
+   "Alla fine ti riascolti in ordine sparso e riconosci le intenzioni. Oppure ti ascolta un’AI."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "giudice",
+    "label": "Chi ti ascolta",
+    "values": [
+     [
+      "io",
+      "Mi riascolto io"
+     ],
+     [
+      "ai",
+      "Un’AI, senza sapere la ricetta"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 16,
+   "tanti": "battute",
+   "f": 1,
+   "mai": "dette",
+   "ai": 12
+  }
+ },
+ {
+  "id": "astratto",
+  "order": 1327,
+  "title": "Dal concreto all’astratto",
+  "family": "immaginazione",
+  "tags": [
+   "idee",
+   "oggetti",
+   "associazioni",
+   "audio"
+  ],
+  "blurb": "Da una chiave a «tornare», e ritorno.",
+  "how": [
+   "Sali: da un oggetto a un’idea, un gradino alla volta. Poi dai un nome al posto dove sei.",
+   "Scendi: dall’idea trovi tu l’oggetto che la contiene.",
+   "Indovina: dall’idea e dai gradini risali a che cosa c’era in fondo."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "come",
+    "label": "Come",
+    "values": [
+     [
+      "leggi",
+      "Leggere"
+     ],
+     [
+      "senti",
+      "Ascoltare al buio"
+     ],
+     [
+      "ai",
+      "Al buio, voce dell’AI"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Un’AI prova a risalire dal tuo oggetto",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 18,
+   "tanti": "scale",
+   "f": 1,
+   "mai": "viste",
+   "ai": 8
+  }
+ },
+ {
   "id": "trasforma",
   "order": 1328,
   "title": "La trasformazione",
