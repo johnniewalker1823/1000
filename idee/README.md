@@ -186,3 +186,5 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - «Quello col morto/cadavere»: risposto Cadavere squisito (o tressette col morto); aspettare quale mettere (card `idee/risposta-morto.md`).
 - **25 dic, scelti da `immaginazione-ricette.md` (famiglia `immaginazione`):** Dentro (solo ricetta base); 6 L'intensità = gioco a parte, MENO narrativo, semplificato, tutto sul feedback dell'intensità; 9 L'attore (opzione AI oppure solo riascolto); 10 Dal concreto all'astratto; 11 La trasformazione; 12 La stanza che cresce; 13 Il sogno guidato; 14 L'istante prima. NON scelti: 1–5, 7, 8.
 - Fatti: Tombola (2701), Mercante in fiera (2702), La cena (2602).
+- «Quello col morto» = **Il morto** (carte napoletane, cucù con i morti che cercano di farti parlare): FATTO (2703). Quindi telefono senza fili 2704, morra 2705. Niente cadavere squisito.
+- Fatto: Il giudice (2603).
