@@ -5,6 +5,7 @@ import { audio } from './audio.js';
 import { Fx, clamp } from './util.js';
 import { loadSong } from './music.js';
 import { paginaMusica } from './musica.js';
+import { miei, carica as caricaMiei, avvia as avviaMiei, scegliMio, paginaMiei } from './miei.js';
 import { ai, SERVIZI } from './ai.js';
 import { riquadro, crea } from './scorta.js';
 
@@ -51,18 +52,19 @@ function route() {
   else if (page === 'opzioni') settings();
   else if (page === 'calibra') calibrate();
   else if (page === 'musica') lascia = paginaMusica({ view, nav, toast, esc, id, games: games.filter(conBrano) });
+  else if (page === 'miamusica') lascia = paginaMiei({ view, toast, esc });
   else home();
-  const casa = !['g', 'gioca', 'opzioni', 'calibra', 'musica'].includes(page); scrollTo(0, casa ? homeY : 0); inCasa = casa;
+  const casa = !['g', 'gioca', 'opzioni', 'calibra', 'musica', 'miamusica'].includes(page); scrollTo(0, casa ? homeY : 0); inCasa = casa;
 }
 function home() {
-  if (!['tutti', 'pref'].includes(filter) && !games.some(g => g.family === filter)) filter = 'tutti';
+  if (!['tutti', 'pref', ...(nuovi.size ? ['novita'] : [])].includes(filter) && !games.some(g => g.family === filter)) filter = 'tutti';
   view.innerHTML = `<div class="top"><h1>Mille</h1><div><button class="link" id="rnd">A caso</button> <button class="link" data-go="#/opzioni">Opzioni</button></div></div>
   <input class="search" type="search" placeholder="Cerca fra ${games.length} giochi" aria-label="Cerca un gioco" value="${esc(query)}">
   <div class="chips"></div><button class="fai" data-go="#/musica" hidden><b>Fai musica</b><span>Scegli un genere, l’app compone il brano e tu lo cambi. Poi lo giochi.</span></button><div id="list"></div>`;
   $('.search').oninput = e => { query = e.target.value; list(); ricorda(); };
   $('#rnd').onclick = () => nav.go('#/g/' + games[Math.floor(Math.random() * games.length)].id);
   const has = new Set(games.map(g => g.family)), fams = [...Object.keys(FAM).filter(f => has.has(f)), ...[...has].filter(f => !FAM[f])];
-  $('.chips').innerHTML = [['tutti', 'Tutti'], ['pref', 'Preferiti'], ...fams.map(f => [f, fam({ family: f })[0]])]
+  $('.chips').innerHTML = [['tutti', 'Tutti'], ...(nuovi.size ? [['novita', `Novità (${games.filter(g => nuovi.has(g.id)).length})`]] : []), ['pref', 'Preferiti'], ...fams.map(f => [f, fam({ family: f })[0]])]
     .map(([v, l]) => `<button class="chip" data-f="${v}" aria-pressed="${v === filter}">${l}</button>`).join('');
   $('.chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); ricorda(); };
   const sc = $('.chips [aria-pressed=true]'); if (sc) $('.chips').scrollLeft = sc.offsetLeft - innerWidth / 2 + sc.offsetWidth / 2;
@@ -70,7 +72,7 @@ function home() {
 }
 function list() {
   const favs = store.get('fav', []), q = query.trim().toLowerCase();
-  const out = games.filter(g => (filter === 'tutti' || (filter === 'pref' ? favs.includes(g.id) : g.family === filter)) && (!q || [g.title, g.blurb, fam(g)[0], g.sotto || '', ...g.tags].join(' ').toLowerCase().includes(q)));
+  const out = games.filter(g => (filter === 'tutti' || (filter === 'novita' ? nuovi.has(g.id) : filter === 'pref' ? favs.includes(g.id) : g.family === filter)) && (!q || [g.title, g.blurb, fam(g)[0], g.sotto || '', ...g.tags].join(' ').toLowerCase().includes(q)));
   const tile = g => { const s = store.stars(g.id); return `<div class="tile" style="--c:var(${col(g)})"><button class="go" data-go="#/g/${g.id}"><img src="games/${g.id}/icon.svg" alt=""><h2${/\S{17}/.test(g.title) ? ' class="lungo piu"' : /\S{12}/.test(g.title) ? ' class="lungo"' : ''}>${esc(g.title)}</h2><span class="st">${s ? starStr(s) : esc(g.sotto || fam(g)[0])}</span></button>
   <button class="fav" data-fav="${g.id}" aria-label="Preferito: ${esc(g.title)}" aria-pressed="${favs.includes(g.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button></div>`; };
   const gruppi = [...new Set(out.map(g => g.sotto || ''))], divisi = FAM[filter] && gruppi.length > 1, titolo = gs => divisi ? gs[0].sotto || 'Altri' : fam(gs[0])[0];
@@ -79,31 +81,37 @@ function list() {
   $('#list').innerHTML = groups.map(([f, gs]) => `${groups.length > 1 ? `<h2 class="fh">${esc(titolo(gs))} <span>${gs.length}</span></h2>` : ''}<div class="grid">${gs.map(tile).join('')}</div>`).join('')
     || `<p class="empty">${filter === 'pref' && !q ? 'Tieni premuto un gioco, o toccane il cuore, per ritrovarlo qui.' : 'Nessun gioco trovato.'}</p>`;
 }
+// Novità: i giochi arrivati (o rifatti: campo «rifatto» in meta.json) con l'ultima versione che ne ha portati. Ogni telefono tiene il suo conto
+let nuovi = new Set();
+function contaNovita() { const K = games.map(g => g.id + (g.rifatto ? '.' + g.rifatto : '')), q = store.get('novita'); let n = q ? K.filter(k => !q.visti.includes(k)) : store.get('menu') || store.get('best') ? ['orecchiomente', 'girate.1', 'orchestra.1', 'goproblemi', 'circologo', 'fotogrammi.1'].filter(k => K.includes(k)) : []; if (!n.length) n = q?.nuovi || []; nuovi = new Set(n.map(k => k.split('.')[0])); store.set('novita', { visti: K, nuovi: n }); }
 // Scelta del brano: quelli del gioco, i tuoi e quelli registrati
 let registrati = [];
 const conBrano = g => g.options?.some(o => o.id === 'brano');
 const completa = () => games.forEach(g => (g.options || []).forEach(o => {
-  if (o.id !== 'brano') return; o.base ||= o.values; const miei = store.get('musica', []).map(x => [x.id, x.n]), reg = g.registrati === false ? [] : registrati.map(x => ['reg:' + x.id, x.title]);
-  o.groups = [['', o.base], ['Fatti da te', miei], ['Registrati, di Kevin MacLeod', reg]].filter(x => x[1].length); o.values = o.groups.flatMap(x => x[1]);
+  if (o.id !== 'brano' && o.id !== 'traccia') return; o.base ||= o.values; const fatti = store.get('musica', []).map(x => [x.id, x.n]), reg = g.registrati === false ? [] : registrati.map(x => ['reg:' + x.id, x.title]);
+  o.mio = g.registrati !== false; const L = o.mio ? miei.lista().filter(b => !b.no) : []; o.groups = [['', o.base], ['La tua musica', L.length ? [['mio:caso', 'A caso fra i tuoi'], ...L.map(b => ['mio:' + b.id, miei.titolo(b)])] : []], ['Fatti da te', fatti], ['Registrati, di Kevin MacLeod', reg]].filter(x => x[1].length); o.values = o.groups.flatMap(x => x[1]);
 }));
 const optsOf = g => { const saved = store.get('opt:' + g.id, {}); return Object.fromEntries((g.options || []).map(o => [o.id, (q => o.values.some(v => v[0] === q) ? q : o.values[0][0])((o.comune && store.get('comune:' + o.comune)) || saved[o.id])])); };
 // la vista non cambia il gioco: record e partite in corso sono gli stessi
-const scelte = o => Object.entries(o).filter(x => x[0] !== 'vista').map(x => x[1]).join('/'), keyOf = o => scelte(o) || '-';
+const scelte = o => Object.entries(o).filter(x => x[0] !== 'vista' && x[0] !== 'traccia').map(x => x[1]).join('/'), keyOf = o => scelte(o) || '-';
+// i brani di chi gioca possono essere centinaia: se ne vedono pochi, gli altri si cercano
+const tuoi = (o, vs, ora) => { const u = store.get('mieiultimi', []).map(x => 'mio:' + x), primi = [vs[0], ...vs.slice(1).filter(v => v[0] === ora), ...vs.slice(1).filter(v => v[0] !== ora).sort((a, b) => (u.indexOf(b[0]) >= 0) - (u.indexOf(a[0]) >= 0))].slice(0, 7), c = ([v, l]) => `<button class="chip" role="radio" data-o="${o.id}" data-v="${v}" aria-checked="${ora === v}">${esc(l)}</button>`; return `<small>La tua musica</small><div id="mpochi">${primi.map(c).join('')}</div>${vs.length > 7 ? `<input class="search" id="mtrova" placeholder="Cerca fra ${vs.length - 1} brani" aria-label="Cerca fra i tuoi brani" style="margin-top:10px">` : ''}`; };
 function detail(g) {
   completa(); setTimeout(() => { if (nav.at === '#/g/' + g.id) import(`../games/${g.id}/game.js`).catch(() => {}); }, 120); // intanto che si legge la scheda il gioco si prepara
   const opt = optsOf(g);
   view.innerHTML = `<div class="top"><button class="link" data-go="#/">Tutti i giochi</button></div>
   <div class="hero" style="--c:var(${col(g)})"><img src="games/${g.id}/icon.svg" alt=""><div><h1>${esc(g.title)}</h1><p>${esc(g.blurb)}</p></div></div>
   <ul class="how">${g.how.map(h => `<li>${esc(h)}</li>`).join('')}</ul><div id="scorta">${riquadro(g)}</div>
-  ${(g.options || []).map(o => `<div class="opt" role="radiogroup" aria-label="${esc(o.label)}"><b>${esc(o.label)}</b>${(o.groups || [['', o.values]]).map(([t, vs]) => `${t ? `<small>${t}</small>` : ''}<div>${vs.map(([v, l]) => `<button class="chip" role="radio" data-o="${o.id}" data-v="${v}" aria-checked="${opt[o.id] === v}">${esc(l)}</button>`).join('')}</div>`).join('')}</div>`).join('')}
+  ${(g.options || []).map(o => `<div class="opt" role="radiogroup" aria-label="${esc(o.label)}"><b>${esc(o.label)}</b>${(o.groups || [['', o.values]]).map(([t, vs]) => t === 'La tua musica' ? tuoi(o, vs, opt[o.id]) : `${t ? `<small>${t}</small>` : ''}<div>${vs.map(([v, l]) => `<button class="chip" role="radio" data-o="${o.id}" data-v="${v}" aria-checked="${opt[o.id] === v}">${esc(l)}</button>`).join('')}</div>`).join('')}${o.mio && !o.groups.some(x => x[0] === 'La tua musica') ? '<small>La tua musica</small><div><button class="chip" data-go="#/miamusica">Usa i miei brani</button></div>' : ''}</div>`).join('')}
   <p class="best"></p><div class="stick"><button class="big" id="play">Gioca</button><button class="big alt" id="nuova" hidden>Nuova partita</button></div>`;
   const inCorso = () => store.get(`g:${g.id}:partita:${scelte(opt)}`);
   const best = () => { const c = !!inCorso(); $('#play').textContent = c ? 'Continua' : 'Gioca'; $('#nuova').hidden = !c; const b = store.best(g.id, keyOf(opt)); $('.best').innerHTML = b ? `Record <span class="num">${num(b.score)}</span> ${starStr(b.stars)}` : 'Nessun record con queste scelte.'; };
   best();
-  view.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+  const suScelta = b => {
     opt[b.dataset.o] = b.dataset.v; const cm = g.options.find(o => o.id === b.dataset.o)?.comune; if (cm) store.set('comune:' + cm, b.dataset.v); store.set('opt:' + g.id, opt); best();
     view.querySelectorAll(`[data-o="${b.dataset.o}"]`).forEach(x => x.setAttribute('aria-checked', x === b));
-  });
+  }; view.onclick = null; for (const d of view.querySelectorAll('.opt')) d.onclick = e => { const b = e.target.closest('[data-o]'); if (b) suScelta(b); };
+  if ($('#mtrova')) $('#mtrova').oninput = e => { const o = g.options.find(o => o.mio), q = e.target.value.trim().toLowerCase(), L = o.groups.find(x => x[0] === 'La tua musica')[1].filter(([v, l]) => !q || v === 'mio:caso' || l.toLowerCase().includes(q)).slice(0, q ? 30 : 7); $('#mpochi').innerHTML = L.map(([v, l]) => `<button class="chip" role="radio" data-o="${o.id}" data-v="${v}" aria-checked="${opt[o.id] === v}">${esc(l)}</button>`).join(''); };
   const legaSc = () => { const b = $('#scnuove'); if (b) b.onclick = async () => { b.disabled = true; $('#scmsg').textContent = 'L’AI sta scrivendo. Può volerci un minuto o due.'; let t; try { t = `Aggiunti al telefono: ${await crea(g)}. Si giocano anche senza rete.`; } catch (e) { t = e.message; } const q = $('#scorta'); if (!q || !location.hash.includes(g.id)) return; q.innerHTML = riquadro(g); legaSc(); $('#scmsg').textContent = t; }; }; legaSc();
   const via = nuova => {
     if (!g.muto && store.get('latency') === null && !store.get('skipcal')) { store.set('after', g.id); nav.go('#/calibra'); return; }
@@ -117,6 +125,7 @@ function settings() {
   <section><h2>Sincronia</h2><p>Allinea suono e tocco. Rifallo se cambi cuffie o altoparlante.${store.get('latency') !== null ? ` Ora: ${Math.round(store.get('latency') * 1000)} ms.` : ''}</p><button class="big alt" data-go="#/calibra">Calibra</button></section>
   <section><h2>Volume</h2><input id="vol" type="range" min="0" max="1" step=".05" value="${store.get('volume', .8)}" aria-label="Volume"></section>
   <section><h2>Ritmo ai giochi da tavolo</h2><p>Quanto vanno piano le mosse degli altri. Mentre si gioca puoi toccare il tavolo per non aspettare.</p><div class="chips" style="margin-bottom:0">${[['calmo', 'Calmo'], ['normale', 'Normale'], ['svelto', 'Svelto']].map(([k, n]) => `<button class="chip" data-ritmo="${k}" aria-pressed="${store.get('ritmo', 'calmo') === k}">${n}</button>`).join('')}</div></section>
+  <section><h2>La tua musica</h2><p>Scegli una cartella di mp3: i suoi brani si possono usare in tutti i giochi che hanno bisogno di una canzone.${miei.lista().length ? ` Ora: ${miei.lista().length} brani.` : ''}</p><button class="big alt" data-go="#/miamusica">${miei.lista().length ? 'Apri la tua musica' : 'Scegli la tua musica'}</button></section>
   <section><h2>Musica di sottofondo</h2><p>Per i giochi che non sono musicali, come carte e corse. Gli effetti sonori restano.</p><div class="chips" style="margin-bottom:0"><button class="chip" id="sfo" aria-pressed="${store.get('sottofondo', false)}">${store.get('sottofondo', false) ? 'Attiva' : 'Spenta'}</button></div></section>
   ${matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches ? '' : `<section><h2>Schermo intero nel browser</h2><p>Se lo attivi, a ogni partita il browser mostra per qualche secondo il suo avviso su come uscire. L’app installata è già a schermo intero, senza avviso.</p><div class="chips" style="margin-bottom:0"><button class="chip" id="int" aria-pressed="${store.get('intero', false)}">${store.get('intero', false) ? 'Attivo' : 'Spento'}</button></div></section>`}
   <section><h2>Vibrazione</h2><div class="chips" style="margin-bottom:0"><button class="chip" id="vib" aria-pressed="${store.get('vibra', true)}">${store.get('vibra', true) ? 'Attiva' : 'Spenta'}</button></div></section>
@@ -199,11 +208,11 @@ view.addEventListener('contextmenu', e => { if (e.target.closest('.tile')) { e.p
 
 /* ---------- palco ---------- */
 async function launch(meta, opt, nuova) {
-  if (launch.busy) return; launch.busy = true; const qui = nav.at, tasti = [...view.querySelectorAll('#play, #nuova')], testo = tasti.map(b => b.textContent); tasti.forEach(b => { b.disabled = true; }); const scritta = setTimeout(() => { if (!opt.brano?.startsWith('reg:')) tasti.forEach(b => { b.textContent = 'Carico…'; }); }, 350); // la scritta solo se serve davvero aspettare
+  if (launch.busy) return; launch.busy = true; const qui = nav.at, tasti = [...view.querySelectorAll('#play, #nuova')], testo = tasti.map(b => b.textContent); tasti.forEach(b => { b.disabled = true; }); const scritta = setTimeout(() => { if (!/^(reg|mio):/.test(opt.brano || opt.traccia || '')) tasti.forEach(b => { b.textContent = 'Carico…'; }); }, 350); // la scritta solo se serve davvero aspettare
   try {
     const [mod, suona] = await Promise.all([import(`../games/${meta.id}/game.js`), audio.pronto(!meta.muto), Promise.race([document.fonts.load('800 20px Display').catch(() => {}), new Promise(f => setTimeout(f, 800))])]); if (nav.at !== qui) return;
     if (!suona) { toast('Il telefono non fa partire il suono, e questo gioco ne ha bisogno. Riprova.'); return; }
-    if (opt.brano?.startsWith('reg:')) { const b = $('#play'); if (b) b.textContent = 'Carico il brano…'; try { await loadSong(opt.brano); } catch { toast('Per scaricare questo brano la prima volta serve la connessione.'); return; } }
+    for (const k of ['brano', 'traccia']) if (opt[k]?.startsWith('mio:')) { const b = $('#play'), v = scegliMio(opt[k]); if (!v) { toast('Non c’è ancora nessun brano tuo. Aggiungilo da Opzioni, La tua musica.'); return; } if (b) b.textContent = 'Preparo il brano…'; try { await loadSong(v, q => { if (b && q < 1) b.textContent = `Ascolto il brano… ${Math.round(q * 100)}%`; }); opt = { ...opt, [k]: v }; } catch (e) { toast({ permesso: 'Per leggere quel brano serve il permesso sulla cartella.', formato: 'Il telefono non riesce ad aprire quel brano.', ritmo: 'In quel brano non si trova un battito da seguire.' }[e.message] || 'Quel brano non si trova più. Controlla in Opzioni, La tua musica.'); return; } } else if (opt[k]?.startsWith('reg:')) { const b = $('#play'); if (b) b.textContent = 'Carico il brano…'; try { await loadSong(opt[k]); } catch { toast('Per scaricare questo brano la prima volta serve la connessione.'); return; } }
     await mod.default.prepara?.(opt);
     if (store.get('intero', false) && !matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
     await raddrizza(meta); if (nav.at !== qui) return sciogli();
@@ -230,7 +239,7 @@ function start(meta, opt, Game, nuova) {
   const me = run = { meta, opt, Game, paused: false, done: false };
   const api = me.api = {
     g: cv.getContext('2d'), W: 0, H: 0, opt, nuova, fx: new Fx(), audio,
-    loadSong, brani: () => { completa(); return [...store.get('musica', []).map(x => [x.id, x.n]), ...registrati.map(x => ['reg:' + x.id, x.title])]; },
+    loadSong, brani: () => { completa(); return [...store.get('musica', []).map(x => [x.id, x.n]), ...registrati.map(x => ['reg:' + x.id, x.title]), ...miei.pronti().map(b => ['mio:' + b.id, miei.titolo(b)])]; },
     buzz: ms => { if (store.get('vibra', true)) navigator.vibrate?.(ms); },
     load: k => store.get(`g:${meta.id}:${k}`), save: (k, v) => store.set(`g:${meta.id}:${k}`, v),
     // Mostra delle scelte sopra il gioco: choose(titolo, [[nome, descrizione]]) → indice
@@ -295,8 +304,9 @@ async function prendi(id) { const c = await caches.open('musica-1'); for (const 
 
 /* ---------- avvio ---------- */
 if (!framed) addEventListener('hashchange', route);
-[games, registrati] = await Promise.all(['games/index.json', 'music/index.json'].map(f => fetch(f).then(r => r.json()))); completa();
+[games, registrati] = await Promise.all(['games/index.json', 'music/index.json'].map(f => fetch(f).then(r => r.json()))); completa(); contaNovita();
 if (!framed && location.hash.startsWith('#/gioca')) history.replaceState(null, '', '#/');
 route();
+caricaMiei().then(L => { if (!L.length) return; completa(); if (nav.at.startsWith('#/g/') && !run) route(); setTimeout(avviaMiei, 4000); });
 window.__mille = { get run() { return run; }, audio, store };
 if (!framed) novita.avvia(() => !run && !location.hash.startsWith('#/g'), () => run ? 0 : toast('C’è una nuova versione.', 'Aggiorna', () => novita.installa()), () => run || toast('Pronto anche senza connessione.')).catch(() => {});
