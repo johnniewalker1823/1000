@@ -11,7 +11,7 @@ export function comb(ids, { pin, doppi } = {}) {
   for (const w of prove) {
     const n = ids.filter(c => c !== w), v0 = vl(n[0]); if (n.length < 2) continue;
     if (n.every(c => vl(c) === v0) && !(pin && v0 === 2) && (doppi || (ids.length < 5 && new Set(n.map(sm)).size === n.length))) return { t: 'T', c: w === null ? n : [...n, w], v: v0, w, wv: v0 };
-    if (!n.every(c => sm(c) === sm(n[0]))) continue; const vs = n.map(vl); let due = [0]; if (vs.includes(1)) due = [0, 1];
+    if (!n.every(c => sm(c) === sm(n[0]))) continue; if (pin && n.filter(c => vl(c) === 1).length > 1) continue; const vs = n.map(vl); let due = [0]; if (vs.includes(1)) due = [0, 1];
     for (const alto of due) { const m = new Map(); let ok = true, giaA = false; for (const c of n) { let v = vl(c); if (v === 1) { v = alto && !giaA ? 14 : alto ? 1 : 1; giaA = true; } if (m.has(v)) { ok = false; break; } m.set(v, c); } if (!ok) continue; const k = [...m.keys()].sort((a, b) => a - b), lo = k[0], hi = k.at(-1), buchi = hi - lo + 1 - k.length; if (buchi > (w === null ? 0 : 1)) continue; let l = lo, h = hi, wv = 0; if (w !== null) { if (buchi) for (let x = lo; x <= hi; x++) { if (!m.has(x)) wv = x; } else if (hi < 14) h = wv = hi + 1; else if (lo > 1) l = wv = lo - 1; else continue; m.set(wv, w); } if (h - l + 1 < 3) continue; const c = []; for (let x = l; x <= h; x++) c.push(m.get(x)); return { t: 'S', c, lo: l, hi: h, s: sm(n[0]), w, wv }; }
   } return null;
 }

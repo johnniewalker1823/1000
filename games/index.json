@@ -7129,13 +7129,16 @@
    "pinelle",
    "pozzetto",
    "combinazioni",
-   "lezioni"
+   "lezioni",
+   "fibur",
+   "fitab",
+   "internazionale"
   ],
   "blurb": "Sette carte in fila, il pozzetto, e tanta faccia tosta.",
   "how": [
    "Se non lo conosci scegli «Impara»: sette lezioni brevi, una regola alla volta.",
    "Pesca dal mazzo o prendi tutti gli scarti, cala e attacca, poi scarta.",
-   "Per chiudere servono il pozzetto e almeno un burraco, cioè sette carte."
+   "Per chiudere servono il pozzetto e il burraco giusto: dipende dalla federazione, e il tavolo te lo dice prima di cominciare."
   ],
   "options": [
    {
@@ -7168,37 +7171,57 @@
    },
    {
     "id": "meta",
-    "label": "Si arriva a",
+    "label": "Partita",
     "values": [
      [
       "1005",
-      "1005"
+      "A 1005"
+     ],
+     [
+      "2005",
+      "A 2005"
+     ],
+     [
+      "t2",
+      "Turno da 2 smazzate"
+     ],
+     [
+      "t4",
+      "Turno da 4 smazzate"
      ],
      [
       "0",
       "Una smazzata"
-     ],
-     [
-      "2005",
-      "2005"
      ]
     ]
    },
    {
     "id": "regole",
-    "label": "Regole",
+    "label": "Regolamento",
     "values": [
      [
-      "classico",
-      "Classico"
+      "fibur",
+      "FIBUR"
      ],
      [
-      "torneo",
-      "Da torneo, col semipulito"
+      "fitab",
+      "FITAB e AICS"
      ],
      [
-      "casa",
-      "Di casa, si chiude col pulito"
+      "febur",
+      "FE.BUR.IT., FGB, CSAIn"
+     ],
+     [
+      "fedibur",
+      "Fedibur, originali"
+     ],
+     [
+      "inter",
+      "Internazionale"
+     ],
+     [
+      "revol",
+      "Revolution"
      ]
     ]
    },
@@ -16588,6 +16611,45 @@
      [
       "classico",
       "Classico"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "pasticceria",
+  "order": 2502,
+  "title": "La pasticceria",
+  "family": "telefonino",
+  "tags": [
+   "candy crush",
+   "tre in fila",
+   "dolci",
+   "match 3"
+  ],
+  "blurb": "File di dolci che scoppiano. Senza vite, attese o acquisti.",
+  "how": [
+   "Scambia due dolci vicini per farne tre in fila.",
+   "Quattro in fila fanno un dolce a strisce, una L o una T un incarto che esplode, cinque una bomba di cioccolato.",
+   "Due dolci speciali scambiati fra loro si combinano."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
      ]
     ]
    }
