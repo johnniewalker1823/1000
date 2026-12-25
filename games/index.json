@@ -12600,5 +12600,213 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "lanterne",
+  "order": 1503,
+  "title": "La notte delle lanterne",
+  "family": "proiettili",
+  "tags": [
+   "streghe",
+   "castelli"
+  ],
+  "blurb": "Cinque luoghi infestati, poi il castello.",
+  "how": [
+   "Trascina per volare. I due tasti Fuoco scelgono da che parte sparare: i mostri arrivano da tutte e due.",
+   "Incanto pulisce il cielo. Con cento corone parte la Notte piena: i proiettili diventano corone.",
+   "Scegli tu il giro e quanto è pericolosa ogni notte: più rischi, più vale."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "chi",
+    "label": "Chi vola",
+    "values": [
+     [
+      "mira",
+      "Mira: fuoco dritto"
+     ],
+     [
+      "elda",
+      "Elda: fuoco largo"
+     ],
+     [
+      "nilo",
+      "Nilo: colpi che inseguono"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "stanze",
+  "order": 1504,
+  "title": "Forte Nero",
+  "family": "proiettili",
+  "tags": [
+   "stanze",
+   "armi"
+  ],
+  "blurb": "Scendi di piano in piano, stanza per stanza, fino alla cassaforte.",
+  "how": [
+   "Il pollice sinistro muove. Spari da solo al nemico più vicino, oppure miri trascinando a destra.",
+   "Durante la capriola i proiettili ti passano attraverso.",
+   "Le casse di legno riparano finché durano. I bauli nascondono armi e attrezzi, il ricettatore li vende."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "mira",
+    "label": "Mira",
+    "values": [
+     [
+      "auto",
+      "Automatica"
+     ],
+     [
+      "mano",
+      "A mano, con il pollice destro"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "guardiani",
+  "order": 1505,
+  "title": "Sei porte",
+  "family": "proiettili",
+  "tags": [
+   "duelli",
+   "parate"
+  ],
+  "blurb": "Sei custodi, uno alla volta. Niente altro in mezzo.",
+  "how": [
+   "Da lontano spari da solo: tu schivi. Lo Scatto passa attraverso i proiettili, e una parata al momento giusto li rimanda.",
+   "Da vicino guarda il cerchio che si stringe: tocca Para quando arriva addosso. Attento alle finte.",
+   "Il cerchio rosso non si para: via con lo Scatto. Se pari tutto, è il tuo turno di colpire."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "griglia",
+  "order": 1506,
+  "title": "Griglia",
+  "family": "proiettili",
+  "tags": [
+   "arena",
+   "record"
+  ],
+  "blurb": "Un’arena al neon. Conta solo quanto resisti.",
+  "how": [
+   "Il pollice sinistro muove, il destro spara dove punti.",
+   "Raccogli i cristalli verdi: ognuno alza il moltiplicatore.",
+   "I buchi neri dormono finché non li colpisci."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "mira",
+    "label": "Mira",
+    "values": [
+     [
+      "levetta",
+      "Con il pollice destro"
+     ],
+     [
+      "auto",
+      "Automatica, un dito solo"
+     ]
+    ]
+   },
+   {
+    "id": "tempo",
+    "label": "Partita",
+    "values": [
+     [
+      "0",
+      "Finché resisti"
+     ],
+     [
+      "180",
+      "Tre minuti"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
