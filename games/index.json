@@ -12457,5 +12457,148 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "petali",
+  "order": 1500,
+  "title": "Cento petali",
+  "family": "proiettili",
+  "tags": [
+   "spiriti",
+   "schivare"
+  ],
+  "blurb": "Cinque spiriti, cento petali per aria. Trova il varco.",
+  "how": [
+   "Trascina il dito: la figura si muove con lui e spara da sola. Conta solo il puntino al centro.",
+   "Con un secondo dito appoggiato vai piano e il tiro si stringe.",
+   "Doppio tocco: un sigillo pulisce lo schermo. Sfiorare i proiettili dà punti."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "chi",
+    "label": "Chi sei",
+    "values": [
+     [
+      "aki",
+      "Aki, ventaglio"
+     ],
+     [
+      "rin",
+      "Rin, sigilli che cercano"
+     ],
+     [
+      "toma",
+      "Toma, lancia dritta"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Percorso",
+    "values": [
+     [
+      "tutto",
+      "Tutto"
+     ],
+     [
+      "boss",
+      "Solo i grandi avversari"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "corrente",
+  "order": 1501,
+  "title": "Corrente fredda",
+  "family": "proiettili",
+  "tags": [
+   "spazio",
+   "laterale"
+  ],
+  "blurb": "Una navetta di manutenzione contro una stazione invasa.",
+  "how": [
+   "Trascina per muoverti: la navetta spara da sola. Attento alle pareti.",
+   "Tieni premuto Carica e rilascia: il raggio attraversa tutto.",
+   "La sonda ferma i proiettili. Davanti, dietro, oppure lanciata lontano."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "squadriglia",
+  "order": 1502,
+  "title": "Squadriglia",
+  "family": "proiettili",
+  "tags": [
+   "aerei",
+   "missioni"
+  ],
+  "blurb": "Sei missioni, un aereo solo. Porta tutti a casa.",
+  "how": [
+   "Trascina per volare: spari da solo. Colpisci anche a terra.",
+   "Le casse cambiano arma mentre scendono: prendile sulla lettera che vuoi. La stessa due volte la potenzia.",
+   "Doppio tocco: giro della morte, per un attimo niente ti colpisce. La bomba pulisce tutto."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
