@@ -14818,5 +14818,76 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "creatura",
+  "order": 2001,
+  "title": "La tua creatura",
+  "family": "disegno",
+  "tags": [
+   "evoluzione",
+   "corsa"
+  ],
+  "blurb": "La disegni a bastoncini, impara da sola a camminare a forza di tentativi, poi corre contro le altre.",
+  "how": [
+   "Trascina da una giuntura per aggiungere un bastoncino. Le giunture sono muscoli; con un tocco diventano rigide.",
+   "L’allenamento prova migliaia di andature sul telefono, e tiene le migliori.",
+   "Quando ti convince, mandala in gara. Ogni pista chiede un corpo diverso."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "pista",
+    "label": "Pista",
+    "values": [
+     [
+      "giro",
+      "Cinque piste"
+     ],
+     [
+      "0",
+      "Prato"
+     ],
+     [
+      "1",
+      "Dune"
+     ],
+     [
+      "2",
+      "Ghiaccio"
+     ],
+     [
+      "3",
+      "Gradini"
+     ],
+     [
+      "4",
+      "Fossi"
+     ],
+     [
+      "5",
+      "Salita"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
