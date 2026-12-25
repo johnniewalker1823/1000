@@ -3,6 +3,10 @@ export class Ray {
   constructor(map) { this.map = map; this.x = this.y = 1.5; this.a = 0; this.pitch = 0; this.z = []; }
   solid(x, y) { const c = this.map[Math.floor(y)]?.[Math.floor(x)]; return c === undefined || c > 0; }
   see(x, y) { const dx = x - this.x, dy = y - this.y, d = Math.hypot(dx, dy), n = Math.ceil(d * 6); for (let i = 1; i < n; i++) if (this.solid(this.x + dx * i / n, this.y + dy * i / n)) return false; return true; }
+  // passi che mancano da ogni casella a chi guarda; chi insegue scende lungo i numeri e non si impiglia nei muri
+  campo() { const q = Math.floor(this.x) + ',' + Math.floor(this.y); if (this.cK === q && this.cM === this.map) return this.cD; this.cK = q; this.cM = this.map; const D = this.cD = this.map.map(r => Array.from(r, () => 1e9)), y0 = Math.floor(this.y), x0 = Math.floor(this.x); if (!D[y0]) return D; D[y0][x0] = 0; const Q = [[x0, y0]]; for (const [x, y] of Q) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (D[y + b]?.[x + a] === 1e9 && !this.solid(x + a, y + b)) { D[y + b][x + a] = D[y][x] + 1; Q.push([x + a, y + b]); } return D; }
+  // dove andare adesso da (x, y): dritti se si vede l'obiettivo, altrimenti il centro della casella dopo
+  verso(x, y) { if (this.see(x, y) && this.see(x + .3, y + .3) && this.see(x - .3, y - .3)) return [this.x, this.y]; const D = this.campo(), i = Math.floor(x), j = Math.floor(y); let b = D[j]?.[i] ?? 1e9, r = null; for (const [a, c] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const d = D[j + c]?.[i + a] ?? 1e9; if (d < b) { b = d; r = [i + a + .5, j + c + .5]; } } return r || [this.x, this.y]; }
   walls(g, W, H, { cw = 4, cols = ['#2a6a6a', '#c98a5a', '#ff8fb8'], sky = '#0a1c1d', floor = '#163a3b', glow = 0 } = {}) {
     this.W = W; this.H = H; this.cw = cw; this.hz = H * .46 + this.pitch; const f = this.f = Math.min(W * .85, H * .7), ca = Math.cos(this.a), sa = Math.sin(this.a); g.fillStyle = sky; g.fillRect(0, 0, W, this.hz); g.fillStyle = floor; g.fillRect(0, this.hz, W, H);
     for (let i = 1; i < 7; i++) { g.fillStyle = `rgba(246,236,214,${.035 * i * .3 + glow * .02})`; g.fillRect(0, this.hz + f * .5 / (7 - i), W, H); }
