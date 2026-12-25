@@ -194,3 +194,4 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - Fatto: Il villaggio (2605, id borgo).
 - Fatto: La sala del trono (2606, id sala).
 - Fatto: L'erede (2607), quattro dinastie.
+- Fatto: La casa sul lago (2608, id lago), cinque verità.
