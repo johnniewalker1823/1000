@@ -14392,5 +14392,71 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "equilibrio",
+  "order": 1900,
+  "title": "Equilibrio",
+  "family": "politica",
+  "tags": [
+   "guerra fredda",
+   "strategia",
+   "crisi"
+  ],
+  "blurb": "La guerra fredda, un anno alla volta. Spingere, contestare, e capire quando cedere.",
+  "how": [
+   "Ogni anno spendi i punti d’azione nei paesi: aiuti, armi, trattati, pressioni.",
+   "Contesta le mosse dell’altra parte. Si sale di un gradino alla volta: chi cede tardi perde di più.",
+   "In fondo alla scala c’è la guerra, e la perdono tutti."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "parte",
+    "label": "Parli per",
+    "values": [
+     [
+      "ovest",
+      "Washington"
+     ],
+     [
+      "est",
+      "Mosca"
+     ]
+    ]
+   },
+   {
+    "id": "durata",
+    "label": "Durata",
+    "values": [
+     [
+      "normale",
+      "Otto anni"
+     ],
+     [
+      "breve",
+      "Cinque anni"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
