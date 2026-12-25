@@ -121,3 +121,5 @@ dialog.esperto{margin:auto;width:min(92vw,460px);max-height:86vh;overflow:auto;p
 .tile h2.lungo{font-size:21px}
 .tile h2.piu{font-size:17px}
 #toast button{pointer-events:auto}body:has(.stick) #toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+#gira{position:absolute;inset:0;background:var(--bg);display:grid;place-items:center;text-align:center;z-index:9;touch-action:auto}#gira[hidden]{display:none}#gira svg{display:block;margin:auto}#gira p{margin:6px 0 14px}
+.foglio{padding-inline:max(14px,calc(50% - 280px))}

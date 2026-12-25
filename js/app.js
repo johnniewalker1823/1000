@@ -203,10 +203,24 @@ async function launch(meta, opt, nuova) {
     if (opt.brano?.startsWith('reg:')) { const b = $('#play'); if (b) b.textContent = 'Carico il brano…'; try { await loadSong(opt.brano); } catch { toast('Per scaricare questo brano la prima volta serve la connessione.'); return; } }
     await mod.default.prepara?.(opt);
     if (store.get('intero', false) && !matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
+    await raddrizza(meta); if (nav.at !== qui) return sciogli();
     start(meta, { ...opt }, mod.default, nuova);
     if (!nav.at.startsWith('#/gioca')) nav.go('#/gioca/' + meta.id);
   } catch (e) { console.error(e); toast('Il gioco non si è caricato. Riprova.'); } finally { launch.busy = false; tasti.forEach((b, i) => { b.disabled = false; b.textContent = testo[i]; }); }
 }
+// I giochi fatti per lo schermo verticale (dritto nel meta.json) restano verticali anche se si gira il telefono.
+// Dove il browser non lo permette compare un invito a girarlo, e il gioco aspetta.
+// (la tastiera aperta accorcia la pagina: perciò si guarda anche com'è girato lo schermo)
+const coricato = () => innerWidth > innerHeight && innerHeight < 500 && !/^portrait/.test(screen.orientation?.type || '');
+async function raddrizza(meta) {
+  if (!meta.dritto) return; try { await Promise.race([screen.orientation.lock('portrait'), new Promise(f => setTimeout(f, 700))]); for (let i = 0; i < 12 && coricato(); i++) await new Promise(f => setTimeout(f, 60)); } catch { /* si può solo nell'app installata o a schermo intero */ }
+}
+const sciogli = () => { try { screen.orientation.unlock(); } catch { /* non era bloccato */ } };
+function storto() {
+  const me = run, e = $('#gira'), si = !!me && me.meta.dritto && !me.comunque && !me.done && coricato(); if (e.hidden === !si) return; e.hidden = !si;
+  if (si) { me.attesa = !me.paused; if (me.attesa) pause(); } else if (me?.attesa) { me.attesa = false; if (me.paused) riprendi(me); }
+}
+$('#gira button').onclick = () => { if (run) run.comunque = true; storto(); };
 function start(meta, opt, Game, nuova) {
   run?.game.stop?.(); cancelAnimationFrame(run?.raf);
   stage.hidden = false; view.hidden = true; over.className = ''; over.innerHTML = '';
@@ -232,7 +246,7 @@ function start(meta, opt, Game, nuova) {
     if (run !== me || me.paused || me.done) return;
     const g = api.g; g.globalAlpha = 1; g.lineCap = 'butt'; me.game.frame(audio.heard(t || performance.now())); me.raf = requestAnimationFrame(loop);
   };
-  me.loop = loop; loop(); wake();
+  me.loop = loop; loop(); wake(); storto();
 }
 function results(me, r) {
   me.game.stop?.(); const score = Math.round(r.score), stars = clamp(r.stars | 0, 0, 3);
@@ -246,8 +260,9 @@ function act(e) {
   const a = e.target.closest('[data-a]')?.dataset.a, me = run; if (!a || !me) return;
   if (a === 'quit') nav.back();
   else if (a === 'again') audio.pronto(!me.meta.muto).then(() => start(me.meta, me.opt, me.Game, true));
-  else if (a === 'resume') audio.pronto(false).then(() => { if (run !== me || !me.paused) return; me.paused = false; over.className = ''; over.innerHTML = ''; if (me.saved) { over.append(...me.saved); over.className = 'on'; over.onclick = me.savedClick; me.saved = null; } me.loop(); });
+  else if (a === 'resume') riprendi(me);
 }
+function riprendi(me) { audio.pronto(false).then(() => { if (run !== me || !me.paused) return; me.paused = false; over.className = ''; over.innerHTML = ''; if (me.saved) { over.append(...me.saved); over.className = 'on'; over.onclick = me.savedClick; me.saved = null; } me.loop(); }); }
 function pause() {
   if (!run || run.paused || run.done) return; run.paused = true; cancelAnimationFrame(run.raf); audio.suspend(); run.game.cancel?.();
   if (over.classList.contains('on')) { run.saved = [...over.childNodes]; run.savedClick = over.onclick; }
@@ -256,14 +271,14 @@ function pause() {
 }
 function endRun() {
   const me = run; run = null; cancelAnimationFrame(me.raf); if (!me.done) me.game.stop?.(); audio.resume();
-  stage.hidden = true; view.hidden = false; lock?.release().catch(() => {}); lock = null;
+  stage.hidden = true; view.hidden = false; $('#gira').hidden = true; sciogli(); lock?.release().catch(() => {}); lock = null;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 let lock = null;
 async function wake() { try { lock = await navigator.wakeLock?.request('screen'); } catch { /* non disponibile */ } }
 $('#pause').onclick = pause;
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (run) wake(); });
-addEventListener('resize', () => run?.fit());
+addEventListener('resize', () => { run?.fit(); storto(); });
 const pt = e => ({ id: e.pointerId, x: e.clientX, y: e.clientY - stage.offsetTop, t: audio.heard(e.timeStamp) });
 const on = (ev, m) => cv.addEventListener(ev, e => { e.preventDefault(); if (run && !run.paused && !run.done) run.game[m]?.(pt(e)); });
 on('pointerdown', 'down'); on('pointermove', 'move'); on('pointerup', 'up'); on('pointercancel', 'up');
