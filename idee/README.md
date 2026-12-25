@@ -190,3 +190,4 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - Fatto: Il giudice (2603).
 - Correzione dell'utente: il gioco cercato «ha una variante col morto e forse c'è un asino». Trovato: **Cucù col morto** (il 2703 ora si chiama Cucù, opzioni col/senza morto, cavallo che si salta). L'asino = **Il ciuccio**, FATTO (2706). Fatti anche La morra (2705) e Il telefono senza fili (2704).
 - Fatto: Nomi, cose, città (id nomicose, 1890).
+- Fatto: Da zero a cento (2604, id unavita).
