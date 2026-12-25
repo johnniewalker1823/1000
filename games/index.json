@@ -8059,6 +8059,43 @@
   "muto": true
  },
  {
+  "id": "lottaterra",
+  "order": 903,
+  "title": "Lotta a terra",
+  "family": "picchiaduro",
+  "tags": [
+   "jiu-jitsu",
+   "posizioni"
+  ],
+  "blurb": "Leggi il suo peso, passa la guardia, chiudi.",
+  "how": [
+   "Guarda come si muove: se spinge, si ritira o si solleva. Ogni mossa riesce nel momento giusto.",
+   "Quando attacca, scegli la difesa: guarda se muove il bacino, le mani, le gambe o cerca il collo.",
+   "Per finire l’incontro stringi quando sta fermo e lascia quando si dimena. Se tocca a te, strappa quando allenta."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "pedana",
   "order": 904,
   "title": "Fuori pedana",
@@ -8107,6 +8144,43 @@
      [
       "3",
       "Tre"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "lettura",
+  "order": 905,
+  "title": "Leggi l’avversario",
+  "family": "picchiaduro",
+  "tags": [
+   "turni",
+   "carte"
+  ],
+  "blurb": "Scegliete insieme, di nascosto: vince chi ha capito l’altro.",
+  "how": [
+   "Attacco, presa, guardia o schivata: tu e lui scegliete nello stesso momento, poi si scoprono le carte.",
+   "Il numero a sinistra è la velocità (più basso, più svelto), quello a destra il danno. Dopo un colpo a segno puoi continuare la serie.",
+   "Ogni avversario ha le sue abitudini, diverse ogni volta. Guarda cosa fa dopo ogni scambio e fatti trovare pronto."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
      ]
     ]
    }
