@@ -15247,5 +15247,79 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "marea",
+  "order": 2100,
+  "title": "La marea",
+  "family": "difesa",
+  "tags": [
+   "strategia",
+   "tempo reale"
+  ],
+  "blurb": "Un liquido corrosivo riempie la valle. Spingilo indietro e tappa le bocche.",
+  "how": [
+   "I pozzi danno energia, i ponti allungano la rete, i cannoni ributtano indietro il liquido.",
+   "Cannoni e mortai si spostano: trascinali avanti.",
+   "Un tappo vicino a una bocca viola la chiude per sempre. Chiudile tutte."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "corona",
+  "order": 2101,
+  "title": "La corona",
+  "family": "difesa",
+  "tags": [
+   "regno",
+   "giorno e notte"
+  ],
+  "blurb": "A cavallo, con poche monete e un borgo da tenere in piedi fino all’alba.",
+  "how": [
+   "Tieni premuto a destra o a sinistra per cavalcare. Il tasto al centro lascia cadere una moneta.",
+   "Una moneta a chi non ha niente, e lavora per te. Le monete comprano archi, martelli, mura.",
+   "Di notte arrivano dai due portali. Se ti prendono la corona è finita: spegni i portali."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
