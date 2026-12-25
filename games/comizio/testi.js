@@ -1,3 +1,4 @@
+import { scorta } from '../../js/scorta.js';
 export const G = ['Operai', 'Negozianti', 'Giovani', 'Anziani', 'Contadini'], MIL = 'milioni';
 export const SCONTRI = [['tasse-', 'tasse+'], ['auto+', 'auto-'], ['costruire', 'verde'], ['orario+', 'orario-'], ['fabbrica+', 'fabbrica-'], ['notte+', 'notte-']];
 // gruppo | grido # risposta | effetti sui cinque gruppi | costo | promessa
@@ -28,3 +29,4 @@ const X = `0|La fabbrica chiude a marzo e lei parla di aiuole!#Compriamo noi il 
 4|In città avete tutto, noi nemmeno il telefono prende!#Un’antenna nuova e la fibra nelle tre frazioni.|1,1,4,3,12|3|#Un ufficio del Comune che gira le frazioni con un furgone.|1,0,1,6,9|1|#Però avete l’aria buona.|-1,0,-1,-2,-13|0|
 1|E la spazzatura? Davanti al mio negozio ci sono i topi!#Raccolta ogni notte, e chi sporca paga.|2,11,3,5,1|3|#Raccolta porta a porta: all’inizio è una noia, poi funziona.|1,4,6,1,3|1|#I topi c’erano già prima di me.|-3,-12,-4,-6,-2|0|`;
 export const H = X.split('\n').map(l => { const [a, ...r] = l.split('#'), [g, ...t] = a.split('|'); return { g: +g, t: t.join('|'), r: r.map(x => { const [q, e, c, k] = x.split('|'); return [q, e.split(',').map(Number), +c, k || '']; }) }; });
+scorta.banca('comizio', H);

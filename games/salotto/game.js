@@ -1,11 +1,12 @@
+import { scorta } from '../../js/scorta.js';
 import { Duello, bt, barra } from '../../js/duelli.js';
 import { persona } from '../../js/volti.js';
 import { F, OSP, VOCI } from './testi.js';
 // Contegno (se finisce hai perso) e prestigio. Prima si capisce che cosa voleva dire davvero, poi si risponde.
 export default class extends Duello {
-  nuova() { const r = this.r, os = r.shuffle([...OSP]).slice(0, 6).map(([t, f, c]) => ({ v: { ...persona(r, { f: !!+f }), abito: 'corte' }, t, c, fav: 0, noto: 0 })); return { fase: 'sala', os, sera: 1, sere: this.by(4, 5, 6), giro: 0, cal: 100, pre: 0, p: 0, q: r.shuffle(F.map((_, i) => i)), voci: r.shuffle([...VOCI]).slice(0, 6), capiti: 0, tot: 0, arg: 0, msg: 'Sei a Versailles da una settimana. Chi sa parlare viene presentato al re. Chi perde la calma torna in provincia.' }; }
+  nuova() { const r = this.r, os = r.shuffle([...OSP]).slice(0, 6).map(([t, f, c]) => ({ v: { ...persona(r, { f: !!+f }), abito: 'corte' }, t, c, fav: 0, noto: 0 })); return { fase: 'sala', os, sera: 1, sere: this.by(4, 5, 6), giro: 0, cal: 100, pre: 0, p: 0, q: scorta.ordine(r, 'salotto', F, 1), voci: r.shuffle([...VOCI]).slice(0, 6), capiti: 0, tot: 0, arg: 0, msg: 'Sei a Versailles da una settimana. Chi sa parlare viene presentato al re. Chi perde la calma torna in provincia.' }; }
   get serve() { return this.by(110, 160, 230); }
-  a_parlo(i) { const s = this.s, r = this.r; s.chi = +i; if (!s.q.length) s.q = r.shuffle(F.map((_, k) => k)); s.cur = s.q.pop(); s.fase = 'capisci'; const x = F[s.cur]; s.op = r.shuffle([0, 1, 2]); s.es = null; s.lib = null; }
+  a_parlo(i) { const s = this.s, r = this.r; s.chi = +i; if (!s.q.length) s.q = scorta.ordine(r, 'salotto', F, 1); s.cur = s.q.pop(); scorta.segna('salotto', s.cur); s.fase = 'capisci'; const x = F[s.cur]; s.op = r.shuffle([0, 1, 2]); s.es = null; s.lib = null; }
   a_capisco(v) { const s = this.s; s.cap = +v === 0; s.tot++; if (s.cap) { s.capiti++; this.punti(30); } else s.cal -= this.by(4, 7, 9); this.suono(s.cap ? 'si' : 'no'); s.fase = 'rispondi'; s.op = this.r.shuffle([0, 1, 2]); }
   a_rispondo(v) { const s = this.s, x = F[s.cur], o = s.os[s.chi], sinc = x[0] === 's', k = +v; let pre, cal; if (sinc) [pre, cal] = [[16, 3], [4, 4], [-14, -14]][k]; else [pre, cal] = [[s.cap ? 20 : 11, -5], [4, 7], [-9, -22]][k]; pre = Math.round(pre * (1 + o.c * .15)); s.pre = Math.max(0, s.pre + pre); s.cal = Math.min(100, s.cal + cal); o.fav += k === 0 ? 1 : k === 2 ? -1 : 0; if (!k) { s.arg++; this.punti(50 + pre); } s.es = { k, pre, cal }; this.suono(k === 0 ? 'oro' : k === 2 ? 'no' : 'si'); s.fase = 'esito'; }
   a_voce() { const s = this.s, o = s.os[s.chi]; if (o.noto !== 1) return; o.noto = 2; s.pre += 26; s.cal = Math.min(100, s.cal + 4); this.punti(90); s.es = { k: 3, pre: 26, cal: 4 }; s.fase = 'esito'; this.suono('vinci'); }

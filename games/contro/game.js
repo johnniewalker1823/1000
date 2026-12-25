@@ -1,10 +1,11 @@
+import { scorta } from '../../js/scorta.js';
 import { Duello, bt } from '../../js/duelli.js';
 import { persona } from '../../js/volti.js';
 import { BUGIE, VERE, CASI, INUTILI } from './testi.js';
 // Ogni deposizione: quattro o cinque affermazioni, una sola è falsa e una prova la smentisce.
 export default class extends Duello {
-  nuova() { const r = this.r, c = r.pick(CASI), t = persona(r, { f: false }); const n = this.by(3, 4, 5), bu = r.shuffle(BUGIE.map((_, i) => i)).slice(0, n), ve = r.shuffle([...VERE]), inu = r.shuffle([...INUTILI]), nv = this.by(3, 4, 4), h = r.int(20, 23), D = { h, h1: h - 1, m: r.pick(['10', '20', '40']), via: r.pick(['via dei Mille', 'via Garibaldi', 'corso Italia', 'via del Porto']), col: r.pick(['rossa', 'verde', 'gialla']), dist: r.pick([80, 90, 110]) };
-    const F = x => x.replace(/\{(\w+)\}/g, (_, k) => D[k]); const giri = bu.map((b, i) => { const [f, inc, pn, pt, cr] = BUGIE[b].map(F), v = ve.splice(0, nv).map(x => ({ f: F(x[0]), inc: F(x[1]) })), a = r.int(0, nv); v.splice(a, 0, { f, inc, falsa: 1, cr }); return { v, a, pr: [pn, pt] }; }); const prove = r.shuffle([...giri.map((g, i) => ({ n: g.pr[0], t: g.pr[1], g: i })), ...inu.slice(0, this.by(1, 2, 3)).map(x => ({ n: x[0], t: x[1], g: -1 }))]);
+  nuova() { const r = this.r, c = r.pick(CASI), t = persona(r, { f: false }); const n = this.by(3, 4, 5), bu = scorta.ordine(r, 'contro', BUGIE).slice(0, n), ve = r.shuffle([...VERE]), inu = r.shuffle([...INUTILI]), nv = this.by(3, 4, 4), h = r.int(20, 23), D = { h, h1: h - 1, m: r.pick(['10', '20', '40']), via: r.pick(['via dei Mille', 'via Garibaldi', 'corso Italia', 'via del Porto']), col: r.pick(['rossa', 'verde', 'gialla']), dist: r.pick([80, 90, 110]) };
+    const F = x => x.replace(/\{(\w+)\}/g, (_, k) => D[k]); const giri = bu.map((b, i) => { scorta.segna('contro', b); const [f, inc, pn, pt, cr] = BUGIE[b].map(F), v = ve.splice(0, nv).map(x => ({ f: F(x[0]), inc: F(x[1]) })), a = r.int(0, nv); v.splice(a, 0, { f, inc, falsa: 1, cr }); return { v, a, pr: [pn, pt] }; }); const prove = r.shuffle([...giri.map((g, i) => ({ n: g.pr[0], t: g.pr[1], g: i })), ...inu.slice(0, this.by(1, 2, 3)).map(x => ({ n: x[0], t: x[1], g: -1 }))]);
     return { fase: 'inizio', c, t: { ...t, abito: 'giacca' }, g: { ...persona(r), abito: 'toga' }, giri, prove, k: 0, vite: this.by(5, 4, 3), max: this.by(5, 4, 3), p: 0, sel: null, i: 0, err: 0, inc: {} }; }
   a_via() { this.s.fase = 'aula'; } a_vai(v) { const s = this.s, n = s.giri[s.k].v.length; s.i = (s.i + +v + n) % n; s.msg = ''; }
   a_incalza() { const s = this.s; s.inc[s.k + '.' + s.i] = 1; s.msg = 'inc'; this.suono('carta'); } a_prove() { this.s.fase = 'prove'; } a_aula() { this.s.fase = 'aula'; }

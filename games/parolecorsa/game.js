@@ -1,9 +1,10 @@
+import { scorta } from '../../js/scorta.js';
 import { Mente, bt, esc, clamp, ai } from '../../js/mente.js';
 import { TESTI } from './testi.js';
 const MO = { una: 'Una parola alla volta, sempre nello stesso punto.', gomma: 'Il testo sparisce dall’inizio: resta davanti alla gomma.', nastro: 'Le parole scorrono su un nastro.', finestra: 'Vedi poche righe alla volta. La finestra scende da sola.', gruppi: 'Due o tre parole insieme, per abituare l’occhio a prenderne di più.', lampo: 'Una frase intera appare e scompare.' }, S = { type: 'object', additionalProperties: false, required: ['testi'], properties: { testi: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['titolo', 'testo', 'domande'], properties: { titolo: { type: 'string' }, testo: { type: 'string' }, domande: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['domanda', 'giusta', 'sbagliate'], properties: { domanda: { type: 'string' }, giusta: { type: 'string' }, sbagliate: { type: 'array', items: { type: 'string' } } } } } } } } } };
 export default class extends Mente {
   fila() { return this.api.opt.ai === 'si' ? [] : this.monta(this.pesca()); }
-  pesca() { const L = this.api.load('letti') || [], N = TESTI.map((_, i) => i), nu = N.filter(i => !L.includes(i)), P = this.r.shuffle(nu.length >= 3 ? nu : N).slice(0, 3); this.api.save('letti', nu.length >= 3 ? [...L, ...P] : P); return P.map(i => TESTI[i]); }
+  pesca() { const P = scorta.ordine(this.r, 'parolecorsa', TESTI).slice(0, 3); P.forEach(i => scorta.segna('parolecorsa', i)); return P.map(i => TESTI[i]); }
   nuova() { const s = super.nuova(); s.v = this.api.load('ritmo') || this.by(200, 260, 340); if (this.api.opt.ai === 'si') s.att = 'Testi nuovi da leggere'; return s; }
   monta(L) { const r = this.r, m = this.api.opt.modo, K = r.shuffle(Object.keys(MO)); return L.flatMap(([t, x, ...Q], i) => [{ k: 'corri', t, x, m: MO[m] ? m : K[i % K.length] }, ...r.shuffle(Q.slice(0, 4)).map(([q, ok, ...no], j) => ({ k: 'quiz', q: { t: q, ok, o: r.shuffle([ok, ...no]), p: '' }, ul: j === Math.min(4, Q.length) - 1 }))]); }
   // prepara i pezzi del testo e il tempo di ciascuno secondo il modo

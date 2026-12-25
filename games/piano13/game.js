@@ -1,4 +1,5 @@
 // Quinto piano: dirigi un ufficio che non esiste. Pochi uomini, casi con una verità diversa ogni volta, e un ministro che non vuole sapere come.
+import { scorta } from '../../js/scorta.js';
 import { Tavolo, bt, esc, barra, clamp } from '../../js/tavolo.js';
 import { CASI, PED, INT, INTE, DIARIO } from './casi.js';
 const { max, min, round, random } = Math, cap = s => s[0].toUpperCase() + s.slice(1);
@@ -6,8 +7,8 @@ const AZ = { ped: ['Pedinare', 'ped', 1], int: ['Intercettare', 'int', 1], per: 
 export default class extends Tavolo {
   constructor(api) { super(api); this.avvia(); }
   get N() { return this.api.opt.durata === 'breve' ? 14 : 24; }
-  nuova() { const r = this.r, s = { d: 1, pop: 55, sca: 10, fid: 60, casi: [], coda: r.shuffle(CASI.map((_, i) => i)), pagina: 'inizio', sq: {}, fatti: [], inn: 0, vit: 0, giu: 0, sb: 0, nov: [], lib: {} }; this.s = s; return s; }
-  nuovoCaso() { const s = this.s, r = this.r; if (!s.coda.length) return; const i = s.coda.shift(), v = r.int(0, 2); const V = CASI[i].V[v], fp = r() < this.by(.35, .6, .8) ? r.pick([0, 1, 2, 3].filter(x => x !== V.c)) : -1; s.casi.push({ i, v, fp, fl: r.pick([0, 1, 2].filter(x => x !== V.l)), sc: s.d + this.by(8, 7, 6), note: [], sosp: CASI[i].P.map(() => 0), ap: s.d, usc: {} }); s.nov.push(['g', CASI[i].g]); }
+  nuova() { const r = this.r, s = { d: 1, pop: 55, sca: 10, fid: 60, casi: [], coda: scorta.ordine(r, 'piano13', CASI), pagina: 'inizio', sq: {}, fatti: [], inn: 0, vit: 0, giu: 0, sb: 0, nov: [], lib: {} }; this.s = s; return s; }
+  nuovoCaso() { const s = this.s, r = this.r; if (!s.coda.length) return; const i = s.coda.shift(); scorta.segna('piano13', i); const v = r.int(0, 2); const V = CASI[i].V[v], fp = r() < this.by(.35, .6, .8) ? r.pick([0, 1, 2, 3].filter(x => x !== V.c)) : -1; s.casi.push({ i, v, fp, fl: r.pick([0, 1, 2].filter(x => x !== V.l)), sc: s.d + this.by(8, 7, 6), note: [], sosp: CASI[i].P.map(() => 0), ap: s.d, usc: {} }); s.nov.push(['g', CASI[i].g]); }
   a_via() { const s = this.s; s.nov = []; this.nuovoCaso(); if (this.lv) this.nuovoCaso(); this.giorno(); } giorno() { const s = this.s; s.sq = { ped: this.by(2, 1, 1), int: 1, spe: this.lv > 1 ? (s.d % 2 ? 1 : 0) : 1 }; s.pagina = 'mattina'; }
   a_uff() { this.s.pagina = 'ufficio'; } a_caso(j) { this.s.cs = +j; this.s.pagina = 'caso'; this.s.chi = null; } a_chi(k) { this.s.chi = +k; this.s.pagina = 'persona'; } a_torna() { this.s.pagina = 'caso'; }
   get C() { return this.s.casi[this.s.cs]; } dati(c) { return CASI[c.i]; } ver(c) { return CASI[c.i].V[c.v]; }

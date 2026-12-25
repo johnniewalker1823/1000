@@ -1,12 +1,13 @@
+import { scorta } from '../../js/scorta.js';
 import { Duello, bt, barra } from '../../js/duelli.js';
 import { persona } from '../../js/volti.js';
 import { G, H, SCONTRI, MIL } from './testi.js';
 const seg = n => (n > 0 ? '+' : '') + n;
 export default class extends Duello {
-  nuova() { const r = this.r, pesi = G.map(() => .6 + r() * .9), t = pesi.reduce((a, b) => a + b); return { fase: 'inizio', um: G.map(() => this.by(52, 48, 45) + r.int(-6, 6)), pesi: pesi.map(x => x / t), q: r.shuffle(H.map((_, i) => i)), i: 0, n: this.by(8, 10, 12), costo: 0, cassa: this.by(26, 21, 17), prom: [], p: 0, facce: Array.from({ length: 6 }, () => persona(r)), gio: { ...persona(r), abito: 'giacca' }, colti: 0 }; }
+  nuova() { const r = this.r, pesi = G.map(() => .6 + r() * .9), t = pesi.reduce((a, b) => a + b); return { fase: 'inizio', um: G.map(() => this.by(52, 48, 45) + r.int(-6, 6)), pesi: pesi.map(x => x / t), q: scorta.ordine(r, 'comizio', H), i: 0, n: this.by(8, 10, 12), costo: 0, cassa: this.by(26, 21, 17), prom: [], p: 0, facce: Array.from({ length: 6 }, () => persona(r)), gio: { ...persona(r), abito: 'giacca' }, colti: 0 }; }
   get piazza() { return this.s.um.reduce((a, x, i) => a + x * this.s.pesi[i], 0); }
   a_via() { this.poni(); }
-  poni() { const s = this.s; s.fase = 'dom'; s.cur = s.q[s.i]; s.op = this.r.shuffle([0, 1, 2]); s.es = null; s.lib = null; s.faccia = this.r.int(0, 5); }
+  poni() { const s = this.s; s.fase = 'dom'; s.cur = s.q[s.i]; scorta.segna('comizio', s.cur); s.op = this.r.shuffle([0, 1, 2]); s.es = null; s.lib = null; s.faccia = this.r.int(0, 5); }
   appl(ef, k = 1) { const s = this.s; s.um = s.um.map((x, i) => Math.max(0, Math.min(100, x + ef[i] * k))); }
   a_dico(v) { const s = this.s, [t, ef, costo, tag] = H[s.cur].r[+v], prima = this.piazza; const k = this.by(1.05, 1, .95); this.appl(ef.map(x => x < 0 ? x * this.by(.8, 1, 1.2) : x), k); s.costo += costo; const sc = tag && s.prom.find(x => SCONTRI.some(c => c.includes(x.tag) && c.includes(tag) && x.tag !== tag)); if (tag) s.prom.push({ tag, t, costo }); const d = Math.round(this.piazza - prima); s.es = { t, ef, costo, d }; this.punti(Math.max(0, 40 + d * 12)); if (sc) s.contr = [sc.t, t]; this.suono(d >= 0 ? 'si' : 'no'); s.fase = 'esito'; }
   a_poi() { const s = this.s; if (s.contr) { s.fase = 'contr'; return; } s.i++; if (s.i === Math.floor(s.n / 2) && s.costo > s.cassa * .55 && !s.conti) { s.conti = 1; s.fase = 'conti'; return; } this.avanti(); }

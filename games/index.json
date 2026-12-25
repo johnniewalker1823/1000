@@ -3067,7 +3067,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 10,
+   "tanti": "casi",
+   "f": 0,
+   "mai": "visti",
+   "ai": 4
+  }
  },
  {
   "id": "colonia",
@@ -7629,7 +7636,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 22,
+   "tanti": "bugie da scoprire",
+   "f": 1,
+   "mai": "viste",
+   "ai": 8
+  }
  },
  {
   "id": "dibattito",
@@ -7680,7 +7694,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 36,
+   "tanti": "mosse dell’avversario",
+   "f": 1,
+   "mai": "viste",
+   "ai": 8
+  }
  },
  {
   "id": "rime",
@@ -7746,7 +7767,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 26,
+   "tanti": "attacchi in rima",
+   "f": 0,
+   "mai": "visti",
+   "ai": 6
+  }
  },
  {
   "id": "salotto",
@@ -7797,7 +7825,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 27,
+   "tanti": "conversazioni",
+   "f": 1,
+   "mai": "viste",
+   "ai": 8
+  }
  },
  {
   "id": "mercante",
@@ -7913,7 +7948,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 11,
+   "tanti": "domande dell’ispettore",
+   "f": 1,
+   "mai": "viste",
+   "ai": 4
+  }
  },
  {
   "id": "comizio",
@@ -7964,7 +8006,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 26,
+   "tanti": "domande della piazza",
+   "f": 1,
+   "mai": "viste",
+   "ai": 8
+  }
  },
  {
   "id": "indovinelli",
@@ -8044,7 +8093,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 56,
+   "tanti": "indovinelli",
+   "f": 0,
+   "mai": "visti",
+   "ai": 8
+  }
  },
  {
   "id": "sparigrossa",
@@ -9857,7 +9913,13 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "173 gruppi in italiano, mescolati in schemi nuovi",
+   "ai": 10,
+   "tanti": "gruppi di parole",
+   "f": 0
+  }
  },
  {
   "id": "codici",
@@ -11621,7 +11683,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 12,
+   "tanti": "telefonate",
+   "f": 1,
+   "mai": "viste",
+   "ai": 4
+  }
  },
  {
   "id": "contrario",
@@ -12271,7 +12340,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 12,
+   "tanti": "guai",
+   "f": 0,
+   "mai": "visti",
+   "ai": 6
+  }
  },
  {
   "id": "racconta",
@@ -12373,7 +12449,13 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 28,
+   "tanti": "quadri",
+   "f": 0,
+   "mai": "visti"
+  }
  },
  {
   "id": "dentro",
@@ -13279,7 +13361,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 16,
+   "tanti": "testi",
+   "f": 0,
+   "mai": "visti",
+   "ai": 4
+  }
  },
  {
   "id": "duecose",
@@ -15075,7 +15164,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 23,
+   "tanti": "scene",
+   "f": 1,
+   "mai": "viste",
+   "ai": 6
+  }
  },
  {
   "id": "suoceri",
@@ -15231,7 +15327,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 29,
+   "tanti": "lettere",
+   "f": 1,
+   "mai": "viste",
+   "ai": 6
+  }
  },
  {
   "id": "nomicose",
@@ -15440,7 +15543,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 16,
+   "tanti": "decisioni",
+   "f": 1,
+   "mai": "viste",
+   "ai": 4
+  }
  },
  {
   "id": "mandato",
@@ -15637,7 +15747,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 8,
+   "tanti": "casi",
+   "f": 0,
+   "mai": "visti",
+   "ai": 3
+  }
  },
  {
   "id": "clan",
@@ -15689,7 +15806,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 15,
+   "tanti": "fatti",
+   "f": 0,
+   "mai": "visti",
+   "ai": 6
+  }
  },
  {
   "id": "corrente",
@@ -15741,7 +15865,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 18,
+   "tanti": "episodi",
+   "f": 0,
+   "mai": "visti",
+   "ai": 5
+  }
  },
  {
   "id": "pastelli",
@@ -16741,7 +16872,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 28,
+   "tanti": "incontri",
+   "f": 0,
+   "mai": "visti",
+   "ai": 6
+  }
  },
  {
   "id": "terre",

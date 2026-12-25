@@ -1,3 +1,4 @@
+import { scorta } from '../../js/scorta.js';
 export const TR = {
   'Attacco alla persona': 'Colpisce chi parla invece di quello che dice. Riporta la discussione sulla tesi.',
   'Fantoccio': 'Deforma la tua posizione in una versione assurda, facile da battere. Ripeti che cosa hai detto davvero.',
@@ -51,3 +52,4 @@ Il nuovo ponte|O costruiamo il ponte, o l’isola morirà.|Falso bivio|L’isola
 Il nuovo ponte|Il ponte va fatto perché è un’opera necessaria, e un’opera necessaria va fatta.|Girare in tondo|È necessario perché è necessario. Mi dica quante persone lo userebbero al giorno.|Necessario è una parola grossa.|Va fatto perché ci guadagna lei.
 Il nuovo ponte|La stima dei passeggeri è di dieci anni fa: da allora la popolazione è calata. Il progetto va rifatto sui numeri nuovi.|Nessun trucco|Concordo: prima si aggiorna la stima, poi si decide. Propongo sei mesi e un ente indipendente.|Dieci anni non sono molti.|I numeri li tirate fuori quando vi conviene.
 Il nuovo ponte|L’ingegnere che critica il ponte porta gli occhiali più spessi del progetto. Che cosa vuole vedere?|Attacco alla persona|Ha trovato un errore nel calcolo dei piloni a pagina 40. Vediamo se l’errore c’è.|Gli occhiali servono proprio a vedere meglio.|Lei il progetto non l’ha nemmeno aperto.`.split('\n').map(x => x.split('|'));
+scorta.banca('dibattito', D);

@@ -1,4 +1,5 @@
 // caso: titolo, fatti, esito
+import { scorta } from '../../js/scorta.js';
 export const CASI = [
   ['Il furto alla gioielleria Orsi', 'Nella notte sono spariti dodici anelli dalla gioielleria Orsi. L’accusato è il ragazzo delle consegne, che aveva una copia della chiave.', 'La chiave, si scoprirà, l’aveva anche il testimone.'],
   ['L’incendio del magazzino', 'Un magazzino di tessuti è bruciato in un’ora. L’accusato è l’ex socio, che aveva litigato con il proprietario una settimana prima.', 'Il proprietario aveva raddoppiato l’assicurazione tre giorni prima dell’incendio.'],
@@ -52,3 +53,4 @@ Poi sono tornato a casa per la strada più lunga.|Non volevo incrociarlo.
 Ho dormito male, quella notte.|Mi sono alzato tre volte.
 Portava un cappello.|Scuro, calato sulla fronte.`.split('\n').map(x => x.split('|'));
 export const INUTILI = [['Contratto d’affitto', 'L’accusato paga l’affitto regolarmente da quattro anni.'], ['Lettera anonima', 'Dice soltanto: «Guardate meglio». Nessuna impronta.'], ['Biglietto del cinema', 'Trovato in strada, di uno spettacolo del mese prima.'], ['Curriculum dell’accusato', 'Tre lavori in dieci anni, nessuna lamentela.'], ['Guanto di lana', 'Taglia media, senza nome, trovato a due isolati.'], ['Elenco dei vicini', 'Undici famiglie nello stabile, tre in vacanza.']];
+scorta.banca('contro', BUGIE);

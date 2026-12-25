@@ -1,9 +1,11 @@
+import { scorta } from '../../js/scorta.js';
 import { Tavolo, bt, esc } from '../../js/tavolo.js';
 import { carica, scheda, OPZ, LINGUE } from '../../js/parole.js';
 import { ai } from '../../js/ai.js';
 import { GRUPPI } from './gruppi.js';
 const COL = ['#f3c33c', '#7ccf9a', '#6fb4e8', '#d58be0']; let D;
 const LISTE = {}; const liste = l => LISTE[l] ??= GRUPPI[l].trim().split('\n').map(r => { const i = r.indexOf(':'); return { t: r.slice(0, i), w: r.slice(i + 1).split(',').map(x => x.trim()) }; });
+scorta.banca('connessioni', liste('it'));
 // quante ripartizioni in quattro quartetti sono possibili con le liste note (si ferma a 2)
 function soluzioni(P, G) { const q = [0, 0, 0, 0], can = P.map(w => [0, 1, 2, 3].filter(k => G[k].has(w))); const o = can.map((_, i) => i).sort((a, b) => can[a].length - can[b].length); let n = 0; const va = i => { if (n > 1) return; if (i === 16) { n++; return; } for (const k of can[o[i]]) if (q[k] < 4) { q[k]++; va(i + 1); q[k]--; } }; va(0); return n; }
 export default class extends Tavolo {

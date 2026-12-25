@@ -1,4 +1,5 @@
 // Il clan del Corno. Dei, miti, vicini, avvenimenti. Capacità: b battaglia, p parola, t terra, m misteri, s scambio
+import { scorta } from '../../js/scorta.js';
 export const ABI = { b: 'battaglia', p: 'parola', t: 'terra', m: 'misteri', s: 'scambi' };
 export const DEI = { vorr: ['Vorr', 'tuono, scudi, collera giusta', 'b', '#c8963a'], bruna: ['Bruna', 'terra nera, semi, parti', 't', '#7aa04a'], sele: ['Sele', 'luna, sogni, morti', 'm', '#a8a8e0'], tarn: ['Tarn', 'strade, sale, parole date', 's', '#4aa0a8'] };
 export const NOMI = 'Aldra Benno Corva Drusk Elke Farn Gerda Holm Ivra Jorun Kest Lunna Marek Nessa Orm Perla Rusk Signe Torv Ulla Varn Wilde Yrsa Zeno'.split(' ');
@@ -30,3 +31,4 @@ export const EVE = [
   ['Una statua nel campo', 'L’aratro ha colpito una testa. Di pietra, con gli occhi aperti, e il resto sotto.', [['Scavare', 't', 4, { fa: 2, ma: 1 }, { gr: -15, ge: -1 }, 'È una donna seduta. In grembo ha un vaso, e nel vaso dei semi. Li piantate.', 'Più si scava, più è grande. A un certo punto conviene smettere, e non lo fate.'], ['Ricoprirla e chiedere scusa', 'm', 3, { ma: 1, gr: 12 }, { ma: 0 }, 'In quel punto il grano cresce più alto di un palmo.', 'In quel punto non cresce più niente. Poteva andare peggio.'], ['Venderla alla Casa Alta', 's', 4, { be: 12, ma: -2 }, { be: 4, ma: -2 }, 'La mettono in sala. Dicono che di notte si gira.', 'Contrattano bene. Non chiedono neanche da dove viene.']]]
 ];
 export const TRIB = ['Il fuoco di quattro clan', 'I quattro clan siedono allo stesso fuoco. Non è mai successo da quando i fiumi hanno un nome. Bisogna dire tre cose: chi parla per primo, che cosa si mette in comune, chi porta il Corno.'];
+scorta.banca('clan', EVE);
