@@ -1651,7 +1651,10 @@
      ]
     ]
    }
-  ]
+  ],
+  "scorta": {
+   "unica": "Dieci melodie in tutto: conosciute, e sempre quelle. Cambia la tonalità."
+  }
  },
  {
   "id": "basso",
@@ -4026,7 +4029,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 28,
+   "id": "discorsi",
+   "tanti": "testi scritti",
+   "f": 0,
+   "mai": "uditi"
+  }
  },
  {
   "id": "amemoria",
@@ -5106,7 +5116,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "unica": "Diciotto buche in tutto."
+  }
  },
  {
   "id": "rigori",
@@ -8802,7 +8815,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "unica": "Quattordici stanze in tutto."
+  }
  },
  {
   "id": "fotogrammi",
@@ -10335,7 +10351,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "49 ricette ufficiali, con clienti, comande ed errori composti ogni volta"
+  }
  },
  {
   "id": "caffetteria",
@@ -13673,7 +13692,14 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "n": 28,
+   "id": "discorsi",
+   "tanti": "testi scritti",
+   "f": 0,
+   "mai": "uditi"
+  }
  },
  {
   "id": "petali",
@@ -15658,7 +15684,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "le crisi e le mosse dell’altra potenza cambiano a ogni partita"
+  }
  },
  {
   "id": "santelmo",
@@ -15768,7 +15797,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "sempre": "eventi, umori e alleati cambiano a ogni mandato"
+  }
  },
  {
   "id": "diplomazia",
@@ -16086,7 +16118,10 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "scorta": {
+   "unica": "Ventiquattro disegni da risolvere, ciascuno in molti modi."
+  }
  },
  {
   "id": "creatura",
