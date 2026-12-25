@@ -154,3 +154,4 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - Motore `js/lato.js`: i corpi vibravano di un punto a terra e risultavano in aria; corretto (vale per Assalto).
 - 2207 `spirito`: fatto. **Sala giochi completa.** Ora GDR.
 - 2300 `millenni`, 2301 `giuramenti`: fatti.
+- 2302 `settanta`, 2303 `terre`: fatti.

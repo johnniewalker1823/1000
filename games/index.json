@@ -15999,5 +15999,79 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "settanta",
+  "order": 2302,
+  "title": "Settanta giorni",
+  "family": "gdr",
+  "tags": [
+   "mappa a esagoni",
+   "avventura"
+  ],
+  "blurb": "Un trono perduto, una mappa intera, e il tempo che passa.",
+  "how": [
+   "Tocca un esagono vicino e parti: in pianura costa mezza giornata, in montagna una intera.",
+   "Servono molte monete, oppure tre signori dalla tua parte. Poi si va alla Porta del Nord.",
+   "Nelle rovine si scende finché si vuole. Più giù c’è di più, e si torna meno spesso."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "terre",
+  "order": 2303,
+  "title": "Terre aperte",
+  "family": "gdr",
+  "tags": [
+   "librogame",
+   "mondo aperto"
+  ],
+  "blurb": "Un librogame senza ordine: vai dove vuoi, e i luoghi se ne ricordano.",
+  "how": [
+   "Scegli da dove vieni, poi vai dove preferisci: città, monti, deserto, isole.",
+   "Per ogni prova tiri due dadi più la tua dote. La percentuale è già scritta sul pulsante.",
+   "Se vuoi più di una vita, passa dal tempio di Merà."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
