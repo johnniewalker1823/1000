@@ -5324,6 +5324,90 @@
   "muto": true
  },
  {
+  "id": "padeltattico",
+  "order": 609,
+  "title": "Padel tattico",
+  "family": "sport",
+  "tags": [
+   "in coppia",
+   "strategia",
+   "vetri"
+  ],
+  "blurb": "Dove stai conta più di quanto tiri.",
+  "how": [
+   "Pollice sinistro: corri. Mettiti accanto alla palla, né addosso né lontano: da lì il colpo esce preciso.",
+   "Pollice destro, sul campo piccolo: tocca dove vuoi mandarla. Prima di lasciare striscia su per tirare forte, giù per il pallonetto, di lato per il taglio. Sulle palle alte diventano remate, smorzata e víbora.",
+   "In basso guidi il compagno. Ogni avversario ha un punto debole: scoprilo e insisti."
+  ],
+  "options": [
+   {
+    "id": "tempo",
+    "label": "Quando tocca a te",
+    "values": [
+     [
+      "rallenta",
+      "Rallenta"
+     ],
+     [
+      "vero",
+      "Tempo vero"
+     ]
+    ]
+   },
+   {
+    "id": "giochi",
+    "label": "Set a",
+    "values": [
+     [
+      "3",
+      "3 giochi"
+     ],
+     [
+      "4",
+      "4 giochi"
+     ],
+     [
+      "6",
+      "6 giochi"
+     ]
+    ]
+   },
+   {
+    "id": "set",
+    "label": "Set da vincere",
+    "values": [
+     [
+      "1",
+      "1"
+     ],
+     [
+      "2",
+      "2"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "scopa",
   "order": 700,
   "title": "Scopa",

@@ -102,3 +102,7 @@ FACCE: mai la stessa immagine due volte; la stessa persona torna con altra angol
 
 **Padel tattico (utente, gioco a parte in Sport, il Padel attuale resta):** decidi tu come si muove il giocatore. Pollice sinistro = leva, destro = gesto del colpo. Colpi veri (chiquita, globo, bandeja, víbora, remate, uscita di parete, contropared), posizione conta (rete/fondo, centro, angoli), indicazioni al compagno (sali, resta, copri il centro, scambia lato), stanchezza leggera, avversari con abitudini da scoprire. Opzione tempo: vero / rallenta quando tocca a te.
 **Fatti:** Accordi, A due mani, Piano e batteria.
+
+**Ordine dell'utente (25 dic):** «prosegui fino alla fine, senza fermarti finché non sono fatti tutti i giochi che abbiamo detto». Non chiudere il turno: pubblicare a gruppi e continuare.
+
+**NUOVA categoria «Duelli di parole» (`duelli`, chiesta dall'utente: «tipo il gioco di insulti di Monkey Island, il duello di spade»).** Testi tutti originali, niente battute copiate. Principio: impari colpi e risposte affrontando gli altri, poi li usi; il maestro finale usa colpi mai sentiti a cui valgono le risposte che già conosci. Umorismo dalla situazione, ambienti credibili. Giochi: (1) Lama e lingua, duello di spada a insulti fra pirati; (2) Flyting, gara di vanti e offese in versi fra vichinghi nella sala; (3) Il controinterrogatorio, smontare un testimone; (4) Il mercante, contrattare con le frasi giuste; (5) Il dibattito, riconoscere il trucco retorico e rispondere; (6) Battaglia di rime, a tempo.
