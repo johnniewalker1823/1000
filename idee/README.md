@@ -209,3 +209,4 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - Fatto: La stanza che cresce (1329, id crescente). Immaginazione completa.
 - Fatto: Rioni (2406, id rioni, il Monopoli nostro: 3 città + AI). Restano Risiko (2407) e Mahjong (2408).
 - Fatto: Il mondo diviso (2407, id mondo, il Risiko nostro). Resta il Mahjong (2408).
+- Mahjong (2408, id mahjong) FATTO. Regolamenti: italiano FIMJ (4a edizione, www.fimj.it, con minimo 3 raddoppi da campionato come opzione), internazionale cinese a 81 combinazioni (traduzione FIMJ), Sichuan «sangue» (mahjong-mil.org), Hong Kong, giapponese (riichi). Lezioni graduali. Numeri presi dai PDF ufficiali; Hong Kong e riichi dalle regole comuni.
