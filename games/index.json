@@ -16110,5 +16110,310 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "dubito",
+  "order": 2400,
+  "title": "Dubito",
+  "family": "tavolo",
+  "tags": [
+   "dadi",
+   "bluff",
+   "perudo",
+   "tokyo",
+   "mia"
+  ],
+  "blurb": "Dadi sotto il bicchiere: si dichiara, si crede, si smaschera.",
+  "how": [
+   "Si dichiara quanti dadi con una certa faccia ci sono sul tavolo, contando quelli di tutti. Gli uno valgono da jolly.",
+   "Chi viene dopo alza oppure dice «Dubito»: chi ha torto perde un dado.",
+   "Nel Tokyo si hanno due dadi soli. 2-1 batte tutto, poi le coppie, poi i numeri."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Gioco",
+    "values": [
+     [
+      "perudo",
+      "Perudo"
+     ],
+     [
+      "tokyo",
+      "Tokyo"
+     ]
+    ]
+   },
+   {
+    "id": "altri",
+    "label": "Avversari",
+    "values": [
+     [
+      "2",
+      "2"
+     ],
+     [
+      "3",
+      "3"
+     ],
+     [
+      "4",
+      "4"
+     ],
+     [
+      "5",
+      "5"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "calma",
+  "order": 2401,
+  "title": "Calma!",
+  "family": "tavolo",
+  "tags": [
+   "dadi",
+   "pedine",
+   "mensch ärgere dich nicht",
+   "ludo",
+   "insieme"
+  ],
+  "blurb": "Quattro pedine da portare a casa, e tutti che te le rimandano indietro.",
+  "how": [
+   "Col sei esce una pedina e si tira di nuovo.",
+   "Chi arriva su una casella occupata rimanda l’altro in partenza.",
+   "Si gioca da soli o fino a quattro sullo stesso telefono: ognuno tira quando tocca al suo colore."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "umani",
+    "label": "Chi gioca",
+    "values": [
+     [
+      "1",
+      "Da solo"
+     ],
+     [
+      "2",
+      "In due"
+     ],
+     [
+      "3",
+      "In tre"
+     ],
+     [
+      "4",
+      "In quattro"
+     ]
+    ]
+   },
+   {
+    "id": "posti",
+    "label": "Colori in gioco",
+    "values": [
+     [
+      "4",
+      "4"
+     ],
+     [
+      "3",
+      "3"
+     ],
+     [
+      "2",
+      "2"
+     ]
+    ]
+   },
+   {
+    "id": "passo",
+    "label": "Ritmo",
+    "values": [
+     [
+      "normale",
+      "Normale"
+     ],
+     [
+      "svelto",
+      "Svelto"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "ricercato",
+  "order": 2403,
+  "title": "Ricercato",
+  "family": "tavolo",
+  "tags": [
+   "deduzione",
+   "scotland yard",
+   "mappa",
+   "fuga"
+  ],
+  "blurb": "Un uomo solo, quattro agenti, ventidue turni per lasciare la città.",
+  "how": [
+   "Ogni pallino è una fermata. Il giallo ha solo i taxi, il verde anche i bus, il rosso anche la metro.",
+   "Del ricercato si sa soltanto il mezzo che ha preso. Ai turni cerchiati di bianco si fa vedere.",
+   "Il biglietto nero nasconde il mezzo e serve anche per i traghetti.",
+   "Gli agenti hanno i biglietti contati: 10 taxi, 8 bus, 4 metro."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "ruolo",
+    "label": "Sei",
+    "values": [
+     [
+      "fuggitivo",
+      "Il ricercato"
+     ],
+     [
+      "polizia",
+      "La polizia"
+     ]
+    ]
+   },
+   {
+    "id": "tracce",
+    "label": "Segna dove può essere",
+    "values": [
+     [
+      "si",
+      "Sì"
+     ],
+     [
+      "no",
+      "No"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "bandiera",
+  "order": 2404,
+  "title": "La bandiera",
+  "family": "tavolo",
+  "tags": [
+   "stratego",
+   "eserciti",
+   "bluff",
+   "memoria"
+  ],
+  "blurb": "Due eserciti che non si vedono il grado: trova la bandiera prima di perdere la tua.",
+  "how": [
+   "Si attacca muovendo sulla casella nemica: vince il grado più alto.",
+   "La Spia batte il Maresciallo se attacca per prima. L’Artificiere disinnesca le bombe. L’Esploratore corre in linea retta.",
+   "Bombe e bandiera non si muovono mai."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "campo",
+    "label": "Campo",
+    "values": [
+     [
+      "grande",
+      "40 pezzi"
+     ],
+     [
+      "piccolo",
+      "24 pezzi"
+     ]
+    ]
+   },
+   {
+    "id": "visti",
+    "label": "Pezzi già scoperti",
+    "values": [
+     [
+      "si",
+      "Restano scoperti"
+     ],
+     [
+      "no",
+      "Da ricordare"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
