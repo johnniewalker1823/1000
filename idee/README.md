@@ -199,3 +199,4 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - Fatto: L'inquisitore (2610).
 - RICHIESTA (utente): nella memoria, oltre allo spartito, un gioco SOLO AUDIO: livelli diversi per complessità di armonia e melodia, diverse linee insieme, ecc. Da fare subito.
 - Fatto: Musica a memoria (312, id amemoria, js/orecchio.js): solo audio, opzioni melodia/armonia/linee; e prova «Musica a orecchio» dentro Gare di memoria.
+- Fatto: Il mazzo del re (2611, id decreti).
