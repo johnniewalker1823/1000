@@ -15433,5 +15433,131 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "disco",
+  "order": 2202,
+  "title": "Disco",
+  "family": "sala",
+  "tags": [
+   "sport",
+   "duello",
+   "due giocatori"
+  ],
+  "blurb": "Prendi il disco e rilancialo disegnando la curva.",
+  "how": [
+   "Trascina per correre. Uno scatto secco del dito è una scivolata.",
+   "Con il disco in mano disegna il lancio: dritto, curvo, a S. Un anello lo fa girare su sé stesso, un tocco lo alza a pallonetto.",
+   "Aspettalo da fermo: la presa pulita carica il lancio speciale. Al centro la porta vale 5, ai lati 3."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "quanti",
+    "label": "Quanti",
+    "values": [
+     [
+      "uno",
+      "Da solo"
+     ],
+     [
+      "due",
+      "In due su questo telefono"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "corrida",
+  "order": 2203,
+  "title": "Il toro",
+  "family": "sala",
+  "tags": [
+   "nervi",
+   "tempo e angolo"
+  ],
+  "blurb": "Un duello di nervi. Sei tori, sei caratteri, e un colpo solo alla fine.",
+  "how": [
+   "Muovi la cappa col dito: il toro la insegue. Più ti passa vicino, più vale.",
+   "Se la tieni ferma o troppo larga, cerca te. Se passi sempre dallo stesso lato, ti impara.",
+   "Dopo tre passate puoi chiudere: segui la freccia col dito quando i cerchi coincidono."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "circo",
+  "order": 2204,
+  "title": "Il circo",
+  "family": "sala",
+  "tags": [
+   "prontezza",
+   "rischio"
+  ],
+  "blurb": "Sei numeri che si complicano mentre li fai. Decidi tu quando inchinarti.",
+  "how": [
+   "Cavallo, sfere, fune, giocoliere, coltelli, trapezio: ogni numero ha il suo gesto, scritto prima di cominciare.",
+   "Più vai avanti più è difficile, e più vale. Tocca Inchino per incassare.",
+   "Se cadi perdi quel numero, non lo spettacolo."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
