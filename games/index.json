@@ -10610,5 +10610,93 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "inmacchina",
+  "order": 1210,
+  "title": "Pedinamento in macchina",
+  "family": "mestieri",
+  "tags": [
+   "spie",
+   "auto",
+   "traffico"
+  ],
+  "blurb": "Una o due auto in mezzo, occhio ai semafori e al suo specchietto.",
+  "how": [
+   "Metti il dito sullo schermo e trascinalo: l’auto va da quella parte, più lontano più veloce. Togli il dito per frenare.",
+   "Non stargli attaccato e non svoltare sempre dietro di lui: datti il cambio con le altre auto.",
+   "Quando si ferma, fermati lontano. Avvicinati piano se vuoi leggere una targa."
+  ],
+  "options": [
+   {
+    "id": "ruolo",
+    "label": "Il tuo ruolo",
+    "values": [
+     [
+      "segui",
+      "Segui qualcuno"
+     ],
+     [
+      "fuga",
+      "Sei tu il pedinato"
+     ]
+    ]
+   },
+   {
+    "id": "ora",
+    "label": "Ora",
+    "values": [
+     [
+      "giorno",
+      "Giorno"
+     ],
+     [
+      "notte",
+      "Notte"
+     ],
+     [
+      "caso",
+      "A caso"
+     ]
+    ]
+   },
+   {
+    "id": "guida",
+    "label": "Guida",
+    "values": [
+     [
+      "dito",
+      "Va dove punta il dito"
+     ],
+     [
+      "volante",
+      "Come al volante"
+     ],
+     [
+      "inclina",
+      "Inclinando il telefono"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
