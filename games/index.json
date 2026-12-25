@@ -11834,5 +11834,270 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "nuvole",
+  "order": 1317,
+  "title": "Nuvole",
+  "family": "immaginazione",
+  "tags": [
+   "disegno",
+   "calma"
+  ],
+  "blurb": "Che cosa ci vedi? Ricalcalo, e prende vita.",
+  "how": [
+   "Guarda la nuvola finché ci vedi una figura, poi ricalcala con il dito.",
+   "Di’ dov’è l’occhio e che cosa fa: la figura si muove.",
+   "Dopo, il vento gira le nuvole: ritrova le tue figure."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "L’AI dice che cosa ci vede",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "viaggio",
+  "order": 1318,
+  "title": "Il viaggio guidato",
+  "family": "immaginazione",
+  "tags": [
+   "calma",
+   "voce"
+  ],
+  "blurb": "Chiudi gli occhi e segui la voce. Scegli tu la strada.",
+  "how": [
+   "Una voce ti porta in un posto: ascolta a occhi chiusi.",
+   "Per scegliere tocca la metà sinistra o la metà destra dello schermo, senza guardare.",
+   "Alla fine ti chiedo che cosa hai incontrato."
+  ],
+  "options": [
+   {
+    "id": "voce",
+    "label": "La voce",
+    "values": [
+     [
+      "si",
+      "Sì"
+     ],
+     [
+      "no",
+      "No, leggo"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Viaggi nuovi con l’AI",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "ricostruisci",
+  "order": 1319,
+  "title": "Ricostruisci dal racconto",
+  "family": "immaginazione",
+  "tags": [
+   "quadri",
+   "spazio"
+  ],
+  "blurb": "Ascolta com’è il quadro. Poi rifallo.",
+  "how": [
+   "Il quadro viene descritto un pezzo alla volta: guardalo in testa.",
+   "Poi mettilo insieme: scegli le cose, trascinale, cambia colore e grandezza.",
+   "Alla fine li vedi uno accanto all’altro."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "voce",
+    "label": "Le istruzioni",
+    "values": [
+     [
+      "no",
+      "Scritte"
+     ],
+     [
+      "si",
+      "A voce"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "treoggetti",
+  "order": 1320,
+  "title": "Tre oggetti",
+  "family": "immaginazione",
+  "tags": [
+   "ingegno",
+   "problemi"
+  ],
+  "blurb": "Un guaio, pochi oggetti. Come ne esci?",
+  "how": [
+   "Leggi il problema e guardati intorno: che cosa può servire, e per che cosa?",
+   "Un oggetto vale per quello che sa fare, non per come si chiama.",
+   "Con l’AI accesa scrivi tu la soluzione, e lei prova a metterla in pratica."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "pronti",
+      "Scelgo dagli oggetti"
+     ],
+     [
+      "libero",
+      "Scrivo io, giudica l’AI"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "racconta",
+  "order": 1321,
+  "title": "Racconta tu",
+  "family": "immaginazione",
+  "tags": [
+   "voce",
+   "storie"
+  ],
+  "blurb": "La storia la inventi tu, a voce. Le carte ti spingono avanti.",
+  "how": [
+   "Scegli chi, dove e che cosa, poi racconta ad alta voce.",
+   "A ogni carta succede qualcosa: trova tu il modo.",
+   "Puoi registrarti e riascoltarti. Le registrazioni restano sul telefono."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "carte",
+      "Da solo, con le carte"
+     ],
+     [
+      "insieme",
+      "Un pezzo per uno con l’AI"
+     ]
+    ]
+   },
+   {
+    "id": "voce",
+    "label": "L’AI legge la sua parte",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
