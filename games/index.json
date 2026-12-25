@@ -7288,5 +7288,576 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "lama",
+  "order": 800,
+  "title": "Lama e lingua",
+  "family": "duelli",
+  "tags": [
+   "pirati",
+   "insulti",
+   "duello"
+  ],
+  "blurb": "Duelli di spada fra pirati, vinti a parole.",
+  "how": [
+   "Chi attacca lancia un insulto, chi difende deve trovare la risposta giusta.",
+   "Insulti e risposte si imparano dagli altri, anche perdendo.",
+   "Quando ne sai abbastanza sfidi Capitan Morgana, che usa insulti mai sentiti: valgono le stesse risposte."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Avversari con l’AI: rispondi con parole tue",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "contro",
+  "order": 801,
+  "title": "Il controinterrogatorio",
+  "family": "duelli",
+  "tags": [
+   "tribunale",
+   "logica",
+   "prove"
+  ],
+  "blurb": "Il testimone mente. Trova la frase e smentiscila.",
+  "how": [
+   "Ascolta le frasi del testimone una per una e chiedi di essere preciso.",
+   "Leggi gli atti: una sola prova smentisce una sola frase.",
+   "Se contesti a caso il giudice perde la pazienza."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Avversari con l’AI: rispondi con parole tue",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "dibattito",
+  "order": 802,
+  "title": "Il dibattito",
+  "family": "duelli",
+  "tags": [
+   "logica",
+   "retorica"
+  ],
+  "blurb": "Riconosci il trucco e rispondi nel merito.",
+  "how": [
+   "Leggi l’intervento e di’ che trucco retorico usa. A volte non c’è nessun trucco.",
+   "Poi scegli la replica che riporta la discussione sul punto.",
+   "Vince chi porta il pubblico dalla sua parte."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Avversari con l’AI: rispondi con parole tue",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "rime",
+  "order": 803,
+  "title": "Battaglia di rime",
+  "family": "duelli",
+  "tags": [
+   "rap",
+   "rime",
+   "a tempo"
+  ],
+  "blurb": "Rispondi in rima prima che finisca il tempo.",
+  "how": [
+   "Chi ti sfida attacca con due versi. Chiudi la tua risposta con la frase che fa rima e ha un senso.",
+   "Attento alle quasi rime e alle rime senza senso.",
+   "Ogni tre giri il pubblico lancia una parola: trova due rime vere."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "base",
+    "label": "Base di batteria",
+    "values": [
+     [
+      "si",
+      "Sì"
+     ],
+     [
+      "no",
+      "No"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Avversari con l’AI: rispondi con parole tue",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "salotto",
+  "order": 804,
+  "title": "Il salotto",
+  "family": "duelli",
+  "tags": [
+   "Versailles",
+   "allusioni"
+  ],
+  "blurb": "Offese velate dietro la cortesia. Chi si arrabbia perde.",
+  "how": [
+   "Capisci che cosa vuole dire davvero chi ti parla. A volte è un complimento sincero.",
+   "Poi rispondi: l’arguzia dà prestigio, la rabbia toglie calma.",
+   "I pettegolezzi che raccogli tornano utili più avanti."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Avversari con l’AI: rispondi con parole tue",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "mercante",
+  "order": 805,
+  "title": "Il mercante",
+  "family": "duelli",
+  "tags": [
+   "bazar",
+   "contrattare"
+  ],
+  "blurb": "Contratta al bazar, e riconosci i trucchi di chi vende.",
+  "how": [
+   "Hai una lista di cose da comprare, pochi giorni e poche monete.",
+   "Lascia parlare il mercante: riconosci il suo trucco e rispondi bene, e il prezzo scende.",
+   "Esamina la merce: qualcuno vende imitazioni. Andarsene, a volte, è l’offerta migliore."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Avversari con l’AI: rispondi con parole tue",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "interrogato",
+  "order": 806,
+  "title": "L’interrogatorio",
+  "family": "duelli",
+  "tags": [
+   "memoria",
+   "coerenza"
+  ],
+  "blurb": "Hai dato una versione. Adesso non cambiarla.",
+  "how": [
+   "Scegli tu che cosa rispondere, e tienilo a mente.",
+   "Le stesse cose tornano con altre parole: la risposta giusta è quella coerente con la tua versione.",
+   "L’ispettore a volte finge di avere prove. Non correggerti."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "tempo",
+    "label": "Tempo per rispondere",
+    "values": [
+     [
+      "si",
+      "Sì"
+     ],
+     [
+      "no",
+      "No"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Avversari con l’AI: rispondi con parole tue",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "comizio",
+  "order": 807,
+  "title": "Il comizio",
+  "family": "duelli",
+  "tags": [
+   "politica",
+   "piazza"
+  ],
+  "blurb": "Rispondi alla piazza, e ricordati le promesse.",
+  "how": [
+   "Dalla folla ti gridano domande scomode. Ogni risposta piace a un gruppo e ne scontenta un altro.",
+   "Le promesse costano: i soldi in cassa sono pochi.",
+   "Un cronista segna tutto. Se ti contraddici, te lo chiede davanti a tutti."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Avversari con l’AI: rispondi con parole tue",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "indovinelli",
+  "order": 808,
+  "title": "Il duello di indovinelli",
+  "family": "duelli",
+  "tags": [
+   "enigmi",
+   "sfinge",
+   "drago"
+  ],
+  "blurb": "Una vecchia, un drago e una sfinge: rispondi e chiedi.",
+  "how": [
+   "Rispondi all’indovinello di chi sbarra la strada.",
+   "Poi tocca a te: scegline uno dal sacchetto, su un argomento che non conosce.",
+   "Con «Componi la parola» la risposta si scrive lettera per lettera."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Come rispondi",
+    "values": [
+     [
+      "scelta",
+      "Fra quattro parole"
+     ],
+     [
+      "lettere",
+      "Componi la parola"
+     ]
+    ]
+   },
+   {
+    "id": "tempo",
+    "label": "Tempo per rispondere",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Avversari con l’AI: rispondi con parole tue",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "sparigrossa",
+  "order": 809,
+  "title": "La spari grossa",
+  "family": "duelli",
+  "tags": [
+   "locanda",
+   "bluff",
+   "racconti"
+  ],
+  "blurb": "Ogni racconto più grosso del precedente. Finché ci credono.",
+  "how": [
+   "Componi il racconto con un’impresa e fino a due dettagli: deve superare quello prima.",
+   "Se non credi a qualcuno, dillo: decide la sala. Ogni ascoltatore è esperto di una cosa e credulone in un’altra.",
+   "La tua avventura è una sola per tutta la sera. Chi si contraddice perde."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Avversari con l’AI: rispondi con parole tue",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
