@@ -16403,6 +16403,57 @@
   ]
  },
  {
+  "id": "goproblemi",
+  "order": 1740,
+  "title": "Problemi di Go",
+  "family": "go",
+  "tags": [
+   "go",
+   "tsumego",
+   "problemi",
+   "vita e morte",
+   "tesuji",
+   "baduk",
+   "weiqi"
+  ],
+  "blurb": "Prendi, salva, uccidi, fai vivere: una sola mossa funziona.",
+  "how": [
+   "Le pietre in gioco sono segnate con un triangolo. Trova la mossa, poi rispondi a quello che fa l’altro.",
+   "Se sbagli vedi subito come ti punisce, poi riprovi.",
+   "Il valore sale e scende: i problemi sono sempre un po’ sopra il tuo livello.",
+   "Tutte le soluzioni sono controllate dal computer: la prima mossa giusta è una sola. Quando stanno per finire, il telefono ne prepara altri."
+  ],
+  "options": [
+   {
+    "id": "tema",
+    "label": "Tema",
+    "values": [
+     [
+      "tutti",
+      "Tutti"
+     ],
+     [
+      "cattura",
+      "Prendere"
+     ],
+     [
+      "salva",
+      "Mettere in salvo"
+     ],
+     [
+      "uccidi",
+      "Uccidere un gruppo"
+     ],
+     [
+      "vivi",
+      "Far vivere un gruppo"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "risveglio",
   "order": 1800,
   "title": "Il risveglio",
