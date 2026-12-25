@@ -192,3 +192,4 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - Fatto: Nomi, cose, città (id nomicose, 1890).
 - Fatto: Da zero a cento (2604, id unavita).
 - Fatto: Il villaggio (2605, id borgo).
+- Fatto: La sala del trono (2606, id sala).
