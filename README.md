@@ -20,7 +20,25 @@ Il tempo passato ai giochi (`now`, `p.t`) è quello dell'audio, già corretto co
 - `js/genera.js` compone: genere, atmosfera, tempo e quattro semi danno sempre lo stesso brano (`gen:funk:solare:106:1:2:3:4`). Un genere nuovo è una riga in `GENERI`. La pagina "Fai musica" è `js/musica.js`.
 - `music/` contiene i brani registrati (Kevin MacLeod, CC BY 4.0). Per aggiungerne uno: `python3 tools/brano.py file.mp3 id "Titolo" "Autore" 120`, poi una riga in `music/index.json`. Si accettano solo brani a tempo costante: `--prova` mostra la deriva senza scrivere nulla.
 
+## Contenuti che finiscono
+
+Se un gioco ha storie, casi o domande contate, `meta.json` porta la chiave `scorta` e la pagina del gioco dice quante ne restano di mai viste (`js/scorta.js`).
+
+- `{"n": 26, "tanti": "domande", "f": 1, "mai": "viste", "ai": 10}`: contenuti contati; con `ai` compare il pulsante per crearne altri.
+- `{"sempre": "..."}` per i giochi composti al momento, `{"unica": "..."}` per le storie singole, `{"livelli": "stelle", "n": 60}` per i livelli.
+- Il gioco registra la sua raccolta con `scorta.banca(id, elenco)` e pesca con `scorta.ordine` o `scorta.prima`, che danno prima quelle non viste. Le richieste per l'AI stanno in `js/pacchi.js`, che impara la forma dagli esempi e scarta ciò che non torna.
+
+## AI
+
+Sempre facoltativa, con la chiave di chi gioca salvata solo sul telefono. `js/ai.js` parla con i servizi, `js/esperto.js` è la finestra per chiedere spiegazioni.
+
+## Altre basi
+
+`js/tavolo.js` (turni), `js/tavolata.js` (partite di carte con avversari che parlano), `js/duelli.js` (duelli di parole), `js/mestiere.js` (mestieri, con ripasso a distanza di tempo), `js/mente.js` (immaginazione e concentrazione), `js/foto.js` (foto e domande), `js/facce.js` (volti in 3D), `js/citta.js` (città vista dall'alto).
+
 ## Provare
+
+`node tests/stabile.mjs` segnala i tasti che si spostano mentre si gioca, `node tests/turni.mjs` gioca partite intere dei giochi a turni, `node tests/menu.mjs` prova il menu.
 
 `node tests/smoke.mjs [cartella-screenshot]` gioca automaticamente tutti i giochi (serve Playwright). `node tests/quick.mjs [cartella]` fa una prova rapida (`ONLY=id,id`, `PART=0/3`, `LV=difficile`, `FINE=1 T=170000` per arrivare in fondo).
 `node tests/musica.mjs` prova la pagina della musica, i brani registrati e l'allineamento fra note e suono.

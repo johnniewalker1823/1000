@@ -1,5 +1,6 @@
 // Base dei giochi che insegnano un mestiere: una fila di prove (schede, domande, prove pratiche), voto finale e ripasso a distanza di giorni.
 import { Tavolo, bt, esc, clamp } from './tavolo.js';
+import { tastoDomanda } from './esperto.js';
 import { ai } from './ai.js';
 export { bt, esc, clamp, ai };
 const GIORNI = [0, 1, 3, 7, 16, 35], oggi = () => Math.floor(Date.now() / 864e5);
@@ -26,7 +27,7 @@ export class Mestiere extends Tavolo {
   html() {
     const s = this.s, c = this.c, e = s.esito; if (s.att) return `<h2 style="margin-top:30vh">${s.att}</h2><p class="dim">L’AI ci sta lavorando. Può volerci un minuto.</p>`; if (!c) return '';
     if (c.k === 'scheda') return `${this.testa()}<h2>${esc(c.t)}</h2>${c.p.map(x => `<p style="margin:0">${x}</p>`).join('')}<div class="fondo giu">${bt(c.b || 'Ho capito', 'ok', '', { c: 'p c' })}</div>`;
-    if (c.k === 'quiz') { const q = c.q; return `${this.testa()}<p style="font-size:20px;margin:6px 0 4px">${esc(q.t)}</p><div class="col">${q.o.map((o, j) => `<button class="tb ${e ? o === q.ok ? 'm' : e.j === j ? 'r' : '' : ''}" data-a="risp" data-v="${j}"${e ? ' disabled style="opacity:1"' : ''}>${esc(o)}</button>`).join('')}</div>${e ? `<p>${esc(q.p || '')}</p>${this.avanti}` : ''}`; }
+    if (c.k === 'quiz') { const q = c.q; return `${this.testa()}<p style="font-size:20px;margin:6px 0 4px">${esc(q.t)}</p><div class="col">${q.o.map((o, j) => `<button class="tb ${e ? o === q.ok ? 'm' : e.j === j ? 'r' : '' : ''}" data-a="risp" data-v="${j}"${e ? ' disabled style="opacity:1"' : ''}>${esc(o)}</button>`).join('')}</div>${e ? `<p>${esc(q.p || '')}</p>${tastoDomanda(`${q.t} Risposta giusta: ${q.ok}. ${q.p || ''}`, this.maestro || 'a chi se ne intende')}${this.avanti}` : ''}`; }
     return this.testa() + this['pag_' + c.k](c, e);
   }
   // tela dentro la pagina: disegna_k(g, W, H, c, now) la riempie a ogni fotogramma; dito { x, y, x0, y0 } mentre si tiene premuto

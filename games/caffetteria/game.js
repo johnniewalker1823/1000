@@ -11,6 +11,7 @@ const GUASTI = [['L’espresso scende in 12 secondi, è chiaro e aspro.', 'Macin
 const FOAM = { Cappuccino: [22, 32, 'crema soffice, un buon dito'], 'Flat white': [8, 16, 'appena lucida, sottile'], Macchiato: [30, 45, 'schiuma ricca'], Caffellatte: [8, 18, 'poca, liscia'] };
 scorta.banca('caffetteria', GUASTI);
 export default class extends Mestiere {
+  get maestro() { return 'al barista'; }
   get tutti() { return [...Object.keys(BEV), ...Object.keys(METODI)]; }
   dB(n) { const x = BEV[n], K = Object.keys(BEV), t = this.r.int(0, 2), sim = this.r.shuffle(K.filter(k => k !== n)); if (t === 0) return this.dom(n, `${n}: che cosa c’è nella tazza?`, x[0], sim.map(k => BEV[k][0]), x[2]); if (t === 1) return this.dom(n, `${x[0].charAt(0).toUpperCase() + x[0].slice(1)}. Come si chiama?`, n, sim, x[2]); return this.dom(n, `In che cosa si serve: ${n.toLowerCase()}?`, x[1], sim.map(k => BEV[k][1]), x[2]); }
   dM(n) { const x = METODI[n], K = Object.keys(METODI).filter(k => k !== n), t = this.r.int(0, 2); if (t === 0) return this.dom(n, `${n}: che macinatura?`, x[1], K.map(k => METODI[k][1]), x[3]); if (t === 1) return this.dom(n, `${n}: quanto tempo?`, x[2], K.map(k => METODI[k][2]), x[3]); return this.dom(n, `${n}: come si fa?`, x[0], K.map(k => METODI[k][0]), x[3]); }

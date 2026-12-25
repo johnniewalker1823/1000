@@ -42,8 +42,9 @@ export async function carica(l, hsk = 7) {
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const ART = { m: 'der', f: 'die', n: 'das' };
 // scheda di una parola per le pagine dei giochi
+import { tastoParola } from './esperto.js';
 export function scheda(D, w) {
-  const x = D.senso(w); if (!x) return `<div class="voce"><b lang="${D.l}">${esc(D.scritta(w))}</b> <span class="dim">parola valida, senza scheda nel dizionario</span></div>`;
-  return `<div class="voce"><b lang="${D.l}">${D.l === 'de' && x.t === 'n' && ART[x.g] ? ART[x.g] + ' ' : ''}${esc(x.s)}</b>${x.p ? ' ' + esc(x.p) : ''} <span${x.ingl ? ' lang="en"' : ''}>${esc(x.tr)}</span>${x.d ? `<br><span class="dim" lang="${D.l}">${esc(x.d)}</span>` : ''}</div>`;
+  const x = D.senso(w), tk = tastoParola(D.l, D.scritta(w)), T = tk && `<div style="margin-top:6px">${tk}</div>`; if (!x) return `<div class="voce"><b lang="${D.l}">${esc(D.scritta(w))}</b> <span class="dim">parola valida, senza scheda nel dizionario</span>${T}</div>`;
+  return `<div class="voce"><b lang="${D.l}">${D.l === 'de' && x.t === 'n' && ART[x.g] ? ART[x.g] + ' ' : ''}${esc(x.s)}</b>${x.p ? ' ' + esc(x.p) : ''} <span${x.ingl ? ' lang="en"' : ''}>${esc(x.tr)}</span>${x.d ? `<br><span class="dim" lang="${D.l}">${esc(x.d)}</span>` : ''}${T}</div>`;
 }
 export const OPZ = o => ({ l: o.lingua || 'it', h: +o.hsk || 3 });
