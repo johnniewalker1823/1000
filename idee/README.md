@@ -221,7 +221,8 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 ## Segnalazioni del 25 dicembre
 - **Regola generale:** ogni difetto segnalato in un gioco va cercato e corretto in tutti gli altri che ce l'hanno.
 - Poker: i giocatori vanno seduti in tondo attorno a un tavolo, non in righe. Vedere tutti i giochi con piu' persone al tavolo.
-- Burraco: manca il regolamento ABI (abiburraco.it, codice di gara 2026).
+- ~~Burraco: manca il regolamento ABI.~~ Fatto, primo della lista, dal codice di gara ABI, prima edizione 2026 (abiburraco.it).
+- Consiglio di guerra: soldati che si impigliano contro gli ostacoli. Cercare lo stesso difetto ovunque qualcuno cammini da solo.
 - Mazzi da costruire (scalata, mercato, trecorsie, slot, dadi, processo, colonia, armonico): illeggibili, tutto etichette. Rifare con illustrazioni vere, ambienti, effetti a icone, spiegazioni.
 - ~~Gioco profondo che dia la sensazione della macchina che cresce, con bravura che aumenta quasi all'infinito.~~ Fatto: **L'assediante** (`games/assediante`). Il nemico prova 24 assalti contro la tua difesa e manda il peggiore; gradi senza fine, nessun potenziamento permanente. Misure al grado 1: chi compra solo il miglior danno per moneta vince 0 volte su 40, chi mette torri a caso 0 su 30, un giocatore automatico che ragiona 7 su 9; al grado 6 nemmeno lui ci riesce (0 su 9).
 - Tokyo (e tutti i giochi da tavolo): non si segue che cosa succede. Lento, animato, facce che reagiscono, tavolo vero. Fatto in Dubito; da portare negli altri.
