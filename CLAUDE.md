@@ -18,6 +18,7 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 - **Si deve poter seguire che cosa fanno gli altri.** Le mosse degli avversari avvengono una alla volta, con calma, con un movimento visibile dal punto di partenza a quello d'arrivo: la carta va da chi la gioca al tavolo, il bicchiere passa di mano, la pedina cammina casella per casella, i soldi passano da uno all'altro. Mai un risultato che compare già fatto.
 - **Le facce reagiscono**: chi pensa, chi dubita, chi ci crede, chi vince e chi perde si vede in faccia. Nei giochi di bluff è il cuore del gioco.
 - Ritmo calmo come valore di partenza; chi vuole lo accelera dalle opzioni o toccando il tavolo.
+- **Chi si muove da solo trova la strada**: gira attorno a ostacoli, muri, acqua e compagni, non ci si pianta contro. Si misura con una prova automatica (quanto tempo resta fermo chi vorrebbe andare).
 - Movimento dolce: velocità graduali; il passo dipende dalla strada fatta, mai dal tempo.
 - Le collisioni usano la forma disegnata. Tenere premuto un tasto non deve bastare a finire un gioco.
 
