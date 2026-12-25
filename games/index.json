@@ -14110,6 +14110,128 @@
   "muto": true
  },
  {
+  "id": "trovalo",
+  "order": 1405,
+  "title": "Trova al volo",
+  "family": "concentrazione",
+  "tags": [
+   "lettura veloce",
+   "cercare",
+   "informazioni",
+   "skimming",
+   "speed reading",
+   "scansione",
+   "documenti",
+   "livelli"
+  ],
+  "blurb": "Bollette, orari, chat, contratti: la risposta è lì in mezzo. Trovala.",
+  "how": [
+   "Leggi la domanda, scorri il testo e tocca il punto dove sta la risposta. Prima che finisca la barra.",
+   "Non serve leggere tutto: titoli, numeri, nomi e maiuscole dicono dove guardare.",
+   "Spesso la risposta usa parole diverse dalla domanda. Quando i punti sono più di uno, è scritto.",
+   "Il livello sale quando trovi e scende quando sbagli: testi più lunghi, più tranelli, meno tempo."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa cercare",
+    "values": [
+     [
+      "misto",
+      "Di tutto"
+     ],
+     [
+      "documenti",
+      "Bollette, contratti, manuali"
+     ],
+     [
+      "tabelle",
+      "Orari, elenchi, annunci"
+     ],
+     [
+      "messaggi",
+      "Chat, mail, recensioni"
+     ],
+     [
+      "testi",
+      "Articoli e testi lunghi"
+     ],
+     [
+      "anomalie",
+      "L’errore nascosto"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "auto",
+      "Sale e scende da solo"
+     ],
+     [
+      "1",
+      "Fermo a 1"
+     ],
+     [
+      "5",
+      "Fermo a 5"
+     ],
+     [
+      "10",
+      "Fermo a 10"
+     ],
+     [
+      "15",
+      "Fermo a 15"
+     ],
+     [
+      "20",
+      "Fermo a 20"
+     ],
+     [
+      "25",
+      "Fermo a 25"
+     ],
+     [
+      "30",
+      "Fermo a 30"
+     ],
+     [
+      "35",
+      "Fermo a 35"
+     ],
+     [
+      "40",
+      "Fermo a 40"
+     ],
+     [
+      "45",
+      "Fermo a 45"
+     ],
+     [
+      "50",
+      "Fermo a 50"
+     ],
+     [
+      "55",
+      "Fermo a 55"
+     ],
+     [
+      "60",
+      "Fermo a 60"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "documenti creati al momento"
+  },
+  "dritto": true
+ },
+ {
   "id": "voci",
   "order": 1406,
   "title": "Voci insieme",
@@ -16351,6 +16473,29 @@
    "Il pedone avanza verso l’alto e prende in diagonale. In cima diventa donna.",
    "I livelli sono sempre nuovi e non finiscono."
   ],
+  "muto": true
+ },
+ {
+  "id": "goscuola",
+  "order": 1710,
+  "title": "Scuola di Go",
+  "family": "go",
+  "tags": [
+   "go",
+   "corso",
+   "imparare",
+   "lezioni",
+   "baduk",
+   "weiqi",
+   "igo"
+  ],
+  "blurb": "Da zero: regole, tattica, strategia, e una partita con chi ti consiglia.",
+  "how": [
+   "Le lezioni vanno in ordine, ma si può aprire quella che si vuole.",
+   "Si legge poco e si gioca molto: gli esercizi sono posizioni vere, e l’altro risponde a ogni mossa.",
+   "Alla fine c’è una partita con i consigli della maestra."
+  ],
+  "options": [],
   "muto": true
  },
  {

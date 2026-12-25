@@ -25,7 +25,7 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 
 ## Il gusto
 - Niente trovate strambe fini a sé stesse: armi, personaggi e luoghi credibili. L'umorismo solo nelle commedie.
-- Giochi ispirati ad altri: nome, personaggi, disegni e musica originali; il titolo d'origine solo fra le etichette di ricerca. Prima di rifarne uno, conoscerlo bene.
+- Giochi ispirati ad altri: nome, personaggi, disegni e musica originali; il titolo d'origine solo fra le etichette di ricerca. Prima di rifarne uno, conoscerlo bene. **Nelle storie mai la trama dell'originale con i dettagli cambiati**: chi gioca la conosce già. Si prendono solo le dinamiche e l'atmosfera; svolte, personaggi, rivelazioni e finali sono nuovi.
 - Musica solo nei giochi musicali; negli altri effetti sonori.
 - Testi senza maschile o femminile riferito a chi gioca. Frasi semplici.
 - Niente potenziamenti permanenti che fingono bravura: chi gioca senza pensare deve perdere.

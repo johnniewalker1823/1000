@@ -287,3 +287,13 @@ Il gioco delle parole usa anche quei brani: testo scaricato in base a titolo e c
 **Lingue anche nelle storie che ci sono già** (Il risveglio, Mezzosangue, Cena con i suoceri, L'immortale del liceo, Sangue reale). Le visual novel nuove vanno nella stessa famiglia `storie`.
 
 **Trova nel testo** (chiesto, accanto alla lettura veloce): trovare in fretta le informazioni dentro testi realistici, con tipi di ricerca molto vari presi dalla vita vera, che chiedono lettura rapida, scorrere con intelligenza, riconoscere forme. Livelli con `js/sali.js`, testi generati e controllati.
+
+**Visual novel, seconda ricerca** (piacciono: I'm against this marriage, The House in Fata Morgana, Demons Roots; indie cinesi e sperimentali): lista `idee/visual-novel-2.md` B16–B28, in attesa dei numeri. Mai scene per adulti.
+
+**Visual novel seconda lista, scelte:** B16 Quel genero non mi convince · B18 Lettere mescolate · B19 La casa in fondo al villaggio · B21 La casa dalle quattro porte · B23 Gli ultimi di sotto · B24 Uccidi la principessa · B25 La faccia giusta · B26 La maledizione dei sette · B27 Il gioco dell'isola · B28 Trascrizioni. (Non scelte: B17, B20, B22: non si ripropongono.) **Cinese = HSK 3.0, elenco 2026, livello 4** (non il vecchio HSK 4): controllare le parole con l'elenco vero.
+
+**Alla Death Note** (chiesto come farlo): proposta in `idee/due-menti.md`, duello di deduzione da tutte e due le parti; in attesa di un sì.
+**Duello di deduzione alla Death Note: sì.** Da fare come in `idee/due-menti.md` (tutte e due le parti + storia a capitoli).
+**Lingue nelle storie:** toccando una parola si vede il significato **in quella frase**, e un tasto traduce l'intera frase. Le traduzioni si scrivono insieme al testo (funzionano senza rete), non prese da un vocabolario generico.
+**Visual novel con l'atmosfera di Dark: sì** (scelta da chi gioca). Una telenovela con i viaggi nel tempo: le stesse famiglie in epoche diverse, i rapporti fra le generazioni. Trama, luogo, personaggi e meccanismo del tempo del tutto nuovi.
+**Storie ispirate a opere esistenti:** mai la stessa trama con i dettagli cambiati. Chi gioca conosce gli originali: si copiano solo le dinamiche e l'atmosfera, mai svolte, personaggi, finali o rivelazioni. Vale per le visual novel, il duello alla Death Note, i giochi di ruolo.
