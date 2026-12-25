@@ -1,5 +1,6 @@
 // Mahjong a quattro: cinque regolamenti e lezioni graduali. Pedine in pedine.js, regole in punti.js e partita.js, avversari in cervello.js.
 import { Tavolo, bt, esc } from '../../js/tavolo.js';
+import { vola } from '../../js/moti.js';
 import { cartone } from '../../js/ritratti.js';
 import { conta, mancano, attese, seme, nome, VENTI, SEMI, scomponi } from './mani.js';
 import { Partita, REG } from './partita.js';
@@ -16,6 +17,12 @@ export default class extends Tavolo {
   get par() { const s = this.s; if (!this.par_ || this.par_.S !== s.g) { this.par_ = new Partita(this.r, s.g); this.par_.nomi = [0, 1, 2, 3].map(g => this.chi(g)); } return this.par_; }
   chi(g) { return CHI[this.s.chi[g]][0]; }
   get gx() { return this.s.g; }
+  // la pedina scartata parte da chi la gioca; quella chiamata va a chi la prende
+  disegna() {
+    const S = this.s?.g, u0 = this.ult_, lato = g => this.el.querySelector(g ? `[data-lato="${g}"] .f` : '.mj-ma'); super.disegna(); if (!S || this.over || this.s.pagina !== 'tavola') { this.ult_ = null; return; }
+    const e = this.el.querySelector('.mj-sc .ult'), an = S.annuncio; if (e && S.ns !== this.ns_ && this.ns_ !== undefined && S.ult) { e.style.visibility = 'hidden'; const g = S.ult.g; const n = vola(this.el, lato(g), e, e.outerHTML.replace(/visibility: ?hidden;?/, ''), { w: e.getBoundingClientRect().width, t: 320, poi: () => { e.style.visibility = ''; } }); if (!n) e.style.visibility = ''; } else if (u0 && an && an !== this.an_ && !e) vola(this.el, u0[0], lato(an.g), u0[1], { w: u0[0].width, t: 420 });
+    this.ns_ = S.ns; this.an_ = an; this.ult_ = e ? [e.getBoundingClientRect(), e.outerHTML.replace(/visibility: ?hidden;?/, '')] : null;
+  }
   // ---------- svolgimento
   mio() { const s = this.s, S = s.g; if (s.pagina !== 'tavola') return true; if (S.fase === 'turno') { if (S.t) return false; if (S.P[0].ri) return !!this.par.mosse(0).hu; return true; } return true; }
   tempo(now) { if (this.mio() || now < this.prx) return; this.tic(); const v = { svelto: .4, calmo: 1.7 }[this.api.opt.ritmo] || 1; this.prx = now + v * .75; this.salva(); this.disegna(); }
@@ -53,7 +60,7 @@ export default class extends Tavolo {
   tavola() {
     const s = this.s, S = s.g, P = this.par, p = S.P[0], M = S.fase === 'turno' && S.t === 0 ? P.mosse(0) : null, o = S.fase === 'chiama' ? S.op[0] : null, A = this.aiuto(), fin = S.fase === 'fine' || S.fase === 'parziale', att = g => S.fase === 'turno' && S.t === g;
     // quattro lati: di fronte, a sinistra, a destra e tu; gli scarti di ognuno davanti a lui
-    const av = (g, lato) => { const q = S.P[g], c = CHI[s.chi[g]]; return `<div class="mj-av ${lato ? 'la' : ''} ${att(g) ? 'on' : ''} ${q.out ? 'out' : ''}"><div class="f">${cartone({ seme: s.chi[g] * 77, f: c[1] === 'f', eta: 30 + c[2] * 50 })}</div><div style="min-width:0"><b>${c[0]}</b><br><span style="font-size:14px">${S.reg === 'si' ? '' : V1[P.seg(g)] + ' · '}${me(S.pt[g])}</span><br>${q.out ? 'Ha chiuso' : fin && !q.out ? '' : S.annuncio?.g === g ? `<b style="color:var(--yel)">${S.annuncio.a}</b>` : q.ri ? '<b style="color:var(--yel)">Richi</b>' : `<span class="dim" style="font-size:14px">${q.h.length} in mano${q.vu !== undefined ? `, no ${SEMI[q.vu]}` : ''}</span>`}</div><div class="mjr" style="align-self:center;${lato ? 'justify-content:center' : ''}">${fin && !q.out ? fila(q.h, 13) : ''}${q.m.map(m => this.gruppo(m, 13)).join('')}${fila(q.f, 13)}</div></div>`; };
+    const av = (g, lato) => { const q = S.P[g], c = CHI[s.chi[g]]; return `<div data-lato="${g}" class="mj-av ${lato ? 'la' : ''} ${att(g) ? 'on' : ''} ${q.out ? 'out' : ''}"><div class="f">${cartone({ seme: s.chi[g] * 77, f: c[1] === 'f', eta: 30 + c[2] * 50 })}</div><div style="min-width:0"><b>${c[0]}</b><br><span style="font-size:14px">${S.reg === 'si' ? '' : V1[P.seg(g)] + ' · '}${me(S.pt[g])}</span><br>${q.out ? 'Ha chiuso' : fin && !q.out ? '' : S.annuncio?.g === g ? `<b style="color:var(--yel)">${S.annuncio.a}</b>` : q.ri ? '<b style="color:var(--yel)">Richi</b>' : `<span class="dim" style="font-size:14px">${q.h.length} in mano${q.vu !== undefined ? `, no ${SEMI[q.vu]}` : ''}</span>`}</div><div class="mjr" style="align-self:center;${lato ? 'justify-content:center' : ''}">${fin && !q.out ? fila(q.h, 13) : ''}${q.m.map(m => this.gruppo(m, 13)).join('')}${fila(q.f, 13)}</div></div>`; };
     const sc = (g, cl) => { const q = S.P[g], u = S.ult?.g === g && !S.rub ? q.s.length - 1 : -1, w = q.s.length > (cl === 'la' ? 20 : 24) ? 14 : 17.500; return `<div class="mj-sc ${cl} ${att(g) ? 'on' : ''}"><div class="mjr">${q.s.map((z, i) => ped(z.t, w, (z.c ? 'via ' : '') + (i === u ? 'ult ' : '') + (z.r ? 'ri' : ''))).join('')}</div></div>`; };
     const nu = M && !S.dopoCh ? p.h.length - 1 : -1; let d = `<div>${A.h || ''}</div>`; if (s.sc === 's' && o) d = `<div class="mj-sf">${o.s.map((a, i) => bt(`<span class="mjr" style="margin:0">${fila([a, a + 1, a + 2], 24)}</span>`, 'scala', i)).join('')}</div>`; if (s.sc === 'q' && M) d = `<div class="mj-sf">${M.q.slice(0, 4).map((q, i) => bt(`<span class="mjr" style="margin:0">${ped(q.t, 24)}</span>`, 'poker', i)).join('')}</div>`;
     const b = (l, a, on, c = '') => bt(l, a, '', { off: !on, c });
