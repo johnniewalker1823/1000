@@ -14,7 +14,7 @@ export class Base {
     this.api = api; this.A = api.audio; this.bus = this.A.bus(1); this.score = 0; this.combo = 0; this.maxCombo = 0; this.hits = 0; this.perf = 0; this.total = 0;
     this.ui = []; this.q = []; this.r = rng(Math.random() * 1e9); this.lv = Math.max(0, ['facile', 'medio', 'difficile'].indexOf(api.opt.livello)); this.now = this.A.heard(performance.now()); this.dt = 0; this.dm = 0; this.over = false;
   }
-  get g() { return this.api.g; } get W() { return this.api.W; } get H() { return this.api.H; } get fx() { return this.api.fx; } get ct() { return this.A.ctx.currentTime; }
+  get g() { return this.api.g; } get W() { return this.api.W; } get H() { return this.api.H; } get fx() { return this.api.fx; } get ct() { return this.A.ora; }
   by(a, b, c) { return [a, b, c][this.lv]; }
   play(inst, m = 0, at = 0, d = .3, v = .8) { this.A.play(inst, m, at, d, v, this.bus); }
   after(s, fn) { this.q.push([this.now + s, fn]); }

@@ -107,7 +107,9 @@ function detail(g) {
   const via = nuova => {
     if (!g.muto && store.get('latency') === null && !store.get('skipcal')) { store.set('after', g.id); nav.go('#/calibra'); return; }
     launch(g, opt, nuova);
-  }; $('#play').onclick = () => via(); $('#nuova').onclick = () => via(true);
+  };
+  // un tocco dato mentre la pagina sta ancora scorrendo ferma lo scorrimento e il browser non lo conta come clic: qui vale lo stesso
+  for (const [q, n] of [['#play'], ['#nuova', true]]) { const b = $(q); let giu = null, tardi = 0; b.onclick = () => { clearTimeout(tardi); via(n); }; b.onpointerdown = e => { giu = [e.clientX, e.clientY]; }; b.onpointerup = e => { if (e.pointerType !== 'mouse' && giu && Math.hypot(e.clientX - giu[0], e.clientY - giu[1]) < 12) { clearTimeout(tardi); tardi = setTimeout(() => { if (b.isConnected && !run) via(n); }, 90); } giu = null; }; b.onpointercancel = () => { giu = null; }; }
 }
 function settings() {
   view.innerHTML = `<div class="top"><button class="link" data-go="#/">Tutti i giochi</button></div><h1 style="font-size:52px;margin:10px 0">Opzioni</h1>
@@ -147,7 +149,9 @@ function calibrate() {
   <button id="tap"><span class="num">Inizia</span></button><div class="stack" id="calx"><button class="big alt" id="skip">Salta per ora</button></div>`;
   const tap = $('#tap'), lab = tap.firstElementChild; let t0 = 0, errs = [], n = 0, bus, timer; const spb = 0.6;
   const stop = () => { clearInterval(timer); bus?.disconnect(); bus = null; };
-  const go = () => { store.set('after', null); const g = games.find(x => x.id === after); nav.replace(g ? '#/g/' + after : '#/opzioni'); };
+  const go = () => { store.set('after', null); const g = games.find(x => x.id === after); if (!g) return nav.replace('#/opzioni');
+    // chi aveva premuto Gioca parte subito, senza doverlo premere di nuovo
+    if (!framed) addEventListener('hashchange', () => $('#play')?.click(), { once: true }); nav.replace('#/g/' + after); if (framed) $('#play')?.click(); };
   $('#skip').onclick = () => { store.set('skipcal', true); go(); };
   tap.onpointerdown = async e => {
     const ts = e.timeStamp;
@@ -180,26 +184,28 @@ function preferito(id) {
   if (filter === 'pref' && inCasa) list(); else view.querySelector(`[data-fav="${id}"]`)?.setAttribute('aria-pressed', !via);
   if (store.get('vibra', true)) navigator.vibrate?.(30); toast(`${g.title}: ${via ? 'tolto dai' : 'aggiunto ai'} preferiti.`);
 }
-// tenere premuto un gioco lo mette o lo toglie dai preferiti
-let lungo = null;
-const molla = () => { clearTimeout(lungo?.t); lungo = null; };
-view.addEventListener('pointerdown', e => { molla(); const t = e.target.closest('.tile .go'); if (!t || e.button) return; const l = lungo = { x: e.clientX, y: e.clientY }; l.t = setTimeout(() => { view.addEventListener('click', stop1, { capture: true, once: true }); setTimeout(() => view.removeEventListener('click', stop1, true), 900); preferito(t.dataset.go.split('/')[2]); lungo = null; }, 480); });
-const stop1 = e => { e.stopPropagation(); e.preventDefault(); };
-view.addEventListener('pointermove', e => { if (lungo && Math.hypot(e.clientX - lungo.x, e.clientY - lungo.y) > 10) molla(); });
-for (const ev of ['pointerup', 'pointercancel']) view.addEventListener(ev, molla);
-view.addEventListener('contextmenu', e => { if (e.target.closest('.tile')) e.preventDefault(); });
+// tenere premuto un gioco lo mette o lo toglie dai preferiti; il clic che segue non deve aprirlo, anche se il dito resta giù a lungo
+let lungo = null, presa = false;
+const molla = () => { clearTimeout(lungo?.t); lungo = null; }, scatta = () => { const id = lungo?.id; if (!id) return; molla(); presa = true; preferito(id); };
+view.addEventListener('pointerdown', e => { molla(); presa = false; const t = e.target.closest('.tile .go'); if (!t || e.button) return; lungo = { x: e.clientX, y: e.clientY, id: t.dataset.go.split('/')[2], t: setTimeout(scatta, 400) }; });
+view.addEventListener('click', e => { if (presa) { presa = false; e.stopPropagation(); e.preventDefault(); } }, true);
+// il dito trema: conta come scorrimento solo se il browser scorre davvero (pointercancel) o se si va lontano
+view.addEventListener('pointermove', e => { if (lungo && Math.hypot(e.clientX - lungo.x, e.clientY - lungo.y) > 24) molla(); });
+view.addEventListener('pointercancel', () => { molla(); presa = false; }); view.addEventListener('pointerup', () => { molla(); if (presa) setTimeout(() => { presa = false; }, 350); });
+view.addEventListener('contextmenu', e => { if (e.target.closest('.tile')) { e.preventDefault(); scatta(); } });
 
 /* ---------- palco ---------- */
 async function launch(meta, opt, nuova) {
-  if (launch.busy) return; launch.busy = true;
+  if (launch.busy) return; launch.busy = true; const qui = nav.at, tasti = [...view.querySelectorAll('#play, #nuova')], testo = tasti.map(b => b.textContent); tasti.forEach(b => { b.disabled = true; b.textContent = 'Carico…'; });
   try {
-    const [mod] = await Promise.all([import(`../games/${meta.id}/game.js`), audio.unlock(), document.fonts.load('800 20px Display')]);
-    if (opt.brano?.startsWith('reg:')) { const b = $('#play'); if (b) b.textContent = 'Carico il brano'; try { await loadSong(opt.brano); } catch { toast('Per scaricare questo brano la prima volta serve la connessione.'); return; } finally { if (b) b.textContent = 'Gioca'; } }
+    const [mod, suona] = await Promise.all([import(`../games/${meta.id}/game.js`), audio.pronto(!meta.muto), Promise.race([document.fonts.load('800 20px Display').catch(() => {}), new Promise(f => setTimeout(f, 800))])]); if (nav.at !== qui) return;
+    if (!suona) { toast('Il telefono non fa partire il suono, e questo gioco ne ha bisogno. Riprova.'); return; }
+    if (opt.brano?.startsWith('reg:')) { const b = $('#play'); if (b) b.textContent = 'Carico il brano…'; try { await loadSong(opt.brano); } catch { toast('Per scaricare questo brano la prima volta serve la connessione.'); return; } }
     await mod.default.prepara?.(opt);
     if (store.get('intero', false) && !matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
     start(meta, { ...opt }, mod.default, nuova);
     if (!nav.at.startsWith('#/gioca')) nav.go('#/gioca/' + meta.id);
-  } catch (e) { console.error(e); toast('Il gioco non si è caricato. Riprova.'); } finally { launch.busy = false; }
+  } catch (e) { console.error(e); toast('Il gioco non si è caricato. Riprova.'); } finally { launch.busy = false; tasti.forEach((b, i) => { b.disabled = false; b.textContent = testo[i]; }); }
 }
 function start(meta, opt, Game, nuova) {
   run?.game.stop?.(); cancelAnimationFrame(run?.raf);
@@ -239,8 +245,8 @@ function results(me, r) {
 function act(e) {
   const a = e.target.closest('[data-a]')?.dataset.a, me = run; if (!a || !me) return;
   if (a === 'quit') nav.back();
-  else if (a === 'again') audio.unlock().then(() => start(me.meta, me.opt, me.Game, true));
-  else if (a === 'resume') audio.unlock().then(() => { me.paused = false; over.className = ''; over.innerHTML = ''; if (me.saved) { over.append(...me.saved); over.className = 'on'; over.onclick = me.savedClick; me.saved = null; } me.loop(); });
+  else if (a === 'again') audio.pronto(!me.meta.muto).then(() => start(me.meta, me.opt, me.Game, true));
+  else if (a === 'resume') audio.pronto(false).then(() => { if (run !== me || !me.paused) return; me.paused = false; over.className = ''; over.innerHTML = ''; if (me.saved) { over.append(...me.saved); over.className = 'on'; over.onclick = me.savedClick; me.saved = null; } me.loop(); });
 }
 function pause() {
   if (!run || run.paused || run.done) return; run.paused = true; cancelAnimationFrame(run.raf); audio.suspend(); run.game.cancel?.();
