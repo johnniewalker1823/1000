@@ -10,6 +10,7 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 - Le figure passano da punti comuni (`js/illustra.js` testo → scena, `js/carta.js` carte, `js/cose.js` oggetti al posto delle emoji, `viso()` volti): un domani si sostituiscono con immagini generate cambiando solo lì. Mai figure sparse nei singoli giochi quando basta una comune.
 - **Niente emoji del telefono** come illustrazioni: cambiano da un telefono all'altro.
 - **Chi sta attorno a un tavolo si vede attorno a un tavolo**: persone sedute in tondo con ritratto, nome e quello che hanno davanti a loro (`js/seduti.js`). Mai nomi in righe o colonne.
+- **Chi o che cosa viene nominato si deve riconoscere subito**: nome, volto e colore degli avversari sempre in vista, e il nome scritto nel loro colore; i luoghi di una missione si accendono sulla carta.
 - Testo leggibile: mai sotto i 14 px per qualcosa che serve a giocare. Ogni termine del gioco si può toccare o leggere spiegato.
 - Ciò che si tocca non cambia posto mentre si gioca (`node tests/stabile.mjs`).
 - I giochi reggono anche il telefono in orizzontale (800×360), altrimenti `"dritto": true` in `meta.json`.
@@ -32,5 +33,6 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 ## Il resto
 - Contenuti finiti: dire quanti ne restano da vedere e poterne creare altri con l'AI (`scorta`). L'AI è sempre facoltativa e spenta in partenza. Le chiavi stanno solo sul telefono: mai nel codice, mai chieste in chat.
 - Regolamenti veri con la fonte (federazioni, codici di gara), mai inventati.
+- **Prima di creare o riscrivere un file comune in `js/`, guardare se esiste già e chi lo usa.** Dopo una modifica comune si provano tutti i giochi che la usano, non solo quello nuovo.
 - Le decisioni già prese non si richiedono; le idee non scelte non si ripropongono. L'elenco è in `idee/README.md`.
-- Dopo ogni modifica: guardare le schermate, `node tests/quick.mjs`, `node tests/stabile.mjs`, `node tests/menu.mjs`; poi `node tools/build.mjs`.
+- Dopo ogni modifica: guardare le schermate, `node tests/pezzi.mjs` (nessun gioco usa un pezzo che non c'è più), `node tests/quick.mjs`, `node tests/stabile.mjs`, `node tests/menu.mjs`; poi `node tools/build.mjs`.
