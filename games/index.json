@@ -14889,5 +14889,56 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "segni",
+  "order": 2002,
+  "title": "Magia a segni",
+  "family": "disegno",
+  "tags": [
+   "duelli",
+   "riflessi"
+  ],
+  "blurb": "Due segni col dito: prima l’elemento, poi la forma. Otto duelli, sempre più veloci.",
+  "how": [
+   "Disegna un elemento: triangolo fuoco, onda acqua, spirale vento, quadrato pietra. Poi una forma: linea dardo, cerchio scudo, zeta tempesta, vu legame.",
+   "Guarda che cosa sta disegnando l’altro: fai in tempo a preparare lo scudo giusto.",
+   "Lo scudo dell’elemento che batte il suo gli rimanda il colpo. Dopo ogni duello impari qualcosa."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "dove",
+    "label": "Dove",
+    "values": [
+     [
+      "duelli",
+      "Otto duelli"
+     ],
+     [
+      "prova",
+      "Prova col manichino"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
