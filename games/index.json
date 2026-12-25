@@ -13589,5 +13589,153 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "alba",
+  "order": 1700,
+  "title": "Prima dell’alba",
+  "family": "roguelike",
+  "tags": [
+   "astronave",
+   "strategia"
+  ],
+  "blurb": "Una nave, pochi uomini e le carte del fronte. La flotta nemica è dietro di voi e non si ferma.",
+  "how": [
+   "Negli scontri tocca un’arma e poi una stanza nemica: S scudi, A armi, M motori, P plancia.",
+   "Tocca un uomo e poi una stanza per mandarlo a riparare, spegnere o combattere. In pausa puoi dare tutti gli ordini.",
+   "Tocca una stanza vuota per aprire il portello: senza aria gli incendi muoiono."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "nave",
+    "label": "Nave",
+    "values": [
+     [
+      "corriere",
+      "Corriere: equilibrata"
+     ],
+     [
+      "rompighiaccio",
+      "Rompighiaccio: robusta, con fascio"
+     ],
+     [
+      "ombra",
+      "Ombra: veloce, con ioni"
+     ]
+    ]
+   },
+   {
+    "id": "durata",
+    "label": "Viaggio",
+    "values": [
+     [
+      "normale",
+      "5 settori"
+     ],
+     [
+      "breve",
+      "3 settori"
+     ]
+    ]
+   },
+   {
+    "id": "fuoco",
+    "label": "Fuoco",
+    "values": [
+     [
+      "auto",
+      "Continua sul bersaglio scelto"
+     ],
+     [
+      "mano",
+      "Un colpo per ogni ordine"
+     ]
+    ]
+   },
+   {
+    "id": "pausa",
+    "label": "Inizio scontro",
+    "values": [
+     [
+      "si",
+      "In pausa"
+     ],
+     [
+      "no",
+      "Subito"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "base9",
+  "order": 1701,
+  "title": "Base Nove",
+  "family": "roguelike",
+  "tags": [
+   "sparatutto a turni",
+   "a turni"
+  ],
+  "blurb": "Una base invasa, un piano alla volta. A turni, ma si spara sempre.",
+  "how": [
+   "Tocca una casella per andarci, tocca un nemico per sparargli. La percentuale è la tua mira.",
+   "Tocca te stesso per aspettare. Raggiungi la scala verde per scendere.",
+   "I bidoni esplodono. La Fase ti porta lontano dai guai."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "durata",
+    "label": "Base",
+    "values": [
+     [
+      "normale",
+      "12 piani"
+     ],
+     [
+      "breve",
+      "7 piani"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
