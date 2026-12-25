@@ -172,3 +172,7 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - **Destra o sinistra: scelti 1 L'interrogatorio (2601), 3 La cena (2602), 10 Il giudice (2603), 16 Da zero a cento (2604), 18 Il villaggio (2605).** Famiglia nuova `scelte`. Gli altri non si ripropongono. Chiesto di «Yes, Your Majesty» = Yes, Your Grace: risposto in `yes-your-grace.md`, proposto un sesto «La sala del trono», in attesa di sì/no.
 - Fatti e pubblicati: Via libera (2504, 240 parcheggi verificati), Caduta libera (2505), Esagono (2506), Torri impossibili (2503, 120 torri risolte da un giocatore automatico, impossibili senza le illusioni).
 - Fatti: Fino all’alba (2507, Vampire Survivors), Il cucciolo (2508, Tamagotchi).
+- **25 dic, utente: «La sala del trono» SÌ** (id `sala`, 2606): gioco originale con regno, nomi, storia e grafica propri; deve risolvere i difetti citati nelle recensioni (scelte che cambiano poco, sconfitte arbitrarie). In generale i giochi di `scelte` NON devono essere fedeli all'idea di partenza: twist, meccaniche diverse, molta narrativa, molto gioco di ruolo.
+- Seconda tabella inviata: `idee/destra-o-sinistra-2.md` (19–32), in attesa dei numeri da tenere.
+- **Utente: facce nelle sfide di memoria** con opzione AI, e interruttore per lo stile (più stili di cartone e uno realistico). DA FARE in `gare` e negli altri giochi di memoria con facce.
+- Fatti: Tribù (2509), Focolaio (2510, gioco originale: ceppi in concorrenza, si può stare dalla parte della sanità). Telefonino completo.
