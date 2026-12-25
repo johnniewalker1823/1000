@@ -106,3 +106,13 @@ FACCE: mai la stessa immagine due volte; la stessa persona torna con altra angol
 **Ordine dell'utente (25 dic):** «prosegui fino alla fine, senza fermarti finché non sono fatti tutti i giochi che abbiamo detto». Non chiudere il turno: pubblicare a gruppi e continuare.
 
 **NUOVA categoria «Duelli di parole» (`duelli`, chiesta dall'utente: «tipo il gioco di insulti di Monkey Island, il duello di spade»).** Testi tutti originali, niente battute copiate. Principio: impari colpi e risposte affrontando gli altri, poi li usi; il maestro finale usa colpi mai sentiti a cui valgono le risposte che già conosci. Umorismo dalla situazione, ambienti credibili. Giochi: (1) Lama e lingua, duello di spada a insulti fra pirati; (2) Flyting, gara di vanti e offese in versi fra vichinghi nella sala; (3) Il controinterrogatorio, smontare un testimone; (4) Il mercante, contrattare con le frasi giuste; (5) Il dibattito, riconoscere il trucco retorico e rispondere; (6) Battaglia di rime, a tempo.
+
+**Dove aggiungere l'opzione AI (rivisti tutti i giochi, chiesto dall'utente).** Sempre facoltativa, spenta di partenza, il gioco è completo anche senza. Un solo aiuto comune in js/ai.js (chiedi con schema; immagine), testo delle Opzioni generico, avviso di quante richieste parte.
+- Duelli di parole: avversari e battute sempre nuove; rispondere con parole proprie e farsi giudicare.
+- Parole: Cruciverba (definizioni nuove, a tema, nella lingua scelta), Connections (gruppi nuovi), Codenames (compagno che dà o capisce gli indizi), Paroliere/Wordle (spiegazione della parola in lingua).
+- Mestieri: All'ingresso (facce, dialoghi, truffe nuove), Bartending (cliente che descrive cosa vuole a parole sue, domande libere al barista), Vino e Cucina (clienti e domande), Pedinamenti (personaggi e abitudini).
+- Immaginazione: Oltre la cornice e Nuvole (immagini, confronto con quello che hai immaginato), Ricostruisci dal racconto (racconti nuovi e verifica), Tre oggetti, Racconta tu, Z8–Z11 (scene e villaggi nuovi).
+- Storie e GDR: episodi nuovi, personaggi che rispondono a tono (mai obbligatorio scrivere). Politica: crisi e notizie nuove, discorsi.
+- Disegno: Indovina il disegno e Cinque secondi (indovina l'AI), Il falsario e A memoria (giudizio), La tua creatura.
+- Memoria già fatti: immagini nuove per i giochi con foto; numeri e carte non ne hanno bisogno. Concentrazione: brani nuovi per Alla lettera.
+- Non serve: musica, corse, sport, carte, sparatutto, difesa, sala giochi.
