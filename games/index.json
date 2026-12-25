@@ -17341,6 +17341,52 @@
   }
  },
  {
+  "id": "borgo",
+  "order": 2605,
+  "title": "Il villaggio",
+  "family": "scelte",
+  "tags": [
+   "storia",
+   "costruire",
+   "secoli",
+   "borgo"
+  ],
+  "blurb": "Trecento anni di un borgo, una carta a stagione.",
+  "how": [
+   "Spingi la carta a sinistra o a destra, o tocca una delle due scelte.",
+   "Quello che costruisci si vede: dal guado al ponte, dal mulino alla ferrovia.",
+   "Le decisioni tornano, anche dopo una generazione. Se il pane finisce, la gente se ne va."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 68,
+   "tanti": "carte",
+   "f": 1,
+   "mai": "viste",
+   "ai": 14
+  }
+ },
+ {
   "id": "tombola",
   "order": 2701,
   "title": "Tombola",
