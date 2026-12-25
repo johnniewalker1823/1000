@@ -17,6 +17,12 @@ export const ai = {
     const t = this.servizio === 'claude' ? await claude(testo, immagini, schema) : this.servizio === 'openrouter' ? await openrouter(testo, immagini, schema) : await gemini(testo, immagini, schema);
     try { return JSON.parse(t); } catch { throw new Error('La risposta è arrivata incompleta. Riprova.'); }
   },
+  // crea un'immagine, con o senza foto di riferimento (solo OpenRouter) → { url, costo in dollari }
+  async immagine(testo, rif) {
+    if (!this.chiave) throw new Error('Manca la chiave AI.'); if (this.servizio !== 'openrouter') throw new Error('Per creare immagini serve OpenRouter.'); if (!navigator.onLine) throw new Error('Sei senza connessione. Riprova appena torna la rete.');
+    if (!this.mi) { const l = (await manda(R + 'images/models', {})).data || []; this.mi = [/^bytedance-seed\/seedream-[\d.-]+-flash$/, /^google\/gemini-nano-banana-[\d.]+$/].map(e => l.filter(x => e.test(x.id) && x.supported_parameters?.input_references).sort((a, b) => (b.created || 0) - (a.created || 0))[0]?.id).find(Boolean); if (!this.mi) throw new Error('Su OpenRouter non trovo un modello per le immagini.'); }
+    const j = await manda(R + 'images', { method: 'POST', headers: { authorization: 'Bearer ' + this.chiave, 'content-type': 'application/json' }, body: JSON.stringify({ model: this.mi, prompt: testo, resolution: '1K', aspect_ratio: '4:5', ...(rif ? { input_references: [{ type: 'image_url', image_url: { url: rif } }] } : {}) }) }), d = j.data?.[0]; if (!d?.b64_json) throw new Error('L’AI non ha creato l’immagine. Riprova.'); return { url: `data:${d.media_type || 'image/png'};base64,${d.b64_json}`, costo: j.usage?.cost };
+  },
   // controlla la chiave senza spendere; OpenRouter dice anche il tetto rimasto
   async prova() {
     if (this.servizio === 'openrouter') { const d = (await manda(R + 'key', { headers: { authorization: 'Bearer ' + this.chiave } })).data || {}; return d.limit == null ? 'Attenzione: questa chiave non ha un tetto di spesa.' : `Restano ${Number(d.limit_remaining ?? d.limit).toFixed(2).replace('.', ',')} dollari su questa chiave.`; }

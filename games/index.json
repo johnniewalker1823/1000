@@ -10698,5 +10698,135 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "ingresso",
+  "order": 1211,
+  "title": "All’ingresso",
+  "family": "mestieri",
+  "tags": [
+   "facce",
+   "cassa",
+   "memoria"
+  ],
+  "blurb": "La cassa, i furbi, e soprattutto le facce: chi era già dentro?",
+  "how": [
+   "Guarda quello che non cambia: distanza degli occhi, naso, mento, orecchie. Capelli, giacca e occhiali cambiano.",
+   "Alla cassa segna che cosa prendono, conta i soldi che ti danno e fai il resto.",
+   "«Facce dei giorni scorsi» ti richiede le stesse persone dopo minuti, giorni e settimane."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "serata",
+      "Serata completa"
+     ],
+     [
+      "facce",
+      "Riconosci le facce"
+     ],
+     [
+      "gruppo",
+      "Chi manca, chi è nuovo"
+     ],
+     [
+      "pagato",
+      "Che cosa avevano pagato"
+     ],
+     [
+      "dove",
+      "Dove l’hai vista"
+     ],
+     [
+      "nomi",
+      "Nomi e facce"
+     ],
+     [
+      "giorni",
+      "Facce dei giorni scorsi"
+     ],
+     [
+      "cassa",
+      "Solo la cassa"
+     ],
+     [
+      "crea",
+      "Prepara i ritratti con l’AI"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "sosia",
+    "label": "I sosia si somigliano",
+    "values": [
+     [
+      "poco",
+      "Poco"
+     ],
+     [
+      "medio",
+      "Abbastanza"
+     ],
+     [
+      "molto",
+      "Moltissimo"
+     ]
+    ]
+   },
+   {
+    "id": "cambia",
+    "label": "Quando le rivedi cambia",
+    "values": [
+     [
+      "angolo",
+      "Solo luce e angolo"
+     ],
+     [
+      "vestiti",
+      "Anche i vestiti"
+     ],
+     [
+      "tutto",
+      "Anche capelli e barba"
+     ]
+    ]
+   },
+   {
+    "id": "facce",
+    "label": "Volti",
+    "values": [
+     [
+      "gioco",
+      "Fatti dal gioco, infiniti"
+     ],
+     [
+      "ai",
+      "Fatti dall’AI, già preparati"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
