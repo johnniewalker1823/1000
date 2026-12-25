@@ -8,10 +8,12 @@ import { riserva, preparaStile, ferma, costoStile, STILIAI } from '../../js/facc
 import { orecchio, suona, taci, stato, accendi } from './orecchio.js';
 import { generali, FON, numero } from './scuola.js';
 import { svgFr, svgIt, SF, RF, kc } from '../../js/carte.js';
+import { disegnaCose } from '../../js/cose.js';
 const SP = [...parole, ...luoghi, ...corpo, ...discorsi, orecchio], S = Object.fromEntries(SP.map(x => [x.id, x])), NOMI = ['Aurelio Conti', 'Nadia Ferrero', 'Tomás Rey', 'Ingrid Holm', 'Kenji Mori', 'Lea Brandt', 'Samir Haddad', 'Olga Petrova', 'Miriam Costa'];
 const ORE = [1, 24, 168], QUANDO = ['fra un’ora', 'domani', 'fra una settimana'], PZ = { K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟' };
 export const scacchiera = (pos, a = '') => `<div style="display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));aspect-ratio:1;border:3px solid #6a4a30;border-radius:4px;overflow:hidden">${Array.from({ length: 64 }, (_, i) => { const p = pos[i], ch = (i + (i >> 3)) % 2; return `<${a ? 'button' : 'span'} ${a ? `data-a="${a}" data-v="${i}" aria-label="casella ${'abcdefgh'[i % 8]}${8 - (i >> 3)}"` : ''} style="display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden;background:${ch ? '#a9744a' : '#ecd5ae'};font:min(9.5vw,46px)/1 'Segoe UI Symbol','Noto Sans Symbols2',serif;color:${p && p === p.toUpperCase() ? '#fffdf4' : '#17201f'};text-shadow:${p && p === p.toUpperCase() ? '0 0 2px #000,0 0 2px #000,0 0 3px #000' : 'none'}">${p ? PZ[p.toUpperCase()] + '\ufe0e' : ''}</${a ? 'button' : 'span'}>`; }).join('')}</div>`;
 export default class extends Tavolo {
+  abbellisci() { disegnaCose(this.el); }
   static async prepara(opt) { if (opt.volti === 'ai') await riserva.carica(); }
   constructor(api) { super(api); S.nomi.stile = api.opt.volti || 'dipinto'; S.nomi.stai = api.opt.stai || 'foto'; this.vo = { n: 6 }; this.avvia(); this.score = this.s.tot || 0; if (this.s.fase === 'attesa') { this.s.fase = 'pronti'; this.disegna(); } }
   nuova() { return { fase: 'menu', sel: this.api.load('sel') || [], tot: 0 }; }

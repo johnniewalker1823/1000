@@ -1,9 +1,11 @@
 // La parola data: si giura, si cammina, si tira. Tre esiti: pieno, a metà, fallito.
 import { Tavolo, C, bt, esc, barra } from '../../js/tavolo.js';
 import { ATT, VIE, TALENTI, LUOGHI, NOMI, MEST, NEMICI, GRANDI, VOTI, SCENE, COMPLIC } from './testi.js';
+import { pagina } from '../../js/illustra.js';
 const { min, max, floor, round, random, hypot, abs } = Math, cap = s => s && s[0].toUpperCase() + s.slice(1), G3 = ['', 'lieve', 'serio', 'terribile'], CO = { s: ['salute', 'sa'], p: ['spirito', 'sp'], c: ['scorte', 'sc'], m: ['slancio', 'sl'] };
 const dado = (n, c = '--ink', big) => `<span style="display:inline-grid;place-items:center;width:${big ? 58 : 50}px;height:${big ? 58 : 50}px;border-radius:${big ? 12 : 26}px;background:var(${c});color:var(--bg);font:800 28px Display,sans-serif">${n}</span>`;
 export default class extends Tavolo {
+  abbellisci() { pagina(this.el, { ris: ['treasure-map','colli','#e6c98a'] }); }
   constructor(api) { super(api); this.avvia(); }
   get anni() { return this.by(14, 12, 10); }
   nuova() { const r = this.r; return { pagina: 'crea', gr: r.int(0, GRANDI.length - 1), vie: r.shuffle(VIE.map((_, i) => i)).slice(0, 3) }; }

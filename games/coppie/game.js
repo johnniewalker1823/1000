@@ -1,6 +1,8 @@
 import { Tavolo, bt } from '../../js/tavolo.js';
+import { disegnaCose } from '../../js/cose.js';
 const MAZZI = { animali: [...'🐶🐱🦊🐻🐼🦁🐸🐵🐔🦉🐺🐗🐴🦋🐢🐙🦀🐬'], cibo: [...'🍎🍋🍇🍓🍑🍍🥑🌽🥕🍄🍞🧀🍕🍩🍪🍯🥚🍒'], bandiere: ['🇮🇹', '🇫🇷', '🇩🇪', '🇪🇸', '🇬🇧', '🇵🇹', '🇬🇷', '🇸🇪', '🇯🇵', '🇨🇳', '🇧🇷', '🇨🇦', '🇰🇷', '🇷🇺', '🇹🇷', '🇮🇳', '🇦🇷', '🇮🇪'], semi: 'ABCDEFGHILMNOPQRST'.split('') };
 export default class extends Tavolo {
+  abbellisci() { disegnaCose(this.el); }
   constructor(api) { super(api); this.avvia(); this.score = this.s.p; if (this.s.ap.length > 1) this.s.ap = []; this.disegna(); }
   nuova() { const n = this.by(8, 12, 15), r = this.r, m = r.shuffle([...MAZZI[this.api.opt.mazzo]]).slice(0, n); return { c: r.shuffle([...m, ...m]), via: Array(n * 2).fill(-1), ap: [], m: 0, p: 0, turno: 0, mie: 0, sue: 0, mem: {}, serie: 0, n }; }
   a_c(i) { const s = this.s; i = +i; if (s.turno || s.ap.length > 1 || s.ap.includes(i) || s.via[i] >= 0) return; this.scopri(i); if (s.ap.length > 1) this.after(.75, () => this.esito_()); }

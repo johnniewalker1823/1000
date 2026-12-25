@@ -2,10 +2,12 @@
 import { scorta } from '../../js/scorta.js';
 import { Tavolo, bt, esc, barra, clamp } from '../../js/tavolo.js';
 import { ABI, DEI, NOMI, TIPI, VIC, MITI, EVE, TRIB } from './testi.js';
+import { pagina } from '../../js/illustra.js';
 const { max, min, round, random, floor } = Math, STA = ['Semina', 'Estate', 'Raccolto', 'Buio'], AK = Object.keys(ABI), DK = Object.keys(DEI);
 const FACC = ['#e8c0a0', '#d8a888', '#f0ccb0', '#c89878'], CAP = ['#4a2a1a', '#a85a2a', '#d8c8a8', '#2a2028', '#8a8a88', '#c8943a'];
 const RI = { ge: 'gente', gu: 'guerrieri', bu: 'buoi', gr: 'grano', be: 'beni', um: 'umore', ma: 'favore degli dei', fa: 'fama' };
 export default class extends Tavolo {
+  abbellisci() { pagina(this.el, { ris: ['village','colli','#e0c08a'] }); }
   constructor(api) { super(api); this.avvia(); }
   get anni() { return this.api.opt.durata === 'breve' ? 4 : 7; }
   nuova() { const r = this.r, N = r.shuffle([...NOMI]), s = { a: 1, st: 0, mo: 2, ge: 320, gu: 45, bu: 210, gr: 130, be: 18, um: 6, ma: 3, fa: 3, te: 22, r: VIC.map((_, i) => [-3, 1, 1, -1][i] + r.int(-1, 1)), cons: [], miti: {}, us: [], pagina: 'inizio', al: [], strade: 0, bon: {}, tri: 0, tmp: '' }; for (let i = 0; i < 7; i++) { const p = AK[i % 5], b = {}; for (const k of AK) b[k] = r.int(1, 3); b[p] = r.int(4, 6); s.cons.push({ n: N[i], b, p, t: TIPI[i], dio: r.pick(DK), eta: r.int(24, 61), f: r.pick(FACC), c: r.pick(CAP), h: r.int(0, 3) }); } this.s = s; return s; }

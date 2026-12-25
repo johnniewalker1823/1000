@@ -3,9 +3,11 @@ import { scorta } from '../../js/scorta.js';
 import { Tavolo, C, bt, esc } from '../../js/tavolo.js';
 import { ai } from '../../js/ai.js';
 import { ORIGINI, NOMI, LUOGHI, EVENTI, RICHIAMI, FINI, DONNE, RUOLI_F, RUOLI_M } from './testi.js';
+import { pagina } from '../../js/illustra.js';
 const { min, max, floor, round, random } = Math, TEMI = { amore: 'Amori', colpa: 'Colpe', sangue: 'Sangue', potere: 'Potere', sapere: 'Sapere', viaggio: 'Viaggi', casa: 'Casa', fede: 'Fede' }, COL = { amore: '--pink', colpa: '--ora', sangue: '--red', potere: '--yel', sapere: '--sky', viaggio: '--mint', casa: '--ink', fede: '--viola' };
 const era = (T, a) => T.find(t => a < t[0])[1], cap = s => s && s[0].toUpperCase() + s.slice(1);
 export default class extends Tavolo {
+  abbellisci() { pagina(this.el, { ris: ['vampire-dracula','bosco','#e6d0d8'] }); }
   constructor(api) { super(api); this.avvia(); if (api.opt.ai === 'si') this.nuoviAI(); }
   get posti() { return this.by(6, 5, 4); }
   nuova() { const o = this.r.shuffle(ORIGINI).slice(0, 3); return { pagina: 'origine', or: o.map(x => ORIGINI.indexOf(x)), nm: o.map(x => this.r.int(0, 3)), n: 0 }; }

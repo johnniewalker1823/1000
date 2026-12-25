@@ -1,9 +1,11 @@
 // Terre aperte: un librogame senza ordine. Si va dove si vuole, e i luoghi ricordano.
 import { Tavolo, C, bt, esc, barra } from '../../js/tavolo.js';
 import { DOTI, MESTIERI, MERCI, PORTI, ROBA, STRADA, MARE, M, NOMI } from './mondo.js';
+import { pagina } from '../../js/illustra.js';
 const { min, max, floor, round, random } = Math, cap = s => s && s[0].toUpperCase() + s.slice(1), GRADI = ['Naufrago', 'Vagabondo', 'Viandante', 'Avventuriero', 'Nome noto', 'Eroe', 'Leggenda'];
 const POS = { tolva: [150, 250], crocevia: [140, 185], mera: [55, 205], bosco: [215, 165], monastero: [205, 110], monti: [130, 95], kharn: [80, 70], palude: [225, 225], deserto: [285, 175], zahir: [320, 225], nord: [165, 28], corvi: [90, 285], faro: [185, 292], muta: [275, 285], tomba: [320, 140], miniera: [125, 128] }, VIE = [['tolva', 'crocevia'], ['tolva', 'mera'], ['mera', 'crocevia'], ['crocevia', 'bosco'], ['crocevia', 'monti'], ['crocevia', 'palude'], ['bosco', 'monastero'], ['bosco', 'deserto'], ['monastero', 'monti'], ['monti', 'kharn'], ['monti', 'nord'], ['palude', 'deserto'], ['deserto', 'zahir'], ['deserto', 'tomba'], ['monti', 'miniera']];
 export default class extends Tavolo {
+  abbellisci() { pagina(this.el, { ris: ['direction-signs','colli','#d9b07a'] }); }
   constructor(api) { super(api); this.avvia(); }
   nuova() { return { pagina: 'crea', id: 'spiaggia', tm: 'luogo' }; }
   a_crea(v) { const s = this.s, D = { ...MESTIERI[v][1] }; Object.assign(s, { m: v, d: D, am: this.by(3, 2, 1), sm: this.by(28, 25, 21), o: 10, ro: v === 'guerriero' ? ['spada'] : [], pz: 1, pa: {}, ri: 0, na: 0, ca: [], gu: 0, be: {}, fm: [], vi: {}, mo: 0, gi: 0 }); s.sa = s.sm; s.pagina = 'luogo'; this.entra('spiaggia'); this.suono('forte'); }

@@ -156,3 +156,11 @@ dialog.esperto{margin:auto;width:min(92vw,460px);max-height:86vh;overflow:auto;p
 .ct.fatto{opacity:.35}
 @media(max-width:375px){.ct.cm .nm{letter-spacing:-.6px}}
 @media(max-height:710px){.legg{height:88px;padding:5px 8px}.ct.arm .ar{aspect-ratio:1/.72}.ct.arm .nm{min-height:20px}.legg .lar{width:64px;height:64px}.legg .lte{line-height:1.18}.ct.cm .ar{aspect-ratio:1/.48}.ct.cm .cg{min-width:21px;height:21px;line-height:17px;font-size:15px}.ct.cm .ef{line-height:1}}
+.ill{position:relative;overflow:hidden;height:clamp(76px,17vh,150px);border-radius:12px;flex:none}.ill svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sp-c>.ill{margin:-16px -16px 4px;border-radius:16px 16px 0 0;flex:0 1 42%;height:auto;min-height:74px;max-height:190px}
+.tic{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:30px;height:30px;display:grid;place-items:center}.tic i{width:9px;height:9px;border-radius:50%;background:#ffffff55}
+.vs{display:inline-block;flex:none;border-radius:50%;overflow:hidden;background:#cfe0dc}.vs svg{display:block;width:118%;margin:-6% -9%}
+.cv{display:flex;align-items:center;gap:10px;text-align:left}.cv>span:last-child{flex:1;min-width:0}
+.vil{display:grid;place-items:center;margin:0 auto 3px}
+.og{vertical-align:-.16em}
+.pal{position:absolute;right:8%;bottom:4px;transform:rotate(-6deg)}
