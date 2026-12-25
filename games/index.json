@@ -12528,43 +12528,6 @@
   "muto": true
  },
  {
-  "id": "corrente",
-  "order": 1501,
-  "title": "Corrente fredda",
-  "family": "proiettili",
-  "tags": [
-   "spazio",
-   "laterale"
-  ],
-  "blurb": "Una navetta di manutenzione contro una stazione invasa.",
-  "how": [
-   "Trascina per muoverti: la navetta spara da sola. Attento alle pareti.",
-   "Tieni premuto Carica e rilascia: il raggio attraversa tutto.",
-   "La sonda ferma i proiettili. Davanti, dietro, oppure lanciata lontano."
-  ],
-  "options": [
-   {
-    "id": "livello",
-    "label": "Livello",
-    "values": [
-     [
-      "facile",
-      "Facile"
-     ],
-     [
-      "medio",
-      "Medio"
-     ],
-     [
-      "difficile",
-      "Difficile"
-     ]
-    ]
-   }
-  ],
-  "muto": true
- },
- {
   "id": "squadriglia",
   "order": 1502,
   "title": "Squadriglia",
@@ -14753,6 +14716,58 @@
      [
       "breve",
       "Quattro anni"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "corrente",
+  "order": 1906,
+  "title": "La corrente",
+  "family": "politica",
+  "tags": [
+   "Italia 1948-1992",
+   "satira",
+   "strategia"
+  ],
+  "blurb": "Il partito vince sempre, quindi la politica si fa dentro: tessere, ministeri, governi da far cadere.",
+  "how": [
+   "Ogni anno due mosse: tesserare, trovare fondi, cenare con gli altri capi, far cadere il governo.",
+   "Dopo ogni crisi si dividono i ministeri secondo il peso delle correnti.",
+   "Il sospetto resta agli atti. Nel 1992 qualcuno rilegge tutto."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "inizio",
+    "label": "Da quando",
+    "values": [
+     [
+      "normale",
+      "Dal 1948"
+     ],
+     [
+      "breve",
+      "Dal 1968"
      ]
     ]
    }
