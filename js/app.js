@@ -90,7 +90,7 @@ const optsOf = g => { const saved = store.get('opt:' + g.id, {}); return Object.
 // la vista non cambia il gioco: record e partite in corso sono gli stessi
 const scelte = o => Object.entries(o).filter(x => x[0] !== 'vista').map(x => x[1]).join('/'), keyOf = o => scelte(o) || '-';
 function detail(g) {
-  completa();
+  completa(); setTimeout(() => { if (nav.at === '#/g/' + g.id) import(`../games/${g.id}/game.js`).catch(() => {}); }, 120); // intanto che si legge la scheda il gioco si prepara
   const opt = optsOf(g);
   view.innerHTML = `<div class="top"><button class="link" data-go="#/">Tutti i giochi</button></div>
   <div class="hero" style="--c:var(${col(g)})"><img src="games/${g.id}/icon.svg" alt=""><div><h1>${esc(g.title)}</h1><p>${esc(g.blurb)}</p></div></div>
@@ -199,7 +199,7 @@ view.addEventListener('contextmenu', e => { if (e.target.closest('.tile')) { e.p
 
 /* ---------- palco ---------- */
 async function launch(meta, opt, nuova) {
-  if (launch.busy) return; launch.busy = true; const qui = nav.at, tasti = [...view.querySelectorAll('#play, #nuova')], testo = tasti.map(b => b.textContent); tasti.forEach(b => { b.disabled = true; b.textContent = 'Carico…'; });
+  if (launch.busy) return; launch.busy = true; const qui = nav.at, tasti = [...view.querySelectorAll('#play, #nuova')], testo = tasti.map(b => b.textContent); tasti.forEach(b => { b.disabled = true; }); const scritta = setTimeout(() => { if (!opt.brano?.startsWith('reg:')) tasti.forEach(b => { b.textContent = 'Carico…'; }); }, 350); // la scritta solo se serve davvero aspettare
   try {
     const [mod, suona] = await Promise.all([import(`../games/${meta.id}/game.js`), audio.pronto(!meta.muto), Promise.race([document.fonts.load('800 20px Display').catch(() => {}), new Promise(f => setTimeout(f, 800))])]); if (nav.at !== qui) return;
     if (!suona) { toast('Il telefono non fa partire il suono, e questo gioco ne ha bisogno. Riprova.'); return; }
@@ -209,7 +209,7 @@ async function launch(meta, opt, nuova) {
     await raddrizza(meta); if (nav.at !== qui) return sciogli();
     start(meta, { ...opt }, mod.default, nuova);
     if (!nav.at.startsWith('#/gioca')) nav.go('#/gioca/' + meta.id);
-  } catch (e) { console.error(e); toast('Il gioco non si è caricato. Riprova.'); } finally { launch.busy = false; tasti.forEach((b, i) => { b.disabled = false; b.textContent = testo[i]; }); }
+  } catch (e) { console.error(e); toast('Il gioco non si è caricato. Riprova.'); } finally { clearTimeout(scritta); launch.busy = false; tasti.forEach((b, i) => { b.disabled = false; b.textContent = testo[i]; }); }
 }
 // I giochi fatti per lo schermo verticale (dritto nel meta.json) restano verticali anche se si gira il telefono.
 // Dove il browser non lo permette compare un invito a girarlo, e il gioco aspetta.
