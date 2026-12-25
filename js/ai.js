@@ -13,7 +13,7 @@ export const ai = {
   metti(o) { store.set('ai', { ...leggi(), ...o }); },
   // chiede una risposta che rispetti lo schema; immagini = [base64 jpeg]
   async chiedi(testo, immagini, schema) {
-    if (!this.chiave) throw new Error('Manca la chiave AI.'); if (!navigator.onLine) throw new Error('Sei senza connessione. Le foto restano qui: riprova appena torna la rete.');
+    if (!this.chiave) throw new Error('Manca la chiave AI.'); if (!navigator.onLine) throw new Error('Sei senza connessione. Riprova appena torna la rete.');
     const t = this.servizio === 'claude' ? await claude(testo, immagini, schema) : this.servizio === 'openrouter' ? await openrouter(testo, immagini, schema) : await gemini(testo, immagini, schema);
     try { return JSON.parse(t); } catch { throw new Error('La risposta è arrivata incompleta. Riprova.'); }
   },
@@ -33,7 +33,7 @@ async function manda(url, o) {
 async function claude(testo, immagini, schema) {
   const haiku = ai.modello.includes('haiku'), corpo = { model: ai.modello, max_tokens: 16000, output_config: { effort: 'medium', format: { type: 'json_schema', schema } }, messages: [{ role: 'user', content: [...immagini.flatMap((d, i) => [{ type: 'text', text: `Fotogramma ${i + 1}:` }, { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: d } }]), { type: 'text', text: testo }] }], ...(haiku ? {} : { fallbacks: 'default' }) };
   const j = await manda('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { ...testa(), 'content-type': 'application/json', ...(haiku ? {} : { 'anthropic-beta': 'server-side-fallback-2026-07-01' }) }, body: JSON.stringify(corpo) });
-  if (j.stop_reason === 'refusal') throw new Error('L’AI ha preferito non rispondere su queste immagini. Prova con altre.'); if (j.stop_reason !== 'end_turn') throw new Error('La risposta è arrivata incompleta. Riprova.');
+  if (j.stop_reason === 'refusal') throw new Error('L’AI ha preferito non rispondere. Prova con altro materiale.'); if (j.stop_reason !== 'end_turn') throw new Error('La risposta è arrivata incompleta. Riprova.');
   return j.content.filter(b => b.type === 'text').map(b => b.text).join('');
 }
 // Google vuole i tipi in maiuscolo e non conosce additionalProperties
@@ -41,7 +41,7 @@ const google = s => Object.fromEntries(Object.entries(s).filter(([k]) => k !== '
 async function gemini(testo, immagini, schema) {
   const h = { 'x-goog-api-key': ai.chiave, 'content-type': 'application/json' }, body = JSON.stringify({ contents: [{ role: 'user', parts: [...immagini.flatMap((d, i) => [{ text: `Fotogramma ${i + 1}:` }, { inlineData: { mimeType: 'image/jpeg', data: d } }]), { text: testo }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: google(schema) } }), va = m => manda(`${G}models/${m}:generateContent`, { method: 'POST', headers: h, body });
   let j; try { j = await va(ai.modello); } catch (e) { if (e.stato !== 404) throw e; const l = (await manda(G + 'models?pageSize=200', { headers: h })).models || [], m = l.filter(x => /models\/gemini-[\d.]+-flash$/.test(x.name) && x.supportedGenerationMethods?.includes('generateContent')).map(x => x.name.slice(7)).sort().at(-1); if (!m) throw e; j = await va(m); }
-  const c = j.candidates?.[0]; if (!c?.content?.parts) throw new Error('L’AI ha preferito non rispondere su queste immagini. Prova con altre.'); return c.content.parts.filter(p => !p.thought).map(p => p.text || '').join('');
+  const c = j.candidates?.[0]; if (!c?.content?.parts) throw new Error('L’AI ha preferito non rispondere. Prova con altro materiale.'); return c.content.parts.filter(p => !p.thought).map(p => p.text || '').join('');
 }
 // OpenRouter: il nome preciso del modello si prende dall'elenco del momento
 const FAM = { opus: /^anthropic\/claude-opus-[\d.]+$/, haiku: /^anthropic\/claude-haiku-[\d.]+$/, flash: /^google\/gemini-[\d.]+-flash$/ };
@@ -49,5 +49,5 @@ async function openrouter(testo, immagini, schema) {
   const l = (await manda(R + 'models', {})).data || [], m = l.filter(x => FAM[ai.modello].test(x.id)).sort((a, b) => (b.created || 0) - (a.created || 0))[0]; if (!m) throw new Error('Su OpenRouter non trovo questo modello. Scegline un altro nelle Opzioni.');
   const content = [...immagini.flatMap((d, i) => [{ type: 'text', text: `Fotogramma ${i + 1}:` }, { type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + d } }]), { type: 'text', text: testo }];
   const j = await manda(R + 'chat/completions', { method: 'POST', headers: { authorization: 'Bearer ' + ai.chiave, 'content-type': 'application/json' }, body: JSON.stringify({ model: m.id, max_tokens: 16000, messages: [{ role: 'user', content }], response_format: { type: 'json_schema', json_schema: { name: 'risposta', strict: true, schema } }, provider: { require_parameters: true, data_collection: 'deny' } }) });
-  const c = j.choices?.[0]; if (c?.finish_reason === 'length') throw new Error('La risposta è arrivata incompleta. Riprova.'); if (!c?.message?.content) throw new Error(j.error ? 'Il servizio AI ha avuto un problema. Riprova.' : 'L’AI ha preferito non rispondere su queste immagini. Prova con altre.'); return c.message.content;
+  const c = j.choices?.[0]; if (c?.finish_reason === 'length') throw new Error('La risposta è arrivata incompleta. Riprova.'); if (!c?.message?.content) throw new Error(j.error ? 'Il servizio AI ha avuto un problema. Riprova.' : 'L’AI ha preferito non rispondere. Prova con altro materiale.'); return c.message.content;
 }

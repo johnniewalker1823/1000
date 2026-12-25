@@ -3714,6 +3714,116 @@
   "muto": true
  },
  {
+  "id": "gare",
+  "order": 310,
+  "title": "Gare di memoria",
+  "family": "memoria",
+  "tags": [
+   "tecnica",
+   "decathlon",
+   "allenamento"
+  ],
+  "blurb": "Quattordici specialità, da sole, combinate o in un decathlon.",
+  "how": [
+   "Scegli una o più prove: testi, volti, carte, scacchi, strade, ricette, mosse a due e altre.",
+   "Studi per un tempo fisso, poi una piccola distrazione, poi le domande.",
+   "Se vai bene il grado sale. La scuola insegna le tecniche e il ripasso torna dopo un’ora, un giorno e una settimana."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Avversari e partenza",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "tempo",
+    "label": "Tempo di studio",
+    "values": [
+     [
+      "si",
+      "A tempo"
+     ],
+     [
+      "no",
+      "Libero"
+     ]
+    ]
+   },
+   {
+    "id": "carte",
+    "label": "Carte da gioco",
+    "values": [
+     [
+      "francesi",
+      "Francesi"
+     ],
+     [
+      "italiane",
+      "Italiane"
+     ],
+     [
+      "miste",
+      "Miste"
+     ]
+    ]
+   },
+   {
+    "id": "mosse",
+    "label": "Mosse a due",
+    "values": [
+     [
+      "tutte",
+      "Tutte"
+     ],
+     [
+      "Ju",
+      "Jiu-jitsu"
+     ],
+     [
+      "Mma",
+      "MMA"
+     ],
+     [
+      "Lotta",
+      "Lotta"
+     ],
+     [
+      "Ballo",
+      "Ballo"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Testi nuovi e giudizi con l’AI",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "kart",
   "order": 400,
   "title": "Gran Premio Kart",

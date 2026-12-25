@@ -129,3 +129,12 @@ Duelli di parole, altre idee proposte all'utente (in lista salvo che ne tolga qu
 **Richieste (25 dic):** (a) Gare di memoria, 14ª specialità «Esposizioni»: spiegare a parole proprie un'argomentazione filosofica, una regola grammaticale con sottoregole ed eccezioni, una dimostrazione matematica, un articolo, un pezzo d'opinione; giudizio con AI (voce o testo: punti saltati, confusi, aggiunti, ordine logico); senza AI testi pronti con domande. (b) Sport: volley visto di lato tipo Power Spikes, dopo lo sci. (c) Nuova categoria PICCHIADURO (Street Fighter, International Karate...) e nuova categoria OMINI STILIZZATI (stickman): proposte in `idee/picchiaduro-e-stickman.md`, sicuri picchiaduro 1 e 2; per gli altri aspettare i numeri dell'utente ma senza fermarsi.
 **SCELTI DALL'UTENTE (25 dic), da fare tutti:** Picchiaduro (famiglia `picchiaduro`) 1 uno contro uno, 2 karate a punti, 4 scorrimento, 5 lotta a terra, 7 lottatori che si urtano, 8 a turni, 10 il dojo. Omini stilizzati (famiglia `omini`) 1 duello, 2 arcieri, 5 il cecchino, 7 bicicletta e slitta, 8 disegna l'aiuto, 9 mosse a fotogrammi, 10 evasione. FUORI: picchiaduro 3, 6, 9; omini 3, 4, 6.
 **Richiesta (25 dic):** piano a due mani e batteria+piano vanno rifatti: l'app dà una FRASE e il giocatore deve RICREARLA (ascolto, poi la risuona), non note che scorrono.
+
+## Componenti (hanzi) — chiesto dall'utente, famiglia Parole, accanto a Ruzzle
+Si ricevono alcune componenti e si combinano in quanti più caratteri realmente esistenti possibile.
+- Componenti: riferimento lo standard cinese GF 0014-2009 (3500 caratteri comuni); per il resto un archivio libero di scomposizioni (controllare la licenza prima di usarlo).
+- Varianti della stessa componente = una sola tessera che mostra tutte le forme (水 氵, 人 亻, 心 忄, 手 扌, 火 灬); la forma la sceglie il gioco secondo la posizione.
+- Stessa forma con origine diversa (月 luna / 肉 carne; 阝 a sinistra / a destra) = una sola tessera; l'origine si spiega dopo.
+- Ogni livello di scomposizione vale (想 = 相+心 oppure 木+目+心): più pezzi, più punti.
+- Stesse componenti ma caratteri diversi (杏 / 呆): conta la disposizione (sopra, sotto, fianco, dentro).
+- Caratteri validi: livelli HSK, opzione per accettare anche i rari. Dopo ogni carattere: pinyin e significato.
