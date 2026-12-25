@@ -1105,16 +1105,94 @@
    "melodia",
    "armonia"
   ],
-  "blurb": "Melodia sopra, armonia sotto.",
+  "blurb": "Ascolta la frase e rifalla, con tutte e due le mani.",
   "how": [
-   "Due tastiere: in alto la melodia, in basso l’armonia. Con il telefono di lato stanno affiancate.",
-   "Il livello decide l’armonia: una nota per battuta, basso e accordo, oppure arpeggio.",
-   "Puoi studiare una mano alla volta: l’altra la suona il telefono."
+   "L’app suona una frase: melodia a destra, armonia a sinistra. Tu la devi ricreare.",
+   "Prima di farti sentire puoi provare quanto vuoi e riascoltare anche una mano sola.",
+   "Alla fine vedi che cosa hai preso, che cosa manca e che cosa era di troppo."
   ],
   "options": [
    {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "ricrea",
+      "Ricrea la frase"
+     ],
+     [
+      "segui",
+      "Segui il brano"
+     ]
+    ]
+   },
+   {
+    "id": "fonte",
+    "label": "Frasi",
+    "values": [
+     [
+      "nuove",
+      "Sempre nuove"
+     ],
+     [
+      "classici",
+      "Dai classici"
+     ]
+    ]
+   },
+   {
+    "id": "aiuto",
+    "label": "Aiuto",
+    "values": [
+     [
+      "livello",
+      "Secondo il livello"
+     ],
+     [
+      "tasti",
+      "I tasti si illuminano"
+     ],
+     [
+      "prima",
+      "Solo la prima nota"
+     ],
+     [
+      "niente",
+      "Solo a orecchio"
+     ]
+    ]
+   },
+   {
+    "id": "conta",
+    "label": "Che cosa conta",
+    "values": [
+     [
+      "tutto",
+      "Note e ritmo"
+     ],
+     [
+      "note",
+      "Solo le note"
+     ]
+    ]
+   },
+   {
+    "id": "dopo",
+    "label": "Dopo l’ascolto",
+    "values": [
+     [
+      "calma",
+      "Provi con calma"
+     ],
+     [
+      "subito",
+      "Tocca subito a te"
+     ]
+    ]
+   },
+   {
     "id": "brano",
-    "label": "Brano",
+    "label": "Brano da seguire",
     "values": [
      [
       "martino",
@@ -1140,7 +1218,7 @@
    },
    {
     "id": "mani",
-    "label": "Mani",
+    "label": "Mani, se segui il brano",
     "values": [
      [
       "due",
@@ -1158,7 +1236,7 @@
    },
    {
     "id": "velocita",
-    "label": "Velocità",
+    "label": "Velocità, se segui il brano",
     "values": [
      [
       "80",
@@ -1277,11 +1355,11 @@
    "pianoforte",
    "batteria"
   ],
-  "blurb": "Una mano ai tasti, una ai tamburi.",
+  "blurb": "Ascolta il giro e rifallo: una mano al piano, una ai tamburi.",
   "how": [
-   "In alto il piano, in basso i tamburi. Con il telefono di lato i tamburi stanno a sinistra.",
-   "Si aggiunge una parte alla volta: si va avanti quando il giro tiene.",
-   "In Libero quello che suoni entra nel giro e ti accompagna."
+   "L’app suona un giro di piano e tamburi. Tu lo devi ricreare.",
+   "Prima di farti sentire puoi provare quanto vuoi e riascoltare solo il piano o solo i tamburi.",
+   "In Libero invece quello che suoni entra nel giro e ti accompagna."
   ],
   "options": [
    {
@@ -1289,8 +1367,12 @@
     "label": "Modo",
     "values": [
      [
+      "ricrea",
+      "Ricrea il giro"
+     ],
+     [
       "tappe",
-      "A tappe"
+      "Una parte alla volta"
      ],
      [
       "libero",
@@ -1304,7 +1386,7 @@
     "values": [
      [
       "tutte",
-      "Più basi di fila"
+      "Tutte"
      ],
      [
       "rock",
@@ -1321,6 +1403,56 @@
      [
       "funk",
       "Funk"
+     ]
+    ]
+   },
+   {
+    "id": "aiuto",
+    "label": "Aiuto",
+    "values": [
+     [
+      "livello",
+      "Secondo il livello"
+     ],
+     [
+      "tasti",
+      "I tasti si illuminano"
+     ],
+     [
+      "prima",
+      "Solo la prima nota"
+     ],
+     [
+      "niente",
+      "Solo a orecchio"
+     ]
+    ]
+   },
+   {
+    "id": "conta",
+    "label": "Che cosa conta",
+    "values": [
+     [
+      "tutto",
+      "Note e ritmo"
+     ],
+     [
+      "note",
+      "Solo le note"
+     ]
+    ]
+   },
+   {
+    "id": "dopo",
+    "label": "Dopo l’ascolto",
+    "values": [
+     [
+      "calma",
+      "Provi con calma"
+     ],
+     [
+      "subito",
+      "Tocca subito a te"
      ]
     ]
    },
