@@ -246,3 +246,9 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - **DECISO (25 dic): Strategia, da fare: R1, R2, R3, R4, R7 (tempo reale) e T1, T2, T4, T5, T6, T7, T9 (a turni)** (`idee/strategia.md`). Non scelte, non riproporle: R5, R6, R8, T3, T8, T10, T11, T12. Famiglia nuova `strategia`; ci si spostano anche L'ultima diga, Consiglio di guerra, Tribù, Ordini segreti, Il mondo diviso.
 - **Musica a memoria (25 dic, utente):** «lo voglio più diretto, bisogna proprio ricordare la musica, non rispondere a domande semplificate». Rifatto: si ascolta e si rifà tutta, sui tasti o cantando (`js/rifai.js`); stessa cosa nella prova di Gare di memoria. Regola: un gioco di memoria chiede di rifare, non di riconoscere.
 - **25 dic, utente:** Cecchino, scatti delle gambe e altro. Corretto con un'andatura comune (`js/passo.js`: partenze e arresti graduali, piede a terra fermo, ginocchia, giravolte); giro sugli altri giochi con gente che cammina. **Mezzo secondo** gli piace: migliorare l'interfaccia e fare un'opzione 3D.
+
+### Lettere girate (chiesto)
+Anche la difficoltà massima è facilissima. Allargare molto il range e generalizzare oltre le lettere: molti più simboli, operazioni e modalità (proiezioni 3D, estrusioni, estensione lungo una linea, incroci di piani, colori, animazioni, integrazioni ecc., da inventare), molti livelli in più e una modalità in cui si sale e si scende di livello da soli secondo come si sta andando.
+
+### Orchestra interiore (chiesto)
+L'idea piace, ma è difficile da subito: serve un inizio molto più facile, crescita graduale e livello che sale e scende da solo (come in Lettere girate). Guardare anche gli altri giochi di immaginazione: troppo facili o troppo difficili?
