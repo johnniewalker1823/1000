@@ -5838,6 +5838,86 @@
   "muto": true
  },
  {
+  "id": "pugilato",
+  "order": 615,
+  "title": "Pugilato",
+  "family": "sport",
+  "tags": [
+   "ring",
+   "schivate",
+   "carriera"
+  ],
+  "blurb": "Guardalo bene: il colpo si vede prima.",
+  "how": [
+   "Tocca a sinistra o a destra per colpire: nella parte alta dello schermo il viso, in basso il corpo. Colpisci dove non c’è la guardia.",
+   "Striscia di lato per schivare, in giù per abbassarti; tieni premuto per coprirti. Dopo una schivata l’avversario resta scoperto.",
+   "Ogni avversario si prepara sempre allo stesso modo. Se lo anticipi mentre carica guadagni un colpo pesante. I colpi parati tolgono fiato."
+  ],
+  "options": [
+   {
+    "id": "avversario",
+    "label": "Avversario",
+    "values": [
+     [
+      "carriera",
+      "Carriera"
+     ],
+     [
+      "0",
+      "Brandi"
+     ],
+     [
+      "1",
+      "Okafor"
+     ],
+     [
+      "2",
+      "Lindgren"
+     ],
+     [
+      "3",
+      "Moreno"
+     ],
+     [
+      "4",
+      "Volkov"
+     ],
+     [
+      "5",
+      "Nakamura"
+     ],
+     [
+      "6",
+      "Baptiste"
+     ],
+     [
+      "7",
+      "Castellan"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "scopa",
   "order": 700,
   "title": "Scopa",
