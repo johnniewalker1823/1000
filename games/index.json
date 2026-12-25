@@ -14940,5 +14940,275 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "indovina",
+  "order": 2003,
+  "title": "Indovina il disegno",
+  "family": "disegno",
+  "tags": [
+   "parole",
+   "a turni"
+  ],
+  "blurb": "Tu disegni e il telefono indovina. Poi lui disegna, e tocca a te.",
+  "how": [
+   "Quando disegni, il telefono dice che cosa vede mentre tracci le linee. Falle grandi e semplici.",
+   "Quando disegna lui, sono schizzi fatti da persone vere: scrivi la parola prima che finisca il tempo.",
+   "Con l’AI accesa ti toccano scene e idee, non solo oggetti."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "ruolo",
+    "label": "Chi disegna",
+    "values": [
+     [
+      "turni",
+      "A turno"
+     ],
+     [
+      "disegna",
+      "Sempre io"
+     ],
+     [
+      "indovina",
+      "Sempre il telefono"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Disegni difficili, guarda l’AI",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "amemoria",
+  "order": 2004,
+  "title": "A memoria",
+  "family": "disegno",
+  "tags": [
+   "memoria"
+  ],
+  "blurb": "Guardi una figura pochi secondi, poi la ridisegni da solo.",
+  "how": [
+   "Tocca, guarda, poi rifalla nello stesso posto del foglio.",
+   "Conta dove stanno le cose, non la bella mano.",
+   "Più avanti va rifatta allo specchio, sottosopra o girata."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "figure",
+    "label": "Figure",
+    "values": [
+     [
+      "tutto",
+      "Di tutto"
+     ],
+     [
+      "punti",
+      "Percorsi"
+     ],
+     [
+      "forme",
+      "Forme"
+     ],
+     [
+      "schizzi",
+      "Schizzi"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "falsario",
+  "order": 2005,
+  "title": "Il falsario",
+  "family": "disegno",
+  "tags": [
+   "pittura",
+   "quadri celebri"
+  ],
+  "blurb": "Rifai un pezzo di quadro celebre in due minuti. Poi un perito confronta.",
+  "how": [
+   "Scegli un colore e un pennello, e copia. Prima le macchie grandi, poi i particolari.",
+   "Il perito guarda se i colori sono al posto giusto: il tremolio lo perdona, un cielo sbagliato no.",
+   "Al livello difficile i colori li mescoli tu."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "calligrafia",
+  "order": 2006,
+  "title": "Calligrafia",
+  "family": "disegno",
+  "tags": [
+   "pennino",
+   "calma"
+  ],
+  "blurb": "Un pennino vero: largo quando rallenti, sottile quando vai svelto.",
+  "how": [
+   "Scrivi sopra il modello. Nei tratti in giù vai piano, in quelli in su accelera.",
+   "Contano la forma, i pieni e i sottili, e quante volte stacchi la mano.",
+   "Un foglio su tre è senza guida: guardi il modello e lo copi."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "stile",
+    "label": "Scrittura",
+    "values": [
+     [
+      "inglese",
+      "Corsivo inglese"
+     ],
+     [
+      "tondo",
+      "Corsivo tondo"
+     ]
+    ]
+   },
+   {
+    "id": "cosa",
+    "label": "Che cosa",
+    "values": [
+     [
+      "tutto",
+      "Dalle lettere alle parole"
+     ],
+     [
+      "lettere",
+      "Lettere"
+     ],
+     [
+      "parole",
+      "Parole"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "cinque",
+  "order": 2007,
+  "title": "Cinque secondi",
+  "family": "disegno",
+  "tags": [
+   "riflessi",
+   "minigiochi"
+  ],
+  "blurb": "Una parola, un gesto, via la prossima. Sempre più svelte.",
+  "how": [
+   "Leggi il verbo e fallo: spegni, taglia, versa, infila, non toccare.",
+   "Hai quattro errori. Ogni cinque prove si accelera.",
+   "Ogni dieci c’è un disegno da fare, e il telefono deve riconoscerlo."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
