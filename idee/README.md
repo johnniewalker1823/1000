@@ -142,3 +142,10 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - Ogni livello di scomposizione vale (想 = 相+心 oppure 木+目+心): più pezzi, più punti.
 - Stesse componenti ma caratteri diversi (杏 / 呆): conta la disposizione (sopra, sotto, fianco, dentro).
 - Caratteri validi: livelli HSK, opzione per accettare anche i rari. Dopo ogni carattere: pinyin e significato.
+
+**Segnalazioni dell'utente, 25 dicembre (pomeriggio):**
+- Assalto e bici/slitta: animazioni a scatti e innaturali → orologio stabilizzato per tutti i giochi, passi intermedi nella fisica, omini con pose graduali. Fatto.
+- Circo: la grafica deve corrispondere (cavallo e cavaliere passano davvero nel cerchio) → contorno vero. Fatto.
+- «Bull Fight non era così» → rifare `corrida` come l'originale: si gira liberi per l'arena vista dall'alto di tre quarti, un tasto per la cappa e uno per la spada, si colpisce il segno sulla schiena; poi un secondo toro da evitare, e prove bonus senza armi. Restano il carattere dei tori, il duello di nervi, tempo e angolo della spada.
+- Bici/slitta e moto: i comandi non servivano → tolto il raddrizzamento automatico, atterraggi che danno o tolgono velocità, tempi da oro, argento e bronzo. Fatto.
+- Regola per tutti: con un solo tasto premuto non si deve arrivare, e la grafica deve essere quella usata per i contatti.

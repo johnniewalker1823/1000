@@ -217,9 +217,9 @@ function start(meta, opt, Game, nuova) {
     cv.width = r.width * d; cv.height = r.height * d; api.g.setTransform(d, 0, 0, d, 0, 0); me.game?.resize?.();
   };
   me.fit(); me.game = new Game(api);
-  const loop = () => {
+  const loop = t => {
     if (run !== me || me.paused || me.done) return;
-    const g = api.g; g.globalAlpha = 1; g.lineCap = 'butt'; me.game.frame(audio.heard(performance.now())); me.raf = requestAnimationFrame(loop);
+    const g = api.g; g.globalAlpha = 1; g.lineCap = 'butt'; me.game.frame(audio.heard(t || performance.now())); me.raf = requestAnimationFrame(loop);
   };
   me.loop = loop; loop(); wake();
 }

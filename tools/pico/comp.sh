@@ -1,0 +1,1 @@
+zv/bin/python -m ziglang cc -target wasm32-wasi -mexec-model=reactor -Os -fno-sanitize=all -fwrapv -Wno-everything -s -DPICO_PLATFORM=PICO_Linux -D__linux__ -Dlinux -D_WASI_EMULATED_PROCESS_CLOCKS -o pico.wasm l/*.c -lwasi-emulated-process-clocks
