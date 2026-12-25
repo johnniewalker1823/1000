@@ -158,3 +158,4 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - **Chiesto dall'utente (25 dic): interfacce stabili in tutti i giochi.** In Ruzzle lo schema si alzava e si abbassava col timer; nella composizione dei caratteri cinesi la griglia cambiava posto e si toccava quello sbagliato. Regola: ciò che si tocca non si sposta mai mentre si gioca (messaggi, timer, elenchi hanno spazio riservato).
 - 2304 `custode`: fatto. Con questo i giochi di ruolo sono completi. Controllo automatico delle interfacce: `node tests/stabile.mjs`.
 - **Cruciverba (25 dic):** toccare la casella già selezionata gira tra orizzontale e verticale (fatto, visibile anche senza schema).
+- Da tavolo fatti: 2400 `dubito`, 2401 `calma`, 2403 `ricercato`, 2404 `bandiera`. Restano Cluedo (2405), Monopoli (2406), Risiko (2407), Mahjong (2408).

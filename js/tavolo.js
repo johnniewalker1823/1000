@@ -25,6 +25,7 @@ export class Tavolo extends Base {
   // ciò che si tocca non cambia posto: finché sullo schermo restano gli stessi tasti, ogni riga tiene l'altezza più grande avuta
   // e la griglia, se sopra sparisce qualcosa, resta dov'era
   ferme() {
+    if (!this.el.children) return;
     const per = {}, B = [...this.el.querySelectorAll('[data-a]')]; for (const b of B) (per[b.dataset.a] ??= []).push(b); const g = Object.values(per).filter(x => x.length > 2).sort((a, b) => b.length - a.length)[0] || (B.length ? B : null), v = this.anc; if (!g) { this.anc = null; return; }
     const F = [...this.el.children].filter(e => !e.classList.contains('volo')), n = g.map(b => b.textContent), p = [this.pagina, this.s?.fase, this.s?.i].join(), a = g[0].dataset.a, c = {}, nomi = F.map(e => { const k = e.tagName + '.' + (e.getAttribute('class') || '').replace(/\bon\b/, ''); return k + (c[k] = (c[k] || 0) + 1); });
     const uguali = v && v.p === p && v.a === a && Math.abs(v.n.length - n.length) < 3 && n.filter(x => v.n.includes(x)).length >= Math.min(n.length, v.n.length) * .5, h = uguali ? v.h : {};
