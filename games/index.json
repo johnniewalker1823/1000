@@ -14236,5 +14236,57 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "suoceri",
+  "order": 1802,
+  "title": "Cena con i suoceri",
+  "family": "storie",
+  "tags": [
+   "commedia",
+   "tempo reale",
+   "vampiri"
+  ],
+  "blurb": "I genitori di Marco vengono a cena. La tua famiglia ha promesso di comportarsi normalmente.",
+  "how": [
+   "Tocca una stanza per andarci, una persona per occupartene: portala altrove, intrattienila, versale da bere.",
+   "Tieni i parenti assetati lontani dagli ospiti e gli ospiti lontani da cantina, soffitta e frigorifero. E ricordati di servire la cena.",
+   "Ogni potere rimedia a un guaio e ne prepara un altro."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "durata",
+    "label": "Serata",
+    "values": [
+     [
+      "normale",
+      "Normale, 5 minuti"
+     ],
+     [
+      "breve",
+      "Breve, 3 minuti"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
