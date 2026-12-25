@@ -99,3 +99,6 @@ FACCE: mai la stessa immagine due volte; la stessa persona torna con altra angol
 **Musica, chiesti dall'utente (tastiera larga che si sposta e tolleranza come in Pianista):** (1) Accordi: creare accordi sulla tastiera; (2) Due mani: melodia e armonia insieme, più linee; (3) Piano e batteria insieme.
 
 **AI (utente):** userà due chiavi, OpenRouter e Claude, incollate solo nelle Opzioni dell'app sul telefono. OpenRouter anche per le immagini (facce di All'ingresso).
+
+**Padel tattico (utente, gioco a parte in Sport, il Padel attuale resta):** decidi tu come si muove il giocatore. Pollice sinistro = leva, destro = gesto del colpo. Colpi veri (chiquita, globo, bandeja, víbora, remate, uscita di parete, contropared), posizione conta (rete/fondo, centro, angoli), indicazioni al compagno (sali, resta, copri il centro, scambia lato), stanchezza leggera, avversari con abitudini da scoprire. Opzione tempo: vero / rallenta quando tocca a te.
+**Fatti:** Accordi, A due mani, Piano e batteria.
