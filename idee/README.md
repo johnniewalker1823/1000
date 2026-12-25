@@ -159,3 +159,6 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - 2304 `custode`: fatto. Con questo i giochi di ruolo sono completi. Controllo automatico delle interfacce: `node tests/stabile.mjs`.
 - **Cruciverba (25 dic):** toccare la casella già selezionata gira tra orizzontale e verticale (fatto, visibile anche senza schema).
 - Da tavolo fatti: 2400 `dubito`, 2401 `calma`, 2403 `ricercato`, 2404 `bandiera`. Restano Cluedo (2405), Monopoli (2406), Risiko (2407), Mahjong (2408).
+- **Classici del telefonino, chiesto dall'utente (25 dic): «Facciamo pure angry birds? Potrebbe essere sezione classici del telefonino oppure pensa altre alternative».** Angry Birds (nome nostro «La fionda») CONFERMATO: farlo, famiglia `telefonino`, ordini 2500+. Proposte 1-22 mandate in `classici-del-telefonino.md`, in attesa dei numeri da tenere.
+- Fatto 2405 `villa` (Cluedo). Restano Monopoli (2406), Risiko (2407), Mahjong (2408).
+- Classici del telefonino, SCELTI: Angry Birds (2500 `fionda`), Flappy Bird 11 (2501), Candy Crush 14 (2502), Monument Valley 18 (2503). «forse non ci sono molti bei giochi tra i classici del telefonino»: gli altri NON si fanno e non si ripropongono.
