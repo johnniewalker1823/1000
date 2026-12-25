@@ -16657,6 +16657,26 @@
   "muto": true
  },
  {
+  "id": "torri",
+  "order": 2503,
+  "title": "Torri impossibili",
+  "family": "telefonino",
+  "tags": [
+   "monument valley",
+   "illusioni",
+   "escher",
+   "rompicapo"
+  ],
+  "blurb": "Strade che non si toccano, finché non le guardi dal punto giusto.",
+  "how": [
+   "Trascina i pezzi colorati per girarli o farli scorrere. Tocca un punto per mandarci il viandante.",
+   "Due strade che si toccano sullo schermo si toccano davvero, anche se una è lontanissima.",
+   "Sui pezzi che girano in piano ci puoi salire e farti portare."
+  ],
+  "options": [],
+  "muto": true
+ },
+ {
   "id": "vialibera",
   "order": 2504,
   "title": "Via libera",
