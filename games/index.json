@@ -4766,9 +4766,9 @@
   ],
   "blurb": "Conta l’equilibrio, non la velocità.",
   "how": [
-   "«Gas» e «Freno» a destra, «Avanti» e «Indietro» a sinistra per il peso. Il gas alza il muso, e in salita ti ribalta.",
-   "In aria il gas alza il muso e il freno lo abbassa: atterra parallelo al terreno e prendi velocità.",
-   "Se cadi riparti dall’ultima bandiera. Un giro completo in aria vale punti."
+   "«Gas» e «Freno» a destra, peso «Avanti» e «Indietro» a sinistra. Il gas alza il muso: se lo tieni sempre premuto ti ribalti, soprattutto in salita.",
+   "Per i gradini alza la ruota davanti con peso indietro e gas, poi butta il peso avanti.",
+   "In aria il gas alza il muso e il freno lo abbassa: atterra parallelo al terreno e prendi velocità. Se cadi riparti dall’ultima bandiera."
   ],
   "options": [
    {
@@ -8736,8 +8736,8 @@
   ],
   "blurb": "Salti, assi in bilico e tronchi: arriva in fondo in piedi.",
   "how": [
-   "Pedala e frena a destra; a sinistra sposti il peso. In salita pedalare alza la ruota davanti: peso in avanti.",
-   "In aria usa il peso per atterrare parallelo al terreno: se è perfetto prendi velocità, se è storto la perdi.",
+   "Pedala e frena a destra, sposta il peso a sinistra. In salita pedalare alza la ruota davanti: peso avanti, o ti ribalti.",
+   "In aria nessuno ti raddrizza: usa il peso per atterrare parallelo al terreno. Perfetto prendi velocità, storto la perdi.",
    "Peso in avanti in piano vai più forte, ma ogni ostacolo ti ribalta. Ogni percorso ha tempi da bronzo, argento e oro."
   ],
   "options": [
