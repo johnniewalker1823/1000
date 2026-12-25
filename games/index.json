@@ -10498,5 +10498,65 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "pulizie",
+  "order": 1208,
+  "title": "Pulizie di casa",
+  "family": "mestieri",
+  "tags": [
+   "macchie",
+   "prodotti",
+   "casa"
+  ],
+  "blurb": "Il prodotto giusto sulla macchia giusta, senza rovinare niente.",
+  "how": [
+   "Scegli un prodotto e passalo col dito. Se serve, lascialo agire. Poi scegli l’attrezzo e strofina.",
+   "Ogni materiale ha i suoi nemici: l’acido rovina il marmo, l’acqua il parquet.",
+   "Sciacqua sempre tra un prodotto e l’altro: candeggina e acido insieme fanno un gas velenoso."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "scuola",
+      "Scuola"
+     ],
+     [
+      "casa",
+      "Tutta la casa"
+     ],
+     [
+      "ospiti",
+      "Arrivano gli ospiti"
+     ],
+     [
+      "esame",
+      "Esame"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
