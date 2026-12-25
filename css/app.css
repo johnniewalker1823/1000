@@ -164,3 +164,4 @@ dialog.esperto{margin:auto;width:min(92vw,460px);max-height:86vh;overflow:auto;p
 .vil{display:grid;place-items:center;margin:0 auto 3px}
 .og{vertical-align:-.16em}
 .pal{position:absolute;right:8%;bottom:4px;transform:rotate(-6deg)}
+.cv>span:last-child{overflow-wrap:anywhere}.g2>.tb,.g3>.tb{min-width:0}
