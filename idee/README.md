@@ -150,3 +150,5 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - Bici/slitta e moto: i comandi non servivano → tolto il raddrizzamento automatico, atterraggi che danno o tolgono velocità, tempi da oro, argento e bronzo. Fatto.
 - Regola per tutti: con un solo tasto premuto non si deve arrivare, e la grafica deve essere quella usata per i contatti.
 - Fatti e pubblicati il 25 dicembre: `corrida` rifatta come l’originale, `ascolta` (Memoria), `voci` (Concentrazione).
+- 2206 `copertura` (Sotto copertura): fatto. Missioni: lancio, villa, moto, fondale, treno, base. `js/giro.js` trova la strada nelle carte di caselle e controlla che i livelli si finiscano.
+- Motore `js/lato.js`: i corpi vibravano di un punto a terra e risultavano in aria; corretto (vale per Assalto).
