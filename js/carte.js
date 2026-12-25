@@ -1,5 +1,6 @@
 // Base dei giochi di carte: disegno delle carte italiane e francesi, turni degli avversari con le pause giuste.
 import { Tavolo, bt, esc } from './tavolo.js';
+import { tondo } from './seduti.js';
 export { bt, esc };
 const COL = ['#d99a1c', '#c8402a', '#2f6fae', '#3b8547'];
 export const SEMI = ['denari', 'coppe', 'spade', 'bastoni'], nomeV = v => v < 8 ? ['', 'Asso', 'Due', 'Tre', 'Quattro', 'Cinque', 'Sei', 'Sette'][v] : ['Fante', 'Cavallo', 'Re'][v - 8];
@@ -29,6 +30,7 @@ export class Carte extends Tavolo {
   // ritardo(): secondi prima del prossimo passo automatico, null se tocca a chi gioca. avanza(): quel passo.
   tempo(now) { if (this.over) return; const d = this.ritardo(); if (d === null) { this.pr = null; return; } this.pr ??= now + d; if (now >= this.pr) { this.pr = null; this.avanza(); if (!this.over) { this.salva(); this.disegna(); } } }
   passo() { if (this.over) return; if (this.ritardo() !== null) { this.pr = null; this.avanza(); if (!this.over) { this.salva(); this.disegna(); } } else super.passo(); }
-  posti(l) { return `<div class="posti">${l.map(x => `<div class="${x.t ? 'tocca' : ''}"><b>${esc(x.n)}</b>${x.d}</div>`).join('')}</div>`; }
+  // tutti attorno al tavolo; o come in seduti.js
+  tavolone(l, centro, o) { return tondo(l, centro, o); }
   chiudi(mie, sue, tot, extra = []) { const v = mie > sue; this.score = Math.max(0, Math.round(this.punteggio ?? mie * 100)); this.fine(v ? (mie - sue >= tot * .35 || this.lv === 2 ? 3 : 2) : mie >= sue * .7 ? 1 : 0, [['Punti', `${mie} a ${sue}`], ...extra], v ? 'Hai vinto' : 'Hai perso'); }
 }

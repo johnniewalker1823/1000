@@ -17332,9 +17332,9 @@
   ],
   "blurb": "Dadi sotto il bicchiere: si dichiara, si crede, si smaschera.",
   "how": [
-   "Si dichiara quanti dadi con una certa faccia ci sono sul tavolo, contando quelli di tutti. Gli uno valgono da jolly.",
-   "Chi viene dopo alza oppure dice «Dubito»: chi ha torto perde un dado.",
-   "Nel Tokyo si hanno due dadi soli. 2-1 batte tutto, poi le coppie, poi i numeri."
+   "Perudo: si dichiara quanti dadi con una certa faccia ci sono sul tavolo, contando quelli di tutti. Gli uno valgono da jolly. Chi viene dopo alza oppure dice «Dubito».",
+   "Tokyo: un bicchiere solo, due dadi, e ogni volta si deve dichiarare di più. 2-1 batte tutto, poi le coppie, poi i numeri.",
+   "Guarda le facce: chi bluffa spesso si tradisce, ognuno a modo suo, e a ogni partita cambia. Per andare avanti prima tocca il tavolo."
   ],
   "options": [
    {
@@ -17388,6 +17388,24 @@
      [
       "5",
       "5"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Ritmo",
+    "values": [
+     [
+      "calmo",
+      "Calmo"
+     ],
+     [
+      "normale",
+      "Normale"
+     ],
+     [
+      "svelto",
+      "Svelto"
      ]
     ]
    }

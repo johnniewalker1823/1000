@@ -1,0 +1,3 @@
+const floor = Math.floor, G = { 0: [], 1: [4], 2: [2, 6], 3: [2, 4, 6], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+export const FAC = ['', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei'];
+export const dado = (n, w = 44, st = '') => `<svg viewBox="0 0 60 60" width="${w}" height="${w}" style="display:block;${st}" aria-label="${n ? FAC[n] : 'coperto'}"><rect x="2" y="2" width="56" height="56" rx="11" fill="${n ? '#f8f1df' : '#7a3b2a'}"/>${n ? G[n].map(i => `<circle cx="${15 + i % 3 * 15}" cy="${15 + floor(i / 3) * 15}" r="${n === 1 ? 9 : 5.5}" fill="${n === 1 ? '#d93a1e' : '#17292b'}"/>`).join('') : '<path d="M14 30h32M30 14v32" stroke="#a65a40" stroke-width="4" stroke-linecap="round"/>'}</svg>`;

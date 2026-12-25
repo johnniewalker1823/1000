@@ -1,0 +1,34 @@
+# Regole di Mille
+
+Raccolta di giochi per telefono (Android, app installata), in italiano, giocabile senza rete. Valgono per i giochi nuovi e per ogni correzione.
+
+## La regola che viene prima di tutte
+**Un difetto segnalato in un gioco va cercato in tutti gli altri, e corretto ovunque ci sia.** Prima si corregge quello segnalato, poi si guardano tutti gli altri della stessa specie (schermata per schermata, non solo il codice), poi si annota qui la regola generale. Una segnalazione è chiusa solo quando il giro è finito.
+
+## Quello che si vede
+- **Mai un gioco fatto di etichette.** Un gioco si capisce guardandolo: carte illustrate, personaggi con una faccia o una figura, luoghi disegnati, effetti mostrati con icona grande e numero. Il testo spiega, non sostituisce il disegno. Vale per i mazzi da costruire, per Rioni (quello delle proprietà) e per tutti gli altri.
+- **Niente emoji del telefono** come illustrazioni: cambiano da un telefono all'altro.
+- **Chi sta attorno a un tavolo si vede attorno a un tavolo**: persone sedute in tondo con ritratto, nome e quello che hanno davanti a loro (`js/seduti.js`). Mai nomi in righe o colonne.
+- Testo leggibile: mai sotto i 14 px per qualcosa che serve a giocare. Ogni termine del gioco si può toccare o leggere spiegato.
+- Ciò che si tocca non cambia posto mentre si gioca (`node tests/stabile.mjs`).
+- I giochi reggono anche il telefono in orizzontale (800×360), altrimenti `"dritto": true` in `meta.json`.
+
+## Quello che succede
+- **Si deve poter seguire che cosa fanno gli altri.** Le mosse degli avversari avvengono una alla volta, con calma, con un movimento visibile dal punto di partenza a quello d'arrivo: la carta va da chi la gioca al tavolo, il bicchiere passa di mano, la pedina cammina casella per casella, i soldi passano da uno all'altro. Mai un risultato che compare già fatto.
+- **Le facce reagiscono**: chi pensa, chi dubita, chi ci crede, chi vince e chi perde si vede in faccia. Nei giochi di bluff è il cuore del gioco.
+- Ritmo calmo come valore di partenza; chi vuole lo accelera dalle opzioni o toccando il tavolo.
+- Movimento dolce: velocità graduali; il passo dipende dalla strada fatta, mai dal tempo.
+- Le collisioni usano la forma disegnata. Tenere premuto un tasto non deve bastare a finire un gioco.
+
+## Il gusto
+- Niente trovate strambe fini a sé stesse: armi, personaggi e luoghi credibili. L'umorismo solo nelle commedie.
+- Giochi ispirati ad altri: nome, personaggi, disegni e musica originali; il titolo d'origine solo fra le etichette di ricerca. Prima di rifarne uno, conoscerlo bene.
+- Musica solo nei giochi musicali; negli altri effetti sonori.
+- Testi senza maschile o femminile riferito a chi gioca. Frasi semplici.
+- Niente potenziamenti permanenti che fingono bravura: chi gioca senza pensare deve perdere.
+
+## Il resto
+- Contenuti finiti: dire quanti ne restano da vedere e poterne creare altri con l'AI (`scorta`). L'AI è sempre facoltativa e spenta in partenza. Le chiavi stanno solo sul telefono: mai nel codice, mai chieste in chat.
+- Regolamenti veri con la fonte (federazioni, codici di gara), mai inventati.
+- Le decisioni già prese non si richiedono; le idee non scelte non si ripropongono. L'elenco è in `idee/README.md`.
+- Dopo ogni modifica: guardare le schermate, `node tests/quick.mjs`, `node tests/stabile.mjs`, `node tests/menu.mjs`; poi `node tools/build.mjs`.

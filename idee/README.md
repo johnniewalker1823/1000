@@ -217,3 +217,13 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - **25 dic, dall'utente:** Svela il quadro in orizzontale non andava → campo largo e dati di fianco. Controllati tutti i giochi in orizzontale: 167 hanno `"dritto": true` nel meta.json e restano verticali. Un gioco nuovo va guardato anche a 800x360; se non regge, `dritto`.
 - **25 dic, dall'utente:** La corona a scatti → la gente si fermava e ripartiva 18 volte al secondo (soglia di arrivo), galoppo che cambiava fase di colpo. Regola: chi insegue un bersaglio usa velocità graduale (`va`), la fase del passo viene dalla strada fatta, mai da `now * velocità`.
 - **25 dic, tower defense (in sospeso, in discussione):** piace Robo Defense, ma l'utente dubita che ci sia vera bravura («una truffa, tipo vampire survivors»). Regole di prova in `idee/bozze/lineatiro-campo.js`: un giocatore automatico che compra solo il miglior danno per moneta vince 11 mappe su 12. Se si riprende, quel giocatore deve perdere; niente potenziamenti permanenti che fingono bravura.
+
+## Segnalazioni del 25 dicembre
+- **Regola generale:** ogni difetto segnalato in un gioco va cercato e corretto in tutti gli altri che ce l'hanno.
+- Poker: i giocatori vanno seduti in tondo attorno a un tavolo, non in righe. Vedere tutti i giochi con piu' persone al tavolo.
+- Burraco: manca il regolamento ABI (abiburraco.it, codice di gara 2026).
+- Mazzi da costruire (scalata, mercato, trecorsie, slot, dadi, processo, colonia, armonico): illeggibili, tutto etichette. Rifare con illustrazioni vere, ambienti, effetti a icone, spiegazioni.
+- Gioco profondo che dia la sensazione della macchina che cresce, con bravura che aumenta quasi all'infinito.
+- Tokyo (e tutti i giochi da tavolo): non si segue che cosa succede. Lento, animato, facce che reagiscono, tavolo vero. Fatto in Dubito; da portare negli altri.
+- Rioni (il gioco delle proprieta'): illeggibile, tutto testo. Come i mazzi da costruire: caselle, carte e scambi disegnati.
+- Le regole generali stanno in `CLAUDE.md`.

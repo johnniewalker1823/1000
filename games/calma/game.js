@@ -1,6 +1,6 @@
 // Calma! — la corsa delle quattro pedine (Mensch ärgere Dich nicht), da soli o in quattro sullo stesso telefono.
 import { Tavolo, bt } from '../../js/tavolo.js';
-import { dado } from '../dubito/game.js';
+import { dado } from '../dubito/dado.js';
 const COL = ['#ffc233', '#ff5a3c', '#5fb0f0', '#4fd0a0'], SCU = ['#8a6410', '#8c2413', '#1f5c8c', '#1d7a58'], NC = ['Giallo', 'Rosso', 'Blu', 'Verde'];
 const VIA = []; { let x = 0, y = 4; const v = (dx, dy, n) => { for (let i = 0; i < n; i++) { VIA.push([x, y]); x += dx; y += dy; } }; v(1, 0, 4); v(0, -1, 4); v(1, 0, 2); v(0, 1, 4); v(1, 0, 4); v(0, 1, 2); v(-1, 0, 4); v(0, 1, 4); v(-1, 0, 2); v(0, -1, 4); v(-1, 0, 4); v(0, -1, 2); }
 const CASA = [i => [1 + i, 5], i => [5, 1 + i], i => [9 - i, 5], i => [5, 9 - i]], BASE = [[0, 0], [9, 0], [9, 9], [0, 9]];
