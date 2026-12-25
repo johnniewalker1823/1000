@@ -14,4 +14,4 @@ Tutte con battute originali. Con l'AI accesa, avversari e battute sono sempre nu
 10. **Il comizio.** Rispondi a chi ti contesta dalla piazza senza perdere la folla.
 11. **Il duello di indovinelli.** Domande e risposte contro una sfinge, un drago, una vecchia al ponte.
 
-Se qualcuna non ti piace, basta dirmi il numero.
+Scelte: 1, 3, 5, 6, 7, 8, 10, 11.

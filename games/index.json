@@ -5670,6 +5670,174 @@
   "muto": true
  },
  {
+  "id": "biliardino",
+  "order": 613,
+  "title": "Biliardino",
+  "family": "sport",
+  "tags": [
+   "quattro stecche",
+   "due mani",
+   "anche in due"
+  ],
+  "blurb": "Vietata la rullata.",
+  "how": [
+   "Due pollici, due stecche. Quando la palla è dietro hai portiere e difesa, quando è avanti mediana e attacco: il passaggio è automatico, le stecche tue si accendono di giallo.",
+   "Di lato sposti gli omini. Un colpo secco in avanti tira; tirando il dito indietro gli omini si alzano e fermano la palla.",
+   "In due sullo stesso telefono: ognuno gioca dalla sua metà dello schermo."
+  ],
+  "options": [
+   {
+    "id": "chi",
+    "label": "Chi gioca",
+    "values": [
+     [
+      "solo",
+      "Contro il telefono"
+     ],
+     [
+      "due",
+      "In due, uno per lato"
+     ]
+    ]
+   },
+   {
+    "id": "mani",
+    "label": "Comandi",
+    "values": [
+     [
+      "due",
+      "Due pollici, due stecche"
+     ],
+     [
+      "una",
+      "Un dito, la stecca più vicina"
+     ]
+    ]
+   },
+   {
+    "id": "gol",
+    "label": "Si vince a",
+    "values": [
+     [
+      "7",
+      "7 gol"
+     ],
+     [
+      "5",
+      "5 gol"
+     ],
+     [
+      "10",
+      "10 gol"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "puntadito",
+  "order": 614,
+  "title": "Calcio a punta di dito",
+  "family": "sport",
+  "tags": [
+   "da tavolo",
+   "a turni",
+   "anche in due"
+  ],
+  "blurb": "Miniature, panno verde e un dito.",
+  "how": [
+   "Tira indietro un omino e lascia: scivola nella direzione opposta. Se tocca la palla e resta alla tua squadra, continui tu.",
+   "Al massimo tre tocchi di fila con lo stesso omino. Se manchi la palla o colpisci prima un avversario, tocca all’altro.",
+   "Il gol vale solo se la palla è oltre la linea tratteggiata. Quando tira l’avversario, muovi il portiere con il dito."
+  ],
+  "options": [
+   {
+    "id": "chi",
+    "label": "Chi gioca",
+    "values": [
+     [
+      "solo",
+      "Contro il telefono"
+     ],
+     [
+      "due",
+      "In due"
+     ]
+    ]
+   },
+   {
+    "id": "regole",
+    "label": "Regole",
+    "values": [
+     [
+      "semplici",
+      "Semplici"
+     ],
+     [
+      "complete",
+      "Con il tiro di blocco del difensore"
+     ]
+    ]
+   },
+   {
+    "id": "gol",
+    "label": "Si vince a",
+    "values": [
+     [
+      "3",
+      "3 gol"
+     ],
+     [
+      "5",
+      "5 gol"
+     ],
+     [
+      "1",
+      "1 gol"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "scopa",
   "order": 700,
   "title": "Scopa",
