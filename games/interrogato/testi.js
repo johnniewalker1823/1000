@@ -1,3 +1,4 @@
+import { scorta } from '../../js/scorta.js';
 export const CASI = [
   ['Il furto al deposito', 'Ieri notte qualcuno ha svuotato un deposito vicino al porto. Tu non hai rubato niente, ma eri in zona.', 'Eri lì per aiutare tuo fratello, che lavora in nero e perderebbe tutto. Il suo nome non deve uscire.'],
   ['La lettera al giornale', 'Un giornale ha pubblicato documenti riservati della tua azienda. Vogliono sapere chi li ha consegnati.', 'È stata una tua collega, e aveva ragione. Tu l’hai accompagnata. Non vuoi tradirla.'],
@@ -51,3 +52,4 @@ Che tempo faceva?|Pioveva.|C’era nebbia.|Sereno, si vedevano le stelle.|Tirava
 >Fino a dove riusciva a vedere?|Fino all’angolo, fra le gocce.|A cinque metri, non di più.|Fino in fondo alla via, e oltre.|Bene, ma dovevo strizzare gli occhi per le raffiche.
 >Aveva l’ombrello?|Sì, e serviva.|No: contro la nebbia non serve.|No, perché mai?|Impossibile: si sarebbe rovesciato.`;
 export const V = []; for (const l of X.split('\n')) { if (l[0] === '>') V.at(-1).poi.push(l.slice(1).split('|')); else { const [d, ...v] = l.split('|'); V.push({ d, v, poi: [] }); } }
+scorta.banca('interrogato', V);

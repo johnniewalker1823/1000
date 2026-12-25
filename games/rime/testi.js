@@ -1,4 +1,5 @@
 // attacco 1 | attacco 2 | tuo primo verso | chiusura giusta | rima senza senso | senso senza rima | quasi rima
+import { scorta } from '../../js/scorta.js';
 export const R = `Sei salito sul palco con la voce che trema,|io ti studio da un’ora e non vedo il problema.|Trema solo chi arriva con il foglio imparato,|e il tuo foglio, si vede, te l’ha scritto un cognato.|e il tuo gatto domenica ha comprato un gelato.|e il tuo foglio, si vede, l’hai finito stanotte.|e il tuo foglio, si vede, ti è costato caro.
 Vengo dalla periferia, dove il cemento scotta,|ogni rima che lancio è una porta che sbotta.|Anch’io vengo da lì, dall’ultima fermata,|ma non serve gridarlo a ogni strofa cantata.|ma la zuppa di pesce va servita salata.|ma non serve gridarlo in ogni singolo verso.|ma non serve gridarlo ogni volta che si parla.
 Ho riempito le piazze, tu riempi un tinello,|sei la spalla, sei l’ombra, sei il fratello di quello.|Nel tinello, è vero, c’è una sedia soltanto,|ma chi viene a sentirmi se la contende, ogni tanto.|ma nel bosco d’inverno cresce verde l’amianto.|ma chi viene a sentirmi rimane fino a tardi.|ma chi viene a sentirmi se ne torna contento.
@@ -50,3 +51,4 @@ fortuna|luna|laguna|fortino|persona|lana|futuro
 polvere|risolvere|assolvere|scrivere|povere|polvo|vedere
 gola|viola|pistola|gelo|golf|colla|cola
 fiume|piume|schiume|fumo|fiamma|limone|lumi`.split('\n').map(x => x.split('|'));
+scorta.banca('rime', R);

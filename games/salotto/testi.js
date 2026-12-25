@@ -1,4 +1,5 @@
 // ospite | donna | influenza 0-2
+import { scorta } from '../../js/scorta.js';
 export const OSP = [['La duchessa di Bray', 1, 2], ['Il marchese d’Orval', 0, 1], ['La contessa di Sainte-Foy', 1, 1], ['L’abate Renaud', 0, 1], ['Il visconte di Corbel', 0, 0], ['Madame de Lussac', 1, 2], ['Il barone di Thiers', 0, 0], ['La marchesa di Vaudreuil', 1, 1], ['Il conte di Marsan', 0, 2]];
 export const VOCI = ['{n} ha impegnato i gioielli di famiglia: quelli che porta sono di vetro.', '{n} si fa scrivere le lettere d’amore dal segretario.', '{n} ha perso al gioco la tenuta di campagna, e in casa non lo sanno.', '{n} dice di avere trentacinque anni da undici anni.', '{n} ha comprato il titolo, e non da molto.', '{n} finge di leggere: tiene in mano il libro dal lato sbagliato.'];
 // o offesa / s sincero | frase | significato vero | falso | falso | arguta | neutra | offesa
@@ -29,3 +30,4 @@ s|La vostra lettera a mia sorella l’ha fatta sorridere, dopo mesi. Vi ringrazi
 s|Non sono d’accordo con una parola di ciò che avete detto, ma l’avete detto molto bene.|Rispetta il tuo modo di ragionare.|Ti sta dando dello sciocco.|Ti invita a tacere.|Allora domani lo ridirò peggio, così mi darete ragione.|Ognuno ha le sue idee.|Forse non avete capito!
 s|Il vostro giardino è piccolo, e non c’è un filo d’erba che non abbia un motivo. Lo preferisco al mio.|Gli piace davvero il tuo giardino.|Ti dice che sei povero.|Ti accusa di averlo copiato.|È piccolo perché ci lavoro io. Il vostro è grande perché vi vogliono bene in molti.|Vi inviterò in primavera.|Piccolo? Il vostro sembra una caserma!
 s|Mi hanno parlato male di voi in tre, stasera. Per questo ho voluto conoscervi.|È curioso e ben disposto verso di te.|Ti sta minacciando.|Ti dice che non sei gradito.|Solo in tre? Devo essere arrivato in ritardo.|Spero di smentirli.|Chi sono? Voglio i nomi!`.split('\n').map(x => x.split('|'));
+scorta.banca('salotto', F);

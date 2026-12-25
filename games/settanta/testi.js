@@ -1,4 +1,5 @@
 // Settanta giorni: terreni, gente, eventi. Effetti: o monete · c cibo · f ferite · g giorni persi · a compagno · t tesoro · v voce (rivela un luogo) · h cavallo · r reputazione · p perdi un compagno
+import { scorta } from '../../js/scorta.js';
 export const TER = { p: ['Pianura', '#6f8f4a', 1, .06], b: ['Bosco', '#2f6a45', 1, .22], c: ['Colline', '#93844f', 1, .16], m: ['Montagne', '#7c7f8a', 2, .34], s: ['Palude', '#4d6b5c', 2, .38], d: ['Deserto', '#c2a45e', 1, .3], a: ['Acqua', '#28566e', 9, 0] };
 export const EREDI = [
   { k: 'spada', n: 'Il generale', x: 'Vi hanno tolto il trono mentre eravate al fronte.', sp: 7, vi: 13, as: 3, o: 20 },
@@ -46,3 +47,4 @@ export const MISSIONI = [
   { k: 'lotta', t: 'Una banda sulle strade', x: 'Una banda numerosa si nasconde vicino a {D}. Il signore paga a cose fatte.', p: 140, n: 'banda' }, { k: 'lotta', t: 'Il troll', x: 'Vicino a {D} un troll si è preso un ponte, e poi il paese accanto.', p: 150, n: 'mostro' }, { k: 'rovina', t: 'Una reliquia', x: 'Nelle profondità di {D} c’è una reliquia della sua famiglia. Bisogna scendere almeno fino al terzo livello.', p: 160 }];
 export const FONDO = ['Una sala d’ingresso, con le impronte di chi è uscito in fretta.', 'Corridoi stretti. L’aria sa di pietra bagnata.', 'Una fila di colonne, e un rumore che si ferma quando vi fermate.', 'Affreschi: lo stesso re, sempre più vecchio, sempre più lontano dagli altri.', 'Una porta di bronzo, tiepida.', 'L’ultima camera. Il pavimento è coperto di polvere d’oro, senza una sola impronta.'];
 export const INSIDIE = [['Una lastra cede sotto i piedi.', 'f+2'], ['Frecce dal muro, vecchie ma puntuali.', 'f+2'], ['Il soffitto scende piano. Uscite lasciando le provviste.', 'c-5'], ['Una porta si chiude. Ci vuole un giorno per trovare l’altra.', 'g+1'], ['Qualcosa vi ascoltava.', 'l']];
+scorta.banca('settanta', EVENTI);

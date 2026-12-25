@@ -1,10 +1,11 @@
+import { scorta } from '../../js/scorta.js';
 import { Mente, bt, esc, ai } from '../../js/mente.js';
 import { OGG, PROB, PERCHE } from './dati.js';
 const cap = s => s[0].toUpperCase() + s.slice(1), S = { type: 'object', additionalProperties: false, required: ['funziona', 'racconto', 'punto_debole', 'altra_strada'], properties: { funziona: { type: 'integer', description: 'da 0 a 10: quanto funzionerebbe davvero' }, racconto: { type: 'string' }, punto_debole: { type: 'string' }, altra_strada: { type: 'string' } } }, SP = { type: 'object', additionalProperties: false, required: ['problema', 'oggetti'], properties: { problema: { type: 'string' }, oggetti: { type: 'array', items: { type: 'string' } } } };
 export default class extends Mente {
   get libero() { return this.api.opt.modo === 'libero' && !!ai.chiave; }
   fila() {
-    const r = this.r, C = []; for (const [p, N] of r.shuffle([...PROB]).slice(0, this.libero ? 3 : 5)) { const K = Object.keys(OGG), va = (o, n) => n[0].split('|').some(c => OGG[o][1].includes(c)); let T = null, g = 0; while (!T && g++ < 4000) { const L = r.shuffle([...K]).slice(0, this.libero ? 3 : this.by(5, 6, 8)); if (this.solve(L, N, va).length >= 1 && (this.libero || this.solve(L, N, va).length <= this.by(6, 4, 3))) T = L; } C.push(this.libero ? { k: 'scrivi', p, O: T.map(o => OGG[o][0]), N } : { k: 'usa', p, N, L: T, A: [null, null, null], sel: 0 }); } return C;
+    const r = this.r, C = []; for (const ip of scorta.ordine(r, 'treoggetti', PROB).slice(0, this.libero ? 3 : 5)) { const [p, N] = PROB[ip]; scorta.segna('treoggetti', ip); const K = Object.keys(OGG), va = (o, n) => n[0].split('|').some(c => OGG[o][1].includes(c)); let T = null, g = 0; while (!T && g++ < 4000) { const L = r.shuffle([...K]).slice(0, this.libero ? 3 : this.by(5, 6, 8)); if (this.solve(L, N, va).length >= 1 && (this.libero || this.solve(L, N, va).length <= this.by(6, 4, 3))) T = L; } C.push(this.libero ? { k: 'scrivi', p, O: T.map(o => OGG[o][0]), N } : { k: 'usa', p, N, L: T, A: [null, null, null], sel: 0 }); } return C;
   }
   // assegnazioni: a ogni necessità un oggetto diverso
   solve(L, N, va) { const R = []; for (const a of L) if (va(a, N[0])) for (const b of L) if (b !== a && va(b, N[1])) for (const c of L) if (c !== a && c !== b && va(c, N[2])) R.push([a, b, c]); return R; }

@@ -1,14 +1,15 @@
+import { scorta } from '../../js/scorta.js';
 import { Duello, bt } from '../../js/duelli.js';
 import { persona } from '../../js/volti.js';
 import { I, LUO, TEMI } from './testi.js';
 const pul = t => t.toUpperCase().normalize('NFD').replace(/[^A-Z]/g, '');
 // Tre avversari. A turno: rispondi al suo indovinello, poi ne scegli uno tuo, dal sacchetto, su un tema che non conosce.
 export default class extends Duello {
-  nuova() { const r = this.r; return { fase: 'viaggio', k: 0, p: 0, q: r.shuffle(I.map((_, i) => i)), sacco: null, vite: 3, giusti: 0, tot: 0, vinti: 0, av: LUO.map((l, i) => { const t = r.shuffle(TEMI.map((_, j) => j)); return { forti: t.slice(0, 2 + (i > 0) + (this.by(0, 0, 1))), deb: t.at(-1), nota: r.pick(['', '']) }; }) }; }
+  nuova() { const r = this.r; return { fase: 'viaggio', k: 0, p: 0, q: scorta.ordine(r, 'indovinelli', I), sacco: null, vite: 3, giusti: 0, tot: 0, vinti: 0, av: LUO.map((l, i) => { const t = r.shuffle(TEMI.map((_, j) => j)); return { forti: t.slice(0, 2 + (i > 0) + (this.by(0, 0, 1))), deb: t.at(-1), nota: r.pick(['', '']) }; }) }; }
   get L() { return LUO[this.s.k]; } get Av() { return this.s.av[this.s.k]; }
   pesca(n, f = () => true) { const s = this.s, o = []; for (let i = 0; i < s.q.length && o.length < n; i++) if (f(I[s.q[i]])) o.push(...s.q.splice(i--, 1)); if (o.length < n) { const us = new Set([...s.q, ...o, ...(s.sacco || [])]); s.q.push(...this.r.shuffle(I.map((_, i) => i).filter(i => !us.has(i)))); if (!o.length) return [s.q.shift()]; } return o; }
   a_via() { const s = this.s; s.lui = this.by(2, 3, 3) + (s.k === 2 ? 1 : 0); s.sacco ||= this.pesca(5, x => x.d < 3); this.lanciato(); }
-  lanciato() { const s = this.s, d = Math.min(3, 1 + s.k); let l = this.pesca(1, x => x.d >= Math.min(d, this.by(1, 2, 3)) && x.d <= d + 1); s.cur = l[0]; const x = I[s.cur]; s.fase = 'chiede'; s.es = null; s.lib = null; s.aiuto = 0; s.op = this.r.shuffle([x.a, ...this.r.shuffle([...x.no])]); s.rest = this.t0; s.mia = ''; s.let = this.r.shuffle([...pul(x.a), ...this.r.shuffle([...'EAIORNTLSC']).slice(0, Math.max(2, 10 - pul(x.a).length))]); }
+  lanciato() { const s = this.s, d = Math.min(3, 1 + s.k); let l = this.pesca(1, x => x.d >= Math.min(d, this.by(1, 2, 3)) && x.d <= d + 1); s.cur = l[0]; scorta.segna('indovinelli', s.cur); const x = I[s.cur]; s.fase = 'chiede'; s.es = null; s.lib = null; s.aiuto = 0; s.op = this.r.shuffle([x.a, ...this.r.shuffle([...x.no])]); s.rest = this.t0; s.mia = ''; s.let = this.r.shuffle([...pul(x.a), ...this.r.shuffle([...'EAIORNTLSC']).slice(0, Math.max(2, 10 - pul(x.a).length))]); }
   get t0() { return this.api.opt.tempo === 'si' ? this.by(50, 40, 30) : 0; } get scrive() { return this.api.opt.modo === 'lettere'; }
   a_rispondo(v) { const s = this.s, x = I[s.cur]; if (s.es) return; this.esito(v === x.a, v); }
   a_let(i) { const s = this.s, x = I[s.cur]; if (s.es) return; s.usate ||= []; const u = s.sel || (s.sel = []); if (u.includes(+i)) return; u.push(+i); s.mia = u.map(k => s.let[k]).join(''); if (s.mia.length === pul(x.a).length) { const ok = s.mia === pul(x.a); if (ok) { s.sel = null; this.esito(true, x.a); } else { this.suono('no'); s.sbagli = (s.sbagli || 0) + 1; if (s.sbagli > 2) { s.sel = null; this.esito(false, s.mia); } else { s.sel = null; s.mia = ''; } } } }

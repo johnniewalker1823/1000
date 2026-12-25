@@ -1,11 +1,12 @@
 // Oltre la cornice: vedi un pezzetto di quadro, decidi che cosa c'è intorno, e il quadro si apre.
+import { scorta } from '../../js/scorta.js';
 import { Base, C, clamp, text } from '../../js/base.js';
 import { rumore } from '../../js/rumori.js';
 import { QUADRI, quadro } from '../../js/quadri.js';
 import { Q } from './dati.js';
 const { min, max, round, floor } = Math, dol = t => t * t * (3 - 2 * t);
 export default class extends Base {
-  constructor(api) { super(api); this.i = 0; this.N = 7; this.ok = 0; this.tt = 0; const g = api.load('visti') || [], L = this.r.shuffle(Q.filter(q => !g.includes(q.q))); if (L.length < this.N) { L.push(...this.r.shuffle(Q.filter(q => !L.includes(q)))); api.save('visti', L.slice(0, this.N).map(q => q.q)); } else api.save('visti', [...g, ...L.slice(0, this.N).map(q => q.q)]); this.L = L.slice(0, this.N); this.apri(); }
+  constructor(api) { super(api); this.i = 0; this.N = 7; this.ok = 0; this.tt = 0; const L = scorta.ordine(this.r, 'cornice', Q).slice(0, this.N); L.forEach(i => scorta.segna('cornice', i)); this.L = L.map(i => Q[i]); this.apri(); }
   async apri() { this.fase = 'carica'; this.c = this.L[this.i]; try { this.im = await quadro(this.c.q); } catch { this.fase = 'errore'; return; } const [, , , w, h] = QUADRI[this.c.q], [x, y, s] = this.c.r; this.w = w; this.h = h; const l = s * w * this.by(1.25, 1, .85); this.b0 = [clamp(x * w - l / 2, 0, w - l), clamp(y * h - l / 2, 0, h - l), l, l]; const m = [w * .48, h * .48]; this.b1 = [clamp(x * w - m[0] / 2, 0, w - m[0]), clamp(y * h - m[1] / 2, 0, h - m[1]), ...m]; this.b2 = [0, 0, w, h]; this.p = 0; this.mie = []; this.box = this.b0; this.dom(); this.fase = 'chiede'; this.t0 = this.now; }
   dom() { const d = this.c.d[this.p]; if (d) this.op = this.r.shuffle([[d[1], 1], [d[2], 0], [d[3], 0]]); }
   // ultima prova: quale pezzo manca

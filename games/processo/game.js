@@ -1,3 +1,4 @@
+import { scorta } from '../../js/scorta.js';
 import { Tavolo, bt } from '../../js/tavolo.js';
 import { CASI } from './casi.js';
 // Ogni giurato pesa diversamente i quattro tipi di argomento. Opinione da -10 (contro) a +10 (con te).
@@ -16,9 +17,9 @@ const BASE = ['documento', 'documento', 'foto', 'vicino', 'controesame', 'madre'
 export default class extends Tavolo {
   static musica = 'ambient:malinconico:72'; static vol = .3;
   constructor(api) { super(api); this.sel = null; this.avvia(); this.score = this.s.punti; }
-  nuova() { const s = { mazzo: [...BASE], caso: 0, casi: this.r.shuffle([...CASI.keys()]).slice(0, 6), punti: 0, vinte: 0, rep: this.by(4, 3, 2) }; this.s = s; s.pagina = 'fascicolo'; return s; }
+  nuova() { const s = { mazzo: [...BASE], caso: 0, casi: scorta.ordine(this.r, 'processo', CASI).slice(0, 6), punti: 0, vinte: 0, rep: this.by(4, 3, 2) }; this.s = s; s.pagina = 'fascicolo'; return s; }
   a_inizia() {
-    const s = this.s, r = this.r, n = r.shuffle([...NOMI]), k = Object.keys(IND); s.pagina = 'aula'; s.g = Array.from({ length: 6 }, (_, i) => ({ n: n[i], k: r.pick(k), o: -r.int(this.by(2, 3, 4), 6 + Math.ceil(s.caso / 2)), v: i < 2 })); s.pila = r.shuffle([...s.mazzo]); s.sc = []; s.mano = []; s.t = 0; s.forza = 0; s.usati = []; s.log = [CASI[s.casi[s.caso]].apre]; this.turno();
+    const s = this.s, r = this.r, n = r.shuffle([...NOMI]), k = Object.keys(IND); s.pagina = 'aula'; scorta.segna('processo', s.casi[s.caso]); s.g = Array.from({ length: 6 }, (_, i) => ({ n: n[i], k: r.pick(k), o: -r.int(this.by(2, 3, 4), 6 + Math.ceil(s.caso / 2)), v: i < 2 })); s.pila = r.shuffle([...s.mazzo]); s.sc = []; s.mano = []; s.t = 0; s.forza = 0; s.usati = []; s.log = [CASI[s.casi[s.caso]].apre]; this.turno();
   }
   get C() { return CASI[this.s.casi[this.s.caso]]; }
   turno() { const s = this.s, r = this.r; s.t++; s.att = 3; s.blocco = 0; s.sc.push(...s.mano); s.mano = []; this.pesca(5); const t = r.pick(this.C.accusa); s.mossa = { t: t[0], f: this.by(3, 4, 5) + Math.floor(s.caso / 2) + (s.t > 4 ? 1 : 0), d: t[1], tutti: r() < .55 }; if (!s.mossa.tutti) { s.mossa.su = r.shuffle([...s.g.keys()]).sort((a, b) => s.g[b].o - s.g[a].o)[r.int(0, 1)]; s.mossa.f += 3; } this.sel = null; }
