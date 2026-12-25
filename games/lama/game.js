@@ -1,3 +1,4 @@
+import { scorta } from '../../js/scorta.js';
 import { Duello, bt } from '../../js/duelli.js';
 import { persona } from '../../js/volti.js';
 // insulto | risposta giusta | insulto del maestro a cui vale la stessa risposta
@@ -28,16 +29,17 @@ Quando ho cominciato io, tu giocavi con le conchiglie.|Tanti anni, e sei ancora 
 Ho lame più affilate per tagliare il pane.|Usale: almeno il pane sta fermo ad aspettarti.|Il mio cuoco farebbe a fette anche te.
 La tua camicia si arrende prima di te.|Lei ti ha visto combattere: si è rilassata.|Ti vesti come uno che ha già perso.`.split('\n').map(x => x.split('|'));
 const VUOTE = ['Ah, sì? Be’, anche tu!', 'Non ho sentito, c’era vento.', 'Questo lo dici tu.'], LUOGHI = ['Molo vecchio', 'Taverna del Tritone', 'Cantiere', 'Mercato del pesce', 'Faro spento', 'Ponte della Santa Rosa', 'Cala dei Contrabbandieri'], ND = ['il Guercio', 'Tre Dita', 'Mezzanotte', 'la Volpe', 'Salsedine', 'il Corvo', 'Scirocco', 'Bonaccia', 'il Baro', 'Mano Lesta'];
+scorta.banca('lama', B);
 export default class extends Duello {
   nuova() {
-    const r = this.r, ix = r.shuffle(B.map((_, i) => i)), n = this.by(5, 6, 7), l = r.shuffle([...LUOGHI]), nd = r.shuffle([...ND]); const av = Array.from({ length: n }, (_, i) => ({ v: { ...persona(r), abito: 'pirata' }, nome: nd[i], luogo: l[i], bravo: Math.min(.9, this.by(.25, .4, .5) + i * .09), sa: r.shuffle([...ix]).slice(0, 7 + i * 2), vinto: false, perse: 0 }));
+    const r = this.r, ix = scorta.ordine(r, 'lama', B), n = this.by(5, 6, 7), l = r.shuffle([...LUOGHI]), nd = r.shuffle([...ND]); const av = Array.from({ length: n }, (_, i) => ({ v: { ...persona(r), abito: 'pirata' }, nome: nd[i], luogo: l[i], bravo: Math.min(.9, this.by(.25, .4, .5) + i * .09), sa: [...ix.slice(0, 4 + i), ...r.shuffle(ix.slice(4 + i))].slice(0, 7 + i * 2), vinto: false, perse: 0 }));
     return { fase: 'porto', av, cap: { ...persona(r), abito: 'pirata' }, ins: ix.slice(0, 2), ris: [ix[1], ix[2]], p: 0, giorno: 1, max: this.by(26, 20, 16), visto: [] };
   }
   get batte() { return this.s.av.filter(a => a.vinto).length; }
   a_sfida(i) { const s = this.s; s.chi = +i; s.pos = 0; s.fase = 'duello'; s.log = []; s.usati = []; s.att = this.r() < .6 ? 'tu' : 'lui'; s.m = false; this.turno(); }
   a_maestro() { const s = this.s; s.chi = -1; s.pos = 0; s.fase = 'duello'; s.log = []; s.usati = []; s.att = 'lui'; s.m = true; this.turno(); }
   get lui() { return this.s.m ? { v: this.s.cap, nome: 'Capitan Morgana', bravo: .8, sa: B.map((_, i) => i) } : this.s.av[this.s.chi]; }
-  turno() { const s = this.s, r = this.r; s.es = null; if (s.att === 'lui') { let l = this.lui.sa.filter(i => !s.usati.includes(i)); if (!l.length) { s.usati = []; l = this.lui.sa; } const note = l.filter(i => s.ris.includes(i)); s.cur = s.m || r() < .55 && note.length ? r.pick(note.length ? note : l) : r.pick(l); s.usati.push(s.cur); if (!s.m && !s.ins.includes(s.cur)) { s.ins.push(s.cur); s.nuovo = 'ins'; } else s.nuovo = ''; const al = r.shuffle(s.ris.filter(i => i !== s.cur)).slice(0, s.ris.includes(s.cur) ? 4 : 5); s.op = r.shuffle([...(s.ris.includes(s.cur) ? [s.cur] : []), ...al]).map(i => ['' + i, B[i][1]]); while (s.op.length < 4) { const v = VUOTE[s.op.length % 3]; if (s.op.some(o => o[1] === v)) break; s.op.push(['x', v]); } } else { const l = s.ins.filter(i => !s.usati.includes(i)); if (!l.length) s.usati = []; s.op = r.shuffle([...(l.length ? l : s.ins)]).slice(0, 5).map(i => ['' + i, B[i][0]]); } }
+  turno() { const s = this.s, r = this.r; s.es = null; if (s.att === 'lui') { let l = this.lui.sa.filter(i => !s.usati.includes(i)); if (!l.length) { s.usati = []; l = this.lui.sa; } const note = l.filter(i => s.ris.includes(i)); s.cur = s.m || r() < .55 && note.length ? r.pick(note.length ? note : l) : r.pick(l); s.usati.push(s.cur); if (!s.m && !s.ins.includes(s.cur)) { s.ins.push(s.cur); scorta.segna('lama', s.cur); s.nuovo = 'ins'; } else s.nuovo = ''; const al = r.shuffle(s.ris.filter(i => i !== s.cur)).slice(0, s.ris.includes(s.cur) ? 4 : 5); s.op = r.shuffle([...(s.ris.includes(s.cur) ? [s.cur] : []), ...al]).map(i => ['' + i, B[i][1]]); while (s.op.length < 4) { const v = VUOTE[s.op.length % 3]; if (s.op.some(o => o[1] === v)) break; s.op.push(['x', v]); } } else { const l = s.ins.filter(i => !s.usati.includes(i)); if (!l.length) s.usati = []; s.op = r.shuffle([...(l.length ? l : s.ins)]).slice(0, 5).map(i => ['' + i, B[i][0]]); } }
   colpo(tu, testo, ris) { const s = this.s; s.pos += tu ? 1 : -1; this.suono(tu ? 'colpo' : 'forte'); if (tu) this.punti(s.m ? 40 : 20); s.es = { tu, testo, ris }; s.att = tu ? 'tu' : 'lui'; }
   a_dico(v) {
     const s = this.s, r = this.r, i = +v; if (s.es) return;

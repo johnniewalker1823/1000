@@ -1,3 +1,4 @@
+import { scorta } from '../../js/scorta.js';
 import { Mestiere, bt, esc, clamp, num1 } from '../../js/mestiere.js';
 const SA = [
   ['Idratazione', 'Che cosa vuol dire «idratazione al 65%»?', '65 grammi d’acqua ogni 100 di farina', ['65% del peso totale è acqua', '65 grammi d’acqua per litro', 'Impasto lasciato al 65% di umidità'], 'In panetteria tutto si misura in percentuale sulla farina, che vale sempre 100.'],
@@ -26,9 +27,10 @@ const RIC = [['Pane casereccio', 500, 70, 2, 1], ['Pizza', 1000, 62, 2.8, .2], [
 const FOR = { tondo: 'Tondo', lungo: 'Filone' };
 // quanto cresce l'impasto: velocità in parti all'ora secondo temperatura e lievito
 const vel = (T, l) => .52 * Math.pow(l, .7) * Math.max(.02, Math.exp(-(((T - 33) / 13) ** 2)));
+scorta.banca('pane', SA);
 export default class extends Mestiere {
   get tutti() { return [...new Set(SA.map(x => x[0]))]; }
-  d(n) { const x = this.r.pick(SA.filter(z => z[0] === n)); return this.dom(n, x[1], x[2], x[3], x[4]); }
+  d(n) { const i = this.r.pick(scorta.prima('pane', SA.map((_, i) => i).filter(i => SA[i][0] === n))), x = SA[i]; scorta.segna('pane', i); return this.dom(n, x[1], x[2], x[3], x[4]); }
   conto() { const r = this.r, [n, f0, id, sa, li] = r.pick(RIC), f = this.by(r.pick([500, 1000]), f0, r.pick([350, 450, 650, 850])), t = r.int(0, this.by(1, 3, 4)), pq = v => `${num1(v)} g`, q = (ok, L) => [pq(ok), L.map(pq)];
     if (t === 0) { const v = f * id / 100, [ok, al] = q(v, [v * .8, v * 1.15, v * 1.3, v * .65]); return this.dom(null, `${n}: ${f} g di farina, idratazione ${id}%. Quanta acqua?`, ok, al, `${f} × ${id} : 100 = ${pq(v)}.`); }
     if (t === 1) { const v = f * sa / 100, [ok, al] = q(v, [v * .5, v * 2, v * 3]); return this.dom(null, `${n}: ${f} g di farina, sale al ${num1(sa)}%. Quanto sale?`, ok, al, `${f} × ${num1(sa)} : 100 = ${pq(v)}.`); }
