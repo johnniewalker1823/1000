@@ -1,6 +1,7 @@
 // Base dei giochi di carte: disegno delle carte italiane e francesi, turni degli avversari con le pause giuste.
 import { Tavolo, bt, esc } from './tavolo.js';
 import { tondo } from './seduti.js';
+import { passoLento } from './moti.js';
 export { bt, esc };
 const COL = ['#d99a1c', '#c8402a', '#2f6fae', '#3b8547'];
 export const SEMI = ['denari', 'coppe', 'spade', 'bastoni'], nomeV = v => v < 8 ? ['', 'Asso', 'Due', 'Tre', 'Quattro', 'Cinque', 'Sei', 'Sette'][v] : ['Fante', 'Cavallo', 'Re'][v - 8];
@@ -21,16 +22,16 @@ const PF = ['M0 9C-13-1-9-10-4.500-10-1.500-10 0-7.500 0-6 0-7.500 1.500-10 4.50
 export const segno = (s, x, y, k, c) => `<path transform="translate(${x} ${y})scale(${k})" d="${PF[s]}" fill="${c || (s < 2 ? '#c8301e' : '#17201f')}"/>`;
 export function svgFr(s, v) { const k = `f${s},${v}`; if (memo.has(k)) return memo.get(k); const c = s < 2 ? '#c8301e' : '#17201f'; const r = v ? `<svg viewBox="0 0 60 84"><text x="5" y="29" font-family="Display" font-weight="800" font-size="32" letter-spacing="-1" fill="${c}">${RF[v]}</text>${segno(s, 14, 43, .84)}${v > 10 ? `<circle cx="41" cy="58" r="17" fill="${c}" opacity=".14"/>` : ''}${segno(s, 41, 59, 1.45)}</svg>` : `<svg viewBox="0 0 60 84"><text x="30" y="24" text-anchor="middle" font-family="Display" font-weight="800" font-size="20" fill="#7a3a9a">JOLLY</text><path d="M30 34l6.500 14 15 1.800-11 10.400 3 15.300L30 68l-13.500 7.500 3-15.300-11-10.400 15-1.800z" fill="#7a3a9a"/></svg>`; memo.set(k, r); return r; }
 export const dorso = (w = '') => `<span class="kc dorso" style="${w}"><svg viewBox="0 0 60 98"><path d="M5 5h50v88H5z" fill="none" stroke="#e8b89a" stroke-width="2"/><path d="M5 27l22 22L5 71M55 27L33 49l22 22M30 14l16 35-16 35-16-35z" fill="none" stroke="#e8b89a" stroke-width="2"/></svg></span>`;
-export const kc = (svg, l, o = {}) => o.a ? `<button class="kc ${o.c || ''}" data-a="${o.a}" data-v="${o.v}" aria-label="${l}"${o.off ? ' disabled' : ''} style="${o.s || ''}">${svg}</button>` : `<span class="kc ${o.c || ''}" role="img" aria-label="${l}" style="${o.s || ''}">${svg}</span>`;
-export const it = (c, o) => kc(svgIt(c), nome(c), o);
+export const kc = (svg, l, o = {}) => o.a ? `<button ${o.k ? `data-k="${o.k}"${o.da !== undefined ? ` data-da="${o.da}"` : ''} ` : ''}class="kc ${o.c || ''}" data-a="${o.a}" data-v="${o.v}" aria-label="${l}"${o.off ? ' disabled' : ''} style="${o.s || ''}">${svg}</button>` : `<span ${o.k ? `data-k="${o.k}"${o.da !== undefined ? ` data-da="${o.da}"` : ''} ` : ''}class="kc ${o.c || ''}" role="img" aria-label="${l}" style="${o.s || ''}">${svg}</span>`;
+export const it = (c, o) => kc(svgIt(c), nome(c), { k: 'c' + c, ...o });
 export const griglia = (n, larg, dentro) => `<div class="cz" style="grid-template-columns:repeat(${n},minmax(0,${larg}px))">${dentro}</div>`;
 const AMICI = ['Rosa', 'Bruno', 'Elsa', 'Dino', 'Carla', 'Nando', 'Ines', 'Tullio', 'Marta', 'Gino'];
 export class Carte extends Tavolo {
   nomi(n) { return ['Tu', ...this.r.shuffle([...AMICI]).slice(0, n - 1)]; }
   // ritardo(): secondi prima del prossimo passo automatico, null se tocca a chi gioca. avanza(): quel passo.
-  tempo(now) { if (this.over) return; const d = this.ritardo(); if (d === null) { this.pr = null; return; } this.pr ??= now + d; if (now >= this.pr) { this.pr = null; this.avanza(); if (!this.over) { this.salva(); this.disegna(); } } }
+  tempo(now) { if (this.over) return; if (!this.toc) { this.toc = 1; this.el.addEventListener('click', e => { if (e.target.closest('.tondo') && !e.target.closest('[data-a]') && this.pr) this.pr = 0; }); } const d0 = this.ritardo(), d = d0 === null ? null : d0 * passoLento(); if (d === null) { this.pr = null; return; } this.pr ??= now + d; if (now >= this.pr) { this.pr = null; this.chiMuove = this.s.tu ?? this.s.coda?.[0]; this.avanza(); if (!this.over) { this.salva(); this.disegna(); } this.chiMuove = this.versoChi = undefined; } }
   passo() { if (this.over) return; if (this.ritardo() !== null) { this.pr = null; this.avanza(); if (!this.over) { this.salva(); this.disegna(); } } else super.passo(); }
   // tutti attorno al tavolo; o come in seduti.js
-  tavolone(l, centro, o) { return tondo(l, centro, o); }
+  tavolone(l, centro, o) { l.forEach(x => { x.u ??= x.t ? 'pensa' : ''; }); return tondo(l, centro, o); }
   chiudi(mie, sue, tot, extra = []) { const v = mie > sue; this.score = Math.max(0, Math.round(this.punteggio ?? mie * 100)); this.fine(v ? (mie - sue >= tot * .35 || this.lv === 2 ? 3 : 2) : mie >= sue * .7 ? 1 : 0, [['Punti', `${mie} a ${sue}`], ...extra], v ? 'Hai vinto' : 'Hai perso'); }
 }

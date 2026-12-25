@@ -14,16 +14,23 @@ const GENTE = {
   Marta: T(19, true, 52, { v: 1, sk: 1, forma: 'quadra', cap: 'corti', ca: '#e0b45c', le: '', bo: 'storta', ab: '#3f8f63', sf: '#d6cdee' }),
   Gino: T(20, false, 30, { v: 0, sk: 2, forma: 'lunga', cap: 'ciuffo', ca: '#6a4122', ba: '', le: '', bo: 'sorriso', ab: '#c2473c', sf: '#cfe6c2' }),
 };
-export const faccia = n => cartone(GENTE[n] || { seme: [...n].reduce((a, c) => a * 31 + c.charCodeAt(0) & 65535, 7), f: /a$/.test(n), eta: 45 });
+const cart = p => cartone(p);
+// umori: ciglia [alza, inclina] sinistro e destro, bocca, sguardo proprio
+export const UM = {
+  neutro: {}, sicuro: { so: [[3, 0], [3, 0]], bo: 'sorriso' }, pensa: { so: [[1, .5], [5, 0]], bo: 'stretta', gx: .7, gy: -.8 }, sotto: { so: [[0, 0], [0, 0]], gy: 1 },
+  crede: { so: [[5, -.3], [5, -.3]], bo: 'sorriso' }, incerto: { so: [[9, -.7], [2, .5]], bo: 'stretta' }, dubita: { so: [[-3, 1.1], [-3, 1.1]], bo: 'giu' }, male: { so: [[5, -1.1], [5, -1.1]], bo: 'giu', gy: .8 }, stupore: { so: [[13, 0], [13, 0]], bo: 'o' }, ride: { so: [[7, 0], [7, 0]], bo: 'ride' }, ghigno: { so: [[9, 0], [0, .6]], bo: 'ghigno' },
+};
+// u: umore, uno di quelli sopra
+export const faccia = (n, u) => cart({ es: UM[u], ...(GENTE[n] || { seme: [...n].reduce((a, c) => a * 31 + c.charCodeAt(0) & 65535, 7), f: /a$/.test(n), eta: 45 }) });
 // punti sul bordo, in percentuale, dal primo alla sinistra di chi gioca e poi in senso orario
 export const POSTI = { 1: [[50, 0]], 2: [[17, 10], [83, 10]], 3: [[11, 31], [50, 0], [89, 31]], 4: [[11, 41], [28, 3], [72, 3], [89, 41]], 5: [[11, 50], [17, 14], [50, 0], [83, 14], [89, 50]] };
 // P: [{ n nome, d riga sotto, t tocca a lui, via spento, sotto html davanti a lui, id, f ritratto }]
 // o: h altezza css, anti = si gira in senso antiorario (il prossimo sta a destra), mio = html davanti a chi gioca, bordo = colore del bordo, alto = le persone stanno sul lato alto e il resto scorre sotto
-const sedia = ([p, [x, y]]) => `<div class="sd ${p.t ? 'tocca' : ''} ${p.via ? 'via' : ''}" ${p.id ? `id="${p.id}"` : ''} style="left:${x}%;top:${y}%"><span class="fa">${p.f || faccia(p.n)}</span><b>${esc(p.n)}</b><span class="de">${p.d || ''}</span></div>`;
+const sedia = ([p, [x, y], i]) => `<div data-sd="${p.sd ?? i + 1}" class="sd ${p.t ? 'tocca' : ''} ${p.via ? 'via' : ''}" ${p.id ? `id="${p.id}"` : ''} style="left:${x}%;top:${y}%"><span class="fa">${p.f || faccia(p.n, p.u)}</span><b>${esc(p.n)}</b><span class="de">${p.d || ''}</span></div>`;
 const ALTO = { 0: [], 1: [[50, 0]], 2: [[22, 0], [78, 0]], 3: [[16, 0], [50, 0], [84, 0]] };
-export const inAlto = P => P.map((p, i) => sedia([p, ALTO[P.length][i]])).join('');
+export const inAlto = P => P.map((p, i) => sedia([p, ALTO[P.length][i], i])).join('');
 export function tondo(P, centro, o = {}) {
-  const n = P.length, pos = o.alto ? ALTO[n] : POSTI[n], L = P.map((p, i) => [p, pos[o.anti ? n - 1 - i : i]]);
+  const n = P.length, pos = o.alto ? ALTO[n] : POSTI[n], L = P.map((p, i) => [p, pos[o.anti ? n - 1 - i : i], i]);
   if (o.alto) return `<div class="tondo lungo" style="${o.bordo ? `--bo:${o.bordo};` : ''}">${L.map(sedia).join('')}<div class="piano">${centro}</div></div>`;
   // davanti a ognuno: un punto tra il posto e il centro
   const dav = ([p, [x, y]]) => p.sotto ? `<div class="dav" style="left:${x + (50 - x) * (o.kx ?? (y < 5 ? .64 : .42))}%;top:${n === 1 ? 33 : y + (54 - y) * (y < 5 ? .62 : .3) + 6}%">${p.sotto}</div>` : '';
