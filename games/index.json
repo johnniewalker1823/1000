@@ -7373,6 +7373,7 @@
    "pozzetto",
    "combinazioni",
    "lezioni",
+   "abi",
    "fibur",
    "fitab",
    "internazionale"
@@ -7442,6 +7443,10 @@
     "id": "regole",
     "label": "Regolamento",
     "values": [
+     [
+      "abi",
+      "ABI"
+     ],
      [
       "fibur",
       "FIBUR"
