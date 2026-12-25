@@ -7859,5 +7859,347 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "ottostili",
+  "order": 900,
+  "title": "Otto stili",
+  "family": "picchiaduro",
+  "tags": [
+   "uno contro uno",
+   "arti marziali"
+  ],
+  "blurb": "Otto lottatori, otto arti marziali, un torneo.",
+  "how": [
+   "A sinistra ti muovi: verso l’alto salti, in giù ti abbassi, indietro pari. Due colpi veloci in avanti e scatti.",
+   "A destra colpisci: tocca per il pugno, scorri avanti per il calcio, in alto, in basso, indietro per la presa. Giù e poi avanti, o indietro e poi avanti, sono le mosse speciali.",
+   "Vai avanti proprio quando il colpo arriva e lo devii. Con l’energia piena tieni premuto: parte la serie finale."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "lunghezza",
+    "label": "Torneo",
+    "values": [
+     [
+      "tutto",
+      "Otto incontri"
+     ],
+     [
+      "breve",
+      "Tre incontri"
+     ]
+    ]
+   },
+   {
+    "id": "comandi",
+    "label": "Comandi",
+    "values": [
+     [
+      "gesti",
+      "A gesti"
+     ],
+     [
+      "pulsanti",
+      "Con i pulsanti"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "karate",
+  "order": 901,
+  "title": "Karate a punti",
+  "family": "picchiaduro",
+  "tags": [
+   "karate",
+   "precisione",
+   "viaggio"
+  ],
+  "blurb": "Un colpo pulito, e l’arbitro ferma tutto.",
+  "how": [
+   "Conta la distanza: il colpo vale solo se arriva al massimo dell’allungo, su chi non è in guardia.",
+   "Pugno un punto, calcio al corpo due, calcio alla testa o caduta tre. Vince chi arriva a otto, o chi è avanti alla fine.",
+   "Si gira il mondo. Fra un incontro e l’altro c’è una prova: tavolette, schivate, equilibrio."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "comandi",
+    "label": "Comandi",
+    "values": [
+     [
+      "gesti",
+      "A gesti"
+     ],
+     [
+      "pulsanti",
+      "Con i pulsanti"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "quartiere",
+  "order": 902,
+  "title": "Molo 9",
+  "family": "picchiaduro",
+  "tags": [
+   "a scorrimento",
+   "strada"
+  ],
+  "blurb": "Quattro quartieri da liberare, uno contro molti.",
+  "how": [
+   "A sinistra ti muovi in tutte le direzioni. A destra: tocca più volte per legare i colpi, scorri in alto per saltare, indietro per afferrare e lanciare.",
+   "Non farti circondare: chi lanci travolge gli altri.",
+   "Raccogli da terra quello che serve. Alla fine di ogni strada c’è chi comanda."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "chi",
+    "label": "Chi combatte",
+    "values": [
+     [
+      "nok",
+      "Nok, muay thai"
+     ],
+     [
+      "cole",
+      "Marcus, pugilato"
+     ],
+     [
+      "mori",
+      "Kenji, karate"
+     ],
+     [
+      "rosa",
+      "Rosa, capoeira"
+     ],
+     [
+      "orlov",
+      "Ivan, lotta"
+     ],
+     [
+      "park",
+      "Ji-ho, taekwondo"
+     ]
+    ]
+   },
+   {
+    "id": "comandi",
+    "label": "Comandi",
+    "values": [
+     [
+      "gesti",
+      "A gesti"
+     ],
+     [
+      "pulsanti",
+      "Con i pulsanti"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "pedana",
+  "order": 904,
+  "title": "Fuori pedana",
+  "family": "picchiaduro",
+  "tags": [
+   "piattaforme",
+   "urti"
+  ],
+  "blurb": "Più danni prendi, più lontano voli.",
+  "how": [
+   "A sinistra corri e salti; un secondo tocco verso l’alto è il doppio salto.",
+   "A destra: tocca per il colpo veloce, scorri per quello forte, tieni premuto per parare. In aria, scorri in su per risalire.",
+   "Non si vince togliendo energia, ma buttando l’altro fuori dallo schermo. Al bordo ti puoi aggrappare."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "quanti",
+    "label": "Avversari",
+    "values": [
+     [
+      "1",
+      "Uno"
+     ],
+     [
+      "2",
+      "Due"
+     ],
+     [
+      "3",
+      "Tre"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "scuolalotta",
+  "order": 906,
+  "title": "Il dojo",
+  "family": "picchiaduro",
+  "tags": [
+   "scuola",
+   "tecnica"
+  ],
+  "blurb": "Distanza, guardia, serie: quello che serve in tutti gli altri.",
+  "how": [
+   "Dodici lezioni con un compagno che fa apposta quello che devi imparare a leggere.",
+   "Ogni lezione vale fino a tre stelle, e si può rifare quando vuoi.",
+   "Quello che impari qui funziona in Otto stili, nel karate e nelle strade."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "stile",
+    "label": "Stile",
+    "values": [
+     [
+      "mori",
+      "Karate"
+     ],
+     [
+      "cole",
+      "Pugilato"
+     ],
+     [
+      "nok",
+      "Muay thai"
+     ],
+     [
+      "rosa",
+      "Capoeira"
+     ],
+     [
+      "li",
+      "Wing chun"
+     ],
+     [
+      "orlov",
+      "Lotta libera"
+     ],
+     [
+      "claire",
+      "Judo"
+     ],
+     [
+      "park",
+      "Taekwondo"
+     ]
+    ]
+   },
+   {
+    "id": "comandi",
+    "label": "Comandi",
+    "values": [
+     [
+      "gesti",
+      "A gesti"
+     ],
+     [
+      "pulsanti",
+      "Con i pulsanti"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
