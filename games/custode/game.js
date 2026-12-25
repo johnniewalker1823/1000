@@ -1,8 +1,10 @@
 // Il custode del passo: librogame in tre libri. Chi finisce un libro porta il personaggio nel successivo.
 import { Tavolo, C, bt, esc, barra } from '../../js/tavolo.js';
 import { ARTI, OGG, LIBRI } from './libri.js';
+import { pagina } from '../../js/illustra.js';
 const { min, max, floor, round } = Math, ORD = ['Primo', 'Secondo', 'Terzo'], DAL = ['primo', 'secondo', 'terzo'];
 export default class extends Tavolo {
+  abbellisci() { pagina(this.el, { ris: ['torch','bosco','#ffa04a'] }); }
   constructor(api) { super(api); this.avvia(); }
   get eroe() { return this.api.load('eroe:' + (this.api.opt.livello || '')) || null; }
   nuova() { return { pagina: 'inizio', sc: [] }; }

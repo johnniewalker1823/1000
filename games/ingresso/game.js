@@ -27,6 +27,7 @@ const SCUSE = [
 ];
 scorta.banca('ingresso', SCUSE);
 export default class extends Mestiere {
+  get ris() { return ['book-cover','stanza','#c0704a']; }
   static async prepara(opt) { if (opt.facce === 'ai' || opt.modo === 'crea') await riserva.carica(); }
   get tutti() { return []; }
   get sim() { return { poco: .85, medio: .55, molto: .3 }[this.api.opt.sosia || 'medio']; }

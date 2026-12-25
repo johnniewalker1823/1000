@@ -3,6 +3,7 @@ import { NODI, PALO, curve, incroci, passi, pronto, firma, uguale, morbida } fro
 const N = Object.fromEntries(NODI.map(k => [k.n, k])), KO = Object.fromEntries(NODI.map(k => [k.n, pronto(k)]));
 const COL = ['#d9b36c', '#5fa8d8'], q0 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 export default class extends Mestiere {
+  get ris() { return ['lasso','acqua','#e0c08a']; }
   get tutti() { return NODI.map(k => k.n); }
   dom1(n) { const r = this.r, k = N[n], al = NODI.filter(z => z !== k); return r() < .5 ? this.dom(n, `${n}: a che cosa serve?`, k.uso, al.map(z => z.uso), k.no) : this.dom(n, `${k.uso} Quale nodo?`, n, al.map(z => z.n), k.no); }
   vedi(n) { const r = this.r; return { k: 'vedi', n, sp: r() < .5, o: r.shuffle([n, ...r.shuffle(this.tutti.filter(x => x !== n)).slice(0, 3)]) }; }

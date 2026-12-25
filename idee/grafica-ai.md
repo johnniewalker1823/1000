@@ -17,8 +17,10 @@ Non cambia come si gioca: un gioco noioso resta noioso, solo più bello. Ritmici
 
 ## Quanto ci vuole (stime mie)
 
-- **Prova su 8 giochi:** 2-3 ore di lavoro mio, 10-20 dollari.
-- **I circa 200 giochi che ci guadagnano:** 30-60 ore di lavoro mio, a gruppi, 300-700 dollari contando gli scarti.
+- **Prova su 8 giochi:** meno di un'ora di lavoro mio, 3-10 dollari.
+- **Tutti i giochi che ci guadagnano (rifatta il 25 dicembre):** 1.000-1.500 immagini. Con gli scarti e un modello da 0,04 dollari, 60-120 dollari; con i modelli economici molto meno. Tempo mio: 5-10 ore, che girano da sole.
+- La prima stima (30-60 ore, 300-700 dollari) era gonfiata: contava ogni gioco da capo, il modello più caro e tempi da persona. Adesso carte, storie e oggetti prendono le figure da pochi punti comuni (`js/illustra.js`, `js/carta.js`, `js/cose.js`): cambiata lì, la figura cambia in tutti i giochi.
+- Restano stime: le prove vere sono i primi 8 giochi.
 - Tu dovresti solo dire se lo stile ti piace.
 
 Prezzi trovati per fal, da siti che non sempre concordano: circa 0,04-0,15 dollari a immagine, 0,01-0,03 per togliere lo sfondo, da 0,02 a oltre 1 dollaro per un modello 3D.

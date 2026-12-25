@@ -48,6 +48,7 @@ const SA = [
 const PR = ['poco', 'scarso', 'medio', 'alto', 'altissimo'];
 scorta.banca('vino', SA);
 export default class extends Mestiere {
+  get ris() { return ['wine-bottle','sala','#7fb06a']; }
   get maestro() { return 'al sommelier'; }
   get tutti() { return [...Object.keys(V), ...new Set(SA.map(x => x[0]))]; }
   d(n) {

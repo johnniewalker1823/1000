@@ -1,8 +1,10 @@
 import { Tavolo, bt } from '../../js/tavolo.js';
+import { disegnaCose } from '../../js/cose.js';
 // Una stanza su uno scaffale a griglia: si spegne la luce e qualcosa cambia
 const O = [...'📚🕰️🪴🧸🏺🎩👞🔦🧲🔔🪆🎲📷📻🧭⚓🪔🥁🎺🪑🧺🗝️✂️🧯🪣🍶🫖🍽️🖼️🎈🧢🕯️'.match(/\p{Extended_Pictographic}\uFE0F?/gu)];
 const COL = ['#2a5a5b', '#5b3a6a', '#7a4530', '#2f5a8a'];
 export default class extends Tavolo {
+  abbellisci() { disegnaCose(this.el); }
   constructor(api) { super(api); this.avvia(); this.score = this.s.p; }
   nuova() { const s = { n: 0, p: 0, vite: 3 }; this.s = s; this.prepara(); return s; }
   prepara() { const s = this.s, r = this.r; s.n++; const k = Math.min(20, this.by(5, 7, 9) + Math.floor(s.n * .8)); s.W = 4; s.H = 5; const l = r.shuffle([...O]), pos = r.shuffle([...Array(20).keys()]).slice(0, k); s.a = Array(20).fill(null); pos.forEach((q, i) => s.a[q] = { e: l[i], c: r.int(0, 3), g: r.int(0, 1) }); s.fuori = l.slice(k); s.fase = 'guarda'; s.dura = Math.max(3, this.by(8, 7, 6) - s.n * .12 + k * .25); this.t0 = null; }

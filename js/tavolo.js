@@ -19,7 +19,7 @@ export class Tavolo extends Base {
   avvia() { const v = !this.api.nuova && this.api.load(this.chiave); if (v) { this.s = v; this.ripresa = true; } else this.s = this.nuova(); this.disegna(); }
   salva() { if (!this.over && this.s) this.api.save(this.chiave, this.s); }
   fai(a, v = '', b) { this['a_' + a]?.(v, b); if (this.over) return; this.salva(); this.disegna(); }
-  disegna() { if (this.over) return; const top = this.el.scrollTop, p = this.pagina, era = prima(this.el); this.el.innerHTML = this.html(); this.el.lastElementChild?.classList.add('ult'); this.el.scrollTop = p === this.s?.pagina ? top : 0; this.pagina = this.s?.pagina;
+  disegna() { if (this.over) return; const top = this.el.scrollTop, p = this.pagina, era = prima(this.el); this.el.innerHTML = this.html(); this.el.lastElementChild?.classList.add('ult'); this.abbellisci?.(); this.el.scrollTop = p === this.s?.pagina ? top : 0; this.pagina = this.s?.pagina;
     // spazi stabili: data-f="nome" non si restringe mai finché si resta nella stessa pagina, così ciò che si tocca non cambia posto
     if (p !== this.pagina) this.alti = {}; for (const e of this.el.querySelectorAll('[data-f]')) { const k = e.dataset.f, h = Math.max(this.alti?.[k] || 0, e.offsetHeight); (this.alti ??= {})[k] = h; e.style.minHeight = h + 'px'; }
     this.ferme(); this.dopo?.(); if (p === this.pagina) dopo(this.el, era, { chi: this.chiMuove, verso: this.versoChi }); for (const [q, t, c] of this.vola.splice(0)) this.volo(q, t, c); }

@@ -7,6 +7,7 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 
 ## Quello che si vede
 - **Mai un gioco fatto di etichette.** Un gioco si capisce guardandolo: carte illustrate, personaggi con una faccia o una figura, luoghi disegnati, effetti mostrati con icona grande e numero. Il testo spiega, non sostituisce il disegno. Vale per i mazzi da costruire, per Rioni (quello delle proprietà) e per tutti gli altri.
+- Le figure passano da punti comuni (`js/illustra.js` testo → scena, `js/carta.js` carte, `js/cose.js` oggetti al posto delle emoji, `viso()` volti): un domani si sostituiscono con immagini generate cambiando solo lì. Mai figure sparse nei singoli giochi quando basta una comune.
 - **Niente emoji del telefono** come illustrazioni: cambiano da un telefono all'altro.
 - **Chi sta attorno a un tavolo si vede attorno a un tavolo**: persone sedute in tondo con ritratto, nome e quello che hanno davanti a loro (`js/seduti.js`). Mai nomi in righe o colonne.
 - Testo leggibile: mai sotto i 14 px per qualcosa che serve a giocare. Ogni termine del gioco si può toccare o leggere spiegato.

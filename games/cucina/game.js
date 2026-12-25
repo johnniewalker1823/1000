@@ -40,6 +40,7 @@ const PIATTI = [['Pollo arrosto', [['Condisci il pollo', 5, 1, '-'], ['Pollo in 
 const COTT = { 'al sangue': [50, 53], media: [55, 58], 'cotta': [62, 66] };
 scorta.banca('cucina', SA);
 export default class extends Mestiere {
+  get ris() { return ['cooking-pot','stanza','#b9c0c8']; }
   get maestro() { return 'allo chef'; }
   get tutti() { return [...new Set(SA.map(x => x[0]))]; }
   d(n) { const i = this.r.pick(scorta.prima('cucina', SA.map((_, i) => i).filter(i => SA[i][0] === n))), x = SA[i]; scorta.segna('cucina', i); return this.dom(n, x[1], x[2], x[3], x[4]); }

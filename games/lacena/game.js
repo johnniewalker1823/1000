@@ -4,6 +4,7 @@ import { cartone, personaCon } from '../../js/ritratti.js';
 import { ARG, CARA, NOMI, OB, MOM, TITOLI } from './testi.js';
 const { min, max, abs, round, floor } = Math, cl = (v, a = -100, b = 100) => max(a, min(b, v)), chi = (a, b) => a < b ? `${a}-${b}` : `${b}-${a}`;
 export default class extends Spingi {
+  get ris() { return ['wine-glass','sala','#c0506a']; }
   constructor(api) { super(api); this.avvia(); }
   nuova() {
     const r = this.r, G = [], F = r.shuffle(NOMI.f), M = r.shuffle(NOMI.m), L = r.shuffle(TITOLI), A = Object.keys(ARG), C = r.shuffle(Object.keys(CARA)); for (let i = 0; i < 12; i++) { const f = i % 2; let p = personaCon(r, 'tondo'); while (!!p.f !== !!f) p = personaCon(r, 'tondo'); const g = r.shuffle(A); G.push({ n: (f ? F : M)[i >> 1], f, l: L[i][f], seme: p.seme, eta: p.eta, st: 'tondo', c: C[i % C.length], ama: g.slice(0, 3), odia: g.slice(3, 5), um: 20 + r.int(-10, 15), via: 0, sa: [], noto: {} }); }
