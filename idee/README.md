@@ -222,8 +222,10 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - **Regola generale:** ogni difetto segnalato in un gioco va cercato e corretto in tutti gli altri che ce l'hanno.
 - Poker: i giocatori vanno seduti in tondo attorno a un tavolo, non in righe. Vedere tutti i giochi con piu' persone al tavolo.
 - ~~Burraco: manca il regolamento ABI.~~ Fatto, primo della lista, dal codice di gara ABI, prima edizione 2026 (abiburraco.it).
-- Scacchi: poter scegliere anche una scacchiera in 3D, in tutti i giochi di scacchi.
-- Il mondo diviso (Risiko): «Elimina Orsini» senza sapere chi è. Regola generale: chi è nominato si riconosce (volto, nome e colore sempre in vista; luoghi accesi sulla carta).
+- **Sezione Go** (chiesta): partita vera, imparare, problemi; per gli altri un elenco da cui scegliere.
+- ~~Fatto~~ Scacchi veri (tipo Circolo, non gli arcade): poter scegliere anche una scacchiera in 3D, in tutti i giochi di scacchi.
+- ~~Fatto~~ Eserciti a sorte: pedoni dove capita (come nel gioco d’origine) o sempre davanti.
+- ~~Fatto~~ Il mondo diviso (Risiko): «Elimina Orsini» senza sapere chi è. Regola generale: chi è nominato si riconosce (volto, nome e colore sempre in vista; luoghi accesi sulla carta).
 - ~~Consiglio di guerra: soldati che si impigliano contro gli ostacoli.~~ Corretto: girano attorno ai boschi, passano dai due guadi, si mettono ai fianchi se il posto è preso. Stesso difetto trovato e corretto in Arena e Un colpo, un battito (`Ray.verso`).
 - Mazzi da costruire (scalata, mercato, trecorsie, slot, dadi, processo, colonia, armonico): illeggibili, tutto etichette. Rifare con illustrazioni vere, ambienti, effetti a icone, spiegazioni.
 - ~~Gioco profondo che dia la sensazione della macchina che cresce, con bravura che aumenta quasi all'infinito.~~ Fatto: **L'assediante** (`games/assediante`). Il nemico prova 24 assalti contro la tua difesa e manda il peggiore; gradi senza fine, nessun potenziamento permanente. Misure al grado 1: chi compra solo il miglior danno per moneta vince 0 volte su 40, chi mette torri a caso 0 su 30, un giocatore automatico che ragiona 7 su 9; al grado 6 nemmeno lui ci riesce (0 su 9).

@@ -166,7 +166,7 @@ dialog.esperto{margin:auto;width:min(92vw,460px);max-height:86vh;overflow:auto;p
 .pal{position:absolute;right:8%;bottom:4px;transform:rotate(-6deg)}
 .cv>span:last-child{overflow-wrap:anywhere}.g2>.tb,.g3>.tb{min-width:0}
 .foglio.scacchi{padding-block:8px 0}.scacchi .scx{flex:1 0 auto;display:grid;grid-template:auto auto 1fr/100%;gap:8px;max-width:600px}
-.scx-b{display:grid;place-items:center}.scx-q{width:min(100%,57vh);aspect-ratio:1;position:relative;border-radius:4px;overflow:hidden;box-shadow:0 0 0 3px #0a1c1d,0 6px 18px #0006}.scx-t{display:block;width:100%;height:100%;touch-action:none}
+.scx-b{display:grid;place-items:center}.scx-q{width:min(100%,57vh);aspect-ratio:1;position:relative;border-radius:4px;overflow:hidden;box-shadow:0 0 0 3px #0a1c1d,0 6px 18px #0006}.scx-t{display:block;width:100%;height:100%;touch-action:none}.scx-q.tre{box-shadow:none}
 .scx-a,.scx-c{display:flex;flex-direction:column;gap:8px;min-width:0}.scx-a{padding-right:52px}.scx-c>.fondo{padding-bottom:12px}
 .scx-p{display:flex;align-items:center;gap:10px;min-height:50px;border-radius:10px}.scx-p .vs{border:2px solid transparent;border-radius:50%}.scx-p.tocca .vs{box-shadow:0 0 0 3px var(--yel)}.scx-n{flex:1;min-width:0;line-height:1.2}.scx-n b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.scx-n .dim{font-size:15px;line-height:17px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.scx-m{display:flex;padding-right:6px;flex-wrap:wrap;max-width:45%;justify-content:flex-end}
 .scx-s{min-height:26px;font-size:16px;line-height:26px;white-space:nowrap;overflow:hidden;display:flex;justify-content:flex-end;gap:10px;color:var(--dim)}.scx-s .u{color:var(--ink);font-weight:700}.scx-s i{font-style:normal;opacity:.7}

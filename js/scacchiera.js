@@ -5,6 +5,7 @@ import { esegui } from './pensa.js';
 import { viso } from './illustra.js';
 import { UM } from './seduti.js';
 import { passoLento } from './moti.js';
+import { disegna3d, sotto, vista, ALTA, pronta } from './scacchi3d.js';
 export * from './motore.js'; export { Tavolo, bt, esc, clamp, C, viso, UM, passoLento };
 export const cap = s => s[0].toUpperCase() + s.slice(1);
 // ---- pezzi: corpo, righe interne
@@ -40,7 +41,16 @@ export function tavola(g, l, o) {
   for (const [f, t, col] of o.fr || []) { const x = X(f) + u / 2, y = Y(f) + u / 2, x2 = X(t) + u / 2, y2 = Y(t) + u / 2, A = Math.atan2(y2 - y, x2 - x), h = u * .36; g.strokeStyle = g.fillStyle = col || '#ff5a3ccc'; g.lineWidth = u * .13; g.lineCap = 'round'; g.beginPath(); g.moveTo(x + Math.cos(A) * u * .2, y + Math.sin(A) * u * .2); g.lineTo(x2 - Math.cos(A) * h * .8, y2 - Math.sin(A) * h * .8); g.stroke(); g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - Math.cos(A - .5) * h, y2 - Math.sin(A - .5) * h); g.lineTo(x2 - Math.cos(A + .5) * h, y2 - Math.sin(A + .5) * h); g.fill(); }
   if (o.cop) for (const s of tutte) if (o.cop(s)) { const x = X(s), y = Y(s); g.fillStyle = ((s >> 4) + (s & 7)) % 2 ? '#24383a' : '#2c4345'; g.fillRect(x, y, u + .5, u + .5); }
   o.fine?.(g, u, X, Y); if (o.tras) { const q = u * 1.35; pezzo(g, b[o.tras.s], o.tras.x - q / 2, o.tras.y - q * .72, q); }
-  if (o.prom) { const { s, L } = o.prom, x = clamp(X(s) - u * .2, 0, l - u * 1.4), gi = Y(s) < l / 2; g.fillStyle = '#0a1c1dcc'; g.fillRect(0, 0, l, l); L.forEach((m, i) => { const y = gi ? i * u * 1.4 : l - (i + 1) * u * 1.4; g.fillStyle = i % 2 ? '#fff4da' : CHIARA; g.fillRect(x, y, u * 1.4, u * 1.4); pezzo(g, pr(m) * (b[da(m)] > 0 ? 1 : -1), x + u * .1, y + u * .1, u * 1.2); }); }
+  if (o.prom) promossi(g, l, u, X, Y, o);
+}
+function promossi(g, l, u, X, Y, o) { const b = o.b, { s, L } = o.prom, x = clamp(X(s) - u * .2, 0, l - u * 1.4), gi = Y(s) < l / 2; g.fillStyle = '#0a1c1dcc'; g.fillRect(0, 0, l, l); L.forEach((m, i) => { const y = gi ? i * u * 1.4 : l - (i + 1) * u * 1.4; g.fillStyle = i % 2 ? '#fff4da' : CHIARA; g.fillRect(x, y, u * 1.4, u * 1.4); pezzo(g, pr(m) * (b[da(m)] > 0 ? 1 : -1), x + u * .1, y + u * .1, u * 1.2); }); }
+// la stessa scacchiera in 3D: il piano è «tavola» senza pezzi, i pezzi li mette scacchi3d. Falso se il telefono non può
+let piatta; const facile = k => k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
+export function tavola3d(g, l, o) {
+  const n = o.r || 8, x0 = o.x0 || 0, y0 = o.y0 || 0, now = o.now || 0, X = s => o.gira ? n - 1 - ((s & 7) - x0) : (s & 7) - x0, Y = s => o.gira ? n - 1 - ((s >> 4) - y0) : (s >> 4) - y0; if (!pronta()) return false; const D = 1024; if (!piatta) { piatta = document.createElement('canvas'); piatta.width = piatta.height = D; } const q = piatta.getContext('2d'), z = D / 400; q.setTransform(z, 0, 0, z, 0, 0); tavola(q, 400, { ...o, pz: false, anim: [], tras: null, prom: null });
+  const Z = [], via = new Set((o.anim || []).map(z => z.t)); if (o.pz !== false) for (let i = 0; i < n * n; i++) { const s = (Math.floor(i / n) + y0) * 16 + i % n + x0, p = o.b[s]; if (!p || p === MURO || via.has(s) || o.via?.has(s) || o.cop?.(s) || o.tras?.s === s) continue; Z.push({ p, x: X(s), z: Y(s), a: o.pal?.[s], k: o.dim?.[s], y: s === o.sel ? .16 : 0 }); }
+  for (const m of o.anim || []) { const k = clamp((now - m.t0) / m.d, 0, 1), e = facile(k), ax = m.da ? m.da[0] * n : X(m.f), az = m.da ? m.da[1] * n : Y(m.f), dx = X(m.t) - ax, dz = Y(m.t) - az; if (m.x && k < 1) Z.push({ p: m.x, x: X(m.xs), z: Y(m.xs), k: k > .6 ? (1 - k) / .4 : 1 }); if (!(o.cop?.(m.t) && o.cop?.(m.f))) Z.push({ p: m.p, x: ax + dx * e, z: az + dz * e, y: Math.sin(e * Math.PI) * (m.salta ? 1.05 : .16 + (m.x ? .35 : 0)) }); }
+  if (o.tras) { const [c, r] = o.tras.w; Z.push({ p: o.b[o.tras.s], x: c, z: r, y: .45, k: 1.08 }); } if (!disegna3d(g, l, n, piatta, Z)) return false; if (o.prom) promossi(g, l, l / n, s => X(s) * l / n, s => Y(s) * l / n, o); return true;
 }
 // ---- pensiero fuori dalla pagina
 let lav, nid = 0; const att = new Map();
@@ -57,11 +67,15 @@ export class Scacchiera extends Tavolo {
   ferme() { }
   // la pagina: sopra chi sta di fronte, in mezzo la scacchiera, sotto il resto; in orizzontale la scacchiera sta a sinistra
   campo(su, giu, o = {}) { return `<div class="scx${o.c ? ' ' + o.c : ''}"><div class="scx-a">${su}</div><div class="scx-b" ${o.b ? `style="${o.b}"` : ''}><div class="scx-q"></div></div><div class="scx-c">${giu}</div></div>`; }
-  dopo() { const q = this.el.querySelector('.scx-q'); if (q) { q.append(this.tela); this.misura(); } }
+  dopo() { const q = this.el.querySelector('.scx-q'); if (q) {  q.classList.toggle('tre', !!this.tre); q.append(this.tela); this.misura(); } }
   misura() { const l = this.tela.parentElement?.clientWidth; if (!l) return; const d = Math.min(3, devicePixelRatio || 1), h = Math.round(l * d * this.dim()[3] / Math.max(this.dim()[2], this.dim()[3])); this.lt = l; if (this.tela.width !== Math.round(l * d) || this.tela.height !== h) { this.tela.width = Math.round(l * d); this.tela.height = h; } this.ridis(); }
   ridis() { this.sporco = true; }
+  // in 3D solo se scelto dalle opzioni, e solo quando si vede una scacchiera quadrata
+  get tre() { const [, , K, R] = this.dim(); return this.api.opt.vista === '3d' && K === R && !this.senza3d; }
   dim() { return this.tv.dimt || [0, 0, 8, 8]; }
-  dove(x, y) { const [x0, y0, K, R] = this.dim(), u = this.lt / Math.max(K, R); let c = Math.floor(x / u), r = Math.floor(y / u); if (c < 0 || r < 0 || c >= K || r >= R) return -1; if (this.tv.gira) { c = K - 1 - c; r = R - 1 - r; } return (r + y0) * 16 + c + x0; }
+  dove(x, y) { if (this.tre) return this.dove3(x, y); const [x0, y0, K, R] = this.dim(), u = this.lt / Math.max(K, R); let c = Math.floor(x / u), r = Math.floor(y / u); if (c < 0 || r < 0 || c >= K || r >= R) return -1; if (this.tv.gira) { c = K - 1 - c; r = R - 1 - r; } return (r + y0) * 16 + c + x0; }
+  // in 3D un pezzo alto copre la casella dietro: si guarda che cosa ha senso toccare
+  dove3(x, y) { const v = this.tv, [x0, y0, n] = this.dim(), S = p => p ? ((v.gira ? n - 1 - p[1] : p[1]) + y0) * 16 + (v.gira ? n - 1 - p[0] : p[0]) + x0 : -1, [c, z] = sotto(x / this.lt, y / this.lt, n, (i, j) => { const s = S([i, j]), p = v.b?.[s]; return p && p !== MURO && !v.cop?.(s) ? ALTA[Math.abs(p)] || 1 : 0; }), a1 = S(c), a2 = S(z); if (a2 < 0 || a1 === a2) return a1; const M = this.mete(); if (v.tras || M?.length) { if (M?.includes(a1)) return a1; if (M?.includes(a2) || v.tras) return v.tras ? a1 : a2; } return a2; }
   // mosse che chi gioca può fare adesso: this.tv.L
   premi(s, x, y, e) { const v = this.tv, mie = v.L.filter(m => da(m) === s && tipo(m) !== 5); if (v.sel >= 0 && s !== v.sel && this.prova(v.sel, s)) return; if (mie.length) { const era = v.sel === s; v.sel = s; v.mano = 0; v.pr = { s, x, y, id: e.pointerId, era }; try { this.tela.setPointerCapture(e.pointerId); } catch { } } else { if (v.sel >= 0 || v.mano) { v.sel = -1; v.mano = 0; } else this.vuota?.(s); } this.ridis(); }
   prova(f, t, tr) { const v = this.tv, L = v.L.filter(m => da(m) === f && a(m) === t && tipo(m) !== 5); if (!L.length) return false; if (L.length > 1) { v.prom = { s: t, L, tr }; this.ridis(); return true; } v.sel = -1; this.scelta(L[0], tr); return true; }
@@ -73,7 +87,7 @@ export class Scacchiera extends Tavolo {
     if (k === 3) A.push({ p: TOR * w, f: t + 1, t: t - 1, d: d + .1, t0: this.now }); if (k === 4) A.push({ p: TOR * w, f: t - 2, t: t + 1, d: d + .1, t0: this.now }); M.fa(m); v.b = M.b; v.ult = k === 5 ? [t] : [f, t]; v.sel = -1; v.mano = 0; v.fr = []; v.ev = {}; v.anim = [...v.anim, ...A]; this.ridis(); const g = this.gn; this.inMoto = true; this.after(A[0].d + .02, () => { this.inMoto = v.anim.some(z => !A.includes(z)); v.anim = v.anim.filter(z => !A.includes(z)); if (g !== this.gn || this.over) return; if (!o.muto) this.tocca_(x); this.ridis(); fatto?.(x); });
   }
   tocca_(x) { this.play('kick', 0, 0, .1, x ? .55 : .3); this.play('hat', 0, 0, .05, x ? .5 : .28); }
-  tempo(now) { this.passo_?.(now); if (this.tv.anim.length || this.sporco || this.vivo) { this.sporco = false; if (!this.lt || !this.tela.isConnected) return; const g = this.tela.getContext('2d'), d = this.tela.width / this.lt; g.setTransform(d, 0, 0, d, 0, 0); const v = this.tv, [x0, y0, c, r] = this.dim(); if (v.b) tavola(g, this.lt, { ...v, now, mete: this.mete(), x0, y0, c, r }); } }
+  tempo(now) { this.passo_?.(now); if (this.tv.anim.length || this.sporco || this.vivo) { this.sporco = false; if (!this.lt || !this.tela.isConnected) return; const g = this.tela.getContext('2d'), d = this.tela.width / this.lt; g.setTransform(d, 0, 0, d, 0, 0); const v = this.tv, [x0, y0, c, r] = this.dim(); if (v.b) { const o = { ...v, now, mete: this.mete(), x0, y0, c, r }; if (this.tre) { if (v.tras) { const p = vista(c).piano(v.tras.x / this.lt, (v.tras.y - this.lt * .035) / this.lt); o.tras = { ...v.tras, w: [clamp(p[0] + c / 2 - .5, -.6, c - .4), clamp(p[1] + c / 2 - .5, -.6, c - .4)] }; } if (tavola3d(g, this.lt, o)) return; this.senza3d = true; } tavola(g, this.lt, { ...o, tras: v.tras }); } } }
   // striscia di una persona: volto, nome, riga sotto, a destra orologio o altro
   striscia(n, o = {}) { return `<div class="scx-p ${o.t ? 'tocca' : ''}">${o.v || viso(n, o.l || 46, { es: UM[o.u] || {}, f: o.f, eta: o.eta })}<span class="scx-n"><b>${esc(n)}</b><span class="dim">${o.d || '&nbsp;'}</span></span>${o.x || ''}</div>`; }
   presi(b0, b, w) { const c = q => { const n = Array(12).fill(0); for (let s = 0; s < 128; s++) if (!(s & 0x88) && b[s] && b[s] !== MURO && q(b[s])) n[Math.abs(b[s])]++; return n; }, A = (() => { const M = b0, n = Array(12).fill(0); for (let s = 0; s < 128; s++) if (!(s & 0x88) && M[s] && M[s] !== MURO && Math.sign(M[s]) === -w) n[Math.abs(M[s])]++; return n; })(), B = c(p => Math.sign(p) === -w); let h = ''; for (const k of [DON, AMA, BER, LEG, TOR, ALF, CAV, GUA, LAN, PED]) for (let i = 0; i < A[k] - B[k]; i++) h += pezzoSvg(-w * k, 19, 'margin-right:-6px'); return `<span class="scx-m">${h}</span>`; }
