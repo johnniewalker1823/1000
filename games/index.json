@@ -13298,5 +13298,116 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "vena",
+  "order": 1605,
+  "title": "Vena nera",
+  "family": "fps",
+  "tags": [
+   "astronave",
+   "tre dimensioni"
+  ],
+  "blurb": "Una navetta dentro miniere che vanno in ogni direzione. Salta il reattore, poi scappa.",
+  "how": [
+   "La leva a sinistra spinge, a destra si guarda. Sale e Scende vanno su e giù.",
+   "Se ti perdi, «Guida» accende una scia verso la prossima meta.",
+   "Raccogli gli ostaggi prima di far saltare il reattore: dopo c’è solo tempo per uscire."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "orizzonte",
+    "label": "Orizzonte",
+    "values": [
+     [
+      "auto",
+      "Si raddrizza da solo"
+     ],
+     [
+      "libero",
+      "Libero"
+     ]
+    ]
+   },
+   {
+    "id": "leva",
+    "label": "Sguardo su e giù",
+    "values": [
+     [
+      "dito",
+      "Segue il dito"
+     ],
+     [
+      "cloche",
+      "Al contrario, come una cloche"
+     ]
+    ]
+   },
+   {
+    "id": "tiro",
+    "label": "Sparo",
+    "values": [
+     [
+      "auto",
+      "Da solo quando il mirino è sul bersaglio"
+     ],
+     [
+      "tasto",
+      "Solo col tasto Fuoco"
+     ]
+    ]
+   },
+   {
+    "id": "aiuto",
+    "label": "Aiuto alla mira",
+    "values": [
+     [
+      "si",
+      "Sì"
+     ],
+     [
+      "no",
+      "No"
+     ]
+    ]
+   },
+   {
+    "id": "sens",
+    "label": "Velocità dello sguardo",
+    "values": [
+     [
+      "media",
+      "Media"
+     ],
+     [
+      "bassa",
+      "Lenta"
+     ],
+     [
+      "alta",
+      "Svelta"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
