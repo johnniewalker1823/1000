@@ -13737,5 +13737,70 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "squarci",
+  "order": 1702,
+  "title": "Il mago degli squarci",
+  "family": "roguelike",
+  "tags": [
+   "magia",
+   "a turni"
+  ],
+  "blurb": "Arene a turni, un libro da riempire. Ogni squarcio è più affollato del precedente: vince chi sa combinare gli incantesimi.",
+  "how": [
+   "Tocca un incantesimo e poi il bersaglio. Tocca una casella per camminare.",
+   "Le sfere viola danno punti da spendere nel libro. Le porte continuano a far uscire nemici: chiudile.",
+   "Tocca un nemico lontano per vedere a cosa è debole."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "durata",
+    "label": "Viaggio",
+    "values": [
+     [
+      "normale",
+      "12 squarci"
+     ],
+     [
+      "breve",
+      "7 squarci"
+     ]
+    ]
+   },
+   {
+    "id": "conferma",
+    "label": "Mira",
+    "values": [
+     [
+      "no",
+      "Lancia al primo tocco"
+     ],
+     [
+      "si",
+      "Mostra l’area, poi conferma"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
