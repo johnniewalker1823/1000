@@ -16790,5 +16790,169 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "tribu",
+  "order": 2509,
+  "title": "Tribù",
+  "family": "telefonino",
+  "tags": [
+   "polytopia",
+   "civiltà",
+   "strategia",
+   "turni"
+  ],
+  "blurb": "Dalla prima capanna all’impero, su una mappa che sta in tasca.",
+  "how": [
+   "Tocca un’unità per vedere dove può andare, tocca una casella delle tue terre per farla rendere.",
+   "Ogni tribù comincia sapendo una cosa diversa. Le altre si scoprono pagando.",
+   "Vince chi ha più punti dopo trenta turni, oppure chi resta solo."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Partita",
+    "values": [
+     [
+      "punti",
+      "Trenta turni"
+     ],
+     [
+      "dominio",
+      "Fino all’ultima tribù"
+     ]
+    ]
+   },
+   {
+    "id": "avversari",
+    "label": "Avversari",
+    "values": [
+     [
+      "2",
+      "Due"
+     ],
+     [
+      "1",
+      "Uno"
+     ],
+     [
+      "3",
+      "Tre"
+     ],
+     [
+      "4",
+      "Quattro"
+     ]
+    ]
+   },
+   {
+    "id": "mappa",
+    "label": "Mappa",
+    "values": [
+     [
+      "piccola",
+      "Piccola"
+     ],
+     [
+      "media",
+      "Media"
+     ],
+     [
+      "grande",
+      "Grande"
+     ]
+    ]
+   },
+   {
+    "id": "terre",
+    "label": "Terre",
+    "values": [
+     [
+      "terra",
+      "Terraferma"
+     ],
+     [
+      "laghi",
+      "Laghi"
+     ],
+     [
+      "isole",
+      "Isole"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "focolaio",
+  "order": 2510,
+  "title": "Focolaio",
+  "family": "telefonino",
+  "tags": [
+   "plague inc",
+   "epidemia",
+   "mondo",
+   "strategia"
+  ],
+  "blurb": "Un malato, un aereo, il mondo intero. Scegli da che parte stare.",
+  "how": [
+   "Da una parte guidi la malattia: ogni ceppo nasce in un posto preciso e fa concorrenza agli altri.",
+   "Dall’altra guidi la sanità: chiusure, tamponi, medici e ricerca, con pochi soldi e gente che si stanca.",
+   "Trascina la mappa, allarga con due dita, tocca una regione."
+  ],
+  "options": [
+   {
+    "id": "parte",
+    "label": "Da che parte",
+    "values": [
+     [
+      "morbo",
+      "La malattia"
+     ],
+     [
+      "sanita",
+      "La sanità"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
