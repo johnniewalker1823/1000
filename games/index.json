@@ -17434,6 +17434,52 @@
   }
  },
  {
+  "id": "erede",
+  "order": 2607,
+  "title": "L’erede",
+  "family": "scelte",
+  "tags": [
+   "dinastia",
+   "famiglia",
+   "storia",
+   "narrativo"
+  ],
+  "blurb": "Una dinastia in cinque capitoli, raccontata da chi hai scelto.",
+  "how": [
+   "Scegli una famiglia e guidala per cinque generazioni: ogni carta è una decisione.",
+   "Alla fine del capitolo scegli chi continua: il carattere cambia come vanno le cose.",
+   "Chi eredita ricorda che genitore sei stato. Chi non hai scelto, prima o poi, torna."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 4,
+   "tanti": "dinastie",
+   "f": 1,
+   "mai": "giocate",
+   "ai": 1
+  }
+ },
+ {
   "id": "tombola",
   "order": 2701,
   "title": "Tombola",
