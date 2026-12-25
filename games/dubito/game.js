@@ -1,6 +1,7 @@
 // Dubito: dadi nascosti sotto il bicchiere. Perudo (cinque dadi a testa) e Tokyo (due dadi, si dichiara sempre di più).
 import { dado, FAC } from './dado.js';
 import { Scena, SPIE } from './scena.js';
+import { passoLento } from '../../js/moti.js';
 import { Tavolo, bt, esc } from '../../js/tavolo.js';
 const { max, min, ceil, floor } = Math;
 // [nome, quanto mente, quanto dubita, com'è]
@@ -21,7 +22,7 @@ export default class extends Tavolo {
   dice(t) { this.s.log.unshift(t); this.s.log.length = min(5, this.s.log.length); }
   tira() { const s = this.s, D = () => this.r.int(1, 6); if (this.tk) { s.d = s.v.map((v, k) => k === s.tu && k ? [D(), D()] : []); s.f = s.tu ? 'dico' : 'scuoti'; } else { s.d = s.v.map(v => Array.from({ length: v }, D).sort((a, b) => a - b)); s.pal = s.palF ? 1 : 0; s.palF = 0; s.f = 'dico'; } s.b = null; s.chi = null; s.sc = null; s.per = undefined; this.pun = null; }
   // ---------- il tavolo in movimento: una fila di momenti, ognuno con la sua durata
-  get ritmo() { return { calmo: 1.25, normale: 1, svelto: .55 }[this.api.opt.ritmo] || 1.25; }
+  get ritmo() { return passoLento() * .8; }
   narra(t) { if (this.nar !== t) { this.nar = t; this.disegna(); } }
   poi(d, f) { this.fila.push([d, f]); this.quieto = false; }
   apre() {

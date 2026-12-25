@@ -1,6 +1,6 @@
 // Il tavolo di Dubito: facce che cambiano espressione, bicchieri che si scuotono, passano di mano e si alzano.
 import { cartone } from '../../js/ritratti.js';
-import { POSTI } from '../../js/seduti.js';
+import { POSTI, UM } from '../../js/seduti.js';
 import { esc } from '../../js/tavolo.js';
 import { dado } from './dado.js';
 const T = (seme, f, eta, tr) => ({ seme, f, eta, tr: { ex: '', le: '', ba: '', ...tr } });
@@ -11,11 +11,6 @@ export const VISI = {
   Fausto: T(34, false, 60, { v: 1, sk: 3, forma: 'larga', cap: 'corona', ca: '#8f8a84', ba: 'baffi', ab: '#3f8f63', oc: 'grandi', bo: 'dritta', so: 'folte', na: 'patata', sf: '#bfe0e6' }),
   Nadia: T(35, true, 31, { v: 0, sk: 1, forma: 'punta', cap: 'caschetto', ca: '#b4481f', ab: '#3f6fb0', oc: 'grandi', bo: 'dritta', so: 'arco', na: 'piccolo', le: 'tondi', sf: '#f2c4bd' }),
   Corrado: T(36, false, 27, { v: 0, sk: 2, forma: 'punta', cap: 'ciuffo', ca: '#1d1714', ab: '#e0a53a', oc: 'tondi', bo: 'dritta', so: 'folte', na: 'lungo', sf: '#c9d2dc' }),
-};
-// umori: ciglia [alza, inclina] sinistro e destro, bocca, sguardo proprio
-const UM = {
-  neutro: {}, sicuro: { so: [[3, 0], [3, 0]], bo: 'sorriso' }, pensa: { so: [[1, .5], [5, 0]], bo: 'stretta', gx: .7, gy: -.8 }, sotto: { so: [[0, 0], [0, 0]], gy: 1 },
-  crede: { so: [[5, -.3], [5, -.3]], bo: 'sorriso' }, incerto: { so: [[9, -.7], [2, .5]], bo: 'stretta' }, dubita: { so: [[-3, 1.1], [-3, 1.1]], bo: 'giu' }, male: { so: [[5, -1.1], [5, -1.1]], bo: 'giu', gy: .8 }, stupore: { so: [[13, 0], [13, 0]], bo: 'o' }, ride: { so: [[7, 0], [7, 0]], bo: 'ride' }, ghigno: { so: [[9, 0], [0, .6]], bo: 'ghigno' },
 };
 // come si tradisce chi bluffa: a ogni partita ognuno ne ha uno, da scoprire guardando
 export const SPIE = {

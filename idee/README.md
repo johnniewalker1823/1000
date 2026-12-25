@@ -227,3 +227,6 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - Tokyo (e tutti i giochi da tavolo): non si segue che cosa succede. Lento, animato, facce che reagiscono, tavolo vero. Fatto in Dubito; da portare negli altri.
 - Rioni (il gioco delle proprieta'): illeggibile, tutto testo. Come i mazzi da costruire: caselle, carte e scambi disegnati.
 - Le regole generali stanno in `CLAUDE.md`.
+- **25 dic, brainstorm in corso: intelligenza emotiva** (`idee/intelligenza-emotiva.md`, E1–E9), famiglia immaginazione. Aspettare i numeri scelti.
+- **25 dic, richiesto: Tetris con complicazioni** (telefonino/sala giochi): ognuna si accende da sola e si possono sommare. Pezzi inventati diversi a ogni partita, campo che ruota, altre distorsioni per cui bisogna concentrarsi e calcolare che cosa si sta facendo. Titolo e grafica originali.
+- Intelligenza emotiva: l'utente vuole prima il meccanismo base (chi giudica?), poi gli aspetti superficiali. Risposta in `idee/intelligenza-emotiva-chi-giudica.md`: giudica la persona stessa (diari veri = verifica; persone inventate con regole da giallo = gioco), dieci gettoni, doppia domanda tu/lei. In discussione, non costruire ancora.

@@ -17390,24 +17390,6 @@
       "5"
      ]
     ]
-   },
-   {
-    "id": "ritmo",
-    "label": "Ritmo",
-    "values": [
-     [
-      "calmo",
-      "Calmo"
-     ],
-     [
-      "normale",
-      "Normale"
-     ],
-     [
-      "svelto",
-      "Svelto"
-     ]
-    ]
    }
   ],
   "muto": true,
@@ -17799,23 +17781,10 @@
       "Finché ne resta uno"
      ]
     ]
-   },
-   {
-    "id": "ritmo",
-    "label": "Ritmo",
-    "values": [
-     [
-      "normale",
-      "Normale"
-     ],
-     [
-      "svelto",
-      "Svelto"
-     ]
-    ]
    }
   ],
   "muto": true,
+  "dritto": true,
   "scorta": {
    "n": 3,
    "tanti": "città",

@@ -3,7 +3,7 @@ import { Carte, bt, esc, kc, svgFr, SFN, griglia } from './carte.js';
 export { bt, esc, griglia };
 export const J = c => c % 54 > 51, sm = c => Math.floor(c % 54 / 13), vl = c => J(c) ? 0 : c % 54 % 13 + 1;
 const NV = ['Jolly', 'Asso', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Fante', 'Donna', 'Re'];
-export const nomeF = c => J(c) ? 'Jolly' : `${NV[vl(c)]} di ${SFN[sm(c)]}`, F = (c, o) => kc(svgFr(J(c) ? 0 : sm(c), vl(c)), nomeF(c), o);
+export const nomeF = c => J(c) ? 'Jolly' : `${NV[vl(c)]} di ${SFN[sm(c)]}`, F = (c, o) => kc(svgFr(J(c) ? 0 : sm(c), vl(c)), nomeF(c), { k: 'f' + c, ...o });
 export const mazzi = jolly => Array.from({ length: 108 }, (_, i) => i).filter(c => jolly || !J(c));
 // combinazione valida? pin = i 2 fanno da matta, doppi = nei tris si può ripetere il seme. Al massimo una matta.
 export function comb(ids, { pin, doppi } = {}) {
