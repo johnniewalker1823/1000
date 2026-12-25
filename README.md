@@ -25,3 +25,10 @@ Il tempo passato ai giochi (`now`, `p.t`) è quello dell'audio, già corretto co
 `node tests/smoke.mjs [cartella-screenshot]` gioca automaticamente tutti i giochi (serve Playwright). `node tests/quick.mjs [cartella]` fa una prova rapida (`ONLY=id,id`, `PART=0/3`, `LV=difficile`, `FINE=1 T=170000` per arrivare in fondo).
 `node tests/musica.mjs` prova la pagina della musica, i brani registrati e l'allineamento fra note e suono.
 Lancia `tools/build.mjs` prima di ogni pubblicazione.
+
+## Parole e dizionari
+
+`js/parole/` contiene i dizionari di italiano, inglese, tedesco, russo e cinese, rielaborati da Wiktionary, FrequencyWords, Leipzig Corpora (pacchetti @langle), CC-CEDICT e ConceptNet Numberbatch 19.08. Questi file sono distribuiti con licenza [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.it). Contengono anche dati da paroleitaliane, an-array-of-english-words e hsk3.1-syllabus (MIT). Le componenti dei caratteri cinesi vengono da HanziJS e cjk-decomp (MIT).
+
+- `js/parole.js` carica i dizionari, `js/vicine.js` misura la vicinanza di significato, `js/crucigen.js` compone gli schemi dei cruciverba, `js/mosse.js` cerca le mosse dello Scarabeo.
+- I giochi a turni usano `js/tavolo.js`, quelli in tempo reale `js/base.js`.

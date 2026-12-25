@@ -2,7 +2,7 @@
 
 **Regola per tutti i giochi:** niente stranezza o ironia fine a sé stessa, niente trovate "da hipster". Personaggi, armi e ambienti credibili dentro il loro mondo, presi sul serio: prima l'immersione. L'umorismo solo dove il gioco è una commedia, e nasce dalla situazione. Rileggere con questo metro anche i testi del Risveglio.
 
-**Avanzamento:** i giochi già fatti stanno in `games/`; qui sotto resta la lista completa. Fatti: G, M, H (corse), C (carte), Sport: biliardo, minigolf, rigori. I 49 giochi della prima versione sono tutti musicali o ritmici e stanno in due categorie (Giochi a ritmo, Suonare e orecchio). Da scegliere con l'utente: categorie vere per bullet hell, sparatutto in prima persona e altre.
+**Avanzamento:** i giochi già fatti stanno in `games/`; qui sotto resta la lista completa. Fatti: G, M, H (corse), C (carte), Sport, Duelli di parole, Picchiaduro, Omini stilizzati, Parole. I 49 giochi della prima versione sono tutti musicali o ritmici e stanno in due categorie (Giochi a ritmo, Suonare e orecchio). Da scegliere con l'utente: categorie vere per bullet hell, sparatutto in prima persona e altre.
 
 **Deck builder (G):** 1 La scalata (Slay the Spire) · 2 Poker truccato (Balatro) · 3 Il mercato (Dominion) · 4 Tre corsie (Monster Train, Inscryption) · 5 Slot machine (Luck be a Landlord) · 6 Mazzo di dadi (Dicey Dungeons, Slice & Dice) · 10 Processo (Griftlands) · 12 Colonia · 13 Giro armonico
 
