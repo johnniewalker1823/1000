@@ -940,6 +940,88 @@
   ]
  },
  {
+  "id": "accordi",
+  "order": 26,
+  "title": "Accordi",
+  "family": "musica",
+  "sotto": "Suonare",
+  "tags": [
+   "pianoforte",
+   "accordi",
+   "armonia"
+  ],
+  "blurb": "Costruiscili, riconoscili, cambiali.",
+  "how": [
+   "Tocca i tasti dell’accordo, insieme o uno alla volta. Un secondo tocco toglie la nota.",
+   "A orecchio: ascolta e rifallo. Cambia una nota: da un accordo all’altro con una sola mossa.",
+   "Il giro: gli accordi arrivano a tempo. Usa più dita, oppure striscia il pollice: suonano solo le note giuste."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "costruisci",
+      "Costruisci"
+     ],
+     [
+      "orecchio",
+      "A orecchio"
+     ],
+     [
+      "cambia",
+      "Cambia una nota"
+     ],
+     [
+      "giro",
+      "Il giro, a tempo"
+     ]
+    ]
+   },
+   {
+    "id": "nomi",
+    "label": "Nomi sui tasti",
+    "values": [
+     [
+      "auto",
+      "Secondo il livello"
+     ],
+     [
+      "si",
+      "Tutti"
+     ],
+     [
+      "do",
+      "Solo il do"
+     ],
+     [
+      "no",
+      "Nessuno"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "secondavoce",
   "order": 26,
   "title": "Seconda voce",
@@ -1013,6 +1095,106 @@
   "registrati": false
  },
  {
+  "id": "duetti",
+  "order": 27,
+  "title": "A due mani",
+  "family": "musica",
+  "sotto": "Suonare",
+  "tags": [
+   "pianoforte",
+   "melodia",
+   "armonia"
+  ],
+  "blurb": "Melodia sopra, armonia sotto.",
+  "how": [
+   "Due tastiere: in alto la melodia, in basso l’armonia. Con il telefono di lato stanno affiancate.",
+   "Il livello decide l’armonia: una nota per battuta, basso e accordo, oppure arpeggio.",
+   "Puoi studiare una mano alla volta: l’altra la suona il telefono."
+  ],
+  "options": [
+   {
+    "id": "brano",
+    "label": "Brano",
+    "values": [
+     [
+      "martino",
+      "Fra Martino, canone"
+     ],
+     [
+      "gioia",
+      "Inno alla gioia"
+     ],
+     [
+      "minuetto",
+      "Minuetto in sol"
+     ],
+     [
+      "korobeiniki",
+      "Korobeiniki"
+     ],
+     [
+      "nuovo",
+      "Sempre nuovo"
+     ]
+    ]
+   },
+   {
+    "id": "mani",
+    "label": "Mani",
+    "values": [
+     [
+      "due",
+      "Tutte e due"
+     ],
+     [
+      "dx",
+      "Solo la melodia"
+     ],
+     [
+      "sx",
+      "Solo l’armonia"
+     ]
+    ]
+   },
+   {
+    "id": "velocita",
+    "label": "Velocità",
+    "values": [
+     [
+      "80",
+      "Un po’ più lento"
+     ],
+     [
+      "60",
+      "Lento"
+     ],
+     [
+      "100",
+      "Velocità vera"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "direttore",
   "order": 27,
   "title": "Direttore",
@@ -1084,6 +1266,83 @@
    }
   ],
   "registrati": false
+ },
+ {
+  "id": "pianobatteria",
+  "order": 28,
+  "title": "Piano e batteria",
+  "family": "musica",
+  "sotto": "Suonare",
+  "tags": [
+   "pianoforte",
+   "batteria"
+  ],
+  "blurb": "Una mano ai tasti, una ai tamburi.",
+  "how": [
+   "In alto il piano, in basso i tamburi. Con il telefono di lato i tamburi stanno a sinistra.",
+   "Si aggiunge una parte alla volta: si va avanti quando il giro tiene.",
+   "In Libero quello che suoni entra nel giro e ti accompagna."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "tappe",
+      "A tappe"
+     ],
+     [
+      "libero",
+      "Libero, con registrazione"
+     ]
+    ]
+   },
+   {
+    "id": "base",
+    "label": "Base",
+    "values": [
+     [
+      "tutte",
+      "Più basi di fila"
+     ],
+     [
+      "rock",
+      "Rock"
+     ],
+     [
+      "ballata",
+      "Ballata"
+     ],
+     [
+      "disco",
+      "Disco"
+     ],
+     [
+      "funk",
+      "Funk"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ]
  },
  {
   "id": "dettato",
