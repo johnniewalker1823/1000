@@ -4446,8 +4446,8 @@
   ],
   "blurb": "Conta l’equilibrio, non la velocità.",
   "how": [
-   "«Gas» e «Freno» col pollice destro, «Avanti» e «Indietro» per spostare il peso col sinistro.",
-   "In salita sposta il peso avanti, in atterraggio metti la moto parallela al terreno.",
+   "«Gas» e «Freno» a destra, «Avanti» e «Indietro» a sinistra per il peso. Il gas alza il muso, e in salita ti ribalta.",
+   "In aria il gas alza il muso e il freno lo abbassa: atterra parallelo al terreno e prendi velocità.",
    "Se cadi riparti dall’ultima bandiera. Un giro completo in aria vale punti."
   ],
   "options": [
@@ -8325,9 +8325,9 @@
   ],
   "blurb": "Salti, assi in bilico e tronchi: arriva in fondo in piedi.",
   "how": [
-   "Pedala e frena a destra; a sinistra sposti il peso avanti o indietro.",
-   "In aria usa il peso per atterrare con le due ruote insieme.",
-   "Le bandierine salvano il punto raggiunto. Se tocchi terra con la testa cadi."
+   "Pedala e frena a destra; a sinistra sposti il peso. In salita pedalare alza la ruota davanti: peso in avanti.",
+   "In aria usa il peso per atterrare parallelo al terreno: se è perfetto prendi velocità, se è storto la perdi.",
+   "Peso in avanti in piano vai più forte, ma ogni ostacolo ti ribalta. Ogni percorso ha tempi da bronzo, argento e oro."
   ],
   "options": [
    {

@@ -2,7 +2,7 @@
 // Il tempo di gioco è sempre quello dell'audio: sospendendo il contesto si mette tutto in pausa.
 import { store } from './store.js';
 
-let ctx, master, wet, noise, offset = null;
+let ctx, master, wet, noise, offset = null, lat = null, giri = 0, fuori = 0;
 const freq = m => 440 * 2 ** ((m - 69) / 12);
 
 export const audio = {
@@ -23,14 +23,15 @@ export const audio = {
     }
     await this.resume();
   },
-  async resume() { if (ctx && ctx.state !== 'running') await ctx.resume(); offset = null; },
+  async resume() { if (ctx && ctx.state !== 'running') await ctx.resume(); offset = null; lat = null; },
   async suspend() { if (ctx && ctx.state === 'running') await ctx.suspend(); },
   setVolume(v) { store.set('volume', v); if (master) master.gain.value = v; },
-  get latency() { return store.get('latency', null) ?? (ctx ? ctx.outputLatency || 0.05 : 0.05); },
+  get latency() { const fissa = store.get('latency', null); if (fissa !== null) return fissa; const l = ctx ? ctx.outputLatency || 0.05 : 0.05; if (lat === null || Math.abs(l - lat) > 0.12) lat = l; else lat += (l - lat) * 0.004; return lat; },
   // Istante audio (ctx) corrispondente a un timestamp del browser, smussato
   raw(perf = performance.now()) {
     const d = ctx.currentTime - performance.now() / 1000;
-    if (offset === null || Math.abs(d - offset) > 0.06) offset = d; else offset += (d - offset) * 0.05;
+    // il telefono aggiorna l'orologio del suono a gradini: ci si avvicina in fretta all'inizio e poi pianissimo, così il movimento non trema
+    if (offset === null) { offset = d; giri = 0; fuori = 0; } else if (Math.abs(d - offset) > 0.09) { if (++fuori > 12) { offset = d; giri = 0; fuori = 0; } } else { fuori = 0; giri++; offset += (d - offset) * Math.max(0.004, 1 / (giri + 1)); }
     return offset + perf / 1000;
   },
   // Istante che il giocatore sta sentendo in quel momento
