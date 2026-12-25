@@ -10,7 +10,9 @@ export function rng(seed) {
   return r;
 }
 export const font = (px, w = 800) => w === 800 ? `800 ${px}px Display, sans-serif` : `${w} ${px}px Body, sans-serif`;
-export function text(g, s, x, y, px, color, align = 'center', w = 800) {
+// w: peso (400, 600, 700, 800) oppure larghezza massima, e allora il peso è l'ultimo valore e la scritta si stringe se non ci sta
+export function text(g, s, x, y, px, color, align = 'center', w = 800, peso) {
+  if (peso !== undefined || w % 100 || w > 900 || w < 400) { const m = w; w = peso ?? 800; g.font = font(px, w); const l = g.measureText(s).width; if (l > m && m > 0) px *= Math.max(.45, m / l); }
   g.font = font(px, w); g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y);
 }
 // Finestre di giudizio comuni a tutti i giochi, in secondi
