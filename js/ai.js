@@ -23,6 +23,20 @@ export const ai = {
     if (!this.mi) { const l = (await manda(R + 'images/models', {})).data || []; this.mi = [/^bytedance-seed\/seedream-[\d.-]+-flash$/, /^google\/gemini-nano-banana-[\d.]+$/].map(e => l.filter(x => e.test(x.id) && x.supported_parameters?.input_references).sort((a, b) => (b.created || 0) - (a.created || 0))[0]?.id).find(Boolean); if (!this.mi) throw new Error('Su OpenRouter non trovo un modello per le immagini.'); }
     const j = await manda(R + 'images', { method: 'POST', headers: { authorization: 'Bearer ' + this.chiave, 'content-type': 'application/json' }, body: JSON.stringify({ model: this.mi, prompt: testo, resolution: '1K', aspect_ratio: '4:5', ...(rif ? { input_references: [{ type: 'image_url', image_url: { url: rif } }] } : {}) }) }), d = j.data?.[0]; if (!d?.b64_json) throw new Error('L’AI non ha creato l’immagine. Riprova.'); return { url: `data:${d.media_type || 'image/png'};base64,${d.b64_json}`, costo: j.usage?.cost };
   },
+  // legge un testo con voce espressiva (solo OpenRouter) → Blob wav; modo = come dirlo
+  async voce(testo, modo = '', voce = 'Sulafat') {
+    if (!this.chiave) throw new Error('Manca la chiave AI.'); if (this.servizio !== 'openrouter') throw new Error('Per la voce espressiva serve OpenRouter.'); if (!navigator.onLine) throw new Error('Sei senza connessione.');
+    this.mv ??= ultimo((await manda(R + 'models?output_modalities=speech', {})).data, /^google\/gemini-[\d.]+-flash-tts$/); if (!this.mv) throw new Error('Su OpenRouter non trovo un modello per la voce.');
+    return manda(R + 'audio/speech', { method: 'POST', headers: { authorization: 'Bearer ' + this.chiave, 'content-type': 'application/json' }, body: JSON.stringify({ model: this.mv, input: testo, voice: voce, response_format: 'wav', ...(modo ? { instructions: modo } : {}) }) }, 'blob');
+  },
+  get sente() { return !!this.chiave && this.servizio !== 'claude'; },
+  // ascolta una registrazione (wav in base64) e risponde secondo lo schema; Claude non riceve audio
+  async ascolta(wav, testo, schema) {
+    if (!this.chiave) throw new Error('Manca la chiave AI.'); if (!this.sente) throw new Error('Per far ascoltare la voce serve OpenRouter o Gemini.'); if (!navigator.onLine) throw new Error('Sei senza connessione. Riprova appena torna la rete.'); let t;
+    if (this.servizio === 'gemini') { const c = (await manda(`${G}models/gemini-flash-latest:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': this.chiave, 'content-type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ inlineData: { mimeType: 'audio/wav', data: wav } }, { text: testo }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: google(schema) } }) })).candidates?.[0]; t = c?.content?.parts?.filter(p => !p.thought).map(p => p.text || '').join(''); }
+    else { const m = ultimo((await manda(R + 'models', {})).data, FAM.flash); if (!m) throw new Error('Su OpenRouter non trovo un modello che ascolta.'); const j = await manda(R + 'chat/completions', { method: 'POST', headers: { authorization: 'Bearer ' + this.chiave, 'content-type': 'application/json' }, body: JSON.stringify({ model: m, max_tokens: 8000, messages: [{ role: 'user', content: [{ type: 'text', text: testo }, { type: 'input_audio', input_audio: { data: wav, format: 'wav' } }] }], response_format: { type: 'json_schema', json_schema: { name: 'risposta', strict: true, schema } }, provider: { require_parameters: true, data_collection: 'deny' } }) }); t = j.choices?.[0]?.message?.content; }
+    if (!t) throw new Error('L’AI ha preferito non rispondere. Riprova.'); try { return JSON.parse(t); } catch { throw new Error('La risposta è arrivata incompleta. Riprova.'); }
+  },
   // controlla la chiave senza spendere; OpenRouter dice anche il tetto rimasto
   async prova() {
     if (this.servizio === 'openrouter') { const d = (await manda(R + 'key', { headers: { authorization: 'Bearer ' + this.chiave } })).data || {}; return d.limit == null ? 'Attenzione: questa chiave non ha un tetto di spesa.' : `Restano ${Number(d.limit_remaining ?? d.limit).toFixed(2).replace('.', ',')} dollari su questa chiave.`; }
@@ -30,11 +44,11 @@ export const ai = {
   },
 };
 const testa = () => ({ 'x-api-key': ai.chiave, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' });
-const R = 'https://openrouter.ai/api/v1/';
+const R = 'https://openrouter.ai/api/v1/', ultimo = (L, re) => (L || []).filter(x => re.test(x.id)).sort((a, b) => (b.created || 0) - (a.created || 0))[0]?.id;
 const G = 'https://generativelanguage.googleapis.com/v1beta/';
-async function manda(url, o) {
+async function manda(url, o, come = 'json') {
   let r; try { r = await fetch(url, { ...o, signal: AbortSignal.timeout(180000) }); } catch (e) { throw new Error(e.name === 'TimeoutError' ? 'Il servizio AI non ha risposto in tempo. Riprova.' : 'Non riesco a raggiungere il servizio AI. Controlla la connessione.'); }
-  if (r.ok) return r.json(); const j = await r.json().catch(() => null), m = j?.error?.message || '', e = new Error([401, 403].includes(r.status) || /api key/i.test(m) ? 'Il servizio AI non accetta la chiave. Controllala nelle Opzioni.' : r.status === 402 ? 'Il credito del servizio AI è finito.' : r.status === 429 ? 'Hai raggiunto il limite del servizio AI. Riprova fra un po’.' : r.status >= 500 ? 'Il servizio AI è sovraccarico. Riprova fra un minuto.' : `Il servizio AI ha rifiutato la richiesta: ${m || r.status}`); e.stato = r.status; throw e;
+  if (r.ok) return r[come](); const j = await r.json().catch(() => null), m = j?.error?.message || '', e = new Error([401, 403].includes(r.status) || /api key/i.test(m) ? 'Il servizio AI non accetta la chiave. Controllala nelle Opzioni.' : r.status === 402 ? 'Il credito del servizio AI è finito.' : r.status === 429 ? 'Hai raggiunto il limite del servizio AI. Riprova fra un po’.' : r.status >= 500 ? 'Il servizio AI è sovraccarico. Riprova fra un minuto.' : `Il servizio AI ha rifiutato la richiesta: ${m || r.status}`); e.stato = r.status; throw e;
 }
 async function claude(testo, immagini, schema) {
   const haiku = ai.modello.includes('haiku'), corpo = { model: ai.modello, max_tokens: 16000, output_config: { effort: 'medium', format: { type: 'json_schema', schema } }, messages: [{ role: 'user', content: [...immagini.flatMap((d, i) => [{ type: 'text', text: `Fotogramma ${i + 1}:` }, { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: d } }]), { type: 'text', text: testo }] }], ...(haiku ? {} : { fallbacks: 'default' }) };
