@@ -5918,6 +5918,90 @@
   "muto": true
  },
  {
+  "id": "beachvolley",
+  "order": 616,
+  "title": "Beach volley",
+  "family": "sport",
+  "tags": [
+   "due contro due",
+   "spiaggia",
+   "tre tocchi"
+  ],
+  "blurb": "Ricevi, alza, schiaccia. In questo ordine.",
+  "how": [
+   "Tocca a destra quando il cerchio si chiude sulla palla. Il primo tocco riceve; al secondo strisci di lato per scegliere dove alzare.",
+   "Al terzo striscia in su verso il punto vuoto per schiacciare, oppure tocca e basta per il pallonetto sopra il muro.",
+   "La leva a sinistra sposta il giocatore, ma se non la usi corre da solo. Quando schiacciano loro, striscia in su per il muro."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "torneo",
+      "Torneo, tre partite"
+     ],
+     [
+      "amichevole",
+      "Una partita"
+     ]
+    ]
+   },
+   {
+    "id": "punti",
+    "label": "Si vince a",
+    "values": [
+     [
+      "11",
+      "11 punti"
+     ],
+     [
+      "15",
+      "15 punti"
+     ],
+     [
+      "21",
+      "21 punti"
+     ]
+    ]
+   },
+   {
+    "id": "corsa",
+    "label": "Corsa",
+    "values": [
+     [
+      "aiuto",
+      "Corre da solo, la leva corregge"
+     ],
+     [
+      "mano",
+      "Solo con la leva"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "scopa",
   "order": 700,
   "title": "Scopa",
