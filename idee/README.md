@@ -208,3 +208,4 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - Fatto: L'attore (1326, id attore), Dal concreto all'astratto (1327, id astratto).
 - Fatto: La stanza che cresce (1329, id crescente). Immaginazione completa.
 - Fatto: Rioni (2406, id rioni, il Monopoli nostro: 3 città + AI). Restano Risiko (2407) e Mahjong (2408).
+- Fatto: Il mondo diviso (2407, id mondo, il Risiko nostro). Resta il Mahjong (2408).
