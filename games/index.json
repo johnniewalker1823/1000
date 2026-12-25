@@ -13966,5 +13966,56 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "guarnigione",
+  "order": 1705,
+  "title": "La guarnigione",
+  "family": "roguelike",
+  "tags": [
+   "gestione",
+   "tempo reale con pausa"
+  ],
+  "blurb": "Un forte di confine, un inverno, quaranta persone mandate lì per punizione. Portale fino al disgelo.",
+  "how": [
+   "Di giorno decidi quante persone mettere in ogni stanza, quanto si mangia, chi esce nella neve. I turni si riempiono da soli.",
+   "Processi, lettere delle casate, febbre e fame: chi muore non torna.",
+   "Negli assalti tocca una stanza e poi quella dove mandare chi c’è. Puoi fermare il tempo quando vuoi."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "durata",
+    "label": "Inverno",
+    "values": [
+     [
+      "normale",
+      "42 giorni"
+     ],
+     [
+      "breve",
+      "24 giorni"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
