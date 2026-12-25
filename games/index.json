@@ -10254,5 +10254,69 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "nodi",
+  "order": 1205,
+  "title": "Nodi",
+  "family": "mestieri",
+  "tags": [
+   "corda",
+   "gassa",
+   "imparare"
+  ],
+  "blurb": "Otto nodi che servono davvero, da legare col dito.",
+  "how": [
+   "Trascina il capo rosso della corda. Prima di ogni incrocio scegli se passa sopra o sotto.",
+   "Tocca un incrocio per invertirlo. Poi stringi: l’app capisce che nodo hai fatto davvero.",
+   "In «con la corda vera» segui i passi con una corda in mano."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "scuola",
+      "Scuola"
+     ],
+     [
+      "mente",
+      "A memoria"
+     ],
+     [
+      "occhio",
+      "A occhio"
+     ],
+     [
+      "vera",
+      "Con la corda vera"
+     ],
+     [
+      "esame",
+      "Esame"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
