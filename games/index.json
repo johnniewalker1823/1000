@@ -5600,6 +5600,76 @@
   "muto": true
  },
  {
+  "id": "basket",
+  "order": 612,
+  "title": "Basket di strada",
+  "family": "sport",
+  "tags": [
+   "campetto",
+   "tre contro tre",
+   "a tempo"
+  ],
+  "blurb": "Un canestro solo, due squadre.",
+  "how": [
+   "Leva a sinistra per muoverti. Con la palla: tocco breve passa al compagno in quella direzione; tieni premuto e lascia nella zona verde per tirare.",
+   "Senza palla: tocco breve prova a rubare, tenuto salta per stoppare o prendere il rimbalzo.",
+   "Quando conquisti la palla devi prima portarla fuori dall’arco. Da fuori valgono due punti, da dentro uno."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "torneo",
+      "Torneo, tre partite"
+     ],
+     [
+      "amichevole",
+      "Una partita"
+     ]
+    ]
+   },
+   {
+    "id": "punti",
+    "label": "Si vince a",
+    "values": [
+     [
+      "11",
+      "11 punti"
+     ],
+     [
+      "15",
+      "15 punti"
+     ],
+     [
+      "21",
+      "21 punti"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "scopa",
   "order": 700,
   "title": "Scopa",
