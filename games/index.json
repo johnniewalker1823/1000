@@ -17453,6 +17453,74 @@
   "muto": true
  },
  {
+  "id": "assediante",
+  "order": 2105,
+  "title": "L’assediante",
+  "family": "difesa",
+  "tags": [
+   "torri",
+   "strategia",
+   "tower defense",
+   "robo defense",
+   "assedio",
+   "labirinto",
+   "castello"
+  ],
+  "blurb": "Il comandante nemico guarda come ti difendi, poi manda proprio quello che ti fa più male.",
+  "how": [
+   "Prima di ogni assalto vedi chi arriva e da quale porta. Compra le difese e mettile sul campo.",
+   "I nemici fanno la strada più corta: torri e palizzate la allungano. Non puoi chiuderla del tutto.",
+   "Per rinforzare una torre, scegli la carta uguale e tocca la torre già costruita.",
+   "Ogni volta trovi quattro carte a caso. Le monete non spese rendono: una ogni dieci, fino a sei.",
+   "Dal secondo grado il comandante tiene una riserva nascosta e la decide dopo aver visto le tue mosse.",
+   "Chi vince sale di grado: il comandante diventa più forte, tu no. Conta solo come giochi."
+  ],
+  "options": [
+   {
+    "id": "grado",
+    "label": "Comandante",
+    "values": [
+     [
+      "sale",
+      "Il prossimo da battere"
+     ],
+     [
+      "uno",
+      "Grado 1"
+     ],
+     [
+      "tre",
+      "Grado 3"
+     ],
+     [
+      "sei",
+      "Grado 6"
+     ],
+     [
+      "dieci",
+      "Grado 10"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Ritmo",
+    "values": [
+     [
+      "calmo",
+      "Calmo"
+     ],
+     [
+      "svelto",
+      "Svelto"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true
+ },
+ {
   "id": "svela",
   "order": 2200,
   "title": "Svela il quadro",
