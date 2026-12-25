@@ -17221,7 +17221,84 @@
   ],
   "muto": true,
   "scorta": {
-   "n": 439,
+   "n": 526,
+   "tanti": "battute",
+   "mai": "sentite",
+   "ai": 60
+  }
+ },
+ {
+  "id": "fiera",
+  "order": 2702,
+  "title": "Mercante in fiera",
+  "family": "feste",
+  "tags": [
+   "asta",
+   "natale",
+   "famiglia",
+   "carte"
+  ],
+  "blurb": "Un’asta, cinque premi coperti e una famiglia intera che ti vuole vendere qualcosa.",
+  "how": [
+   "Compra carte all’asta, poi guarda quali escono: le ultime cinque vincono i premi.",
+   "Fra una carta e l’altra i parenti comprano e vendono. Tocca una tua carta per metterla in vendita.",
+   "Il mercante a volte dice di aver visto i premi. Non sempre è vero."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Ritmo",
+    "values": [
+     [
+      "normale",
+      "Normale"
+     ],
+     [
+      "calmo",
+      "Calmo"
+     ],
+     [
+      "svelto",
+      "Svelto"
+     ]
+    ]
+   },
+   {
+    "id": "voce",
+    "label": "Voce del telefono",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "tutto",
+      "Legge le chiacchiere"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 314,
    "tanti": "battute",
    "mai": "sentite",
    "ai": 60
