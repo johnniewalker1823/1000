@@ -17197,6 +17197,107 @@
   "muto": true
  },
  {
+  "id": "rioni",
+  "order": 2406,
+  "title": "Rioni",
+  "family": "tavolo",
+  "tags": [
+   "monopoli",
+   "monopoly",
+   "economia",
+   "compravendita",
+   "aste"
+  ],
+  "blurb": "Compra una città una via alla volta, fra aste, scambi e prestiti.",
+  "how": [
+   "Quando ti fermi su una via libera la compri, oppure va all’asta fra tutti.",
+   "Con il rione intero puoi costruire: gli affitti crescono piano dopo piano. Tocca una casella per vederla e per costruire.",
+   "Tratta con gli altri: chi rifiuta dice quanto manca. Chi ti presta denaro vuole una garanzia."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "altri",
+    "label": "Avversari",
+    "values": [
+     [
+      "3",
+      "Tre"
+     ],
+     [
+      "2",
+      "Due"
+     ],
+     [
+      "1",
+      "Uno"
+     ]
+    ]
+   },
+   {
+    "id": "giri",
+    "label": "Durata",
+    "values": [
+     [
+      "20",
+      "20 giri"
+     ],
+     [
+      "12",
+      "12 giri, breve"
+     ],
+     [
+      "35",
+      "35 giri"
+     ],
+     [
+      "0",
+      "Finché ne resta uno"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Ritmo",
+    "values": [
+     [
+      "normale",
+      "Normale"
+     ],
+     [
+      "svelto",
+      "Svelto"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 3,
+   "tanti": "città",
+   "f": 1,
+   "mai": "viste",
+   "ai": 1
+  }
+ },
+ {
   "id": "fionda",
   "order": 2500,
   "title": "La fionda",
