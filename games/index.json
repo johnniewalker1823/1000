@@ -11143,5 +11143,326 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "cieca",
+  "order": 1305,
+  "title": "Scacchi alla cieca",
+  "family": "immaginazione",
+  "tags": [
+   "scacchi",
+   "a mente"
+  ],
+  "blurb": "La scacchiera è nella tua testa. Dal colore di una casella a una partita intera.",
+  "how": [
+   "Gli esercizi partono dal poco: di che colore è e4? Il cavallo ci arriva in due mosse?",
+   "«Segui la partita»: ascolti le mosse, poi rispondi su dove sono i pezzi.",
+   "«Partita alla cieca»: giochi dicendo pezzo e casella. Puoi sbirciare, ma costa punti."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "misto",
+      "Esercizi di tutti i tipi"
+     ],
+     [
+      "colori",
+      "Caselle e diagonali"
+     ],
+     [
+      "pezzi",
+      "Come arrivano i pezzi"
+     ],
+     [
+      "matti",
+      "Matto in una mossa"
+     ],
+     [
+      "segui",
+      "Segui la partita"
+     ],
+     [
+      "partita",
+      "Partita alla cieca"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "voce",
+    "label": "Le istruzioni",
+    "values": [
+     [
+      "no",
+      "Scritte"
+     ],
+     [
+      "si",
+      "A voce"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "muta",
+  "order": 1306,
+  "title": "Melodia muta",
+  "family": "immaginazione",
+  "tags": [
+   "musica",
+   "a mente"
+  ],
+  "blurb": "Il suono si spegne, la melodia continua nella tua testa.",
+  "how": [
+   "Ascolta l’inizio di una melodia famosa e continuala dentro di te, allo stesso tempo.",
+   "Quando il suono torna devi dire se è al punto giusto, o toccare quando arriva l’ultima nota."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "misto",
+      "Un po’ di tutto"
+     ],
+     [
+      "torna",
+      "È al punto giusto?"
+     ],
+     [
+      "ferma",
+      "Tocca sull’ultima nota"
+     ],
+     [
+      "nota",
+      "Più alta o più bassa"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "orchestra",
+  "order": 1307,
+  "title": "Orchestra interiore",
+  "family": "immaginazione",
+  "tags": [
+   "musica",
+   "a mente"
+  ],
+  "blurb": "Senti le parti una alla volta. Insieme, le suoni tu in testa.",
+  "how": [
+   "Ascolta batteria, basso, accordi e melodia da soli, quante volte vuoi.",
+   "Poi falli suonare insieme nella tua immaginazione.",
+   "Alla fine li senti davvero: se una parte è cambiata, te ne devi accorgere."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "misto",
+      "Un po’ di tutto"
+     ],
+     [
+      "strati",
+      "Metti insieme le parti"
+     ],
+     [
+      "timbri",
+      "Cambia strumento"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "telefonata",
+  "order": 1308,
+  "title": "Mezza telefonata",
+  "family": "immaginazione",
+  "tags": [
+   "dialoghi",
+   "persone"
+  ],
+  "blurb": "Senti una voce sola. L’altra la immagini tu.",
+  "how": [
+   "Dopo ogni battuta fermati e immagina la risposta dell’altra persona.",
+   "Poi qualche domanda su chi era, che cosa ha detto e che cosa voleva.",
+   "Alla fine leggi la telefonata intera."
+  ],
+  "options": [
+   {
+    "id": "voce",
+    "label": "Le istruzioni",
+    "values": [
+     [
+      "no",
+      "Scritte"
+     ],
+     [
+      "si",
+      "A voce"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Scene nuove con l’AI",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
+  "id": "contrario",
+  "order": 1309,
+  "title": "Al contrario",
+  "family": "immaginazione",
+  "tags": [
+   "a mente",
+   "ordine"
+  ],
+  "blurb": "Film, parole, strade e note, dalla fine all’inizio.",
+  "how": [
+   "Un passo alla volta senti le cose come vanno all’indietro.",
+   "Rimettile nel verso giusto a mente, poi rispondi."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "misto",
+      "Un po’ di tutto"
+     ],
+     [
+      "film",
+      "Il film all’indietro"
+     ],
+     [
+      "parole",
+      "Parole"
+     ],
+     [
+      "monete",
+      "Quante ne avevi"
+     ],
+     [
+      "strada",
+      "La strada del ritorno"
+     ],
+     [
+      "note",
+      "Note"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "voce",
+    "label": "Le istruzioni",
+    "values": [
+     [
+      "no",
+      "Scritte"
+     ],
+     [
+      "si",
+      "A voce"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
