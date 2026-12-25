@@ -206,3 +206,4 @@ Si ricevono alcune componenti e si combinano in quanti più caratteri realmente 
 - Fatto: L'istante prima (1332, id istante), Il sogno guidato (1331, id sogno).
 - Fatto: La trasformazione (1328, id trasforma, js/grani.js), L'intensità (1324, id intensita).
 - Fatto: L'attore (1326, id attore), Dal concreto all'astratto (1327, id astratto).
+- Fatto: La stanza che cresce (1329, id crescente). Immaginazione completa.
