@@ -14509,5 +14509,57 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "mandato",
+  "order": 1902,
+  "title": "Il mandato",
+  "family": "politica",
+  "tags": [
+   "governo",
+   "simulazione",
+   "elezioni"
+  ],
+  "blurb": "Trenta leve, e ognuna ne muove altre quattro. Governa, tieni i conti e fatti rieleggere.",
+  "how": [
+   "Ogni trimestre cambia qualche politica spendendo capitale politico. Gli effetti arrivano piano.",
+   "Tocca un indicatore per vedere quali fili lo tirano, e un gruppo per capire perché è arrabbiato.",
+   "Ogni otto trimestri si vota: serve più della metà."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "durata",
+    "label": "Obiettivo",
+    "values": [
+     [
+      "normale",
+      "Vincere tre elezioni"
+     ],
+     [
+      "breve",
+      "Vincerne una"
+     ]
+    ]
+   }
+  ],
+  "muto": true
  }
 ]
