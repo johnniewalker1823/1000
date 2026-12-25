@@ -6002,6 +6002,100 @@
   "muto": true
  },
  {
+  "id": "atletica",
+  "order": 617,
+  "title": "Atletica",
+  "family": "sport",
+  "tags": [
+   "otto gare",
+   "medaglie",
+   "record"
+  ],
+  "blurb": "Otto gare in un pomeriggio.",
+  "how": [
+   "Corri toccando a sinistra e a destra: a tempo quando il cerchio si chiude, oppure più in fretta che puoi. Lo scegli nelle opzioni.",
+   "Nei salti e nel giavellotto premi il tasto giallo prima della linea e lascia quando l’angolo è giusto. Oltre la linea è nullo.",
+   "Il martello si lancia dopo cinque giri a tempo; nei 1500 metri conta come distribuisci le energie."
+  ],
+  "options": [
+   {
+    "id": "gara",
+    "label": "Gara",
+    "values": [
+     [
+      "tutte",
+      "Tutte e otto"
+     ],
+     [
+      "cento",
+      "100 metri"
+     ],
+     [
+      "lungo",
+      "Salto in lungo"
+     ],
+     [
+      "giav",
+      "Giavellotto"
+     ],
+     [
+      "osta",
+      "110 ostacoli"
+     ],
+     [
+      "alto",
+      "Salto in alto"
+     ],
+     [
+      "mart",
+      "Martello"
+     ],
+     [
+      "triplo",
+      "Salto triplo"
+     ],
+     [
+      "mille",
+      "1500 metri"
+     ]
+    ]
+   },
+   {
+    "id": "corsa",
+    "label": "Come si corre",
+    "values": [
+     [
+      "ritmo",
+      "A tempo"
+     ],
+     [
+      "veloce",
+      "Più in fretta che puoi"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true
+ },
+ {
   "id": "scopa",
   "order": 700,
   "title": "Scopa",
