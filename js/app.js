@@ -1,5 +1,6 @@
 // Menu, schede dei giochi, impostazioni e palco su cui girano i giochi.
 import { novita } from './novita.js';
+import { scorri } from './scorri.js';
 import { store } from './store.js';
 import { audio } from './audio.js';
 import { Fx, clamp } from './util.js';
@@ -56,17 +57,19 @@ function route() {
   else home();
   const casa = !['g', 'gioca', 'opzioni', 'calibra', 'musica', 'miamusica'].includes(page); scrollTo(0, casa ? homeY : 0); inCasa = casa;
 }
+// cambiata categoria o ricerca, l'elenco riparte dall'inizio: la barra resta dov'è
+const daCapo = () => { const y = $('.top').offsetTop + $('.top').offsetHeight; if (scrollY > y) scrollTo(0, y); };
 function home() {
   if (!['tutti', 'pref', 'novita'].includes(filter) && !games.some(g => g.family === filter)) filter = 'tutti';
   view.innerHTML = `<div class="top"><h1>Mille</h1><div><button class="link" id="rnd">A caso</button> <button class="link" data-go="#/opzioni">Opzioni</button></div></div>
-  <input class="search" type="search" placeholder="Cerca fra ${games.length} giochi" aria-label="Cerca un gioco" value="${esc(query)}">
-  <div class="chips"></div><button class="fai" data-go="#/musica" hidden><b>Fai musica</b><span>Scegli un genere, l’app compone il brano e tu lo cambi. Poi lo giochi.</span></button><div id="list"></div>`;
-  $('.search').oninput = e => { query = e.target.value; list(); ricorda(); };
+  <div class="menubar"><input class="search" type="search" placeholder="Cerca fra ${games.length} giochi" aria-label="Cerca un gioco" value="${esc(query)}">
+  <div class="chips"></div></div><button class="fai" data-go="#/musica" hidden><b>Fai musica</b><span>Scegli un genere, l’app compone il brano e tu lo cambi. Poi lo giochi.</span></button><div id="list"></div>`;
+  $('.search').oninput = e => { query = e.target.value; list(); daCapo(); ricorda(); }; $('.search').onkeydown = e => e.key === 'Enter' && e.target.blur();
   $('#rnd').onclick = () => nav.go('#/g/' + games[Math.floor(Math.random() * games.length)].id);
   const has = new Set(games.map(g => g.family)), fams = [...Object.keys(FAM).filter(f => has.has(f)), ...[...has].filter(f => !FAM[f])];
   $('.chips').innerHTML = [['tutti', 'Tutti'], ['novita', 'Novità'], ['pref', 'Preferiti'], ...fams.map(f => [f, fam({ family: f })[0]])]
     .map(([v, l]) => `<button class="chip" data-f="${v}" aria-pressed="${v === filter}">${l}</button>`).join('');
-  $('.chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); ricorda(); };
+  $('.chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); daCapo(); ricorda(); };
   const sc = $('.chips [aria-pressed=true]'); if (sc) $('.chips').scrollLeft = sc.offsetLeft - innerWidth / 2 + sc.offsetWidth / 2;
   list();
 }
@@ -305,6 +308,7 @@ async function prendi(id) { const c = await caches.open('musica-1'); for (const 
 /* ---------- avvio ---------- */
 if (!framed) addEventListener('hashchange', route);
 [games, registrati] = await Promise.all(['games/index.json', 'music/index.json'].map(f => fetch(f).then(r => r.json()))); completa();
+scorri(view, () => run);
 if (!framed && location.hash.startsWith('#/gioca')) history.replaceState(null, '', '#/');
 route();
 caricaMiei().then(L => { if (!L.length) return; completa(); if (nav.at.startsWith('#/g/') && !run) route(); setTimeout(avviaMiei, 4000); });
