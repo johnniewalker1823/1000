@@ -11233,7 +11233,7 @@
   "scorta": {
    "sempre": "il terreno cambia ogni volta"
   },
-  "nato": 1798266794
+  "nato": 1798266795
  },
  {
   "id": "setteponti",
@@ -18900,13 +18900,19 @@
   "tags": [
    "vampiri",
    "furtivo",
-   "a scelte"
+   "a scelte",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
   ],
   "blurb": "Vi svegliate nel vostro castello dopo tre secoli. Chi vi ha sepolto, e chi vi rivuole?",
   "how": [
    "Camminate di notte fra quindici stanze. Le guardie vedono davanti a sé: restate fuori dalla luce, e tornate alla cripta prima dell’alba.",
    "Parlate con la gente, scoprite cosa nasconde, aiutatela o ricattatela. Un sorso vi dà forza e un ricordo.",
-   "Bere fino in fondo vi dà una capacità e un’ossessione. La verità e gli indizi cambiano a ogni partita."
+   "Bere fino in fondo vi dà una capacità e un’ossessione. La verità e gli indizi cambiano a ogni partita.",
+   "Si legge in cinque lingue: tocca una parola per il suo significato in quella frase, oppure traduci la frase intera."
   ],
   "options": [
    {
@@ -18940,6 +18946,33 @@
       "Cinque"
      ]
     ]
+   },
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
    }
   ],
   "muto": true,
@@ -18957,13 +18990,19 @@
   "tags": [
    "commedia",
    "a scelte",
-   "memoria"
+   "memoria",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
   ],
   "blurb": "Nora, sedici anni, morsa dal dentista. Arrivare a fine quadrimestre senza che nessuno se ne accorga.",
   "how": [
    "Ogni giorno scegli cosa fare. Le emozioni salgono e scendono: quando una arriva in cima, un potere scappa fuori davanti a qualcuno.",
    "Serve una scusa. Ricordati quale hai detto e a chi: te la richiederanno, e due versioni diverse prima o poi si incontrano.",
-   "A chi si fida molto di te puoi dire la verità."
+   "A chi si fida molto di te puoi dire la verità.",
+   "Si legge in cinque lingue: tocca una parola per il suo significato in quella frase, oppure traduci la frase intera."
   ],
   "options": [
    {
@@ -18995,6 +19034,33 @@
      [
       "breve",
       "Due settimane"
+     ]
+    ]
+   },
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
      ]
     ]
    }
@@ -19107,13 +19173,19 @@
   "tags": [
    "a scelte",
    "decenni",
-   "vampiri"
+   "vampiri",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
   ],
   "blurb": "Diciassette anni dal 1931. Una scuola nuova ogni volta, e chi hai conosciuto ritorna adulto.",
   "how": [
    "Ogni mese scegli con chi passarlo. Chi si fida ti racconta che cosa vuole diventare, e che cosa glielo impedisce.",
    "A giugno cambi città e passano gli anni. Le persone ritornano, adulte, e si vede quello che hai fatto per loro.",
-   "Una sola persona, in tutta la partita, può restare con te per sempre."
+   "Una sola persona, in tutta la partita, può restare con te per sempre.",
+   "Si legge in cinque lingue: tocca una parola per il suo significato in quella frase, oppure traduci la frase intera."
   ],
   "options": [
    {
@@ -19145,6 +19217,33 @@
      [
       "breve",
       "Cinque"
+     ]
+    ]
+   },
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
      ]
     ]
    }
