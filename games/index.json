@@ -11147,6 +11147,83 @@
   "nato": 1798263777
  },
  {
+  "id": "setteponti",
+  "order": 1186,
+  "title": "Sette ponti",
+  "family": "strategia",
+  "tags": [
+   "fire emblem",
+   "cavalieri",
+   "classi",
+   "triangolo delle armi",
+   "turni",
+   "tattica",
+   "medioevo",
+   "campagna"
+  ],
+  "blurb": "Dieci persone con un nome, sette ponti da aprire, e nessun dado: sai sempre come finisce un colpo prima di darlo.",
+  "how": [
+   "Tocca uno dei tuoi, poi la casella dove mandarlo, poi l’avversario: vedi subito quanto togli e quanto ti torna indietro. Non c’è fortuna.",
+   "Spada batte ascia, ascia batte lancia, lancia batte spada: chi è in vantaggio colpisce 3 in più, l’altro 3 in meno. Boschi, colli e torri riparano.",
+   "Chi combatte fianco a fianco si lega, e insieme rende di più. Chi cade non torna. Se cade la capitana, la battaglia è persa.",
+   "Dopo il terzo ponte ognuno sceglie una delle due strade della sua classe: cambiano il modo di combattere."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Partita",
+    "values": [
+     [
+      "campagna",
+      "Campagna, sette ponti"
+     ],
+     [
+      "singola",
+      "Battaglia singola"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Scontri",
+    "values": [
+     [
+      "calmo",
+      "Visti da vicino"
+     ],
+     [
+      "svelto",
+      "Svelti, sulla carta"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "sempre": "a ogni campagna gli avversari cambiano posto e armi; le battaglie singole hanno sempre un campo nuovo"
+  },
+  "nato": 1798265701
+ },
+ {
   "id": "accademia",
   "order": 1190,
   "title": "L’accademia",
@@ -14648,7 +14725,7 @@
    "f": 1,
    "mai": "incontrate"
   },
-  "nato": 1798265210
+  "nato": 1798265211
  },
  {
   "id": "occhio",
@@ -18547,6 +18624,71 @@
   "nato": 1798263777
  },
  {
+  "id": "credenza",
+  "order": 1799.1,
+  "title": "La credenza",
+  "family": "storie",
+  "tags": [
+   "visual novel",
+   "giallo",
+   "paese di montagna",
+   "castagne",
+   "funerale",
+   "indagine",
+   "segreti",
+   "notte da ricostruire",
+   "Firework",
+   "烟火",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Due morti nella stessa notte, in un paese di quaranta persone. Per uno c’è un’indagine, per l’altra un funerale. E una credenza vuota, con cinque forme nella polvere.",
+  "how": [
+   "È una storia da leggere: tocca per andare avanti e scegli che cosa fare. Una scena alla volta si salva da sola.",
+   "Di giorno si bussa alle porte: c’è tempo per quattro su cinque. Guarda gli oggetti nelle stanze, perché fanno parlare più delle domande dirette.",
+   "Di notte si apre la carta del paese. Tocca i segni nell’ordine in cui sono successi, poi percorri la notte: se un’ora non regge, la lanterna si spegne e qualcuno ti smentisce. L’olio basta per tre prove.",
+   "Il taccuino in alto ricorda quello che hai saputo e chi lo ha detto. Qualcuno mente. E se hai chiesto poco, una notte falsa può stare in piedi.",
+   "Sette finali. Dal disegno a rami in alto rivedi le scene passate e riparti da una qualsiasi. Si legge in cinque lingue: tocca una parola per il suo significato in quella frase."
+  ],
+  "options": [
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "storia completa, sette finali"
+  },
+  "nato": 1798265701
+ },
+ {
   "id": "faccia",
   "order": 1799.2,
   "title": "La faccia giusta",
@@ -18606,7 +18748,7 @@
   "scorta": {
    "sempre": "storia completa, sei finali"
   },
-  "nato": 1798265210
+  "nato": 1798265211
  },
  {
   "id": "risveglio",
