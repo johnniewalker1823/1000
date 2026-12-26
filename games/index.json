@@ -17683,6 +17683,78 @@
   "nato": 1798275715
  },
  {
+  "id": "raffica",
+  "order": 1510,
+  "title": "Raffica",
+  "family": "proiettili",
+  "tags": [
+   "Luftrausers",
+   "aerei",
+   "duelli in cielo",
+   "inerzia",
+   "arcipelago",
+   "idrovolante"
+  ],
+  "blurb": "Un aereo solo sopra un mare pieno di nemici. Stacca il motore, girati, spara.",
+  "how": [
+   "Con un pollice punti il muso, con l’altro accendi il motore e spari. In mezzo ai due tasti li premi tutti e due.",
+   "Stacca il motore e l’aereo scivola dove stava andando, anche girato all’indietro. Senza velocità cade.",
+   "L’aereo si ripara da solo, ma soltanto quando non spari.",
+   "Abbatti i nemici in fila, senza pause: ogni abbattuto vale di più.",
+   "In officina monti arma, corpo e motore. Le sfide aprono pezzi nuovi: nessuno è migliore, volano in modo diverso."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "comandi",
+    "label": "Comandi",
+    "values": [
+     [
+      "tasti",
+      "Leva e due tasti"
+     ],
+     [
+      "leva",
+      "La leva spinge anche il motore"
+     ]
+    ]
+   },
+   {
+    "id": "mano",
+    "label": "Leva",
+    "values": [
+     [
+      "sinistra",
+      "A sinistra"
+     ],
+     [
+      "destra",
+      "A destra"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "nato": 1798302685
+ },
+ {
   "id": "prigioniera",
   "order": 1511,
   "title": "La torre dei sigilli",
@@ -23456,6 +23528,50 @@
   ],
   "muto": true,
   "nato": 1798231120
+ },
+ {
+  "id": "flipper",
+  "order": 2209,
+  "title": "Flipper",
+  "family": "sala",
+  "tags": [
+   "pinball",
+   "biglia",
+   "riflessi",
+   "mira",
+   "tilt"
+  ],
+  "blurb": "Quattro tavoli da imparare tiro per tiro, con missioni diverse e una prova finale da conquistare.",
+  "how": [
+   "Metà sinistra e metà destra dello schermo sono le due palette. Tieni premuto per fermare la palla, lascia e ricolpisci per mirare.",
+   "Per lanciare, tira giù la molla e lascia. Basta anche un tocco.",
+   "La freccia che pulsa e il riquadro in alto dicono a che cosa mirare.",
+   "Striscia il dito di lato o in su per dare una scossa al tavolo. Troppe scosse vicine lo bloccano e la palla è persa.",
+   "Le missioni vinte restano segnate. Con tutte e cinque si apre la prova finale del tavolo, a patto di vincerne tre nella stessa partita."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "nato": 1798302685
  },
  {
   "id": "millenni",
