@@ -8206,6 +8206,128 @@
   "nato": 1798269897
  },
  {
+  "id": "preferans",
+  "order": 711,
+  "title": "Preferans",
+  "family": "carte",
+  "tags": [
+   "preferans",
+   "преферанс",
+   "préférence",
+   "carte francesi",
+   "prese",
+   "asta",
+   "briscola",
+   "mizer",
+   "vist",
+   "lezioni",
+   "scuola",
+   "russo",
+   "russia",
+   "soči",
+   "leningrado",
+   "rostov"
+  ],
+  "blurb": "Prometti le tue prese, e poi falle davvero.",
+  "how": [
+   "Se non lo conosci scegli «Scuola»: tredici lezioni brevi, poi i problemi.",
+   "Dieci carte a testa, due in mezzo. Un’asta decide chi gioca da solo contro gli altri due, e quante prese promette.",
+   "Si risponde al seme; se non si può, la briscola è obbligata.",
+   "Se passano tutti si gioca al contrario: meno prese fai, meglio è."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "scuola",
+      "Scuola"
+     ],
+     [
+      "partita",
+      "Partita"
+     ]
+    ]
+   },
+   {
+    "id": "giocatori",
+    "label": "Al tavolo",
+    "values": [
+     [
+      "3",
+      "In tre"
+     ],
+     [
+      "4",
+      "In quattro, uno a turno sta fuori"
+     ]
+    ]
+   },
+   {
+    "id": "conv",
+    "label": "Regolamento",
+    "values": [
+     [
+      "soci",
+      "Soči"
+     ],
+     [
+      "leningrado",
+      "Leningrado"
+     ],
+     [
+      "rostov",
+      "Rostov"
+     ]
+    ]
+   },
+   {
+    "id": "lung",
+    "label": "Lunghezza",
+    "values": [
+     [
+      "g2",
+      "Corta, due giri"
+     ],
+     [
+      "g4",
+      "Media, quattro giri"
+     ],
+     [
+      "p10",
+      "Fino a 10 di pulja a testa"
+     ],
+     [
+      "p20",
+      "Fino a 20 a testa"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "nato": 1798273427
+ },
+ {
   "id": "lama",
   "order": 800,
   "title": "Lama e lingua",
@@ -11456,6 +11578,147 @@
   "nato": 1798265701
  },
  {
+  "id": "chiciva",
+  "order": 1187,
+  "title": "Chi ci va?",
+  "family": "strategia",
+  "tags": [
+   "majesty",
+   "villaggio",
+   "premi",
+   "taglie",
+   "eroi",
+   "tempo reale",
+   "gestionale",
+   "comando indiretto"
+  ],
+  "blurb": "Nella valle non comandi nessuno: appendi un premio e guardi chi si fa avanti, chi ha paura e chi vuole compagnia.",
+  "how": [
+   "Tocca un posto pericoloso, scegli quanto offrire e appendi il premio. Le facce in basso dicono subito chi ci andrebbe e che cosa lo trattiene.",
+   "Ognuno pesa a modo suo monete, pericolo, strada e paure. Se il premio è per tanti, si divide: ci vuole più denaro, ma si torna vivi.",
+   "I posti liberi rendono e fanno arrivare famiglie, che costruiscono da sole. Quelli occupati mandano razzie, e crescono.",
+   "Apri la Rocca del passo prima che cada la neve. Chi cade da solo non torna."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "La valle",
+    "values": [
+     [
+      "facile",
+      "Tranquilla"
+     ],
+     [
+      "medio",
+      "Dura"
+     ],
+     [
+      "difficile",
+      "Spietata"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Ritmo",
+    "values": [
+     [
+      "calmo",
+      "Calmo"
+     ],
+     [
+      "svelto",
+      "Svelto"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "sempre": "la valle, i posti e chi arriva per primo cambiano ogni volta"
+  },
+  "nato": 1798273427
+ },
+ {
+  "id": "ordine",
+  "order": 1188,
+  "title": "Il tempo di un ordine",
+  "family": "strategia",
+  "tags": [
+   "total war",
+   "sid meier's gettysburg",
+   "ultimate general",
+   "battaglia",
+   "tempo reale",
+   "pausa",
+   "reparti",
+   "tattica",
+   "picche e moschetti"
+  ],
+  "blurb": "Una battaglia che si ferma quando vuoi tu. Pensa con calma, traccia gli ordini col dito, poi guarda la staffetta partire.",
+  "how": [
+   "Tocca un reparto e trascina il dito fin dove deve andare. Se finisci sopra un nemico, lo assalta; se lo tocchi soltanto, chi spara gli spara.",
+   "Ferma il tempo quando vuoi: gli ordini si danno anche da fermi. Li porta una staffetta che parte dal colonnello, quindi tienilo vicino a chi ne ha bisogno.",
+   "Di fronte si regge, di fianco si soffre, alle spalle si scappa. La bandiera dice il coraggio: se si piega, il reparto sta per cedere.",
+   "Le picche fermano i cavalli, i cavalli travolgono chi spara, chi spara logora le picche. Chi corre arriva senza fiato."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Chi hai di fronte",
+    "values": [
+     [
+      "facile",
+      "Inesperto"
+     ],
+     [
+      "medio",
+      "Accorto"
+     ],
+     [
+      "difficile",
+      "Maestro"
+     ]
+    ]
+   },
+   {
+    "id": "pausa",
+    "label": "Si ferma da sola",
+    "values": [
+     [
+      "si",
+      "Nei momenti critici"
+     ],
+     [
+      "no",
+      "Mai"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Ritmo",
+    "values": [
+     [
+      "calmo",
+      "Calmo"
+     ],
+     [
+      "svelto",
+      "Svelto"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "sempre": "campo, avversari e armate cambiano ogni volta"
+  },
+  "nato": 1798273427
+ },
+ {
   "id": "capisaldi",
   "order": 1189,
   "title": "Capisaldi",
@@ -11785,6 +12048,137 @@
    "unica": "Una storia sola, con un finale vero. Le 52 creature del Quaderno e le sfide restano aperte anche dopo."
   },
   "nato": 1798267628
+ },
+ {
+  "id": "striscia",
+  "order": 1195,
+  "title": "La Sala sul ponte",
+  "family": "gdr",
+  "tags": [
+   "scherma",
+   "duello",
+   "spada",
+   "Seicento",
+   "avventura",
+   "storia",
+   "torneo",
+   "striscia"
+  ],
+  "blurb": "Ogni spada tiene i segni di chi la porta. Bisogna saperli leggere.",
+  "how": [
+   "Tocca dove vuoi andare. Tocca le persone per parlare. La freccia gialla indica dove continua la storia.",
+   "Prima di un assalto, guarda la lama dell’altro: le tacche raccontano come tira.",
+   "A sinistra avanti e indietro, a destra i colpi. La riga gialla in terra mostra fin dove arrivi. Guarda la mano: se sale tira alto, se scende tira basso.",
+   "Para dalla parte giusta e rispondi subito. Ogni maestro insegna un colpo in più, buono contro qualcuno e inutile contro altri.",
+   "Non ci sono punti da distribuire: chi vince è chi capisce meglio. Le abitudini finiscono nel registro. Tutto si salva da solo, anche a metà di un assalto."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "unica": "Una storia sola, con sei finali che dipendono dalle scelte e dalla finale. Assalti e lezioni si possono ripetere quando si vuole."
+  },
+  "nato": 1798273427
+ },
+ {
+  "id": "almiovia",
+  "order": 1198,
+  "title": "Al mio via",
+  "family": "strategia",
+  "tags": [
+   "Door Kickers",
+   "irruzione",
+   "tattica",
+   "squadra",
+   "piano",
+   "tempo reale con pausa",
+   "ostaggi",
+   "pianta",
+   "stealth"
+  ],
+  "blurb": "La pianta di un edificio, le strade tracciate col dito, due porte che si aprono nello stesso momento.",
+  "how": [
+   "Tocca una persona e trascina: quella è la sua strada. Sulle porte nasce da solo un ordine: piano, calcio, grimaldello, carica.",
+   "Scrivi A, B o C su un punto: chi ci arriva aspetta. Quando tutti sono pronti premi quella lettera ed entrano insieme.",
+   "Il tempo si ferma quando vuoi. Trascina l’occhio giallo per dire dove guardare: si vede solo nel cono di luce.",
+   "Niente caso: lo stesso piano finisce sempre allo stesso modo. Un arresto vale più di uno sparo."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Chi sta dentro",
+    "values": [
+     [
+      "medio",
+      "Attento"
+     ],
+     [
+      "facile",
+      "Lento a reagire"
+     ],
+     [
+      "difficile",
+      "Prontissimo"
+     ]
+    ]
+   },
+   {
+    "id": "caldi",
+    "label": "Quando qualcuno alza un’arma",
+    "values": [
+     [
+      "rallenta",
+      "Il tempo rallenta"
+     ],
+     [
+      "ferma",
+      "Il tempo si ferma"
+     ],
+     [
+      "niente",
+      "Tempo normale"
+     ]
+    ]
+   },
+   {
+    "id": "penna",
+    "label": "Mentre si traccia",
+    "values": [
+     [
+      "sopra",
+      "La punta sta sopra il dito"
+     ],
+     [
+      "sotto",
+      "La punta sta sotto il dito"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "oltre alle venti missioni, edifici nuovi a sei gradi di difficoltà"
+  },
+  "nato": 1798273427
  },
  {
   "id": "barman",
