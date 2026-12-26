@@ -11259,7 +11259,7 @@
   "scorta": {
    "unica": "Sei battaglie vere, ciascuna con tre avversari. Ogni partita va in modo un po’ diverso."
   },
-  "nato": 1798268701
+  "nato": 1798268702
  },
  {
   "id": "accademia",
@@ -19103,6 +19103,72 @@
    "sempre": "storia completa, sette finali"
   },
   "nato": 1798267194
+ },
+ {
+  "id": "fogli",
+  "order": 1799.4,
+  "title": "Sette fogli",
+  "family": "storie",
+  "tags": [
+   "visual novel",
+   "maledizione",
+   "giallo",
+   "soprannaturale",
+   "regole",
+   "deduzione",
+   "filanda",
+   "notaio",
+   "neve",
+   "Paranormasight",
+   "Paranormasight: The Seven Mysteries of Honjo",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Sette persone, sette fogli di carta. Davanti a ognuno c’è una cosa che non si può fare, e chi lo sa non lo dice. Un notaio è già caduto.",
+  "how": [
+   "È una storia da leggere: tocca per andare avanti e scegli dove andare e che cosa dire. Ogni foglio ha una regola, e chi la rifà davanti a chi lo porta muore.",
+   "Le regole si capiscono da quello che le persone hanno giurato e da come vivono. Segnale nel quaderno, in alto: a ogni foglio il suo gesto. Alla filanda dovrai dirle tutte e sette, e i tentativi sono tre.",
+   "Certe risposte non sono fra le scelte. Quando una frase sembra parlare di quello che hai sullo schermo, prendila alla lettera.",
+   "Si può fare tutto senza audio e senza rete. Le opzioni dell’app restano com’erano.",
+   "Sette finali: dal disegno a rami riparti da una scena qualsiasi. Si legge in cinque lingue: tocca una parola per il suo significato in quella frase."
+  ],
+  "options": [
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "storia completa, sette finali"
+  },
+  "nato": 1798269700
  },
  {
   "id": "risveglio",
