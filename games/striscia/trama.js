@@ -1,0 +1,17 @@
+// Il filo della storia: stato, dove sono le persone, che cosa succede quando una tappa finisce. File puro: si prova con node.
+import { TAPPE, DOVE, PAROLE, vale } from './storia.js';
+export const COLPI = ['parata', 'cavazione', 'presa', 'invito', 'quarta', 'sotto'];
+export const nuovo = () => ({ t: 0, seg: {}, sa: {}, note: {}, letta: {}, firme: [], vinte: {}, perse: {}, luogo: 'sala', x: 2.6, ora: 'mattina', viste: ['sala', 'ponte', 'piazza'], min: 0, vinti: 0, persi: 0, date: 0, prese: 0, gara: null, detto: null, passo: 0 });
+const buona = (T, S) => !T.se || vale([T.se], S.seg);
+export const tappa = S => TAPPE[S.t] || null, finita = S => S.t >= TAPPE.length, cap = S => (tappa(S) || TAPPE.at(-1)).cap;
+// la strada fra i luoghi: per dove passare
+const VIE = { sala: ['ponte'], ponte: ['sala', 'chiostro', 'piazza'], chiostro: ['ponte'], piazza: ['ponte', 'palazzo', 'costanti', 'porto'], palazzo: ['piazza'], costanti: ['piazza'], porto: ['piazza', 'teatro'], teatro: ['porto'] };
+export function verso(da, a) { if (da === a) return null; const Q = [[da, null]], v = { [da]: 1 }; while (Q.length) { const [k, p] = Q.shift(); for (const n of VIE[k]) { if (v[n]) continue; v[n] = 1; const q = p || n; if (n === a) return q; Q.push([n, q]); } } return null; }
+export const dopoBerto = S => S.t >= TAPPE.findIndex(t => t.id === 'tommaso');
+export function gente(S, luogo) { const T = tappa(S), c = cap(S), O = [], q = T?.in === luogo ? T.qui || {} : {}, altrove = T ? Object.keys(T.qui || {}) : []; for (const k in q) O.push({ id: k, x: q[k], q: 1 }); if (S.ora === 'notte' && T?.in !== luogo) return O; for (const k in DOVE) { if (q[k] !== undefined || T?.in !== luogo && altrove.includes(k)) continue; let d = null; for (const r of DOVE[k]) if (r[0] <= c) d = r; if (d && d[1] === luogo && !O.some(o => Math.abs(o.x - d[2]) < .9) && !(T?.festa && T.in !== luogo && luogo !== 'piazza') && !(S.ora === 'notte')) O.push({ id: k, x: d[2] }); } return O; }
+export const parole = (S, id) => { let t = null; for (const [da, x] of PAROLE[id] || []) if (TAPPE.findIndex(q => q.id === da) <= S.t) t = x; return t; };
+export function annota(S, id, k) { const L = S.note[id] ||= []; if (L.includes(k)) return false; L.push(k); return true; }
+// chiude la tappa: v = vinta. S.passo dice a che punto della tappa si è (0 dialogo, 1 lama, 2 prova o assalto, 3 fine)
+export function avanza(S, v = true) { const T = tappa(S); if (!T) return; const f = T.fa || {}; if (f.sa) S.sa[f.sa] = 1; if (f.seg) S.seg[f.seg] = 1; if (f.firma && !S.firme.includes(f.firma)) S.firme.push(f.firma); if (f.nota && S.seg[f.nota[0]]) annota(S, f.nota[1], f.nota[2]); if (T.gara?.ultima) S.seg[v ? 'vinta' : 'persa'] = 1; S.passo = 0; S.detto = null; S.gara = null; do S.t++; while (TAPPE[S.t] && !buona(TAPPE[S.t], S)); const n = tappa(S); if (n?.ora) S.ora = n.ora; if (n && !S.viste.includes(n.in)) S.viste.push(n.in); return n; }
+export const esitoFinale = S => (S.seg.vinta ? 'v' : 'p') + (S.seg.pubblica ? 'p' : S.seg.maestri ? 'm' : 's');
+export const FINALI = { vp: ['La porta con un altro nome', 'La verità in piazza, la sala vinta.'], vm: ['Cinque maestri', 'La verità fra chi c’era, la sala vinta.'], vs: ['I muri', 'La sala vinta. La verità, domani.'], pp: ['In prestito', 'La verità in piazza. La finale persa, la porta aperta lo stesso.'], pm: ['Il magazzino al porto', 'La verità fra chi c’era. Persa la sala, trovata la scuola.'], ps: ['Il mantello', 'Persa la finale, finita l’attesa.'] };
