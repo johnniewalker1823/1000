@@ -1709,9 +1709,9 @@
   ],
   "blurb": "Segui solo le note più gravi.",
   "how": [
-   "Prima una cadenza e il nome della tonalità, poi quattro battute che girano in continuazione.",
-   "Trova la prima nota del basso di ogni battuta.",
-   "«Tonalità» fa risentire la cadenza. «Solo il basso» lo isola, ma costa punti."
+   "Suona un giro di quattro battute. Trova la prima nota del basso di ognuna: quattro caselle, quattro note.",
+   "Tocca una casella per sentire solo quella battuta, poi cerca la nota sulla tastiera. Mentre provi, il giro si ferma.",
+   "«Ascolta tutto» fa ripartire il giro quante volte vuoi. «Tonalità» fa sentire la nota di casa. «Solo il basso» toglie gli altri strumenti, ma costa punti."
   ],
   "options": [
    {
