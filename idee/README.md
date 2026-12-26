@@ -350,3 +350,5 @@ Il gioco delle parole usa anche quei brani: testo scaricato in base a titolo e c
 **26 dicembre:** voce del conte approvata; progetto completo di 1853 «Quarto di questo nome» in `idee/avventure.md`. Si costruisce appena il motore `js/avventura.js` è pronto. Poi i giochi già scelti senza storia (59, 65, 66, 87, 88, 93, 99–102, 111, 119, 122–124, 126).
 
 **26 dicembre:** via libera a tutto il resto, senza chiedere l’ok sulle ambientazioni. Elenco, id e progetti in `idee/coda.md`.
+
+**26 dicembre, sera:** pubblicato 1850 `ladri` (solo italiano; poi en, de, ru, zh). Motore comune `js/avventura.js`. Menu: scatto al ritorno dalla scheda, non è nella pagina (fotogrammi identici); misure in Opzioni → «Ritorno al menu»; si aspetta di sapere se succede col gesto indietro, col tasto o con tutti e due. Se è il gesto: l'animazione di ritorno di Chrome, si evita con CloseWatcher.
