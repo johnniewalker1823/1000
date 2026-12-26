@@ -16256,7 +16256,7 @@
   "scorta": {
    "sempre": "14 ambienti, dieci livelli, e ogni quesito nasce sul momento con una sola soluzione"
   },
-  "nato": 1798277129
+  "nato": 1798277130
  },
  {
   "id": "quesiti",
@@ -16292,7 +16292,7 @@
    "f": 0,
    "mai": "risolti"
   },
-  "nato": 1798277129
+  "nato": 1798277130
  },
  {
   "id": "ispettore",
@@ -16325,7 +16325,7 @@
    "f": 0,
    "mai": "risolti"
   },
-  "nato": 1798277129
+  "nato": 1798277130
  },
  {
   "id": "sottotraccia",
@@ -21061,6 +21061,90 @@
   },
   "dritto": true,
   "nato": 1798181757
+ },
+ {
+  "id": "principessa",
+  "order": 1813,
+  "title": "Prima della corona",
+  "family": "scelte",
+  "tags": [
+   "princess maker",
+   "long live the queen",
+   "carte",
+   "mazzo",
+   "fantasy",
+   "corte",
+   "regina",
+   "crescere",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Dieci anni per preparare una principessa al trono: ogni lezione diventa una carta del suo mazzo.",
+  "how": [
+   "Ogni stagione scegli da quale maestro mandarla. La lezione entra nel mazzo come carta.",
+   "Quando arriva un’udienza, tocca una carta e poi la persona a cui rivolgerla. Ognuno ha un obiettivo, un umore e una richiesta.",
+   "In alto leggi chi sta per arrivare: preparati. Un mazzo di una sola dote è fragile.",
+   "La storia si legge in cinque lingue: tocca una parola per il suo significato in quella frase."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 30,
+   "tanti": "udienze",
+   "f": 1,
+   "mai": "viste"
+  },
+  "dritto": true,
+  "nato": 1798282292
  },
  {
   "id": "nomicose",
