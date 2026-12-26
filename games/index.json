@@ -23313,6 +23313,59 @@
   "nato": 1798174400
  },
  {
+  "id": "allora",
+  "order": 1907,
+  "title": "Che cosa avresti fatto",
+  "family": "politica",
+  "tags": [
+   "storia",
+   "decisioni",
+   "storie vere",
+   "documenti",
+   "consiglieri",
+   "a scelte",
+   "epidemie",
+   "ingegneria",
+   "esplorazioni",
+   "scienza"
+  ],
+  "blurb": "Quattordici decisioni vere, con le sole carte che c’erano quel giorno. Poi com’è andata, con le fonti.",
+  "how": [
+   "Le carte arrivano una alla volta: lettere, misure, mappe, voci che non vanno d’accordo. Tocca le frasi che contano davvero. I segni sono pochi, ma si possono spostare.",
+   "Poi c’è tempo per due domande sole. Scegli che cosa approfondire.",
+   "Prima di decidere, di’ quanto è probabile una certa cosa. Anche «non si sa» può essere la risposta giusta.",
+   "Non si vince scegliendo come nella storia. Conta avere visto ciò che contava, chiesto la cosa giusta e pesato il dubbio."
+  ],
+  "options": [
+   {
+    "id": "tempo",
+    "label": "Il tempo che hai",
+    "values": [
+     [
+      "giusto",
+      "Due domande, cinque segni"
+     ],
+     [
+      "calma",
+      "Tre domande, sei segni"
+     ],
+     [
+      "poco",
+      "Una domanda, quattro segni"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 14,
+   "tanti": "casi",
+   "f": 0,
+   "mai": "visti"
+  },
+  "nato": 1798310942
+ },
+ {
   "id": "pastelli",
   "order": 2000,
   "title": "Pastelli",
