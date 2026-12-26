@@ -11497,6 +11497,58 @@
   "nato": 1798266178
  },
  {
+  "id": "erranti",
+  "order": 1194,
+  "title": "Le Erranti",
+  "family": "gdr",
+  "tags": [
+   "pokemon",
+   "creature",
+   "animali",
+   "avventura",
+   "turni",
+   "strategia",
+   "storia",
+   "esplorare",
+   "quaderno"
+  ],
+  "blurb": "Una mandria si è fermata a metà strada. Riportala dove l’erba è già d’estate.",
+  "how": [
+   "Tocca dove vuoi andare, oppure tieni il dito e trascina. Tocca persone e creature per avvicinarti. La freccia gialla indica dove continua la storia.",
+   "Le creature non si prendono: ognuna si convince a modo suo. Con il cibo giusto, restando immobili, seguendola, togliendole una rete. Molte si vedono solo a una certa ora: si sceglie dormendo accanto al fuoco.",
+   "In campo ci sono tre posti per parte. I colpi rapidi arrivano subito a chi sta davanti; quelli preparati arrivano al turno dopo, sul posto acceso: chi si sposta in tempo li evita.",
+   "Tocca una compagna, poi una mossa, poi il posto da colpire. Trascinala per spostarla, tocca la riserva per il cambio. Finché non chiudi il turno puoi tornare indietro.",
+   "Nessuna diventa più forte ripetendo le sfide: contano la squadra che scegli e come la usi. Ogni Soglia ha una regola sua, leggila prima di cominciare.",
+   "Tutto si salva da solo, anche a metà di una sfida."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "unica": "Una storia sola, con un finale vero. Le 52 creature del Quaderno e le sfide restano aperte anche dopo."
+  },
+  "nato": 1798267627
+ },
+ {
   "id": "barman",
   "order": 1200,
   "title": "Il barman",

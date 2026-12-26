@@ -1,0 +1,12 @@
+// Tutte le creature disegnate, in un posto solo. f(c, {t, ps, am, giu, ko, bat, colpo}) disegna con i piedi in (0,0), sguardo a destra.
+import { QUAD } from './bestie.js';
+import { ALTRE } from './alati.js';
+export const ZOO = { ...QUAD, ...ALTRE };
+// k: pixel per unità; v: verso (1 destra, −1 sinistra)
+export function disegna(c, id, x, y, k, a = {}, v = 1, ombra = 1) { const b = ZOO[id]; if (!b) return; const s = k * b.s; c.save(); c.translate(x, y); if (ombra) { c.fillStyle = '#0b14123a'; c.beginPath(); c.ellipse(0, 0, 34 * s, 7.5 * s, 0, 0, 7); c.fill(); } c.scale(s * v, s); b.f(c, a); c.restore(); }
+// ritratto intero in una immagine quadrata, già inquadrato
+const FO = {};
+export function foto(id, l = 160, o = {}) { const k = id + l + (o.ko || '') + (o.ombra || ''); if (FO[k]) return FO[k]; const p = document.createElement('canvas'); p.width = p.height = 340; const g = p.getContext('2d', { willReadFrequently: true }); g.translate(170, 260); ZOO[id].f(g, { t: 1, ps: 0, am: 0, ko: o.ko }); const D = g.getImageData(0, 0, 340, 340).data; let x0 = 340, y0 = 340, x1 = 0, y1 = 0; for (let y = 0; y < 340; y += 2) for (let x = 0; x < 340; x += 2) if (D[(y * 340 + x) * 4 + 3] > 60) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } const w = Math.max(x1 - x0, y1 - y0) + 12, s = l / w, q = document.createElement('canvas'); q.width = q.height = l; const c = q.getContext('2d'); c.translate(l / 2, l / 2); c.scale(s, s); c.translate(-(x0 + x1) / 2 + 170, -(y0 + y1) / 2 + 260); c.translate(-0, 0); ZOO[id].f(c, { t: 1, ps: 0, am: 0, ko: o.ko }); if (o.ombra) { c.globalCompositeOperation = 'source-in'; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#0b1c1d'; c.fillRect(0, 0, l, l); } return FO[k] = q.toDataURL(); }
+// ingombro vero di una creatura disegnata, in unità: { x0, x1, y0 } con i piedi in (0,0)
+const MI = {};
+export function misura(id) { if (MI[id]) return MI[id]; const p = document.createElement('canvas'); p.width = p.height = 340; const g = p.getContext('2d', { willReadFrequently: true }); g.translate(170, 260); ZOO[id].f(g, { t: 1, ps: 0, am: 0 }); const D = g.getImageData(0, 0, 340, 340).data; let x0 = 340, y0 = 340, x1 = 0; for (let y = 0; y < 340; y += 3) for (let x = 0; x < 340; x += 3) if (D[(y * 340 + x) * 4 + 3] > 60) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); } return MI[id] = { x0: x0 - 170, x1: x1 - 170, y0: y0 - 260 }; }
