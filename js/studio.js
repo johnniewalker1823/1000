@@ -1,6 +1,7 @@
 // Lo studio dei giochi tv: conduttore che parla, concorrenti al leggio con volto, nome e colore, pubblico, luci, applausi.
 // Il gioco estende Studio e definisce:
 //   nuova() → stato JSON · scena() → { cond: { es, dice }, gente: [{ id, es, dice, punti, attivo, via, spento, sotto }], tu: { punti, attivo, nota }, luci: 'norma' | 'festa' | 'buio' }
+//   che: che cosa dicono i numeri sui leggii (quando cambia, il salto non si mostra come un guadagno)
 //   html() → pagina sotto lo studio · auto() → null se tocca a chi gioca, altrimenti [secondi, funzione]: è così che gli altri giocano da soli, uno alla volta
 //   facoltativi: scaduto() quando s.oro arriva a zero (scorre se corre() è vero), tasto(k) per la tastiera vera, sul(dt, now) a ogni fotogramma
 import { Tavolo, bt, esc } from './tavolo.js';
@@ -30,7 +31,8 @@ export const CONDUTTORI = {
 };
 // bravura misurata, 0-1: dipende da livello e materia. Le risposte dei concorrenti escono da qui e da niente altro
 export const bravura = (id, materia, lv) => { const p = GENTE_TV[id], b = [.42, .58, .74][lv]; return Math.max(.1, Math.min(.96, b + (p.forte.includes(materia) ? .17 : 0) - (p.debole.includes(materia) ? .2 : 0))); };
-export const euro = n => Math.round(n).toLocaleString('it-IT') + ' €';
+export const mila = n => Math.round(n).toLocaleString('it-IT', { useGrouping: 'always' });
+export const euro = n => mila(n) + ' €';
 // applauso: tante mani, fatto al momento
 let ap; const battiti = x => { if (ap) return ap; const S = x.sampleRate, L = 2.6 * S | 0, b = ap = x.createBuffer(2, L, S); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < 620; i++) { const t = Math.random() * 2.3, a = Math.min(1, t * 5) * Math.min(1, (2.5 - t) * .9) * (.3 + Math.random() * .7), da = t * S | 0, n = 260 + Math.random() * 420 | 0; let y = 0, k = .25 + Math.random() * .4; for (let j = 0; j < n && da + j < L; j++) { y += k * ((Math.random() * 2 - 1) - y); d[da + j] += y * a * Math.exp(-j / (n * .22)) * .55; } } } return b; };
 export function applauso(v = 1) { const x = audio.ctx; if (!x?.createBufferSource || x.state !== 'running') return; try { const o = audio.bus(.55 * v), s = x.createBufferSource(); s.buffer = battiti(x); s.connect(o); s.start(); s.onended = () => o.disconnect(); } catch { } }
@@ -83,6 +85,7 @@ export class Studio extends Tavolo {
   svelto() { if (this.scad) this.scad.t = 0; }
   disegna() { if (this.over) return; this.scad = null; this.scena_(this.scena()); const h = this.html(); if (h !== this.uh) { const era = prima(this.corpo), top = this.corpo.scrollTop, uguale = this.pagina === this.s.fase; this.corpo.innerHTML = h; this.uh = h; this.corpo.scrollTop = uguale ? top : 0; if (uguale) dopo(this.corpo, era, {}); this.pagina = this.s.fase; } this.orol(); this.dopo?.(); }
   scena_(S) {
+    if (this.visti.che !== S.che) { this.visti.che = S.che; this.prec = {}; }
     const co = this.palco.querySelector('.stu-co'), kc = S.cond.es || 'sorride'; if (this.visti.co !== kc) { this.visti.co = kc; co.innerHTML = attore(this.cond.a, kc); }
     const fu = this.palco.querySelector('.stu-fu'); if (this.visti.fu !== S.cond.dice) { this.visti.fu = S.cond.dice; fu.innerHTML = S.cond.dice ? `<span>${S.cond.dice}</span>` : ''; if (S.cond.dice) fu.animate?.([{ transform: 'scale(.94)', opacity: .4 }, { transform: 'none', opacity: 1 }], 160); }
     const ge = this.palco.querySelector('.stu-ge'), ids = S.gente.map(g => g.id).join(); if (this.visti.ids !== ids) { this.visti.ids = ids; this.visti.g = {}; ge.className = 'stu-ge n' + S.gente.length; ge.innerHTML = S.gente.map(g => `<div class="stu-g" data-g="${g.id}" style="--c:${GENTE_TV[g.id].col}"><div class="pe"></div><div class="stu-le"><b>${GENTE_TV[g.id].n}</b><i></i></div></div>`).join(''); }
@@ -91,7 +94,7 @@ export class Studio extends Tavolo {
     this.palco.className = 'stu-p ' + (S.luci || 'norma');
   }
   // il numero sul leggio sale piano, e la differenza vola via
-  punti_(id, e, v) { if (v === undefined || v === null) { e.textContent = ''; return; } if (typeof v === 'string') { e.textContent = v; return; } const p = this.prec[id]; this.prec[id] = v; if (p === undefined || p === v) { if (!e.dataset.sale || p === undefined) e.textContent = v.toLocaleString('it-IT'); return; } const d = v - p, R = e.getBoundingClientRect(), Q = this.el.getBoundingClientRect(), z = document.createElement('div'); z.className = 'stu-pi'; z.textContent = (d > 0 ? '+' : '−') + Math.abs(d).toLocaleString('it-IT'); z.style.cssText = `left:${Math.max(4, Math.min(Q.width - 90, R.left - Q.left + (id === 'tu' ? 0 : -8)))}px;top:${R.top - Q.top - 36}px;color:${d > 0 ? '#8df0b8' : '#ff8a70'};width:auto`; this.el.append(z); setTimeout(() => z.remove(), 1500); e.dataset.sale = 1; const t0 = performance.now(), va = () => { if (!e.isConnected || this.over) return; const k = Math.min(1, (performance.now() - t0) / 700); e.textContent = Math.round(p + d * k).toLocaleString('it-IT'); if (k < 1 && this.prec[id] === v) requestAnimationFrame(va); else { delete e.dataset.sale; e.textContent = this.prec[id].toLocaleString('it-IT'); } }; va(); }
+  punti_(id, e, v) { if (v === undefined || v === null) { e.textContent = ''; return; } if (typeof v === 'string') { e.textContent = v; return; } const p = this.prec[id]; this.prec[id] = v; if (p === undefined || p === v) { if (!e.dataset.sale || p === undefined) e.textContent = mila(v); return; } const d = v - p, R = e.getBoundingClientRect(), Q = this.el.getBoundingClientRect(), z = document.createElement('div'); z.className = 'stu-pi'; z.textContent = (d > 0 ? '+' : '−') + mila(Math.abs(d)); z.style.cssText = `left:${id === 'tu' ? R.left - Q.left + 96 : Math.max(4, Math.min(Q.width - 90, R.left - Q.left - 8))}px;top:${R.top - Q.top - (id === 'tu' ? 3 : 36)}px;color:${d > 0 ? '#8df0b8' : '#ff8a70'};width:auto`; this.el.append(z); setTimeout(() => z.remove(), 1500); e.dataset.sale = 1; const t0 = performance.now(), va = () => { if (!e.isConnected || this.over) return; const k = Math.min(1, (performance.now() - t0) / 700); e.textContent = mila(p + d * k); if (k < 1 && this.prec[id] === v) requestAnimationFrame(va); else { delete e.dataset.sale; e.textContent = mila(this.prec[id]); } }; va(); }
   posto(id) { return id === 'tu' ? this.mio : this.palco.querySelector(`[data-g="${id}"] .pe`); }
   // qualcosa parte da un concorrente (o da chi gioca, 'tu') e arriva a un punto della pagina
   manda(id, q, html, o) { const a = this.posto(id), b = typeof q === 'string' ? this.corpo.querySelector(q) : q; if (a && b) vola(this.el, a, b, html, o); }

@@ -65,7 +65,7 @@ function home() {
   view.innerHTML = `<div class="top"><h1>Mille</h1><div><button class="link" id="rnd">A caso</button> <button class="link" data-go="#/opzioni">Opzioni</button></div></div>
   <div class="menubar"><input class="search" type="search" placeholder="Cerca fra ${games.length} giochi" aria-label="Cerca un gioco" value="${esc(query)}">
   <div class="chips"></div></div><button class="fai" data-go="#/musica" hidden><b>Fai musica</b><span>Scegli un genere, l’app compone il brano e tu lo cambi. Poi lo giochi.</span></button><div id="list"></div>`;
-  $('.search').oninput = e => { query = e.target.value; list(); daCapo(); ricorda(); }; $('.search').onkeydown = e => e.key === 'Enter' && e.target.blur();
+  $('.search').oninput = e => { query = e.target.value; list(); daCapo(); ricorda(); }; $('.search').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
   $('#rnd').onclick = () => nav.go('#/g/' + games[Math.floor(Math.random() * games.length)].id);
   const has = new Set(games.map(g => g.family)), fams = [...Object.keys(FAM).filter(f => has.has(f)), ...[...has].filter(f => !FAM[f])];
   $('.chips').innerHTML = [['tutti', 'Tutti'], ['novita', 'Novità'], ['pref', 'Preferiti'], ...fams.map(f => [f, fam({ family: f })[0]])]
@@ -74,9 +74,13 @@ function home() {
   const sc = $('.chips [aria-pressed=true]'); if (sc) $('.chips').scrollLeft = sc.offsetLeft - innerWidth / 2 + sc.offsetWidth / 2;
   list();
 }
+// ricerca: accenti, apostrofi e articoli non contano, le parole possono stare in qualsiasi ordine. 2 = titolo, descrizione, etichette o ispirazione; 1 = solo nominato in «Com'è nato»
+const piatto = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), VUOTE = new Set('il lo la i gli le l un uno una di del dello della dei degli delle d da dal in nel nella a al alla e ed o the of and'.split(' '));
+const cercate = q => { const p = piatto(q).split(' ').filter(Boolean), s = p.filter(x => !VUOTE.has(x)); return s.length ? s : p; };
+const trova = (g, ps) => { const o = origini.cerca(g.id), t = ' ' + piatto([g.title, g.blurb, fam(g)[0], g.sotto || '', ...g.tags, o.da].join(' ')), n = t + ' ' + piatto(o.nota); return ps.every(p => t.includes(p)) ? 2 : ps.every(p => n.includes(' ' + p)) ? 1 : 0; };
 function list() {
-  const favs = store.get('fav', []), q = query.trim().toLowerCase();
-  const out = games.filter(g => (['tutti', 'novita'].includes(filter) || (filter === 'pref' ? favs.includes(g.id) : g.family === filter)) && (!q || [g.title, g.blurb, fam(g)[0], g.sotto || '', ...g.tags].join(' ').toLowerCase().includes(q)));
+  const favs = store.get('fav', []), q = query.trim(), ps = cercate(q), voto = new Map(ps.length ? games.map(g => [g, trova(g, ps)]) : []);
+  const qui = games.filter(g => (['tutti', 'novita'].includes(filter) || (filter === 'pref' ? favs.includes(g.id) : g.family === filter)) && (!ps.length || voto.get(g))), altrove = ps.length && !qui.length, tutti = altrove ? games.filter(g => voto.get(g)) : qui, out = ps.length ? tutti.filter(g => voto.get(g) === 2) : tutti, citati = ps.length ? tutti.filter(g => voto.get(g) === 1) : []; // se nella categoria scelta non c'è niente, si guarda in tutte
   const tile = g => { const s = store.stars(g.id); return `<div class="tile" style="--c:var(${col(g)})"><button class="go" data-go="#/g/${g.id}"><img src="games/${g.id}/icon.svg" alt=""><h2${/\S{17}/.test(g.title) ? ' class="lungo piu"' : /\S{12}/.test(g.title) ? ' class="lungo"' : ''}>${esc(g.title)}</h2><span class="st">${s ? starStr(s) : esc(g.sotto || fam(g)[0])}</span></button>
   <button class="fav" data-fav="${g.id}" aria-label="Preferito: ${esc(g.title)}" aria-pressed="${favs.includes(g.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button></div>`; };
   const gruppi = [...new Set(out.map(g => g.sotto || ''))], divisi = FAM[filter] && gruppi.length > 1, titolo = gs => filter === 'novita' ? 'Arrivati il ' + giorno(gs[0]) : divisi ? gs[0].sotto || 'Altri' : fam(gs[0])[0];
@@ -84,7 +88,7 @@ function list() {
   // Novità: tutti i giochi, dall'ultimo arrivato al primo, divisi per giorno (campo «nato», scritto da tools/build.mjs)
   const giorno = g => new Date(g.nato * 1000).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', ...(new Date(g.nato * 1000).getFullYear() === new Date().getFullYear() ? {} : { year: 'numeric' }) }), arrivi = filter === 'novita' && [...out].sort((a, b) => b.nato - a.nato || a.order - b.order);
   const groups = arrivi ? [...new Set(arrivi.map(giorno))].map(d => [d, arrivi.filter(g => giorno(g) === d)]) : divisi ? Object.keys(SOTTO).concat('').map(s => [s, out.filter(g => (g.sotto || '') === s)]).filter(x => x[1].length) : Object.keys(FAM).map(f => [f, out.filter(g => g.family === f)]).concat([[null, out.filter(g => !FAM[g.family])]]).filter(x => x[1].length);
-  $('#list').innerHTML = groups.map(([f, gs]) => `${groups.length > 1 || arrivi ? `<h2 class="fh">${esc(titolo(gs))} <span>${gs.length}</span></h2>` : ''}<div class="grid">${gs.map(tile).join('')}</div>`).join('')
+  $('#list').innerHTML = (altrove && tutti.length ? '<p class="empty" style="margin-bottom:0">Qui non c’è, ma l’ho trovato in altre categorie:</p>' : '') + groups.map(([f, gs]) => `${groups.length > 1 || arrivi || citati.length ? `<h2 class="fh">${esc(titolo(gs))} <span>${gs.length}</span></h2>` : ''}<div class="grid">${gs.map(tile).join('')}</div>`).join('') + (citati.length ? `<h2 class="fh">Nominato in «Com’è nato» <span>${citati.length}</span></h2><div class="grid">${citati.map(tile).join('')}</div>` : '')
     || `<p class="empty">${filter === 'pref' && !q ? 'Tieni premuto un gioco, o toccane il cuore, per ritrovarlo qui.' : 'Nessun gioco trovato.'}</p>`;
 }
 // Scelta del brano: quelli del gioco, i tuoi e quelli registrati
@@ -312,7 +316,7 @@ async function prendi(id) { const c = await caches.open('musica-1'); for (const 
 
 /* ---------- avvio ---------- */
 if (!framed) addEventListener('hashchange', route);
-[games, registrati] = await Promise.all(['games/index.json', 'music/index.json'].map(f => fetch(f).then(r => r.json()))); completa(); origini.carica();
+[games, registrati] = await Promise.all(['games/index.json', 'music/index.json'].map(f => fetch(f).then(r => r.json()))); completa(); origini.carica()?.then?.(() => { if (query && inCasa && !run) list(); });
 scorri(view, () => run);
 if (!framed && location.hash.startsWith('#/gioca')) history.replaceState(null, '', '#/');
 route();
