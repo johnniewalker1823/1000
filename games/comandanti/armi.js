@@ -1,0 +1,18 @@
+// Le armi delle corazze: ognuna un disegno di proiettili da leggere. f(S, x, y, c colore, k foga 0-1, l lato) con i tempi in secondi.
+const { PI, sin, cos, min } = Math, TAU = PI * 2;
+export const ARMI = {
+  *giro(S, e, c, k) { const n = 13 + k * 7; for (let j = 0; j < 4; j++) { S.giro(e.x, e.y, n, 84 + j * 7, j * PI / n + S.r(), c, 6); yield .5 - k * .14; } },
+  *ventaglio(S, e, c, k) { for (let j = 0; j < 4; j++) { S.ventaglio(e.x, e.y, j % 2 ? 6 : 5, .19, 138 + k * 24, c, 5, { f: 'ago' }); yield .42 - k * .1; } },
+  *mira(S, e, c, k) { for (let j = 0; j < 3; j++) { const a = S.mira(e); for (let i = 0; i < 5; i++) { S.col(e.x, e.y, a, 175 + k * 40, c, 6, { f: 'seme' }); S.col(e.x, e.y, a + .3, 120, c, 5); S.col(e.x, e.y, a - .3, 120, c, 5); yield .07; } yield .42 - k * .15; } },
+  *pioggia(S, e, c, k) { for (let j = 0; j < 14 + k * 8; j++) { S.col(e.x + (S.r() - .5) * 60, e.y, -PI / 2 + (S.r() - .5) * 1.7, 120 + S.r() * 60, c, 5, { fn: (b, dt) => { const vx = cos(b.d) * b.v, vy = min(150, sin(b.d) * b.v + 170 * dt); b.d = Math.atan2(vy, vx); b.v = Math.hypot(vx, vy); } }); yield .1 / S.den; } },
+  *spirale(S, e, c, k) { let a = S.r() * TAU; const v = S.r() < .5 ? 1 : -1; for (let j = 0; j < 30 + k * 14; j++) { a += .39 * v; for (let i = 0; i < 2 + (k > .5); i++) S.col(e.x, e.y, a + i * TAU / (2 + (k > .5)), 98, c, 5, { f: 'seme' }); yield .075 / S.den; } },
+  *onda(S, e, c, k) { for (let j = 0; j < 26 + k * 10; j++) { const a = PI / 2 + sin(j * .33) * 1.05; S.col(e.x, e.y, a, 130, c, 6); S.col(e.x, e.y, PI - a, 130, c, 6); yield .085 / S.den; } },
+  *siepe(S, e, c, k) { for (let j = 0; j < 3; j++) { const n = 9, bu = S.r.int(1, 7), y = e.y; for (let i = 0; i < n; i++) if (i !== bu && i !== bu + (S.den < 1.2 ? 1 : 9)) S.col(20 + i * 40, y, PI / 2, 88 + k * 26, c, 7, { f: 'quadro', rit: .35, avv: 1 }); S.suona('spillo', .2); yield 1.15 - k * .3; } },
+  *croce(S, e, c, k) { const a0 = S.mira(e) + .4, v = S.r() < .5 ? 1 : -1; for (let j = 0; j < 24 + k * 10; j++) { for (let i = 0; i < 5; i++) S.col(e.x, e.y, a0 + i * TAU / 5 + v * j * .045, 150, c, 4.5); yield .085 / S.den; } },
+  *archi(S, e, c, k, l) { for (let j = 0; j < 5; j++) { for (let i = 0; i < 6; i++) S.col(e.x, e.y, PI / 2 + l * (.9 - i * .11), 150 + i * 13, c, 5, { f: 'ago', w: l * (.42 + k * .1), life: 7 }); yield .38 - k * .1; } },
+  *raffica(S, e, c, k) { for (let j = 0; j < 3; j++) { const a = S.mira(e); for (let i = 0; i < 9; i++) { S.col(e.x, e.y, a + (i - 4) * .055 * (j % 2 ? 1 : -1), 205 + k * 45, c, 4, { f: 'ago' }); yield .05; } yield .32 - k * .1; } },
+  *forbici(S, e, c, k) { for (let j = 0; j < 18 + k * 8; j++) { const q = (j % 14) / 14; for (const s of [-1, 1]) { S.col(s < 0 ? 4 : 356, 150 + q * 180, PI / 2 - s * (.95 - q * .5), 128, c, 5, { f: 'seme', rit: .2, avv: 1 }); } yield .12 / S.den; } },
+  *petali(S, e, c, k) { for (let j = 0; j < 3; j++) { const o = S.r(); for (let i = 0; i < 6; i++) { S.giro(e.x, e.y, 6, 60 + i * 13, o + i * .1, c, 6, { f: 'petalo' }); S.giro(e.x, e.y, 6, 60 + i * 13, o - i * .1, c, 6, { f: 'petalo' }); } yield .95 - k * .25; } },
+  *mine(S, e, c, k) { for (let j = 0; j < 5 + k * 3; j++) { const a = PI / 2 + (S.r() - .5) * 1.9; S.col(e.x, e.y, a, 190, c, 10, { a: -130, vm: 6, f: 'stella', fn: b => { if (b.t > 1.5 && !b.morto) { b.morto = 1; S.scintille(b.x, b.y, 5, c); S.nati.push([b.x, b.y, 9 + k * 3, c]); } } }); yield .27; } yield .8; },
+  *griglia(S, e, c, k) { for (let j = 0; j < 3; j++) { const o = S.r() * 45; for (let i = 0; i < 8; i++) S.col(o + i * 45, 150, PI / 2, 105 + k * 20, c, 5, { rit: .4, avv: 1 }); yield .55; for (let i = 0; i < 4; i++) S.col(j % 2 ? 356 : 4, S.vh * .5 + i * S.vh * .125 + o * .5, j % 2 ? PI : 0, 95, c, 5, { rit: .4, avv: 1 }); yield .55 - k * .2; } }
+};

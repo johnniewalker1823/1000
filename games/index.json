@@ -2915,6 +2915,88 @@
   "dritto": true
  },
  {
+  "id": "versodopo",
+  "order": 175,
+  "title": "Il verso dopo",
+  "family": "parole",
+  "tags": [
+   "canzoni",
+   "parole delle canzoni",
+   "karaoke",
+   "testi",
+   "lyrics",
+   "memoria",
+   "musica"
+  ],
+  "blurb": "La canzone si ferma a metà. Come continua?",
+  "how": [
+   "Leggi due versi e scrivi quello che viene dopo. L’ordine non conta: ogni parola giusta va al suo posto, e gli errori di battitura si perdonano.",
+   "Se non arriva: le lettere iniziali, poi una parola alla volta.",
+   "I testi non stanno nell’app: li prende il telefono da lrclib.net la prima volta e li tiene. Puoi scaricarne 40 alla volta per giocare senza rete.",
+   "Con la tua musica (Opzioni, La tua musica) la canzone suona, si ferma e poi ti fa sentire se era giusta."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa ricordare",
+    "values": [
+     [
+      "verso",
+      "Il verso dopo"
+     ],
+     [
+      "strofa",
+      "Fino a quattro versi"
+     ],
+     [
+      "buchi",
+      "Le parole che mancano"
+     ],
+     [
+      "titolo",
+      "Che canzone è"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Difficoltà",
+    "values": [
+     [
+      "facile",
+      "Ritornelli"
+     ],
+     [
+      "medio",
+      "Tutta la canzone"
+     ],
+     [
+      "difficile",
+      "Strofe, meno appigli"
+     ]
+    ]
+   },
+   {
+    "id": "risposta",
+    "label": "Come rispondi",
+    "values": [
+     [
+      "scrivo",
+      "Scrivo"
+     ],
+     [
+      "voce",
+      "La canto e controllo da me"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "più di 500 canzoni, e qualsiasi altra si può cercare"
+  }
+ },
+ {
   "id": "scalata",
   "order": 200,
   "title": "La scalata",
@@ -10455,6 +10537,98 @@
   "muto": true
  },
  {
+  "id": "duementi",
+  "order": 1180,
+  "title": "Atto di morte",
+  "family": "strategia",
+  "tags": [
+   "deduzione",
+   "duello",
+   "indagine",
+   "Death Note",
+   "visual novel",
+   "investigatore",
+   "sospettati"
+  ],
+  "blurb": "Un modulo dell’anagrafe che, compilato, si avvera. Una lo usa, l’altro la cerca: giochi da tutte e due le parti.",
+  "how": [
+   "Storia: un’archivista e un investigatore si vedono ogni giovedì, e nessuno dei due sa chi è l’altro. Le scene si leggono in cinque lingue; i duelli si giocano.",
+   "Chi compila: scegli chi, dove e a che ora. I volti accesi sono quelli che avrebbero potuto al posto tuo: nasconditi fra loro.",
+   "Chi indaga: ogni morte esclude qualcuno. Metti in giro notizie false, fai seguire, parla, e arresta la persona giusta.",
+   "Nelle partite libere cambiano ogni volta persone, giornate e notizie."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Come si gioca",
+    "values": [
+     [
+      "storia",
+      "Storia"
+     ],
+     [
+      "scrivi",
+      "Chi compila"
+     ],
+     [
+      "indaga",
+      "Chi indaga"
+     ]
+    ]
+   },
+   {
+    "id": "avv",
+    "label": "Avversario (partite libere)",
+    "values": [
+     [
+      "facile",
+      "Distratto"
+     ],
+     [
+      "medio",
+      "Attento"
+     ],
+     [
+      "difficile",
+      "Spietato"
+     ]
+    ]
+   },
+   {
+    "id": "testo",
+    "label": "Lingua della storia",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "partite sempre nuove, più la storia"
+  },
+  "dritto": true
+ },
+ {
   "id": "barman",
   "order": 1200,
   "title": "Il barman",
@@ -14668,6 +14842,67 @@
   "muto": true
  },
  {
+  "id": "comandanti",
+  "order": 1508,
+  "title": "Cinque comandanti",
+  "family": "proiettili",
+  "tags": [
+   "deep space waifu",
+   "boss",
+   "navicella",
+   "corazza",
+   "comandante",
+   "bullet hell"
+  ],
+  "blurb": "Una navicella, cinque corazze da guerra enormi. Ogni pezzo che rompi è un’arma in meno.",
+  "how": [
+   "Trascina il dito per volare: la navicella spara da sé, dritto in alto. Conta solo il puntino bianco al centro.",
+   "Ogni pezzo della corazza è un’arma diversa, e si accende prima di sparare. Scegli tu quale togliere per prima: quelle che restano sparano più in fretta.",
+   "Da vicino i colpi fanno quasi il doppio.",
+   "Sfiorare i proiettili carica l’onda, in basso a destra: trasforma tutti i proiettili sullo schermo in colpi tuoi."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "nave",
+    "label": "Navicella",
+    "values": [
+     [
+      "punta",
+      "Punta: forte e dritta"
+     ],
+     [
+      "ventaglio",
+      "Ventaglio: copre di più"
+     ],
+     [
+      "segugio",
+      "Segugio: cerca il bersaglio"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true
+ },
+ {
   "id": "dite",
   "order": 1600,
   "title": "Dite",
@@ -15770,7 +16005,7 @@
   "id": "diga",
   "order": 1703,
   "title": "L’ultima diga",
-  "family": "roguelike",
+  "family": "strategia",
   "tags": [
    "strategia",
    "a turni"
@@ -16921,7 +17156,7 @@
    {
     "id": "testo",
     "label": "Lingua",
-    "comune": "lingua",
+    "comune": "testo",
     "values": [
      [
       "it",
@@ -16949,6 +17184,191 @@
   "muto": true,
   "scorta": {
    "sempre": "storia completa, quattro finali"
+  }
+ },
+ {
+  "id": "bancone",
+  "order": 1792,
+  "title": "Il bar vicino alla stazione",
+  "family": "storie",
+  "tags": [
+   "visual novel",
+   "bar",
+   "vite quotidiane",
+   "treni",
+   "inverno",
+   "VA-11 Hall-A",
+   "Coffee Talk",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Sette sere dietro al banco, davanti ai treni in ritardo. Chi entra chiede una cosa e ha bisogno di un’altra.",
+  "how": [
+   "È una storia da leggere: tocca per andare avanti. Una scena alla volta si salva da sola.",
+   "Quando tocca servire, compare il banco con le cose da scegliere. Conta quello che hai sentito e visto, più di quello che ti chiedono.",
+   "I clienti si toccano senza saperlo. Dal banco si vede tutto, ma non tutto si può dire.",
+   "Sette finali. Dal disegno a rami in alto rivedi le scene passate e riparti da una qualsiasi per provare un’altra strada.",
+   "Si legge in cinque lingue: tocca una parola per il suo significato in quella frase, oppure traduci la frase intera."
+  ],
+  "options": [
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "storia completa, sette finali"
+  }
+ },
+ {
+  "id": "maturita",
+  "order": 1793,
+  "title": "L’ultimo anno",
+  "family": "storie",
+  "tags": [
+   "visual novel",
+   "scuola",
+   "maturità",
+   "liceo",
+   "amicizia",
+   "mare",
+   "provincia",
+   "crescere",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Una classe quinta in una città di mare. Un solo pomeriggio libero al mese, e cinque amicizie che ne avrebbero bisogno.",
+  "how": [
+   "È una storia da leggere: tocca per andare avanti. Una scena alla volta si salva da sola.",
+   "Ogni mese arrivano i messaggi di tutti, e il pomeriggio libero è uno. Scegli da chi andare: chi resta indietro va avanti per conto suo.",
+   "Ognuno nasconde qualcosa che si capisce solo stando con un altro. Quando lo sai, conta come lo usi: ascolta che cosa ti hanno già detto.",
+   "Sei finali. Dal disegno a rami in alto rivedi le scene passate e riparti da una qualsiasi per provare un’altra strada.",
+   "Si legge in cinque lingue: tocca una parola per il suo significato in quella frase, oppure traduci la frase intera."
+  ],
+  "options": [
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "lingua",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "storia completa, sei finali"
+  }
+ },
+ {
+  "id": "reinverno",
+  "order": 1794,
+  "title": "La compagnia del re d’inverno",
+  "family": "storie",
+  "tags": [
+   "visual novel",
+   "corte",
+   "intrighi",
+   "inverno",
+   "ostaggio",
+   "alleanze",
+   "segreti",
+   "Il Trono di Spade",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Il re comanda finché il lago è gelato, e quest’anno il ghiaccio non si rompe. Sei l’ostaggio accanto al fuoco: nessuno ti guarda, e senti tutto.",
+  "how": [
+   "È una storia da leggere: tocca per andare avanti e scegli che cosa fare. Una scena alla volta si salva da sola.",
+   "Ogni cosa che vieni a sapere si può tenere, dire a qualcuno o scambiare. Conta a chi la dici: le conseguenze arrivano scene dopo.",
+   "Il tasto con la corona mostra la corte: chi è legato a chi, che cosa sai di ognuno e a chi lo hai detto.",
+   "Sei finali. Dal disegno a rami in alto rivedi le scene passate e riparti da una qualsiasi per provare un’altra strada.",
+   "Si legge in cinque lingue: tocca una parola per il suo significato in quella frase, oppure traduci la frase intera."
+  ],
+  "options": [
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "storia completa, sei finali"
   }
  },
  {
@@ -17519,7 +17939,7 @@
   "id": "diplomazia",
   "order": 1903,
   "title": "Ordini segreti",
-  "family": "politica",
+  "family": "strategia",
   "tags": [
    "Europa 1901",
    "strategia",
@@ -19522,7 +19942,7 @@
   "id": "mondo",
   "order": 2407,
   "title": "Il mondo diviso",
-  "family": "tavolo",
+  "family": "strategia",
   "tags": [
    "risiko",
    "risk",
@@ -20196,7 +20616,7 @@
   "id": "tribu",
   "order": 2509,
   "title": "Tribù",
-  "family": "telefonino",
+  "family": "strategia",
   "tags": [
    "polytopia",
    "civiltà",
@@ -20986,7 +21406,7 @@
   "id": "consiglio",
   "order": 2613,
   "title": "Consiglio di guerra",
-  "family": "scelte",
+  "family": "strategia",
   "tags": [
    "battaglia",
    "strategia",
