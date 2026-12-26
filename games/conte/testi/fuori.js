@@ -468,7 +468,7 @@ marko: Ottocento corone. In sette viaggi di carbone le facevamo noi. Bastava chi
 marko: Domani ci siamo. Tutti. Si metta dove la vediamo.
 [!marko_ok su:v_aria giu:v_galleria]
 ## marko.via
-> Tenga caldo.
+> Si copra bene.
 marko: È quello che facciamo.
 --
 > Grazie della cassa.

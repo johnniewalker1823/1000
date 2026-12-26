@@ -89,7 +89,7 @@ klara: La notte del diciannove lei dov'era? E il diciannove di dodici anni fa?
 ## palco.gas_sapeva
 >* Dire di che cosa sono morti gli uomini della galleria.
 c: In quella galleria non c'è nessun mostro. C'è un'aria che non si muove. Un ventilatore costa ottocento corone, e la Direzione ha preferito che foste voi a parlare di me.
-c: «Lasciate correre la leggenda del conte. Costa meno di un'inchiesta.» È un telegramma. Settanta parole, comprese le firme.
+c: «Lasciate correre la leggenda del conte. Costa meno di un'inchiesta.» È un telegramma. Venti parole, comprese le firme.
 Il silenzio di quattrocento persone ha un peso: si sentiva la neve posarsi sui cappelli. Poi la gente cominciò a voltarsi verso il vagone di Rehm, e verso le croci, e di nuovo verso di me.
 hollar: Signor conte. E lei come fa a saperlo?
 c: Sono stato in fondo. Un'ora. L'aria non mi fa niente.

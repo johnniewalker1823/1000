@@ -1,9 +1,19 @@
-// node games/conte/prova.mjs [partite a caso]
-import { gioco as G, Conte, N, digiuno, festa } from './logica.js'; import { guidata, PIANI, pezzi as p } from './soluzione.js'; import testoR from './testi/reazioni.js';
+// [LINGUA=en|de|ru|zh] node games/conte/prova.mjs [partite a caso]
+import { gioco as G, Conte, N, digiuno, festa } from './logica.js'; import { guidata, PIANI, pezzi as p } from './soluzione.js'; import testoIt from './testi/reazioni.js'; import { leggi, leggiReazioni } from '../../js/avventura.js'; let testoR = testoIt;
 let ko = 0; const no = (...x) => { ko++; if (ko < 60) console.log('  NO', ...x); };
+// 0. in un'altra lingua: stessi brani, stesse varianti, stessa regia, stesse espressioni; poi tutta la logica si rifà con quei testi
+const LG = process.env.LINGUA, IT = !LG || LG === 'it'; if (!IT) {
+  globalThis.matchMedia ??= () => ({ matches: false, addEventListener() { } }); globalThis.localStorage ??= { getItem: () => null, setItem() { }, removeItem() { } }; globalThis.addEventListener ??= () => { }; globalThis.document ??= new Proxy(function () { }, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : globalThis.document, apply: () => globalThis.document, set: () => true });
+  const { Traduci } = await import('../../js/avvlingue.js'), m = await import(`./lingue/${LG}.js`), T = new Traduci(LG, m, G), M = G.nomi; for (const x of T.guai) no(LG, x); const f = x => /^[A-Z]/.test(x) && x.split(' ').length < 3;
+  for (const v of [M.LUOGHI, M.CORTI, M.PERSONE, M.OGGETTI, M.APPUNTI, M.UI, M.ATTI]) for (const x of Object.values(v)) T.di(x); for (const x of Object.values(M.VOCI)) T.di(x[0]); for (const C of Object.values(M.COSE)) for (const x of Object.values(C)) { T.di(x[0]); if (x[2]) T.di(x[2]); }
+  for (const x of T.senza) no(LG, 'nome senza traduzione', x); for (const [a, b] of T.gen) if (a === b && /\p{L}{3}/u.test(a) && !f(a)) no(LG, 'rimasto in italiano', a);
+  console.log(`${LG}: ${T.brani.size} brani, ${T.gen.size} frasi diverse, ${T.nomi.size} nomi, regia ed espressioni ${T.guai.length ? 'da rivedere' : 'uguali all’italiano'}`);
+  const R = leggiReazioni(testoR = m.reazioni); for (const [p, O] of Object.entries(G.reazioni)) for (const [o, L] of Object.entries(O)) (R[p] ||= {})[o] ||= L.map(x => [x[0], T.gen.get(x[1]), x[2]]); G.testi = m.testi; G.reazioni = R; G.B = leggi(G.testi, G.alias);
+  for (const k of ['florian', 'nessuno']) { const di = `notte.10.${k}`, S = T.brani.get(di), B = G.B.get(di); for (const [a, b] of S) if (T.di(a, di + '.l') !== b) no(LG, 'senza Ludmila la frase cambia', a); G.B.set(di + '.l', { id: di + '.l', parti: B.parti.map(p => ({ ...p, l: p.l.filter(x => x[1] !== 'ludmila') })) }); } // come in logica.js
+}
 const { nomi } = G, B = G.B, dette = new Set(), nate = new Set();
 // 1. quante battute, e quanto sono lunghe
-let batt = 0, rac = 0, mute = 0; for (const [k, b] of B) for (const p of b.parti) { if (p.voce) batt++; for (const x of p.l) if (x[0] === 'l') { x[1] === '_' ? rac++ : batt++; if (x[1] !== '_' && !nomi.PERSONE[x[1]]) no('chi parla?', k, x[1]); if (x[2].length > (x[1] === '_' ? 285 : 190)) no('troppo lunga', k, x[2].length); } }
+let batt = 0, rac = 0, mute = 0; for (const [k, b] of B) for (const p of b.parti) { if (p.voce) batt++; for (const x of p.l) if (x[0] === 'l') { x[1] === '_' ? rac++ : batt++; if (x[1] !== '_' && !nomi.PERSONE[x[1]]) no('chi parla?', k, x[1]); if (IT && x[2].length > (x[1] === '_' ? 285 : 190)) no('troppo lunga', k, x[2].length); } }
 for (const r of testoR.split('\n')) if (/^[a-z].*:/.test(r)) mute += r.split(' / ').length;
 console.log(`battute dette ${batt}, raccontate ${rac}, risposte agli oggetti ${mute}, in tutto ${batt + rac + mute}, brani ${B.size}`);
 // 2. niente combinazioni senza risposta
