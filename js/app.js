@@ -12,7 +12,7 @@ import { ai, SERVIZI } from './ai.js';
 import { riquadro, crea } from './scorta.js';
 
 const $ = s => document.querySelector(s), view = $('#view'), stage = $('#stage'), cv = $('#cv'), over = $('#over');
-const FAM = { ritmici: ['Giochi a ritmo', '--red'], musica: ['Suonare e orecchio', '--yel'], proiettili: ['Bullet hell', '--pink'], roguelike: ['Roguelike', '--sky'], fps: ['Sparatutto', '--ink'], sala: ['Sala giochi', '--red'], corse: ['Corse', '--sky'], sport: ['Sport', '--mint'], difesa: ['Difesa', '--ora'], mazzi: ['Costruire il mazzo', '--yel'], carte: ['Carte', '--red'], tavolo: ['Giochi da tavolo', '--mint'], scacchi: ['Scacchi', '--sky'], go: ['Go', '--ora'], telefonino: ['Classici del telefonino', '--red'], feste: ['Feste in casa', '--yel'], scelte: ['Destra o sinistra', '--viola'], gdr: ['Giochi di ruolo', '--viola'], storie: ['Storie', '--pink'], strategia: ['Strategia', '--mint'], gdr: ['Avventure e ruolo', '--yel'], politica: ['Politica', '--ora'], disegno: ['Disegni e gesti', '--mint'], memoria: ['Memoria', '--sky'], parole: ['Parole', '--ink'], tv: ['Giochi tv', '--ora'], duelli: ['Duelli di parole', '--pink'], picchiaduro: ['Picchiaduro', '--red'], omini: ['Omini stilizzati', '--yel'], mestieri: ['Mestieri', '--mint'], immaginazione: ['Immaginazione', '--viola'], concentrazione: ['Concentrazione', '--ora'] };
+const FAM = { ritmici: ['Giochi a ritmo', '--red'], musica: ['Suonare e orecchio', '--yel'], proiettili: ['Bullet hell', '--pink'], roguelike: ['Roguelike', '--sky'], fps: ['Sparatutto', '--ink'], sala: ['Sala giochi', '--red'], corse: ['Corse', '--sky'], sport: ['Sport', '--mint'], difesa: ['Difesa', '--ora'], mazzi: ['Costruire il mazzo', '--yel'], carte: ['Carte', '--red'], tavolo: ['Giochi da tavolo', '--mint'], scacchi: ['Scacchi', '--sky'], go: ['Go', '--ora'], telefonino: ['Classici del telefonino', '--red'], feste: ['Feste in casa', '--yel'], scelte: ['Destra o sinistra', '--viola'], gdr: ['Giochi di ruolo', '--viola'], storie: ['Storie', '--pink'], strategia: ['Strategia', '--mint'], gdr: ['Avventure e ruolo', '--yel'], politica: ['Politica', '--ora'], disegno: ['Disegni e gesti', '--mint'], memoria: ['Memoria', '--sky'], parole: ['Parole', '--ink'], enigmistica: ['Enigmistica', '--sky'], tv: ['Giochi tv', '--ora'], duelli: ['Duelli di parole', '--pink'], picchiaduro: ['Picchiaduro', '--red'], omini: ['Omini stilizzati', '--yel'], mestieri: ['Mestieri', '--mint'], immaginazione: ['Immaginazione', '--viola'], concentrazione: ['Concentrazione', '--ora'] };
 // il menu ricorda categoria, ricerca e punto anche dopo la chiusura
 const menu = store.get('menu', {});
 let games = [], filter = menu.f || 'tutti', query = menu.q || '', run = null;
@@ -101,6 +101,9 @@ const completa = () => games.forEach(g => (g.options || []).forEach(o => {
 const optsOf = g => { const saved = store.get('opt:' + g.id, {}); return Object.fromEntries((g.options || []).map(o => [o.id, (q => o.values.some(v => v[0] === q) ? q : o.values[0][0])((o.comune && store.get('comune:' + o.comune)) || saved[o.id])])); };
 // la vista non cambia il gioco: record e partite in corso sono gli stessi
 const scelte = o => Object.entries(o).filter(x => x[0] !== 'vista' && x[0] !== 'traccia' && x[0] !== 'testo').map(x => x[1]).join('/'), keyOf = o => scelte(o) || '-';
+// la partita lasciata a metà: ogni gioco la salva con un nome suo, che l'app si segna (campo «cont») per sapere quando scrivere «Continua»
+const eMeta = k => /^(partita|(notte|viaggio|corsa)$|valle:)/.test(k), nomiMeta = (g, opt) => [`partita:${scelte(opt)}`, store.get(`g:${g.id}:cont:${scelte(opt)}`), 'partita', `partita:${JSON.stringify(opt)}`].filter(Boolean);
+const partitaDi = (g, opt) => nomiMeta(g, opt).map(k => store.get(`g:${g.id}:${k}`)).find(Boolean);
 // i brani di chi gioca possono essere centinaia: se ne vedono pochi, gli altri si cercano
 const tuoi = (o, vs, ora) => { const u = store.get('mieiultimi', []).map(x => 'mio:' + x), primi = [vs[0], ...vs.slice(1).filter(v => v[0] === ora), ...vs.slice(1).filter(v => v[0] !== ora).sort((a, b) => (u.indexOf(b[0]) >= 0) - (u.indexOf(a[0]) >= 0))].slice(0, 7), c = ([v, l]) => `<button class="chip" role="radio" data-o="${o.id}" data-v="${v}" aria-checked="${ora === v}">${esc(l)}</button>`; return `<small>La tua musica</small><div id="mpochi">${primi.map(c).join('')}</div>${vs.length > 7 ? `<input class="search" id="mtrova" placeholder="Cerca fra ${vs.length - 1} brani" aria-label="Cerca fra i tuoi brani" style="margin-top:10px">` : ''}`; };
 function detail(g) {
@@ -113,7 +116,7 @@ function detail(g) {
   ${(g.options || []).map(o => `<div class="opt" role="radiogroup" aria-label="${esc(o.label)}"><b>${esc(o.label)}</b>${(o.groups || [['', o.values]]).map(([t, vs]) => t === 'La tua musica' ? tuoi(o, vs, opt[o.id]) : `${t ? `<small>${t}</small>` : ''}<div>${vs.map(([v, l]) => `<button class="chip" role="radio" data-o="${o.id}" data-v="${v}" aria-checked="${opt[o.id] === v}">${esc(l)}</button>`).join('')}</div>`).join('')}${o.mio && !o.groups.some(x => x[0] === 'La tua musica') ? '<small>La tua musica</small><div><button class="chip" data-go="#/miamusica">Usa i miei brani</button></div>' : ''}</div>`).join('')}
   <p class="best"></p><div class="stick"><button class="big" id="play">Gioca</button><button class="big alt" id="nuova" hidden>Nuova partita</button></div>`;
   if (!$('#nato').innerHTML) origini.riempi($('#nato'), g.id);
-  const inCorso = () => store.get(`g:${g.id}:partita:${scelte(opt)}`);
+  const inCorso = () => partitaDi(g, opt);
   const best = () => { const c = !!inCorso(); $('#play').textContent = c ? 'Continua' : 'Gioca'; $('#nuova').hidden = !c; const b = store.best(g.id, keyOf(opt)); $('.best').innerHTML = b ? `Record <span class="num">${num(b.score)}</span> ${starStr(b.stars)}` : 'Nessun record con queste scelte.'; };
   best();
   const suScelta = b => {
@@ -127,7 +130,7 @@ function detail(g) {
     launch(g, opt, nuova);
   };
   // un tocco dato mentre la pagina sta ancora scorrendo ferma lo scorrimento e il browser non lo conta come clic: qui vale lo stesso
-  for (const [q, n] of [['#play'], ['#nuova', true]]) { const b = $(q); let giu = null, tardi = 0; b.onclick = () => { clearTimeout(tardi); via(n); }; b.onpointerdown = e => { giu = [e.clientX, e.clientY]; }; b.onpointerup = e => { if (e.pointerType !== 'mouse' && giu && Math.hypot(e.clientX - giu[0], e.clientY - giu[1]) < 12) { clearTimeout(tardi); tardi = setTimeout(() => { if (b.isConnected && !run) via(n); }, 90); } giu = null; }; b.onpointercancel = () => { giu = null; }; }
+  for (const [q, n] of [['#play'], ['#nuova', true]]) { const b = $(q); let giu = null, tardi = 0; b.onclick = () => { clearTimeout(tardi); if (n && !b.dataset.si && ['gdr', 'storie'].includes(g.family)) { b.dataset.si = 1; b.textContent = 'Tocca ancora: ricominci da capo'; return; } via(n); }; b.onpointerdown = e => { giu = [e.clientX, e.clientY]; }; b.onpointerup = e => { if (e.pointerType !== 'mouse' && giu && Math.hypot(e.clientX - giu[0], e.clientY - giu[1]) < 12) { clearTimeout(tardi); tardi = setTimeout(() => { if (b.isConnected && !run) b.click(); }, 90); } giu = null; }; b.onpointercancel = () => { giu = null; }; }
 }
 function settings() {
   view.innerHTML = `<div class="top"><button class="link" data-go="#/">Tutti i giochi</button></div><h1 style="font-size:52px;margin:10px 0">Opzioni</h1>
@@ -247,13 +250,15 @@ $('#gira button').onclick = () => { if (run) run.comunque = true; storto(); };
 function start(meta, opt, Game, nuova) {
   run?.game.stop?.(); cancelAnimationFrame(run?.raf);
   stage.hidden = false; view.hidden = true; over.className = ''; over.innerHTML = '';
+  // «Nuova partita» butta quella a metà anche nei giochi che non lo fanno da soli («concluso»: la storia è finita e il gioco tiene ciò che si è scoperto)
+  if (nuova) for (const k of nomiMeta(meta, opt)) { const v = store.get(`g:${meta.id}:${k}`); if (v && !v.concluso) store.set(`g:${meta.id}:${k}`, null); }
   const me = run = { meta, opt, Game, paused: false, done: false };
   const api = me.api = {
     g: cv.getContext('2d'), W: 0, H: 0, opt, nuova, fx: new Fx(), audio,
     loadSong, brani: () => { completa(); return [...store.get('musica', []).map(x => [x.id, x.n]), ...registrati.map(x => ['reg:' + x.id, x.title]), ...miei.pronti().map(b => ['mio:' + b.id, miei.titolo(b)])]; },
     buzz: ms => { if (store.get('vibra', true)) navigator.vibrate?.(ms); },
     comune: (id, k, v) => { store.set('comune:' + k, v); store.set('opt:' + meta.id, { ...store.get('opt:' + meta.id, {}), [id]: v }); },
-    load: k => store.get(`g:${meta.id}:${k}`), save: (k, v) => store.set(`g:${meta.id}:${k}`, v),
+    load: k => store.get(`g:${meta.id}:${k}`), save: (k, v) => { store.set(`g:${meta.id}:${k}`, v); if (eMeta(k) && v) { const c = `g:${meta.id}:cont:${scelte(opt)}`; if (store.get(c) !== k) store.set(c, k); } },
     // Mostra delle scelte sopra il gioco: choose(titolo, [[nome, descrizione]]) → indice
     choose: (title, items) => new Promise(res => {
       over.innerHTML = `<div><h2>${esc(title)}</h2>${items.map((x, i) => `<button class="pick" data-i="${i}"><b>${esc(x[0])}</b>${esc(x[1])}</button>`).join('')}</div>`; over.classList.add('on');
