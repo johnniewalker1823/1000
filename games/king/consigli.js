@@ -1,0 +1,52 @@
+// Nomi, regole scritte, perché di una mossa e lezioni.
+import { sm, rk, PV, vince, vc, vp, forza, carte, KING } from './regole.js';
+import { SFN } from '../../js/carte.js';
+export const RN = ['7', '8', '9', '10', 'J', 'Q', 'K', 'A'], RL = ['il sette', 'l’otto', 'il nove', 'il dieci', 'il fante', 'la donna', 'il re', 'l’asso'];
+export const nomeK = c => `${RL[rk(c)]} di ${SFN[sm(c)]}`;
+// titolo, divieto, prezzo
+export const GI = {
+  prese: ['Nessuna presa', P => `Ogni presa costa ${P.prese}.`], cuori: ['Niente cuori', P => `Ogni carta di cuori presa costa ${P.cuori}. Non si esce a cuori, se si ha altro.`],
+  fanti: ['Niente fanti', P => `Ogni fante preso costa ${P.fanti}.`], donne: ['Niente donne', P => `Ogni donna presa costa ${P.donne}.`],
+  ultime: ['Non le ultime due', P => `Le ultime due prese costano ${P.ultime} ciascuna. Le altre niente.`], king: ['Non il re di cuori', P => `Chi lo prende perde ${P.king}. Non si esce a cuori, se si ha altro; chi non ha il seme deve buttarlo subito.`],
+  tutto: ['Niente di niente', P => `Valgono tutti i divieti insieme: prese ${P.prese}, cuori ${P.cuori}, fanti e donne ${P.fanti}, ultime due ${P.ultime}, re di cuori ${P.king}.`], premio: ['Adesso si prende', P => `Ogni presa vale ${P.premio} punti in più.`],
+};
+export const nomeO = o => o === 'nt' ? 'senza briscola' : o === 'miz' ? 'alla rovescia' : o === 'div' ? 'due prese a testa' : o === 'ult' ? 'briscola all’ultima carta' : `briscola ${SFN[+o[1]]}`;
+const M = t => t[0].toUpperCase() + t.slice(1);
+export function perche(m, g, c, nomi) {
+  const P = PV[m.n], q = m.ban.length, n = nomeK(c), lu = m.mani[g].filter(x => sm(x) === sm(c)).length, vale = vc(m.g, c, P), ultimo = q === m.n - 1;
+  if (!q) { if (m.g === 'premio') return forza(m, c) > 5 ? `Esci con ${n}: è ${m.inv ? 'alla rovescia, fra le più forti' : forza(m, c) === 7 ? 'la più alta del seme' : 'molto alta'}, e la presa vale punti.` : sm(c) === m.sb ? `Esci con ${n}: togli briscole agli altri, così le tue carte alte passano.` : `Esci con ${n}: tieni le carte alte per quando servono, e scopri chi ha il seme.`; if (m.g === 'ultime' && m.k < carte(m.n) - 2) return `Esci con ${n}: per ora prendere è gratis, e una carta alta in meno adesso è un pericolo in meno alla fine.`; return `Esci con ${n}: ${rk(c) < 3 ? 'è bassa, è probabile che prenda qualcun altro' : 'delle tue è la meno rischiosa per uscire'}.`; }
+  const w = vince(m), prendo = vince(m, [...m.ban, c]) === q, W = nomi[(m.primo + w) % m.n], seg = sm(c) === sm(m.ban[0]);
+  if (m.g === 'king' && !seg && c === KING) return `Il re di cuori va buttato: non hai il seme, e la regola vieta di tenerlo. Lo raccoglie chi sta prendendo.`;
+  if (m.g === 'premio') return prendo ? !seg ? `Taglia con ${n}: non hai il seme, e una briscola piccola basta per prendere.` : ultimo ? `Prendi con ${n}: chiudi tu il giro, quindi basta la più piccola che vince.` : `Metti ${n}: ${m.inv ? 'alla rovescia è forte' : 'è alta'} e può reggere fino in fondo al giro.` : `Metti ${n}: non conviene lottare per questa presa, meglio perdere la carta che vale meno.`;
+  if (!seg) return vale ? `Butta ${n}: non hai il seme, e ${m.n > 2 ? W : 'chi vince'} si porta via la carta che ti spaventa${ultimo ? '' : ', se nessuno supera'}.` : `Butta ${n}: non hai il seme, è il momento di liberarti di ${rk(c) > 4 ? 'una carta alta' : lu < 3 ? 'un seme corto' : 'una carta inutile'}.`;
+  if (m.g === 'ultime' && m.k < carte(m.n) - 2) return `Metti ${n}: adesso prendere non costa niente, e questa carta alta alla fine ti farebbe male.`;
+  if (!prendo) return `Metti ${n}: resta sotto a ${nomeK(m.ban[w])}, e ti liberi della più alta che puoi senza prendere.`;
+  if (ultimo) return `Prendi con ${n}: non puoi stare sotto, allora tanto vale usare la più alta e tenere le basse per dopo.`;
+  return `Metti ${n}: al momento prende, ma è bassa e può ancora superarla qualcuno.`;
+}
+export const percheO = l => { const [o, v] = l[0]; return `${M(nomeO(o))}: con queste tre carte, in media, ${o === 'div' ? 'ti assicura due prese; le altre scelte ne danno meno' : `fa sperare in circa ${v.toFixed(1).replace('.', ',')} prese`}. ${o === 'ult' ? 'Affidarsi all’ultima carta vuol dire avere almeno una briscola in più, senza sapere quale seme sarà.' : o === 'miz' ? 'Con carte basse conviene rovesciare l’ordine: il sette batte tutto.' : o[0] === 's' ? 'Il seme in cui hai già forza diventa quello che batte gli altri.' : o === 'nt' ? 'Hai carte alte in semi diversi: senza briscole nessuno può tagliarle.' : ''}`; };
+export const REGOLE = [
+  ['Lo scopo', 'Avere più punti degli altri alla fine di tutte le mani. Prima si perde soltanto, poi si recupera. La somma dei punti di tutti, alla fine, fa sempre zero.'],
+  ['Le carte', 'In quattro: 32 carte, dal 7 all’asso, otto a testa. In tre si tolgono i due sette neri, e sono dieci a testa. L’asso è la più alta.'],
+  ['La presa', 'Si gira in senso orario. Bisogna rispondere al seme; chi non ce l’ha gioca quello che vuole. Prende la carta più alta del seme d’uscita, o la briscola più alta quando c’è. Chi prende esce di nuovo.'],
+  ['Prima parte: i divieti', 'Una mano per ciascuno, in quest’ordine: prese, cuori, fanti, donne, ultime due prese, re di cuori. In quattro ogni mano distribuisce 16 punti di penalità, in tre 40. Non c’è briscola.'],
+  ['A cuori non si esce', 'Nelle mani dei cuori, del re di cuori e di «niente di niente» non si può cominciare una presa a cuori, a meno di non avere altro.'],
+  ['Il re di cuori', 'È lui il «king». Nella sua mano, chi non ha il seme giocato e lo tiene in mano deve buttarlo subito: non si può conservare per dispetto.'],
+  ['Niente di niente', 'Solo nel formato lungo: tutti i divieti nella stessa mano, 96 punti in quattro, 240 in tre. In russo si chiama «eralash», cioè guazzabuglio.'],
+  ['Seconda parte: si recupera', 'Ogni presa vale 3 punti in quattro e 8 in tre. A turno, chi esce guarda le sue prime tre carte e ordina: una briscola, nessuna briscola, il seme della sua ultima carta (che si mostra a tutti) o la partita alla rovescia, dove il sette è la carta più alta e l’asso la più bassa. In quattro può anche non giocare e dare due prese a testa.'],
+  ['Comprare il turno', 'Se l’opzione è accesa, gli altri possono offrire delle prese per ordinare al posto di chi ha il turno. Chi compra le paga alla fine della mano, un tanto a presa. L’offerta si fa in un solo giro, e chi ha il turno può rifiutare. A uscire resta comunque chi aveva il turno: la fonte non lo dice, è una scelta di questo tavolo.'],
+  ['Corto o lungo', 'Corto: sei divieti, poi una mano a testa per recuperare. Lungo: sette divieti, poi due mani a testa. In entrambi i casi i conti tornano a zero.'],
+  ['Una mano può finire prima', 'Quando tutti i cuori, i fanti, le donne o il re di cuori sono già stati presi, il resto non cambierebbe i punti: qui si passa alla mano dopo.'],
+  ['Dove divergono le fonti', 'La Wikipedia inglese, seguendo il libro di David Parlett, mette fra i divieti re e fanti insieme a metà prezzo, e nella seconda parte ripete le stesse sei mani col segno più. Quella russa le cita come varianti; qui si gioca la sua forma principale. Anche il numero di carte in tre cambia: 36 per l’inglese, 30 per la russa e per questo tavolo.'],
+  ['Fonti', 'ru.wikipedia.org, «Кинг (игра)»; en.wikipedia.org, «King (card game)»; pagat.com, pagina «King», che racconta quanto il gioco sia diffuso, dal Belgio al Brasile, e che nessuno sa perché abbia un nome inglese.'],
+];
+const C = (q, v) => q * 8 + RN.indexOf(v), H = v => C(0, v), Q = v => C(1, v), F = v => C(2, v), P = v => C(3, v);
+export const LEZ = [
+  { t: 'Restare sotto', g: 'prese', x: 'In questa mano ogni presa costa. Bisogna rispondere a fiori, e giochi per chiudere il giro: la più alta sul tavolo è la donna. Quale metti?', m: [F('8'), F('J'), F('A'), Q('9'), P('K'), P('8'), H('10'), Q('7')], ban: [F('10'), F('Q'), F('7')], ok: c => c === F('J'), si: 'Il fante resta sotto la donna. Hai dato via la carta più alta possibile senza prendere: le basse ti salveranno dopo.', no: 'Rispondi al seme, ma cerca la più alta che resta sotto la donna.' },
+  { t: 'Senza il seme', g: 'donne', x: 'Le donne costano care. Si gioca a quadri e tu non ne hai: puoi buttare quello che vuoi.', m: [P('Q'), P('A'), F('7'), F('J'), H('9'), H('8'), P('10')], ban: [Q('10'), Q('K')], k: 1, ok: c => c === P('Q'), si: 'La donna di picche se la porta via chi prende, e tu non rischi più di trovartela.', no: 'È il momento di dare via la carta che costa punti.' },
+  { t: 'Il re non si tiene', g: 'king', x: 'Qui conta una carta sola: il re di cuori. Si gioca a picche, che non hai. Guarda quali carte puoi toccare.', m: [H('K'), H('8'), Q('9'), F('A'), F('8'), Q('K')], ban: [P('9')], k: 2, ok: c => c === H('K'), si: 'Era obbligatorio: chi non ha il seme deve buttare subito il re di cuori. Stavolta è una fortuna, lo prende qualcun altro.', no: '' },
+  { t: 'Uscire', g: 'cuori', x: 'Tocca a te uscire, e i cuori costano. A cuori non si può cominciare. Con che cosa esci per non prendere?', m: [H('7'), H('9'), Q('A'), F('8'), P('K'), P('J'), Q('K'), F('J')], ban: [], ok: c => c === F('8'), si: 'Quasi ogni fiori batte l’otto: sarà qualcun altro a prendere, e a raccogliere i cuori buttati.', no: 'Così rischi di prendere tu. Esci basso.' },
+  { t: 'Prendere subito', g: 'ultime', x: 'Costano solo le ultime due prese, e siamo alla terza su otto. Chiudi il giro a fiori con l’asso o con il sette?', m: [F('A'), F('7'), Q('K'), Q('8'), P('A'), H('9')], ban: [F('J'), F('8'), F('10')], k: 2, ok: c => c === F('A'), si: 'Giusto: ora prendere è gratis. L’asso tenuto fino alla fine sarebbe stato una condanna.', no: 'Resti sotto, ma ti tieni l’asso per le ultime prese, quando costerà.' },
+  { t: 'Ordinare', g: 'premio', x: 'Seconda parte: adesso le prese danno punti. Vedi solo tre carte, e scegli tu come si gioca questa mano.', m: [P('A'), P('K'), Q('9')], ord: ['s3'], si: 'Asso e re di picche sono già le due briscole più alte: due prese quasi sicure, e altre picche possono arrivare.', no: 'Si può, ma guarda in quale seme hai già le due carte più forti.' },
+  { t: 'Tagliare con poco', g: 'premio', sb: 3, x: 'Briscola picche. Si gioca a quadri, che non hai, e chiudi tu il giro. La presa vale tre punti.', m: [P('8'), P('K'), F('7'), F('Q'), H('8'), H('J')], ban: [Q('K'), Q('8'), Q('10')], k: 2, ok: c => c === P('8'), si: 'L’otto di briscola basta, e il re di picche prenderà un’altra volta.', no: 'Una briscola piccola prende lo stesso.' },
+];
