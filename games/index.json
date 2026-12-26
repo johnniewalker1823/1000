@@ -10629,6 +10629,100 @@
   "dritto": true
  },
  {
+  "id": "pianeti",
+  "order": 1181,
+  "title": "Cielo conteso",
+  "family": "strategia",
+  "tags": [
+   "tempo reale",
+   "spazio",
+   "astronavi",
+   "pianeti",
+   "conquista",
+   "Galcon",
+   "Auralux",
+   "un dito"
+  ],
+  "blurb": "Ogni pianeta costruisce navi. Un dito le manda, e mentre partono qualcuno guarda che cosa hai lasciato scoperto.",
+  "how": [
+   "Trascina il dito da un tuo pianeta a un altro: partono un quarto delle navi, metà o tutte, come scelto in basso. Tocca più pianeti, o cerchiali col dito, e partono insieme.",
+   "A terra una nave ne ferma due. Le fucine producono di più ma ne fermano una, i bastioni ne fermano tre e sparano a chi passa, dai giganti le navi partono più veloci.",
+   "Le flotte che si incontrano combattono. Una flotta in volo si può trascinare verso un’altra meta: per fingere, tornare indietro o tagliare la strada.",
+   "Dopo quattro minuti le difese a terra si logorano. Vince chi resta."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Come si gioca",
+    "values": [
+     [
+      "campagna",
+      "Quaranta cieli"
+     ],
+     [
+      "libera",
+      "Partita libera"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Avversari (partita libera)",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "avversari",
+    "label": "Quanti (partita libera)",
+    "values": [
+     [
+      "1",
+      "Uno"
+     ],
+     [
+      "2",
+      "Due"
+     ],
+     [
+      "3",
+      "Tre"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Ritmo",
+    "values": [
+     [
+      "calmo",
+      "Calmo"
+     ],
+     [
+      "svelto",
+      "Svelto"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "livelli": "stelle",
+   "n": 40
+  }
+ },
+ {
   "id": "cinquesecondi",
   "order": 1182,
   "title": "Il quinto secondo",
@@ -10808,6 +10902,222 @@
   "dritto": true,
   "scorta": {
    "sempre": "a ogni partita il terreno, le squadre e le persone sono nuovi"
+  }
+ },
+ {
+  "id": "altopiano",
+  "order": 1184,
+  "title": "Altopiano",
+  "family": "strategia",
+  "tags": [
+   "tempo reale",
+   "base",
+   "risorse",
+   "carri",
+   "esercito",
+   "RTS",
+   "Command & Conquer",
+   "StarCraft"
+  ],
+  "blurb": "Miniere, officine e una valle da tenere. Gli ordini si tracciano con il dito, e l’altro comando ragiona.",
+  "how": [
+   "Il ferro arriva con i camion dalle miniere. Tocca un giacimento per aprirne una, tocca una piazzola per costruire.",
+   "Tocca un gruppo e traccia la strada con il dito: avanza e si ferma a combattere. Mentre tracci, il tempo rallenta.",
+   "Ogni squadra ne batte un’altra: il controcarro ferma i carri, la fanteria prende i pezzi, il bosco nasconde.",
+   "Vince chi distrugge il comando dell’altro. Al dodicesimo minuto c’è la tregua: vince chi ha di più in piedi."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "L’altro comando",
+    "values": [
+     [
+      "facile",
+      "Impaziente"
+     ],
+     [
+      "medio",
+      "Prudente"
+     ],
+     [
+      "difficile",
+      "Calcolatore"
+     ]
+    ]
+   },
+   {
+    "id": "terreno",
+    "label": "Terreno",
+    "values": [
+     [
+      "vario",
+      "Sempre diverso"
+     ],
+     [
+      "fiume",
+      "Fiume e ponti"
+     ],
+     [
+      "boschi",
+      "Boschi"
+     ],
+     [
+      "gole",
+      "Gole di roccia"
+     ],
+     [
+      "alture",
+      "Alture"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Ritmo",
+    "values": [
+     [
+      "calmo",
+      "Calmo"
+     ],
+     [
+      "svelto",
+      "Svelto"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "sempre": "il terreno cambia ogni volta"
+  }
+ },
+ {
+  "id": "accademia",
+  "order": 1190,
+  "title": "L’accademia",
+  "family": "gdr",
+  "tags": [
+   "tennis",
+   "Mario Tennis",
+   "avventura",
+   "racchetta",
+   "doppio",
+   "storia"
+  ],
+  "blurb": "Un anno in collina, una racchetta e l’ultimo posto in classifica.",
+  "how": [
+   "Tocca dove vuoi andare, oppure tieni il dito e trascina. Tocca le persone per parlare. La freccia gialla indica dove continua la storia.",
+   "In campo si corre da soli verso la palla: striscia quando il cerchio si chiude. Verso l’alto un colpo teso, verso il basso il taglio, piano la smorzata o il pallonetto. Ogni maestro ne insegna uno.",
+   "Mentre la palla va dall’altra parte, tocca il campo per scegliere dove aspettarla.",
+   "Nessun punto da distribuire: chi vince è chi legge meglio. Le abitudini degli avversari finiscono nel taccuino.",
+   "Tutto si salva da solo, anche a metà di una partita."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "unica": "Una storia sola, con un finale vero. Gli allenamenti salgono per sessanta livelli e le sfide si possono sempre ripetere."
+  }
+ },
+ {
+  "id": "conca",
+  "order": 1191,
+  "title": "Il fiume fermo",
+  "family": "gdr",
+  "tags": [
+   "zelda",
+   "avventura",
+   "sotterranei",
+   "rompicapo",
+   "spada",
+   "scudo",
+   "azione",
+   "esplorazione"
+  ],
+  "blurb": "Una valle senz’acqua, sei Opere sotto la montagna, e ogni attrezzo che trovi apre una strada nuova.",
+  "how": [
+   "Il pollice sinistro cammina: tocca e trascina dove vuoi. A destra ci sono la spada, l’oggetto e lo scudo da tenere premuto.",
+   "Ogni avversario avverte prima di colpire. Guarda, para o scansati, poi rispondi: chi mena a caso resta senza fiato.",
+   "Mazzuolo, rampino, fiamma, sale, corno: servono per i rompicapi, per la strada e contro chi ti sbarra il passo. Scegli l’oggetto dalla striscia.",
+   "Se una stanza non torna più, rifalla con il tasto della freccia. Dalla mappa puoi anche chiedere un consiglio."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "unica": "un’avventura lunga: 48 luoghi, sei Opere, sedici tavolette"
+  }
+ },
+ {
+  "id": "isola",
+  "order": 1192,
+  "title": "Ancora sabato",
+  "family": "gdr",
+  "tags": [
+   "avventura",
+   "isola",
+   "giorno che si ripete",
+   "mistero",
+   "esplorazione",
+   "orari",
+   "taccuino",
+   "storia",
+   "Majora's Mask",
+   "Outer Wilds",
+   "Ricomincio da capo",
+   "loop"
+  ],
+  "blurb": "Un’isola, tredici persone, un solo sabato che alle nove di sera ricomincia da capo. Resta soltanto quello che hai capito.",
+  "how": [
+   "Tocca dove andare: la figura trova la strada. Tocca una persona per ascoltarla, una cosa per guardarla.",
+   "Le persone fanno ogni sabato le stesse cose alle stesse ore, anche quando nessuno guarda. Il taccuino segna da solo orari e fatti.",
+   "Quello che sai si può dire a chi serve: scegli la persona, il fatto, il luogo e l’ora. Se la scelta è giusta, quella giornata cambia.",
+   "Con «Aspetta» le ore passano in fretta. Dal taccuino si riparte da un’ora già vissuta, sapendo quello che sai adesso.",
+   "Quattro finali. Per il migliore bisogna mettere insieme tutto in un giorno solo, e aver capito perché il giorno ricomincia."
+  ],
+  "options": [],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "unica": "storia completa, quattro finali"
   }
  },
  {
@@ -17744,6 +18054,191 @@
   }
  },
  {
+  "id": "lettere",
+  "order": 1797,
+  "title": "Posta ferma",
+  "family": "storie",
+  "tags": [
+   "visual novel",
+   "lettere",
+   "indizi",
+   "paese di montagna",
+   "lago",
+   "inverno",
+   "scelte",
+   "WILL: A Wonderful World",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Un sacco di posta fermo da quarant’anni. Se cambi l’ordine delle righe di una lettera, cambia quello che è successo.",
+  "how": [
+   "È una storia da leggere: tocca per andare avanti. Una scena alla volta si salva da sola.",
+   "Quando arriva una lettera, le sue righe sono strisce di carta. Tocca una striscia, poi quella con cui scambiarla. Le strisce grigie, senza maniglia, restano ferme.",
+   "Quello che è scritto prima è successo prima. Chi legge con attenzione sa già come andrà a finire, prima di incollare.",
+   "Quando le lettere sono due, le righe passano dall’una all’altra. Nessuna riga si butta: se la togli a qualcuno, tocca a qualcun altro.",
+   "Quello che succede in una lettera cambia le successive. Sette finali. Dal disegno a rami in alto rivedi le lettere e riparti da una qualsiasi.",
+   "Si legge in cinque lingue: tocca una parola per il suo significato in quella frase, oppure traduci la frase intera."
+  ],
+  "options": [
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "storia completa, sette finali"
+  }
+ },
+ {
+  "id": "lampade",
+  "order": 1798,
+  "title": "Novanta lampade",
+  "family": "storie",
+  "tags": [
+   "visual novel",
+   "fantasy",
+   "popolo sconfitto",
+   "guerra",
+   "scelte",
+   "battaglie a turni",
+   "Demons Roots",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Sotto la montagna restano novanta persone, una lampada accesa per ognuna. L’acqua sta finendo e la porta è chiusa da mille anni. Le guidi tu: sopra c’è gente che ha fame come voi.",
+  "how": [
+   "È una storia da leggere: tocca per andare avanti e scegli che cosa fare. In alto vedi quante lampade sono ancora accese: ogni perdita ne spegne una.",
+   "Negli scontri scegli una persona dei tuoi, poi che cosa fa e verso chi. Sopra ogni avversario è scritto che cosa farà: guardalo prima di decidere.",
+   "Chi sta di fronte ha coraggio, non vita: quando finisce, se ne va. La voce lo toglie senza ferire. I colpi sono più rapidi, ma chi è ferito non ascolta più, gli altri si arrabbiano e nella storia se ne ricordano.",
+   "Sei finali. Dal disegno a rami in alto rivedi le scene passate e riparti da una qualsiasi.",
+   "Si legge in cinque lingue: tocca una parola per il suo significato in quella frase, oppure traduci la frase intera."
+  ],
+  "options": [
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "storia completa, sei finali"
+  }
+ },
+ {
+  "id": "paratoia",
+  "order": 1799,
+  "title": "Chi c’è sotto",
+  "family": "storie",
+  "tags": [
+   "visual novel",
+   "diga",
+   "mistero",
+   "notte che si ripete",
+   "voce al telefono",
+   "fiducia",
+   "Slay the Princess",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Una diga, una notte di piena, una voce al telefono che dà un ordine. Nel registro scrivi chi c’è sotto. La notte dopo, è diventato così.",
+  "how": [
+   "È una storia da leggere: tocca per andare avanti e scegli che cosa fare. Una scena alla volta si salva da sola.",
+   "Ogni notte finisce con una riga nel registro: chi c’è sotto. La notte ricomincia, e di sotto trovi la persona che hai scritto.",
+   "Guarda bene i particolari che non cambiano mai, e quello che ti trovi addosso tu. Quello che scopri in una notte serve nelle altre.",
+   "Il tasto con il libro mostra le righe scritte e chi hai trovato ogni volta.",
+   "Sette finali. Dal disegno a rami in alto rivedi le scene passate e riparti da una qualsiasi. Si legge in cinque lingue: tocca una parola per il suo significato in quella frase."
+  ],
+  "options": [
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "storia completa, sette finali"
+  }
+ },
+ {
   "id": "risveglio",
   "order": 1800,
   "title": "Il risveglio",
@@ -17867,13 +18362,19 @@
   "tags": [
    "commedia",
    "tempo reale",
-   "vampiri"
+   "vampiri",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
   ],
   "blurb": "I genitori di Marco vengono a cena. La tua famiglia ha promesso di comportarsi normalmente.",
   "how": [
    "Tocca una stanza per andarci, una persona per occupartene: portala altrove, intrattienila, versale da bere.",
    "Tieni i parenti assetati lontani dagli ospiti e gli ospiti lontani da cantina, soffitta e frigorifero. E ricordati di servire la cena.",
-   "Ogni potere rimedia a un guaio e ne prepara un altro."
+   "Ogni potere rimedia a un guaio e ne prepara un altro.",
+   "Le battute si leggono in cinque lingue: toccane una e il gioco si ferma. Poi tocca una parola per il suo significato, o traduci tutto."
   ],
   "options": [
    {
@@ -17905,6 +18406,33 @@
      [
       "breve",
       "Breve, 3 minuti"
+     ]
+    ]
+   },
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
      ]
     ]
    }
@@ -17978,13 +18506,19 @@
   "tags": [
    "corte",
    "a scelte",
-   "vampiri"
+   "vampiri",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
   ],
   "blurb": "Consigli la regina Ottavia, umana, fra cinque casate di vampiri che la aspettano al varco.",
   "how": [
    "Ogni settimana rispondi alle lettere, poi hai poche mosse: udienze, doni, sangue, spie, tasse.",
    "Ogni signore ha un tono che gli piace e uno che non perdona. Chi è nemico di una casa si offende se la favorisci.",
-   "Una delle cinque prepara un colpo: raccogli indizi e fai il nome giusto. Alla fine servono tre voti su cinque."
+   "Una delle cinque prepara un colpo: raccogli indizi e fai il nome giusto. Alla fine servono tre voti su cinque.",
+   "Si legge in cinque lingue: tocca una parola per il suo significato in quella frase, oppure traduci la frase intera."
   ],
   "options": [
    {
@@ -18016,6 +18550,33 @@
      [
       "breve",
       "Dodici settimane"
+     ]
+    ]
+   },
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
      ]
     ]
    }
