@@ -386,5 +386,6 @@
 "vino": {"nota": "Il telefono non può far assaggiare, quindi c’è anche una parte da fare con un bicchiere vero."},
 "voci": {"nota": "L’hai chiesto tu: più discorsi nello stesso momento, da seguire tutti, con domande su ognuno."},
 "volley": {"da": "Power Spikes", "nota": "L’hai chiesto tu, visto di lato come in Power Spikes. È stato fatto subito dopo lo sci."},
-"wordle": {"da": "Wordle", "nota": "L’hai scelto per la sezione delle parole. Come gli altri, doveva funzionare senza rete e in cinque lingue, cinese compreso."}
+"wordle": {"da": "Wordle", "nota": "L’hai scelto per la sezione delle parole. Come gli altri, doveva funzionare senza rete e in cinque lingue, cinese compreso."},
+"amente": {"nota": "L’hai scelto dalla lista grande delle idee: calcolo mentale con le tecniche vere e un livello che sale e scende da solo. Ogni tecnica è disegnata, perché vedere un rettangolo tagliato a pezzi si ricorda meglio di una regola."}
 }
