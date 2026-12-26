@@ -329,3 +329,4 @@ Il gioco delle parole usa anche quei brani: testo scaricato in base a titolo e c
 - **Occhio da biliardo (la «scuola di biliardo»):** chiesto di poter girare e cambiare punto di vista. Fatto: Alto, Stecca, Buca, Lato, Gira; due dita girano e avvicinano; la vista scelta resta fra una domanda e l'altra.
 - **Colpo secco** (tipo Hotline Miami, 1509): pubblicato il 26 dicembre. 18 piani più 134 nuovi.
 - **Enigmistica, tre rubriche in più (26 dicembre):** tipo Suspense, Se voi foste il giudice, L'arzigogolo: ordini 1361-1363, in lavorazione. Dettagli in `idee/enigmistica.md`.
+- **Pubblicati il 26 dicembre:** Crociate crittografate, Bersaglio, Sudoku.
