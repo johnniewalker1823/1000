@@ -43,13 +43,25 @@ const nav = {
 /* ---------- pagine ---------- */
 // Il menu sta sempre in pagina, sotto le altre schermate, con uno scorrimento suo: tornando indietro è già lì, fermo dov'era, e non c'è niente da rifare o da rimettere a posto.
 // (toglierlo e rimetterlo a ogni gioco dava uno scatto di assestamento al ritorno)
-// il margine in alto (fotocamera, barra di stato) resta fermo anche se il telefono fa comparire e sparire le sue barre: vale il più grande visto con quell'orientamento
-const alti = {}; const margine = () => { const s = document.createElement('i'); s.style.cssText = 'position:fixed;padding-top:env(safe-area-inset-top)'; document.body.append(s); const h = parseFloat(getComputedStyle(s).paddingTop) || 0; s.remove(); const o = innerWidth > innerHeight ? 'l' : 'p'; alti[o] = Math.max(alti[o] || 0, h); for (const p of [casa, view]) p.style.setProperty('--alto', alti[o] + 'px'); }; margine(); addEventListener('resize', margine);
+// Il margine in alto (fotocamera, barra di stato) deve lasciare il menu fermo sul vetro quando il telefono fa comparire o sparire le sue barre. Due casi: la barra passa sopra la pagina (cambia solo il margine: si tiene il più grande visto),
+// oppure spinge giù tutta la pagina (il margine cala e la finestra si accorcia di altrettanto: si segue il margine, altrimenti si scende due volte).
+const schermo = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches ? 'app' : 'web', barre = store.get('barre:' + schermo, {});
+const sonda = document.createElement('i'); sonda.style.cssText = 'position:fixed;left:-9px;top:0;width:1px;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)'; document.body.append(sonda);
+let bordi = [0, 0]; const margine = () => {
+  const c = getComputedStyle(sonda); bordi = [parseFloat(c.paddingTop) || 0, parseFloat(c.paddingBottom) || 0]; const o = innerWidth > innerHeight ? 'l' : 'p', b = barre[o] ||= { m: 0, h: 0 }, m = Math.max(b.m, bordi[0]), h = Math.max(b.h, innerHeight);
+  if (m !== b.m || h !== b.h) { b.m = m; b.h = h; store.set('barre:' + schermo, barre); }
+  const giu = m - bordi[0], alto = giu > 0 && h - innerHeight >= giu - 2 ? bordi[0] : m; for (const p of [casa, view]) p.style.setProperty('--alto', alto + 'px');
+}; margine(); addEventListener('resize', margine); new ResizeObserver(margine).observe(sonda, { box: 'border-box' });
+// lo scatto al ritorno sul menu si vede solo su certi telefoni: per un secondo e mezzo si segna che cosa cambia attorno alla pagina. Si legge in Opzioni, resta sul telefono.
+let animato = '?'; addEventListener('popstate', e => { animato = e.hasUAVisualTransition ? 'sì' : 'no'; });
+const misura = () => { const t0 = performance.now(), L = [], c = casa.querySelector('.menubar'); const g = () => { if (!inCasa || run) return; const x = [innerWidth, innerHeight, outerHeight, screenY, Math.round(visualViewport?.height ?? 0), Math.round(visualViewport?.offsetTop ?? 0), ...bordi.map(Math.round), Math.round(c?.getBoundingClientRect().top ?? 0)].join(' '); if (L.at(-1)?.[1] !== x) L.push([Math.round(performance.now() - t0), x]);
+  if (performance.now() - t0 < 1500) requestAnimationFrame(g); else store.set('ritorni', [{ q: Date.now(), a: animato, L: L.slice(0, 8) }, ...store.get('ritorni', [])].slice(0, 4)); }; g(); };
 let homeY = menu.y || 0, lascia = null, inCasa = false, fatta = ''; const visti = new Set();
 const ricorda = () => { store.set('menu', { f: filter, q: query, y: homeY }); }, firma = () => [filter, query, store.get('fav', []).join(), games.length].join('|');
 casa.addEventListener('scroll', () => { if (!inCasa || run) return; homeY = casa.scrollTop; clearTimeout(ricorda.t); ricorda.t = setTimeout(ricorda, 400); }, { passive: true });
 addEventListener('pagehide', ricorda); document.addEventListener('visibilitychange', () => document.hidden && ricorda());
 function route() {
+  const stava = !!fatta && !inCasa;
   const [, page, id] = nav.at.split('/'); lascia?.(); lascia = null; if (page === 'g') visti.add(id);
   if (run && page !== 'gioca') endRun();
   const g = games.find(x => x.id === id);
@@ -60,7 +72,7 @@ function route() {
   else if (page === 'musica') lascia = paginaMusica({ view, nav, toast, esc, id, games: games.filter(conBrano) });
   else if (page === 'miamusica') lascia = paginaMiei({ view, toast, esc });
   else { home(); view.hidden = true; view.replaceChildren(); }
-  inCasa = !['g', 'gioca', 'opzioni', 'calibra', 'musica', 'miamusica'].includes(page); casa.inert = !inCasa; if (!inCasa) { view.hidden = false; view.scrollTop = 0; }
+  inCasa = !['g', 'gioca', 'opzioni', 'calibra', 'musica', 'miamusica'].includes(page); casa.inert = !inCasa; if (!inCasa) { view.hidden = false; view.scrollTop = 0; } else if (stava) misura();
 }
 // cambiata categoria o ricerca, l'elenco riparte dall'inizio: la barra resta dov'è
 const daCapo = () => { const t = casa.querySelector('.top'), y = t.offsetTop + t.offsetHeight; if (casa.scrollTop > y) casa.scrollTop = y; };
@@ -141,11 +153,12 @@ function detail(g) {
     launch(g, opt, nuova);
   };
   // un tocco dato mentre la pagina sta ancora scorrendo ferma lo scorrimento e il browser non lo conta come clic: qui vale lo stesso
-  for (const [q, n] of [['#play'], ['#nuova', true]]) { const b = $(q); let giu = null, tardi = 0; b.onclick = () => { clearTimeout(tardi); if (n && !b.dataset.si && ['gdr', 'storie'].includes(g.family)) { b.dataset.si = 1; b.textContent = 'Tocca ancora: ricominci da capo'; return; } via(n); }; b.onpointerdown = e => { giu = [e.clientX, e.clientY]; }; b.onpointerup = e => { if (e.pointerType !== 'mouse' && giu && Math.hypot(e.clientX - giu[0], e.clientY - giu[1]) < 12) { clearTimeout(tardi); tardi = setTimeout(() => { if (b.isConnected && !run) b.click(); }, 90); } giu = null; }; b.onpointercancel = () => { giu = null; }; }
+  for (const [q, n] of [['#play'], ['#nuova', true]]) { const b = $(q); let giu = null, tardi = 0; b.onclick = () => { clearTimeout(tardi); if (n && !b.dataset.si && ['gdr', 'storie', 'avventura'].includes(g.family)) { b.dataset.si = 1; b.textContent = 'Tocca ancora: ricominci da capo'; return; } via(n); }; b.onpointerdown = e => { giu = [e.clientX, e.clientY]; }; b.onpointerup = e => { if (e.pointerType !== 'mouse' && giu && Math.hypot(e.clientX - giu[0], e.clientY - giu[1]) < 12) { clearTimeout(tardi); tardi = setTimeout(() => { if (b.isConnected && !run) b.click(); }, 90); } giu = null; }; b.onpointercancel = () => { giu = null; }; }
 }
 function settings() {
   view.innerHTML = `<div class="top"><button class="link" data-go="#/">Tutti i giochi</button></div><h1 style="font-size:52px;margin:10px 0">Opzioni</h1>
   <section><h2>Sincronia</h2><p>Allinea suono e tocco. Rifallo se cambi cuffie o altoparlante.${store.get('latency') !== null ? ` Ora: ${Math.round(store.get('latency') * 1000)} ms.` : ''}</p><button class="big alt" data-go="#/calibra">Calibra</button></section>
+  ${store.get('ritorni', []).length ? `<section><h2>Ritorno al menu</h2><p>Misure degli ultimi ritorni, per capire lo scatto. Restano sul telefono.</p><p style="font-size:14px;line-height:1.5;overflow-wrap:anywhere">${store.get('ritorni', []).map(r => `<b>${new Date(r.q).toLocaleTimeString('it-IT')}</b> animazione del telefono: ${esc(r.a)}<br>${r.L.map(x => esc(`${x[0]} ms: ${x[1]}`)).join('<br>')}`).join('<br>')}</p></section>` : ''}
   <section><h2>Volume</h2><input id="vol" type="range" min="0" max="1" step=".05" value="${store.get('volume', .8)}" aria-label="Volume"></section>
   <section><h2>Ritmo ai giochi da tavolo</h2><p>Quanto vanno piano le mosse degli altri. Mentre si gioca puoi toccare il tavolo per non aspettare.</p><div class="chips" style="margin-bottom:0">${[['calmo', 'Calmo'], ['normale', 'Normale'], ['svelto', 'Svelto']].map(([k, n]) => `<button class="chip" data-ritmo="${k}" aria-pressed="${store.get('ritmo', 'calmo') === k}">${n}</button>`).join('')}</div></section>
   <section><h2>La tua musica</h2><p>Scegli una cartella di mp3: i suoi brani si possono usare in tutti i giochi che hanno bisogno di una canzone.${miei.lista().length ? ` Ora: ${miei.lista().length} brani.` : ''}</p><button class="big alt" data-go="#/miamusica">${miei.lista().length ? 'Apri la tua musica' : 'Scegli la tua musica'}</button></section>
