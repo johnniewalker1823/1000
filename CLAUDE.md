@@ -5,6 +5,8 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 ## La regola che viene prima di tutte
 **Un difetto segnalato in un gioco va cercato in tutti gli altri, e corretto ovunque ci sia.** Prima si corregge quello segnalato, poi si guardano tutti gli altri della stessa specie (schermata per schermata, non solo il codice), poi si annota qui la regola generale. Una segnalazione è chiusa solo quando il giro è finito.
 
+**È un blocco, non un promemoria:** ogni difetto segnalato si scrive subito in `tests/difetti.json` (parole di chi gioca, regola, quali giochi) e per ogni gioco di quella specie si scrive l'esito dopo averlo guardato davvero. Finché ne manca uno, `tools/build.mjs` non pubblica; vale anche per i giochi nuovi. `node tests/difetti.mjs` dice che cosa manca. Mai scrivere un esito per un gioco non controllato.
+
 ## Quello che si vede
 - **Mai un gioco fatto di etichette.** Un gioco si capisce guardandolo: carte illustrate, personaggi con una faccia o una figura, luoghi disegnati, effetti mostrati con icona grande e numero. Il testo spiega, non sostituisce il disegno. Vale per i mazzi da costruire, per Rioni (quello delle proprietà) e per tutti gli altri.
 - Le figure passano da punti comuni (`js/illustra.js` testo → scena, `js/carta.js` carte, `js/cose.js` oggetti al posto delle emoji, `viso()` volti): un domani si sostituiscono con immagini generate cambiando solo lì. Mai figure sparse nei singoli giochi quando basta una comune.
@@ -36,6 +38,9 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 - Regolamenti veri con la fonte (federazioni, codici di gara), mai inventati.
 - **Prima di creare o riscrivere un file comune in `js/`, guardare se esiste già e chi lo usa.** Dopo una modifica comune si provano tutti i giochi che la usano, non solo quello nuovo.
 - Le decisioni già prese non si richiedono; le idee non scelte non si ripropongono. L'elenco è in `idee/README.md`.
+- **Si prova con il dito, non chiamando le azioni:** `ONLY=id FOTO=cartella node tests/dito.mjs` tocca i tasti veri a 360×640, dice quali mancano o sono coperti e quanto si aspetta. Trascinamenti provati anche lenti.
+- **Giochi tv** (`js/studio.js`): prima si legge il regolamento vero; ogni prova ha spiegazione, esempio e un tocco per cominciare; dove in tv si parla, si scrive; i turni degli altri si possono saltare.
+- Uscendo da un gioco non deve restare niente acceso: `node tests/resta.mjs`.
 - Dopo ogni modifica: guardare le schermate, `ONLY=id node tests/continua.mjs` (la partita a metà si riprende e si può ricominciare), `node tests/pezzi.mjs` (nessun gioco usa un pezzo che non c'è più), `node tests/quick.mjs`, `node tests/stabile.mjs`, `node tests/menu.mjs`; poi `node tools/build.mjs`.
 - **Chi cammina usa `js/passo.js`** (passi, gambe che si alternano, svolte graduali): mai gambe mosse a mano nei singoli giochi.
 - **Difficoltà:** dove si allena una capacità il livello sale e scende da solo (`js/sali.js`, 60 livelli), si parte facile, e il massimo deve essere davvero difficile. Le prove si generano a parte dal disegno, così si controllano a migliaia con node.

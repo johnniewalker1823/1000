@@ -24,5 +24,7 @@ const imp = f => createHash('sha256').update(readFileSync(join(root, f))).digest
 const v = h.digest('hex').slice(0, 10), prima = existsSync(join(root, 'sw.js')) ? readFileSync(join(root, 'sw.js'), 'utf8') : '', data = prima.includes(`mille-${v}'`) && /DATA = '([^']+)'/.exec(prima)?.[1] || new Date().toISOString().slice(0, 16) + 'Z';
 writeFileSync(join(root, 'sw.js'), tpl.replace('__VERSION__', v).replace('__DATA__', data).replace('__FILES__', () => JSON.stringify(elenco)));
 console.log(`${games.length} giochi, ${files.length} file offline`);
+// un difetto segnalato vale per tutti i giochi della stessa specie: senza il giro finito non si pubblica
+if (existsSync(join(root, 'tests/difetti.json'))) { const { controlla } = await import('../tests/difetti.mjs'), K = controlla(root); if (K.length) { console.log('Giro dei difetti non finito:\n' + K.join('\n')); if (!process.env.BOZZE) process.exit(1); } }
 // «Com'è nato»: ogni gioco ha la sua scheda in dati/origini.json (si accende e si spegne in js/origini.js)
 const fo = join(root, 'dati/origini.json'); if (existsSync(fo)) { const O = JSON.parse(readFileSync(fo, 'utf8')), m = games.filter(g => !O[g.id]).map(g => g.id); if (m.length) console.log('senza «com’è nato»: ' + m.join(', ')); }
