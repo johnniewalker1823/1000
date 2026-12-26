@@ -21063,6 +21063,91 @@
   "nato": 1798181757
  },
  {
+  "id": "culla",
+  "order": 1810,
+  "title": "Fino alla maturità",
+  "family": "scelte",
+  "tags": [
+   "chinese parents",
+   "vita",
+   "famiglia",
+   "scuola",
+   "genitori",
+   "crescere",
+   "generazioni",
+   "agenda",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Dalla culla all’esame: diciotto anni di scelte, poi tocca ai figli.",
+  "how": [
+   "Ogni turno accendi le caselle della tavola delle doti: due dello stesso colore di fila valgono di più.",
+   "Riempi sei impegni. Ognuno sente quello prima: alcuni si aiutano, altri stancano. Lo stress si paga.",
+   "Ascolta i desideri di chi cresce e le attese dei genitori. Ai pranzi si risponde ai parenti con quello che è successo davvero.",
+   "L’esame si gioca: il tema, i quesiti, il colloquio. Poi si sceglie una vita, e la generazione dopo eredita casa, carattere e doti.",
+   "La storia si legge in cinque lingue: tocca una parola per il suo significato in quella frase."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 158,
+   "tanti": "episodi",
+   "f": 0,
+   "mai": "vissuti"
+  },
+  "dritto": true,
+  "nato": 1798282462
+ },
+ {
   "id": "principessa",
   "order": 1813,
   "title": "Prima della corona",
@@ -21144,7 +21229,7 @@
    "mai": "viste"
   },
   "dritto": true,
-  "nato": 1798282292
+  "nato": 1798282295
  },
  {
   "id": "nomicose",
