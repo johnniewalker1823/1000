@@ -62,7 +62,9 @@ Finch non legge i nomi: sorride alle persone, e loro tacciono. Bisogna che parli
 ## Misure
 15–18 luoghi (otto anche in versione diurna), 16 persone, circa 30 enigmi, 25 oggetti, 900–1200 battute in italiano, 3–4 ore la prima volta. Aiuto: Ottoline e poi Perpetua, tre gradini per ogni enigma aperto.
 
-# 1853. Il signore del castello (titolo da trovare) — in discussione
+# 1853. Quarto di questo nome
+
+Voce approvata da chi gioca il 26 dicembre («Sì va bene»).
 
 Chiesto da chi gioca: vampiro nel suo castello, con un paese sotto; epoca abbastanza moderna, la nobiltà pesa ma non comanda; fare davvero cose da vampiro con discrezione, mentre la gente dice brutte cose, alcune vere, alcune inventate, alcune esagerate; e affari, intrighi, questioni, rivalità. **Tono: come «Магам можно всё» dei Djačenko, né comico né serio e realistico.** Estratto gratuito di LitRes letto il 26 dicembre (prologo, capitolo primo, inizio del secondo).
 
@@ -76,10 +78,50 @@ Chiesto da chi gioca: vampiro nel suo castello, con un paese sotto; epoca abbast
 - Mai ammiccare, mai battuta per la battuta, mai morale.
 - **Da non prendere:** gufi, araldica, quesiti da libro di scuola, il padre tornato, la statuetta, i maghi. Solo il tono.
 
-## Bozza
-Provincia di un impero stanco, circa 1900: ferrovia in arrivo, sindaco eletto, giornale, gendarmi, un medico giovane. Il conte ha tre secoli e mezzo e ufficialmente è il quarto con quel nome: ogni cinquant'anni muore, ed eredita da sé stesso. Ha ancora il mulino, il bosco, il ponte e un banco in chiesa dove nessuno l'ha mai visto.
-- **Le notti.** Ogni notte ha poche ore. Si va, si parla, si combina, ci si nutre (di chi, come, e che cosa ne resta il giorno dopo), si torna prima dell'alba.
-- **Dicono di me.** Le voci si raccolgono: vere, esagerate, inventate. Si smentiscono, si lasciano correre, si coprono con una più grossa. Una voce inventata ha una sua utilità.
-- **Regole da vampiro come enigmi:** senza invito non si entra; niente specchi né fotografie; niente giorno, quindi scuse per ogni riunione; acqua corrente; l'aglio della cuoca del sindaco; la stessa faccia nei quadri di tre secoli.
-- **Affari:** la ferrovia vuole passare dove c'è la cripta; tassa di successione; l'amministratore che ruba (e a cui conviene lasciar rubare); una cugina che rivendica il castello con documenti veri.
-- Le scelte pesano: si può essere un signore quasi per bene o un mostro educato, e il gioco non commenta.
+## Prova di voce approvata
+> Il sindaco si informò della mia salute. Risposi che era ottima, cosa che lo addolorò.
+> In paese si dice che io dorma in una bara. È falso: ci ho provato nel 1740, e per una settimana non ho potuto girare il collo. Si dice anche che la figlia del mugnaio sia morta per causa mia. Questo è vero, ma lo dicono sottovoce, e dopo la bara; sicché non ci crede nessuno.
+
+## Premessa
+Drasna, valle di confine di un impero stanco e inventato, autunno 1901. Il conte Kasimir Morvany ha tre secoli e mezzo ed è, per l'anagrafe, il quarto di questo nome: ogni cinquant'anni muore, si piange con misura ed eredita da sé stesso. Gli restano il castello, il mulino, il bosco, il ponte, e un banco in chiesa dove nessuno l'ha mai visto. Vuole una cosa sola: essere lasciato in pace. In dodici notti, dalla vendemmia alla prima neve, non gliela concede nessuno.
+
+## Persone
+- **Ludmila Pelz**, governante, 61 anni, in casa da quando ne aveva quattordici. Sa tutto e non lo nomina mai. È l'unica che invecchia davanti a lui.
+- **Ignaz Toll**, amministratore. Ruba con metodo, sempre la stessa percentuale. Il conte lo sa, e gli va bene: un ladro prudente non fa domande.
+- **Anton Breza**, sindaco e farmacista, eletto. Onesto. Lo detesta con ottime ragioni.
+- **Vera Lindt**, medico, appena arrivata. Segna le anemie su una carta della valle, e il disegno che viene fuori ha un centro.
+- **Emil Sax**, direttore del giornale: pubblica a puntate un romanzo su «il conte K.». Al conte non dà fastidio l'accusa, ma lo stile.
+- **Hollar**, sergente dei gendarmi. Vuole il trasferimento, e per averlo gli serve un colpevole o una valle tranquilla.
+- **Julius Rehm**, ingegnere della ferrovia. Non crede a niente, invita tutti ovunque, è simpatico.
+- **Leopoldine Morvany-Thurn**, la cugina. Discende dal fratello che il conte fece sparire nel 1661 per avere tutto. I suoi documenti sono autentici. Umana, povera, spiritosa: si trovano simpatici.
+- **Padre Matej**, parroco. Da trent'anni giocano a scacchi sulla soglia, lui dentro e il conte fuori. Sta morendo.
+- **Jakob Orn**, mugnaio. Dodici anni fa morì sua figlia Anna: il conte bevve troppo, per distrazione. Jakob paga l'affitto puntuale, contato, senza una parola.
+- **Klara Orn**, l'altra figlia, telegrafista. Lei la domanda la farà.
+- **La vedova Sternau**, di là dal passo: una come lui, più vecchia, che scrive telegrammi affettuosi. La ferrovia le piace moltissimo: porterà viaggiatori.
+
+## Come si gioca
+Punta e tocca sul motore comune, ma diviso in notti. Ogni notte si gira liberamente, e le cose importanti consumano ore; all'alba si torna. Niente che si perde per sempre senza preavviso: ciò che si trascura cambia forma e si complica, non si chiude.
+- **La sete.** Almeno una notte su due. Ogni modo ha un prezzo che si vede dopo: Ludmila offre il polso, e la mattina sale le scale più piano; il viandante che nessuno cerca; il ricco che racconterà un sogno; il macellaio che comincia a contare; chi accetta sapendo; più avanti, la dottoressa. Mai scene compiaciute, niente di sensuale: poche righe con la solita voce.
+- **«Dicono di me».** Un quaderno di voci, ciascuna vera, esagerata o inventata, con chi la dice e quanto è creduta. Si usa come un oggetto: una voce si porta a una persona, si lascia correre, si smentisce (una smentita del conte la rafforza), si copre con una più grossa. Gli altri fanno lo stesso con lui.
+- **Regole da vampiro come enigmi**, dette all'inizio e mai violate: senza invito non si entra (e l'invito si può farsi dare in molti modi); niente specchi, niente fotografie; niente giorno; l'acqua corrente si passa solo sul ponte, che è suo e che il comune vuole demolire; l'aglio.
+- **Lo scuro.** Una volta per atto arriva una cosa irreparabile, a metà di una scena leggera, con la stessa voce.
+
+## I fili
+1. **La successione.** Il ministero vuole il quarto Kasimir di persona, a mezzogiorno, con fotografia. Servono un certificato medico (la dottoressa vuole visitarlo: niente polso), un sosia per il ritratto (l'attore della compagnia di giro, che ci prende gusto), e un funzionario che preferisca andare a pranzo.
+2. **La ferrovia.** Il tracciato passa per la cripta di famiglia. Tre modi di spostarlo: la legge (un vincolo antico, ma va dimostrato con carte scritte dalla sua stessa mano di tre secoli fa), il denaro, il terrore. Ognuno lega le mani dopo.
+3. **I morti della galleria.** Operai trovati senza vita, e la valle non ha dubbi. Il conte è offeso: non è stato lui. Non è stata nemmeno la vedova. È il gas nella galleria: la ferrovia lo sa e lascia parlare la leggenda, che costa meno di un'inchiesta. Tutto il paese crede alla cosa falsa e sussurra quella vera.
+4. **La cugina.** Ha ragione su tutto. Le si può togliere le prove, comprarla, spaventarla, o dirle com'è andata.
+5. **Anna.** Nessuno accusa. Il gioco non apre mai il discorso da solo: è chi gioca a poter andare al mulino.
+6. **Ludmila e padre Matej.** Il tempo degli altri.
+
+## Atti
+- **Primo (notti 1–4):** gli affari. Si presentano tutti con una richiesta cortese. Si imparano le regole, si aprono i fili, primo morto in galleria.
+- **Secondo (5–8):** la valle si convince. La carta della dottoressa ha un centro. La vedova Sternau viene in visita, impeccabile, e si serve. La partita a scacchi finisce.
+- **Terzo (9–11):** o si va a fondo sulla galleria o si lascia che la leggenda faccia il suo lavoro. Per provare la colpa della ferrovia servono testimoni, e i testimoni vogliono sapere dov'era il conte quella notte. La risposta sincera è peggiore dell'accusa.
+- **Quarto (12, prima neve):** l'inaugurazione, di sera, tutti alla stazione. Si decide con le voci raccolte: quale verità dire, su chi, e a quale prezzo.
+
+## Finali
+Almeno sei, secondo ciò che si è fatto e non da una domanda finale: morire ancora ed ereditare; lasciare tutto alla cugina; la leggenda accettata, colpe della ferrovia comprese, in cambio della valle; la giustizia per i morti della galleria pagata con la verità su Anna; la valle spartita con la vedova; l'alba guardata dal ponte. Il gioco non commenta nessuno.
+
+## Misure
+12 notti, 16 luoghi, 14 persone, circa 1200 battute, partita di 3–4 ore, da rifare. Cinque lingue; la versione russa è quella che più deve tenere il tono (resta al livello B1).
