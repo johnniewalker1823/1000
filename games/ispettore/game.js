@@ -1,0 +1,70 @@
+import { Tavolo, bt, esc } from '../../js/tavolo.js';
+import { scorta } from '../../js/scorta.js';
+import { C, ESEMPIO } from './casi.js';
+import { scena, dettagli, tocco, vicino, volto, eta } from './scena.js';
+const ID = 'ispettore', PIENA = [0, 0, 400, 320], CORSI = eta({ a: 'cappotto', c: '#6b5a40', baffi: 1, occ: 1, cap: 'coppola' }, 54), trova = id => C.find(c => c.id === id);
+const punti = d => `<span class="is-d" aria-label="difficoltà ${d} su 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= d ? 'on' : ''}"></i>`).join('')}</span>`, disegno = {};
+const CSS = `<style>
+.is-t{min-height:44px;padding-right:58px;display:flex;align-items:center}.is-t h2{font-size:27px;line-height:1.02}
+.is-pg{background:#f4e9cf;color:#2a2118;border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:11px;box-shadow:0 3px 12px #0007}.is-pg h3{font-size:21px;border-bottom:1.5px solid #2a211844;padding-bottom:4px}.is-pg p{font-size:17px;line-height:1.42}
+.is-d{display:inline-flex;gap:3px}.is-d i{width:9px;height:9px;border-radius:50%;border:1.5px solid #8a7450}.is-d i.on{background:#b8402a;border-color:#b8402a}
+.is-vo{display:inline-block;border-radius:50%;overflow:hidden;flex:none;box-shadow:inset 0 0 0 2px #2a211844}.is-vo svg{width:100%;height:100%;display:block}
+.is-ch{display:flex;gap:12px;align-items:center;font-size:16px;line-height:1.25}.is-ch b{display:block;font-size:18px}
+.is-li{display:grid;gap:7px}.is-li button{display:grid;grid-template-columns:44px 1fr auto 28px;gap:10px;align-items:center;min-height:56px;padding:5px 10px 5px 7px;background:#fffaf0;border:1.5px solid #2a211840;border-radius:8px;color:#2a2118;font:700 17px/1.15 Body,sans-serif;text-align:left;touch-action:manipulation}.is-li button.ok{background:#e3efd5}
+.is-sc{position:sticky;top:0;z-index:2;aspect-ratio:400/320;border-radius:6px;overflow:hidden;background:#222;box-shadow:0 0 0 3px #f4e9cf,0 5px 12px #000a;width:calc(100% - 6px)!important}.is-sc>svg{position:absolute;inset:0;width:100%;height:100%}.is-sc button{position:absolute;background:none;padding:0;border-radius:6px;touch-action:manipulation}.is-sc .is-qui{outline:3px solid var(--yel);outline-offset:-3px;box-shadow:0 0 0 2px #0008,inset 0 0 0 5px #0006}.is-sc .is-fu{inset:0;width:100%;height:100%}
+.is-de{position:absolute;left:0;right:0;bottom:0;background:#13100cee;color:#fbf3df;padding:9px 12px 10px;font-size:16px;line-height:1.32;pointer-events:none;border-top:3px solid var(--yel)}.is-de b{color:var(--yel);display:block;font-size:17px}
+.is-m{min-height:42px;font-size:16px;line-height:1.3;display:flex;align-items:center;justify-content:center;text-align:center}.is-m.no{color:#ffb09a;font-weight:700}
+.is-te{display:grid;gap:8px}.is-te button{background:#fffaf0;border:2px solid #2a211840;border-radius:12px;color:#2a2118;padding:9px 12px;min-height:50px;text-align:left;font:400 16.5px/1.33 Body,sans-serif;touch-action:manipulation}.is-te button.on{background:#ffdf8a;border-color:#b8782a;font-weight:700}
+.is-a{background:#fff3c8;color:#2a2118;border-left:5px solid #e0962a;border-radius:6px;padding:9px 12px;font-size:16px;line-height:1.38}.is-a b{color:#9c5a00}.is-a+.is-a{margin-top:6px}
+.is-az{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px}.is-az .tb{text-align:center;padding:4px;font-size:16px}
+.is-fi{position:relative;aspect-ratio:400/320;border-radius:6px;overflow:hidden}.is-fi>svg{width:100%;height:100%;display:block}
+.is-fr{background:#ffdf8a;border-radius:12px;padding:9px 12px;font-size:16.5px;line-height:1.33;font-weight:700;flex:1}
+@media (orientation:landscape) and (max-height:560px){.is-pg p{font-size:16px}.is-li{grid-template-columns:1fr 1fr}.is-li button{grid-template-columns:44px 1fr 28px}.is-li .is-d{display:none}
+.foglio.is:has(.is-sc){display:grid;overflow:hidden;padding:0 12px 0 8px;gap:0 14px;grid-template:auto minmax(0,1fr) auto/auto minmax(0,1fr);grid-template-areas:"s t" "s r" "s b"}.foglio.is>.is-sc{grid-area:s;position:relative;height:calc(100vh - 16px);width:auto!important;margin:8px 0}.is:has(.is-sc)>.is-t{grid-area:t;min-height:52px}.is:has(.is-sc)>.is-sotto{grid-area:r;overflow-y:auto;touch-action:pan-y}.is:has(.is-sc)>.fondo{grid-area:b;padding:6px 0 8px}.is:has(.is-sc)>.fondo .tb{min-height:46px;font-size:15px}.is:has(.is-sc) .is-t h2{font-size:22px}.is-fi{max-width:330px;width:100%;align-self:center}}
+</style>`;
+export default class extends Tavolo {
+  constructor(api) { super(api); this.el.classList.add('is'); this.vb = PIENA; this.avvia(); this.score = (this.s.ok || []).length * 100; }
+  nuova() { return { pagina: 'indice', ok: [], aiuti: 0, sbagli: 0, id: '', visto: this.api.load('scuola') || 0 }; }
+  vai(p) { this.s.pagina = this.s.fase = p; this.vb = PIENA; }
+  get caso() { return trova(this.s.id) || C[0]; }
+  get fatti() { return this.api.load('fatti') || {}; }
+  a_indice() { this.vai('indice'); }
+  a_scuola() { this.s.poi = ''; this.vai('scuola'); }
+  a_capito() { this.s.visto = 1; this.api.save('scuola', 1); const p = this.s.poi; this.s.poi = ''; if (p) this.apri(p); else this.vai('indice'); }
+  a_prosegui() { const F = this.fatti, L = C.filter(c => !F[c.id] && !this.s.ok.includes(c.id) && c.id !== this.s.id), T = L.length ? L : C.filter(c => c.id !== this.s.id), d = Math.min(...T.map(c => c.d)), V = T.filter(c => c.d === d); this.a_apri(V[Math.floor(this.r() * V.length)].id); }
+  a_apri(id) { if (!this.s.visto) { this.s.poi = id; return this.vai('scuola'); } this.apri(id); }
+  apri(id) { Object.assign(this.s, { id, ai: 0, err: 0, det: -1, fra: '', zoom: 0, msg: '', no: 0, arreso: 0 }); this.vai('caso'); }
+  a_caso() { this.vai('caso'); } a_scena() { this.s.zoom = 0; this.vai('prova'); }
+  a_guarda(v) { const s = this.s; s.det = +v; s.zoom = 1; s.msg = ''; s.no = 0; this.suono('carta'); }
+  a_indietro() { this.s.zoom = 0; }
+  a_vuoto() { const s = this.s; if (s.zoom) return this.a_indietro(); s.msg = 'Qui non c’è niente che riguardi il caso.'; s.no = 0; }
+  a_frase(v) { const s = this.s; s.fra = s.fra === v ? '' : v; s.msg = ''; s.no = 0; }
+  a_aiuto() { const s = this.s; if (s.ai < 3) { s.ai++; s.aiuti++; s.sco = 1; } else { s.arreso = 1; this.vai('chiuso'); } }
+  a_smentisco() {
+    const s = this.s, c = this.caso, T = dettagli(c), n = T[s.det]?.n, no = t => { s.msg = t; s.no = 1; s.sco = 2; this.suono('no'); }; s.zoom = 0; if (!n) return no('Prima tocca un dettaglio della scena.'); if (!s.fra) return no('Adesso tocca la frase che quel dettaglio smentisce.');
+    const okD = n === c.pr || (c.pr2 || []).includes(n), okF = s.fra === c.fr.join(); if (okD && okF) { if (!s.ok.includes(c.id)) s.ok.push(c.id); const F = this.fatti; F[c.id] = Math.max(F[c.id] || 0, Math.max(1, 4 - s.ai - Math.min(2, s.err))); this.api.save('fatti', F); scorta.segna(ID, c.id); this.score = s.ok.length * 100; this.suono('vinci'); return this.vai('chiuso'); }
+    s.err++; s.sbagli++; no(okD ? 'Questo dettaglio conta davvero. Ma non è contro quella frase.' : okF ? 'Quella frase è sospetta. Ma questo dettaglio non basta a smentirla.' : 'Questo dettaglio e quella frase possono stare insieme.');
+  }
+  a_basta() { const s = this.s, n = s.ok.length, k = s.aiuti + s.sbagli; this.fine(!n ? 0 : k <= n * .5 ? 3 : k <= n * 2 ? 2 : 1, [['Casi risolti', n], ['Accuse sbagliate', s.sbagli], ['Aiuti chiesti', s.aiuti], ['Risolti in tutto', `${Object.keys(this.fatti).length} su ${C.length}`]], n === 1 ? 'Un caso risolto' : `${n} casi risolti`); }
+  // ---- pagine
+  html() { return CSS + this['pag_' + this.s.pagina](); }
+  tit(t) { return `<div class="is-t"><h2>${esc(t)}</h2></div>`; }
+  fig(c, vb = PIENA) { return `<svg viewBox="${vb.join(' ')}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${disegno[c.id || c.t] ||= scena(c)}</svg>`; }
+  chi(t, es, px = 58) { return `<div class="is-ch">${volto(t[2], px, es)}<span><b>${esc(t[0])}</b>${esc(t[1])}</span></div>`; }
+  pag_indice() { const F = this.fatti, n = Object.keys(F).length, s = this.s; return `${this.tit('Il caso dell’ispettore')}<div class="is-pg"><div class="is-ch">${volto(CORSI, 74)}<span><b>L’ispettore Corsi</b>«Una scena non parla, ma non mente mai. Le persone fanno il contrario.»</span></div></div>${s.id && !s.ok.includes(s.id) && !s.arreso ? bt(`Riprendi<small>${esc(this.caso.t)}</small>`, 'scena', '', { c: 'm c' }) : ''}${bt(`${n ? 'Il prossimo caso' : 'Comincia'}<small>${n ? `Risolti ${n} su ${C.length}` : 'Dal più facile'}</small>`, 'prosegui', '', { c: 'y c' })}${s.ok.length ? bt('Basta così', 'basta', '', { c: 'c' }) : ''}<div class="is-pg"><h3>Tutti i casi</h3><div class="is-li">${C.map(c => `<button data-a="apri" data-v="${c.id}" class="${F[c.id] ? 'ok' : ''}">${volto(c.te[0][2], 44)}<span>${esc(c.t)}</span>${punti(c.d)}<span>${F[c.id] ? '<svg viewBox="0 0 24 24" width="26"><circle cx="12" cy="12" r="11" fill="#2f7a4c"/><path d="M6 12.500l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}</span></button>`).join('')}</div></div>${bt('Come funziona', 'scuola', '', { c: 'c' })}`; }
+  pag_scuola() { return `${this.tit('Come si smaschera una bugia')}<div class="is-pg"><p>Ogni caso ha una scena e una testimonianza. Una frase non può essere vera, e nella scena c’è il dettaglio che lo prova. Tutto quello che racconta il caso, invece, è sicuro.</p><h3>Un esempio</h3><div class="is-ch">${volto(eta({ f: 1, a: 'vestito', c: '#5a6a7a', t: 'raccolti' }, 61), 58, 'duro')}<span class="is-fr">«In casa mia non è mai entrato un animale.»</span></div><div class="is-fi">${this.fig(ESEMPIO).replace('</svg>', '').replace(/$/, '')}<ellipse cx="250" cy="232" rx="42" ry="34" fill="none" stroke="#ffc233" stroke-width="5"/></svg></div><p>Sulla poltrona dorme un gatto. Si tocca il gatto, poi la frase, e infine «Smentisco».</p></div><div class="is-az giu">${bt('Menu', 'indice')}${bt('Ho capito', 'capito', '', { c: 'y' })}</div>`; }
+  pag_caso() { const c = this.caso; return `${this.tit(c.t)}<div class="is-pg"><div>${punti(c.d)}</div>${c.x.map(t => `<p>${esc(t)}</p>`).join('')}<h3>Chi testimonia</h3>${c.te.map(t => this.chi(t)).join('')}</div><div class="is-az fondo">${bt('Menu', 'indice')}${bt('Guarda la scena', 'scena', '', { c: 'y' })}</div>`; }
+  pag_prova() {
+    const s = this.s, c = this.caso, T = dettagli(c), d = T[s.det]; this.vuole = s.zoom && d ? vicino(d.n === c.pr && c.v || d.b) : PIENA; const O = T.map((t, i) => [i, t, tocco(t.b)]).sort((a, b) => b[2][2] * b[2][3] - a[2][2] * a[2][3]);
+    return `${this.tit(c.t)}<div class="is-sc" data-a="vuoto">${this.fig(c, this.vb)}${s.zoom && d ? `<button class="is-fu" data-a="indietro" aria-label="torna alla scena"></button><div class="is-de"><b>${esc(d.n)}</b>${esc(d.d)}</div>` : O.map(([i, t, [x, y, w, h]]) => `<button data-a="guarda" data-v="${i}" class="${s.det === i ? 'is-qui' : ''}" style="left:${x / 4}%;top:${y / 3.2}%;width:${w / 4}%;height:${h / 3.2}%" aria-label="${esc(t.n)}"></button>`).join('')}</div>
+<div class="is-sotto"><div class="is-m${s.no ? ' no' : ''}">${esc(s.msg || (s.zoom ? 'Tocca la figura per tornare alla scena intera.' : !d ? 'Tocca un oggetto della scena per vederlo da vicino.' : !s.fra ? `La prova: ${d.n.toLowerCase().replace(/^l’/, 'l’')}. Quale frase smentisce?` : `La prova: ${d.n.toLowerCase()}. Se la frase è quella, tocca «Smentisco».`))}</div><div id="isai">${c.a.slice(0, s.ai).map((t, i) => `<div class="is-a"><b>Aiuto ${i + 1}.</b> ${esc(t)}</div>`).join('')}</div>${c.te.map((t, j) => `<div class="is-pg" style="margin-top:8px">${this.chi(t, s.no ? 'duro' : 'calmo', 46)}<div class="is-te">${t[3].map((f, k) => `<button data-a="frase" data-v="${j},${k}" class="${s.fra === `${j},${k}` ? 'on' : ''}">«${esc(f)}»</button>`).join('')}</div></div>`).join('')}</div>
+<div class="is-az fondo">${bt(s.ai < 3 ? `Aiuto${s.ai ? ` ${s.ai + 1}` : ''}` : 'Soluzione', 'aiuto')}${bt('Il caso', 'caso')}${bt('Smentisco', 'smentisco', '', { c: 'y' })}</div>`;
+  }
+  pag_chiuso() { const s = this.s, c = this.caso, t = c.te[c.fr[0]], d = dettagli(c).find(x => x.n === c.pr); return `${this.tit(s.arreso ? 'La soluzione' : 'Caso risolto!')}<div class="is-pg"><h3>${esc(c.t)}</h3><div class="is-fi">${this.fig(c, vicino(c.v || d.b))}</div><div class="is-ch">${volto(t[2], 58, s.arreso ? 'calmo' : 'imbarazzo')}<span class="is-fr">«${esc(t[3][c.fr[1]])}»</span></div><p>${esc(c.s)}</p></div><div class="is-az fondo">${bt('Menu', 'indice')}${bt('Il prossimo', 'prosegui', '', { c: 'y' })}</div>`; }
+  // la figura si avvicina e si allontana con dolcezza
+  dopo() {
+    const s = this.s, svg = this.el.querySelector('.is-sc>svg'); cancelAnimationFrame(this.raf); if (svg && s.pagina === 'prova') { const da = this.vb, a = this.vuole, z = performance.now(); if (da.join() !== a.join()) { const giro = t => { const k = Math.min(1, (t - z) / 420), q = k < 0 ? 0 : 1 - (1 - k) ** 3; this.vb = da.map((v, i) => v + (a[i] - v) * q); svg.setAttribute('viewBox', this.vb.join(' ')); if (k < 1 && svg.isConnected) this.raf = requestAnimationFrame(giro); }; this.raf = requestAnimationFrame(giro); } }
+    if (s.sco) { const e = this.el.querySelector(s.sco === 1 ? '#isai' : '.is-m'), f = this.el.querySelector('.fondo')?.getBoundingClientRect(), b = this.el.querySelector('.is-sc')?.getBoundingClientRect(), r = e?.getBoundingClientRect(), Q = e?.closest('.is-sotto'), S = Q && Q.scrollHeight > Q.clientHeight + 4 && getComputedStyle(Q).overflowY === 'auto' ? Q : this.el; if (r && f) { if (r.bottom > f.top) S.scrollTop += r.bottom - f.top + 10; else if (b && S === this.el && r.top < b.bottom) S.scrollTop -= b.bottom - r.top + 10; else if (S === Q && s.sco === 2) S.scrollTop = 0; } s.sco = 0; }
+  }
+  mossa() { const s = this.s, c = this.caso, basta = s.ok.length >= (this.giri || 3); switch (s.pagina) { case 'indice': return basta ? ['basta'] : ['prosegui']; case 'scuola': return ['capito']; case 'caso': return ['scena']; case 'chiuso': return basta ? ['indice'] : ['prosegui']; } const i = dettagli(c).findIndex(t => t.n === c.pr); return s.zoom ? ['indietro'] : s.det !== i ? ['guarda', i] : s.fra !== c.fr.join() ? ['frase', c.fr.join()] : ['smentisco']; }
+}
