@@ -54,4 +54,4 @@ Formule classiche, eseguite bene. La paura viene da come si gioca: niente spaven
 - **141 Commedia romantica** `ripicca`, storie 1805: la formula pura, da nemici a innamorati. Motore romanzo, cinque lingue.
 - **143 Serie a puntate** `squadra`, storie 1806: coppia di investigatori classica, un caso chiuso per puntata, una storia sotto. Sei puntate. Formula da telefilm, si indaga davvero.
 - **152:** c'è già, è «Fuori pedana» (`pedana`). Proposta: ampliarlo, si aspetta la risposta.
-- **Tipo Luftrausers** `raffica`, proiettili 1508: duello aereo con inerzia, aereo a pezzi.
+- **Tipo Luftrausers** `raffica`, proiettili 1510: duello aereo con inerzia, aereo a pezzi.
