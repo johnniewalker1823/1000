@@ -55,3 +55,6 @@ Formule classiche, eseguite bene. La paura viene da come si gioca: niente spaven
 - **143 Serie a puntate** `squadra`, storie 1806: coppia di investigatori classica, un caso chiuso per puntata, una storia sotto. Sei puntate. Formula da telefilm, si indaga davvero.
 - **152:** c'è già, è «Fuori pedana» (`pedana`). Proposta: ampliarlo, si aspetta la risposta.
 - **Tipo Luftrausers** `raffica`, proiettili 1510: duello aereo con inerzia, aereo a pezzi.
+
+- **Amazing Cultivation Simulator:** lasciato stare per il momento (26 dic), non riproporlo.
+- **1511 `prigioniera` «La torre dei sigilli»** (Ahegal con altro tema): pubblicato.
