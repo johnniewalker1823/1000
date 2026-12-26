@@ -7,6 +7,9 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 
 **È un blocco, non un promemoria:** ogni difetto segnalato si scrive subito in `tests/difetti.json` (parole di chi gioca, regola, quali giochi) e per ogni gioco di quella specie si scrive l'esito dopo averlo guardato davvero. Finché ne manca uno, `tools/build.mjs` non pubblica; vale anche per i giochi nuovi. `node tests/difetti.mjs` dice che cosa manca. Mai scrivere un esito per un gioco non controllato.
 
+## Prima si discute
+**Se nel messaggio di chi gioca ci sono dubbi, domande o considerazioni aperte, si risponde e si decide insieme prima di cominciare**: niente lavori avviati, niente permessi chiesti. Un «vai» vale per ciò che è già stato discusso.
+
 ## Quello che si vede
 - **Mai un gioco fatto di etichette.** Un gioco si capisce guardandolo: carte illustrate, personaggi con una faccia o una figura, luoghi disegnati, effetti mostrati con icona grande e numero. Il testo spiega, non sostituisce il disegno. Vale per i mazzi da costruire, per Rioni (quello delle proprietà) e per tutti gli altri.
 - Le figure passano da punti comuni (`js/illustra.js` testo → scena, `js/carta.js` carte, `js/cose.js` oggetti al posto delle emoji, `viso()` volti): un domani si sostituiscono con immagini generate cambiando solo lì. Mai figure sparse nei singoli giochi quando basta una comune.
