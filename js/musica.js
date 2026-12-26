@@ -51,7 +51,7 @@ export function paginaMusica({ view, nav, toast, esc, id, games }) {
     else if (d.moo) { p.m = d.moo; cambia(); if (!pl) parti(16); }
     else if (d.muto) { const i = +d.muto; muti.has(i) ? muti.delete(i) : muti.add(i); b.setAttribute('aria-pressed', muti.has(i)); b.textContent = muti.has(i) ? 'Accendi' : 'Spegni'; mute(); if (!pl) disegna(); }
     else if (d.rifai) { p.s[PARTI[d.rifai][1]] = nuovoSeme(); cambia(); if (!pl) parti(16); }
-    else if (d.apri) { p = daId(store.get('musica', [])[d.apri].id); song = genera(p); parti(); scrollTo({ top: 0, behavior: 'smooth' }); }
+    else if (d.apri) { p = daId(store.get('musica', [])[d.apri].id); song = genera(p); parti(); view.scrollTo({ top: 0, behavior: 'smooth' }); }
     else if (d.gioca) { mostra = mostra === +d.gioca ? null : +d.gioca; miei(); }
     else if (d.via) { const l = store.get('musica', []), [x] = l.splice(+d.via, 1); store.set('musica', l); mostra = null; miei(); toast(`«${x.n}» eliminato.`, 'Annulla', () => { const q = store.get('musica', []); q.splice(+d.via, 0, x); store.set('musica', q); if (vivo) miei(); }); }
     else if (d.con) { store.set('opt:' + d.con, { ...store.get('opt:' + d.con, {}), brano: store.get('musica', [])[mostra].id }); nav.go('#/g/' + d.con); }
