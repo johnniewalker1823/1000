@@ -10145,152 +10145,6 @@
   "nato": 1798168056
  },
  {
-  "id": "cruciverba",
-  "order": 1106,
-  "title": "Cruciverba",
-  "family": "parole",
-  "tags": [
-   "definizioni",
-   "enigmistica",
-   "incroci"
-  ],
-  "blurb": "Schemi sempre nuovi, con o senza le caselle nere già segnate.",
-  "how": [
-   "Tocca una casella e scrivi. Tocca di nuovo per passare da orizzontale a verticale.",
-   "Senza schema le caselle nere le trovi tu: le definizioni sono divise per riga e per colonna.",
-   "Nelle altre lingue la definizione è la traduzione o una spiegazione nella lingua, secondo il livello. In cinese si scelgono i caratteri."
-  ],
-  "options": [
-   {
-    "id": "lingua",
-    "label": "Lingua",
-    "values": [
-     [
-      "it",
-      "Italiano"
-     ],
-     [
-      "en",
-      "Inglese"
-     ],
-     [
-      "de",
-      "Tedesco"
-     ],
-     [
-      "ru",
-      "Russo"
-     ],
-     [
-      "zh",
-      "Cinese"
-     ]
-    ]
-   },
-   {
-    "id": "hsk",
-    "label": "Se scegli il cinese: livello massimo",
-    "values": [
-     [
-      "3",
-      "HSK 3"
-     ],
-     [
-      "1",
-      "HSK 1"
-     ],
-     [
-      "2",
-      "HSK 2"
-     ],
-     [
-      "4",
-      "HSK 4"
-     ],
-     [
-      "5",
-      "HSK 5"
-     ],
-     [
-      "6",
-      "HSK 6"
-     ],
-     [
-      "7",
-      "HSK 7-9"
-     ]
-    ]
-   },
-   {
-    "id": "livello",
-    "label": "Definizioni",
-    "values": [
-     [
-      "facile",
-      "Facili"
-     ],
-     [
-      "medio",
-      "Medie"
-     ],
-     [
-      "difficile",
-      "Difficili"
-     ]
-    ]
-   },
-   {
-    "id": "lato",
-    "label": "Griglia",
-    "values": [
-     [
-      "9",
-      "9 × 9"
-     ],
-     [
-      "7",
-      "7 × 7"
-     ],
-     [
-      "11",
-      "11 × 11"
-     ]
-    ]
-   },
-   {
-    "id": "schema",
-    "label": "Schema",
-    "values": [
-     [
-      "normale",
-      "Con le caselle nere"
-     ],
-     [
-      "cieco",
-      "Senza schema"
-     ]
-    ]
-   },
-   {
-    "id": "ai",
-    "label": "Definizioni nuove scritte dall’AI",
-    "values": [
-     [
-      "no",
-      "No"
-     ],
-     [
-      "si",
-      "Sì"
-     ]
-    ]
-   }
-  ],
-  "muto": true,
-  "dritto": true,
-  "nato": 1798168056
- },
- {
   "id": "connessioni",
   "order": 1107,
   "title": "Connections",
@@ -11313,6 +11167,101 @@
   "nato": 1798265701
  },
  {
+  "id": "capisaldi",
+  "order": 1189,
+  "title": "Capisaldi",
+  "family": "strategia",
+  "tags": [
+   "esagoni",
+   "battaglie storiche",
+   "wargame",
+   "rifornimenti",
+   "trincee",
+   "meteo",
+   "turni",
+   "prima guerra mondiale",
+   "seconda guerra mondiale",
+   "Panzer General"
+  ],
+  "blurb": "Sei battaglie vere su una carta a esagoni. Prima di ogni attacco vedi come va a finire; il difficile è scegliere quale non fare.",
+  "how": [
+   "Tocca un tuo reparto, poi una casella accesa o un avversario: vedi subito che cosa succede, e confermi solo se ti conviene.",
+   "Chi combatte e corre si stanca. Chi sta fermo riposa e scava la trincea. Attaccare sempre fa perdere.",
+   "Il pane e i colpi arrivano lungo le strade: chi resta tagliato fuori finisce le scorte e si scioglie. Vale per tutti.",
+   "Ogni battaglia ha un problema suo e un tempo vero: neve, nebbia, un fiume che va in piena. Alla fine leggi come andò davvero."
+  ],
+  "options": [
+   {
+    "id": "battaglia",
+    "label": "Battaglia",
+    "values": [
+     [
+      "raate",
+      "La strada di Raate, 1940"
+     ],
+     [
+      "piave",
+      "Il Piave in piena, 1918"
+     ],
+     [
+      "cambrai",
+      "I carri a Cambrai, 1917"
+     ],
+     [
+      "sharon",
+      "La corsa di Sharon, 1918"
+     ],
+     [
+      "birhakeim",
+      "Il pozzo di Bir Hakeim, 1942"
+     ],
+     [
+      "bastogne",
+      "L’incrocio di Bastogne, 1944"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Chi muove l’altra parte",
+    "values": [
+     [
+      "facile",
+      "Impulsivo"
+     ],
+     [
+      "medio",
+      "Attento"
+     ],
+     [
+      "difficile",
+      "Calcolatore"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Mosse degli avversari",
+    "values": [
+     [
+      "calmo",
+      "Con calma"
+     ],
+     [
+      "svelto",
+      "Svelte"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "unica": "Sei battaglie vere, ciascuna con tre avversari. Ogni partita va in modo un po’ diverso."
+  },
+  "nato": 1798268701
+ },
+ {
   "id": "accademia",
   "order": 1190,
   "title": "L’accademia",
@@ -11546,7 +11495,7 @@
   "scorta": {
    "unica": "Una storia sola, con un finale vero. Le 52 creature del Quaderno e le sfide restano aperte anche dopo."
   },
-  "nato": 1798267627
+  "nato": 1798267628
  },
  {
   "id": "barman",
@@ -14920,6 +14869,152 @@
    "mai": "incontrate"
   },
   "nato": 1798265211
+ },
+ {
+  "id": "cruciverba",
+  "order": 1350,
+  "title": "Cruciverba",
+  "family": "enigmistica",
+  "tags": [
+   "definizioni",
+   "enigmistica",
+   "incroci"
+  ],
+  "blurb": "Schemi sempre nuovi, con o senza le caselle nere già segnate.",
+  "how": [
+   "Tocca una casella e scrivi. Tocca di nuovo per passare da orizzontale a verticale.",
+   "Senza schema le caselle nere le trovi tu: le definizioni sono divise per riga e per colonna.",
+   "Nelle altre lingue la definizione è la traduzione o una spiegazione nella lingua, secondo il livello. In cinese si scelgono i caratteri."
+  ],
+  "options": [
+   {
+    "id": "lingua",
+    "label": "Lingua",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "Inglese"
+     ],
+     [
+      "de",
+      "Tedesco"
+     ],
+     [
+      "ru",
+      "Russo"
+     ],
+     [
+      "zh",
+      "Cinese"
+     ]
+    ]
+   },
+   {
+    "id": "hsk",
+    "label": "Se scegli il cinese: livello massimo",
+    "values": [
+     [
+      "3",
+      "HSK 3"
+     ],
+     [
+      "1",
+      "HSK 1"
+     ],
+     [
+      "2",
+      "HSK 2"
+     ],
+     [
+      "4",
+      "HSK 4"
+     ],
+     [
+      "5",
+      "HSK 5"
+     ],
+     [
+      "6",
+      "HSK 6"
+     ],
+     [
+      "7",
+      "HSK 7-9"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Definizioni",
+    "values": [
+     [
+      "facile",
+      "Facili"
+     ],
+     [
+      "medio",
+      "Medie"
+     ],
+     [
+      "difficile",
+      "Difficili"
+     ]
+    ]
+   },
+   {
+    "id": "lato",
+    "label": "Griglia",
+    "values": [
+     [
+      "9",
+      "9 × 9"
+     ],
+     [
+      "7",
+      "7 × 7"
+     ],
+     [
+      "11",
+      "11 × 11"
+     ]
+    ]
+   },
+   {
+    "id": "schema",
+    "label": "Schema",
+    "values": [
+     [
+      "normale",
+      "Con le caselle nere"
+     ],
+     [
+      "cieco",
+      "Senza schema"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "Definizioni nuove scritte dall’AI",
+    "values": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "nato": 1798168056
  },
  {
   "id": "occhio",

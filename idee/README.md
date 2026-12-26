@@ -313,3 +313,4 @@ Il gioco delle parole usa anche quei brani: testo scaricato in base a titolo e c
 - **Novità (26 dicembre):** tutti i giochi, in ordine di arrivo; niente sparisce più.
 - **«Com'è nato» (26 dicembre):** nella scheda di ogni gioco ispirazione, idea e ragionamento in breve. Si nasconde dalle Opzioni; `ATTIVO` in `js/origini.js` lo toglie del tutto senza perdere i testi.
 - **Giochi russi:** scelti Durak, Preferans con la scuola e King (`idee/giochi-russi.md`), nella sezione Carte che c'è già; gli altri no. Vale in generale: i giochi di un paese vanno nelle sezioni esistenti, mai in una categoria nazionale.
+- **Sezione Enigmistica (nuova):** chiesti cruciverba (spostati), rebus con indizi e spiegazione completa e pacchetto iniziale fatto con un modello di OpenRouter, e la pagina dei giochi tipo Sfinge (sciarada ecc.) con la spiegazione di ognuno. Altre 24 idee in `idee/enigmistica.md`, da scegliere.
