@@ -17187,6 +17187,70 @@
   }
  },
  {
+  "id": "testimoni",
+  "order": 1791,
+  "title": "Il secondo testimone",
+  "family": "storie",
+  "tags": [
+   "visual novel",
+   "avvocato",
+   "processo",
+   "tribunale",
+   "indagine",
+   "giallo",
+   "testimoni",
+   "prove",
+   "Ace Attorney",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Due processi a quattordici mesi di distanza. Nel primo smonti un testimone. Nel secondo devi difenderlo, e scopri che cosa non ti aveva detto.",
+  "how": [
+   "È una storia da leggere: tocca per andare avanti e scegli che cosa fare. Una scena alla volta si salva da sola.",
+   "In aula le frasi del testimone si scorrono avanti e indietro. Su ognuna puoi chiedere di più, oppure aprire il fascicolo e mostrare la prova che la smentisce.",
+   "In alto vedi la giudice e i suoi tre punti di fiducia: ogni prova fuori posto ne toglie uno. Quando finiscono il testimone se ne va, e la storia prende un’altra strada.",
+   "Quello che si sente nel primo processo serve nel secondo: vale la pena fare domande anche quando sembra di avere già vinto.",
+   "Sei finali. Dal disegno a rami in alto rivedi le scene passate e riparti da una qualsiasi.",
+   "Si legge in cinque lingue: tocca una parola per il suo significato in quella frase, oppure traduci la frase intera."
+  ],
+  "options": [
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "lingua",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "storia completa, sei finali"
+  }
+ },
+ {
   "id": "bancone",
   "order": 1792,
   "title": "Il bar vicino alla stazione",
@@ -18855,6 +18919,33 @@
    }
   ],
   "muto": true,
+  "dritto": true
+ },
+ {
+  "id": "stretta",
+  "order": 2111,
+  "title": "La stretta",
+  "family": "difesa",
+  "tags": [
+   "a turni",
+   "scacchi",
+   "torri",
+   "tattica",
+   "rompicapo",
+   "tower defense"
+  ],
+  "blurb": "Pochi pezzi, una valle, e vedi già dove andrà ognuno. Nessuna fortuna.",
+  "how": [
+   "Hai due mosse a turno: mettere un pezzo o spostarne uno già messo di due caselle. Si può sempre annullare, finché il turno non finisce.",
+   "Le frecce mostrano già dove andrà ogni nemico e chi cadrà. Se metti un pezzo in mezzo, le frecce cambiano.",
+   "Prima colpiscono i tuoi pezzi, poi si muovono loro. Ogni pezzo colpisce a modo suo, come negli scacchi: tieni premuto e guarda le caselle gialle.",
+   "Tre case da difendere. Ogni livello si può vincere senza perderne nessuna: è stato provato prima."
+  ],
+  "options": [],
+  "muto": true,
+  "scorta": {
+   "sempre": "100 livelli pronti, poi se ne creano altri"
+  },
   "dritto": true
  },
  {
