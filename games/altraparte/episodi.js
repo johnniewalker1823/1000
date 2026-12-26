@@ -1,0 +1,43 @@
+// Gli episodi: età, bisogno che sta sotto, posto della casa, oggetto che si vede. I testi stanno in testi.js con lo stesso nome.
+export const EPISODI = `scarpe 3 dasolo ingresso scarpe
+ciuccio 3 geloso gioco culla
+corsa 3 stanco tappeto stelle
+vaso 4 vergogna tappeto vaso
+buio 4 paura letto lampada
+biscotti 4 provoca tavolo biscotti
+cinquevolte 5 vicino divano foglio
+torre 5 nonriesce gioco cubi
+frangia 5 dasolo specchio forbici
+maniglia 6 paura ingresso zaino
+lettere 6 nonriesce tavolo quaderno
+ponte 6 geloso gioco ponte
+dueeuro 7 vergogna tavolo barattolo
+borsa 7 paura ingresso borsa
+schermo 7 provoca divano tavoletta
+piegato 8 vergogna scrivania foglio
+torta 8 dasolo tavolo torta
+gradini 8 vicino scale dama
+festa 9 vicino divano finestra
+gattino 9 paura gioco gatto
+occhiali 9 geloso tavolo occhiali
+maglie 11 vergogna specchio maglie
+storia 11 stanco scrivania libro
+strada 11 dasolo ingresso mappa
+coperta 12 provoca letto telefono
+berretto 12 vergogna divano berretto
+frigo 12 vicino tavolo frigo
+bussare 13 dasolo porta cartello
+equazione 13 nonriesce scrivania quaderno
+scarpa 13 geloso porta scarpa
+mezzanotte 14 provoca ingresso orologio
+canzone 14 vicino letto cuffie
+gara 14 paura gioco borsa
+assenze 15 vergogna scrivania zaino
+lavandino 15 dasolo specchio tinta
+sale 15 stanco tavolo tazza
+squillo 16 paura ingresso telefono
+lavoro 16 dasolo tavolo chiavi
+contrario 16 provoca tavolo piatto
+patente 17 nonriesce divano chiavi
+moduli 17 paura tavolo foglio
+scatola 17 vicino gioco scatola`.split('\n').map(r => { const [id, e, b, p, o] = r.split(' '); return { id, e: +e, b, p, o }; });
