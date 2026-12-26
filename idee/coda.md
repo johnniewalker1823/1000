@@ -52,7 +52,7 @@ Formule classiche, eseguite bene. La paura viene da come si gioca: niente spaven
 - **133 Il tassista:** DECISO (26 dic), progetto in `idee/tassista.md`. **Mai la mappa mentre si guida.** Si comincia con **Roma**, strade vere da OpenStreetMap (ODbL, fonte scritta nel gioco); altre città si scaricano dal telefono, una volta sola. Chi gioca sceglie **da che zona partire** e **quando e come allargarla**: a mano, oppure con aumenti automatici man mano che si impara. Dati presi da `overpass-api.de` (da aggiungere anche alla Content-Security-Policy).
 - **140 Dizione** `dizione`, parole 1111: è e é, ò e ó, s e z sorde e sonore, scioglilingua, fiato. Pronunce solo da fonte letta (Wikizionario o dizionari), mai a memoria.
 - **FATTA** 141 Commedia romantica `ripicca`, storie 1805: la formula pura, da nemici a innamorati. Motore romanzo, cinque lingue.
-- **FATTA in italiano (mancano en, de, ru, zh)** 143 Serie a puntate `squadra`, storie 1806: coppia di investigatori classica, un caso chiuso per puntata, una storia sotto. Sei puntate. Formula da telefilm, si indaga davvero.
+- **FATTA** 143 Serie a puntate `squadra`, storie 1806: coppia di investigatori classica, un caso chiuso per puntata, una storia sotto. Sei puntate. Formula da telefilm, si indaga davvero.
 - **152:** c'è già, è «Fuori pedana» (`pedana`). Proposta: ampliarlo, si aspetta la risposta.
 - **Tipo Luftrausers** `raffica`, proiettili 1510: duello aereo con inerzia, aereo a pezzi.
 
