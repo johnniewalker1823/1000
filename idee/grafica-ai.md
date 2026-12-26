@@ -15,15 +15,26 @@
 
 Non cambia come si gioca: un gioco noioso resta noioso, solo più bello. Ritmici, parole e concentrazione ci guadagnano poco.
 
-## Quanto ci vuole (stime mie)
+## Quanto ci vuole (conto del 26 dicembre, contando i pezzi)
 
-- **Prova su 8 giochi:** meno di un'ora di lavoro mio, 3-10 dollari.
-- **Tutti i giochi che ci guadagnano (rifatta il 25 dicembre):** 1.000-1.500 immagini. Con gli scarti e un modello da 0,04 dollari, 60-120 dollari; con i modelli economici molto meno. Tempo mio: 5-10 ore, che girano da sole.
-- La prima stima (30-60 ore, 300-700 dollari) era gonfiata: contava ogni gioco da capo, il modello più caro e tempi da persona. Adesso carte, storie e oggetti prendono le figure da pochi punti comuni (`js/illustra.js`, `js/carta.js`, `js/cose.js`): cambiata lì, la figura cambia in tutti i giochi.
-- Restano stime: le prove vere sono i primi 8 giochi.
-- Tu dovresti solo dire se lo stile ti piace.
+A un gioco servono di solito **due immagini**: uno sfondo e un foglio con 9-16 pezzi dentro (carte, oggetti, volti), che poi si ritaglia da solo.
 
-Prezzi trovati per fal, da siti che non sempre concordano: circa 0,04-0,15 dollari a immagine, 0,01-0,03 per togliere lo sfondo, da 0,02 a oltre 1 dollaro per un modello 3D.
+| Che cosa | Immagini |
+|---|---|
+| Circa 200 giochi che ci guadagnano, 2 immagini l'uno | 400 |
+| Storie: luoghi e personaggi con le espressioni | 200 |
+| Scarti, una ogni due buone | 300 |
+| **Totale** | **900** |
+
+| Modello (OpenRouter, listino del 26 dicembre) | A immagine | Tutto | Prova su 8 giochi |
+|---|---|---|---|
+| Economico (FLUX 3 klein) | 0,008 $ | circa 7 $ | 0,20 $ |
+| Medio (Qwen 2.1 turbo, Seedream 5.5) | 0,02 $ | circa 18 $ | 0,50 $ |
+| Buono (Grok Imagine 2.0) | 0,04 $ | circa 36 $ | 1 $ |
+
+Il prezzo a immagine è ricavato dal listino per immagini da circa un megapixel. Quanti giochi e quanti scarti è una stima: la prova su 8 giochi la verifica. Le stime di prima (300-700 $, poi 60-120 $) contavano una immagine per ogni pezzo.
+
+Ritocco o scontorno in più: spesso non serve, i pezzi si chiedono su fondo unito e si ritagliano con un programma mio, gratis.
 
 ## Le difficoltà vere
 
@@ -33,7 +44,7 @@ Prezzi trovati per fal, da siti che non sempre concordano: circa 0,04-0,15 dolla
 
 ## La chiave
 
-Non scriverla in chat. Ti farei comparire un modulo protetto dove incollarla: io non la vedo e non finisce nell'app. Su fal metti poco credito prepagato, per esempio 20 dollari.
+Non scriverla in chat. Ti farei comparire un modulo protetto dove incollarla: io non la vedo e non finisce nell'app. Basta poco credito prepagato: 5 dollari per la prova e molto di più.
 
 ## La prova che farei
 

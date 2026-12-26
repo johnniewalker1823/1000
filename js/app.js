@@ -57,14 +57,14 @@ function route() {
   const casa = !['g', 'gioca', 'opzioni', 'calibra', 'musica', 'miamusica'].includes(page); scrollTo(0, casa ? homeY : 0); inCasa = casa;
 }
 function home() {
-  if (!['tutti', 'pref', ...(nuovi.size ? ['novita'] : [])].includes(filter) && !games.some(g => g.family === filter)) filter = 'tutti';
+  if (!['tutti', 'pref', 'novita'].includes(filter) && !games.some(g => g.family === filter)) filter = 'tutti';
   view.innerHTML = `<div class="top"><h1>Mille</h1><div><button class="link" id="rnd">A caso</button> <button class="link" data-go="#/opzioni">Opzioni</button></div></div>
   <input class="search" type="search" placeholder="Cerca fra ${games.length} giochi" aria-label="Cerca un gioco" value="${esc(query)}">
   <div class="chips"></div><button class="fai" data-go="#/musica" hidden><b>Fai musica</b><span>Scegli un genere, l’app compone il brano e tu lo cambi. Poi lo giochi.</span></button><div id="list"></div>`;
   $('.search').oninput = e => { query = e.target.value; list(); ricorda(); };
   $('#rnd').onclick = () => nav.go('#/g/' + games[Math.floor(Math.random() * games.length)].id);
   const has = new Set(games.map(g => g.family)), fams = [...Object.keys(FAM).filter(f => has.has(f)), ...[...has].filter(f => !FAM[f])];
-  $('.chips').innerHTML = [['tutti', 'Tutti'], ...(nuovi.size ? [['novita', `Novità (${games.filter(g => nuovi.has(g.id)).length})`]] : []), ['pref', 'Preferiti'], ...fams.map(f => [f, fam({ family: f })[0]])]
+  $('.chips').innerHTML = [['tutti', 'Tutti'], ['novita', 'Novità'], ['pref', 'Preferiti'], ...fams.map(f => [f, fam({ family: f })[0]])]
     .map(([v, l]) => `<button class="chip" data-f="${v}" aria-pressed="${v === filter}">${l}</button>`).join('');
   $('.chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); ricorda(); };
   const sc = $('.chips [aria-pressed=true]'); if (sc) $('.chips').scrollLeft = sc.offsetLeft - innerWidth / 2 + sc.offsetWidth / 2;
@@ -72,18 +72,17 @@ function home() {
 }
 function list() {
   const favs = store.get('fav', []), q = query.trim().toLowerCase();
-  const out = games.filter(g => (filter === 'tutti' || (filter === 'novita' ? nuovi.has(g.id) : filter === 'pref' ? favs.includes(g.id) : g.family === filter)) && (!q || [g.title, g.blurb, fam(g)[0], g.sotto || '', ...g.tags].join(' ').toLowerCase().includes(q)));
+  const out = games.filter(g => (['tutti', 'novita'].includes(filter) || (filter === 'pref' ? favs.includes(g.id) : g.family === filter)) && (!q || [g.title, g.blurb, fam(g)[0], g.sotto || '', ...g.tags].join(' ').toLowerCase().includes(q)));
   const tile = g => { const s = store.stars(g.id); return `<div class="tile" style="--c:var(${col(g)})"><button class="go" data-go="#/g/${g.id}"><img src="games/${g.id}/icon.svg" alt=""><h2${/\S{17}/.test(g.title) ? ' class="lungo piu"' : /\S{12}/.test(g.title) ? ' class="lungo"' : ''}>${esc(g.title)}</h2><span class="st">${s ? starStr(s) : esc(g.sotto || fam(g)[0])}</span></button>
   <button class="fav" data-fav="${g.id}" aria-label="Preferito: ${esc(g.title)}" aria-pressed="${favs.includes(g.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button></div>`; };
-  const gruppi = [...new Set(out.map(g => g.sotto || ''))], divisi = FAM[filter] && gruppi.length > 1, titolo = gs => divisi ? gs[0].sotto || 'Altri' : fam(gs[0])[0];
+  const gruppi = [...new Set(out.map(g => g.sotto || ''))], divisi = FAM[filter] && gruppi.length > 1, titolo = gs => filter === 'novita' ? 'Arrivati il ' + giorno(gs[0]) : divisi ? gs[0].sotto || 'Altri' : fam(gs[0])[0];
   $('.fai').hidden = !['ritmici', 'musica'].includes(filter);
-  const groups = divisi ? Object.keys(SOTTO).concat('').map(s => [s, out.filter(g => (g.sotto || '') === s)]).filter(x => x[1].length) : Object.keys(FAM).map(f => [f, out.filter(g => g.family === f)]).concat([[null, out.filter(g => !FAM[g.family])]]).filter(x => x[1].length);
-  $('#list').innerHTML = groups.map(([f, gs]) => `${groups.length > 1 ? `<h2 class="fh">${esc(titolo(gs))} <span>${gs.length}</span></h2>` : ''}<div class="grid">${gs.map(tile).join('')}</div>`).join('')
+  // Novità: tutti i giochi, dall'ultimo arrivato al primo, divisi per giorno (campo «nato», scritto da tools/build.mjs)
+  const giorno = g => new Date(g.nato * 1000).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', ...(new Date(g.nato * 1000).getFullYear() === new Date().getFullYear() ? {} : { year: 'numeric' }) }), arrivi = filter === 'novita' && [...out].sort((a, b) => b.nato - a.nato || a.order - b.order);
+  const groups = arrivi ? [...new Set(arrivi.map(giorno))].map(d => [d, arrivi.filter(g => giorno(g) === d)]) : divisi ? Object.keys(SOTTO).concat('').map(s => [s, out.filter(g => (g.sotto || '') === s)]).filter(x => x[1].length) : Object.keys(FAM).map(f => [f, out.filter(g => g.family === f)]).concat([[null, out.filter(g => !FAM[g.family])]]).filter(x => x[1].length);
+  $('#list').innerHTML = groups.map(([f, gs]) => `${groups.length > 1 || arrivi ? `<h2 class="fh">${esc(titolo(gs))} <span>${gs.length}</span></h2>` : ''}<div class="grid">${gs.map(tile).join('')}</div>`).join('')
     || `<p class="empty">${filter === 'pref' && !q ? 'Tieni premuto un gioco, o toccane il cuore, per ritrovarlo qui.' : 'Nessun gioco trovato.'}</p>`;
 }
-// Novità: i giochi arrivati (o rifatti: campo «rifatto» in meta.json) con l'ultima versione che ne ha portati. Ogni telefono tiene il suo conto
-let nuovi = new Set();
-function contaNovita() { const K = games.map(g => g.id + (g.rifatto ? '.' + g.rifatto : '')), q = store.get('novita'); let n = q ? K.filter(k => !q.visti.includes(k)) : store.get('menu') || store.get('best') ? ['conca', 'accademia', 'isola', 'altopiano', 'pianeti', 'lettere', 'lampade', 'paratoia', 'squadra5', 'cinquesecondi', 'duesponde', 'genero', 'quattroporte', 'stretta', 'testimoni', 'comandanti', 'versodopo', 'bancone', 'maturita', 'duementi', 'reinverno', 'nebbia', 'trovalo', 'goscuola', 'orecchiomente', 'girate.1', 'orchestra.1', 'goproblemi', 'circologo', 'fotogrammi.1'].filter(k => K.includes(k)) : []; if (!n.length) n = q?.nuovi || []; nuovi = new Set(n.map(k => k.split('.')[0])); store.set('novita', { visti: K, nuovi: n }); }
 // Scelta del brano: quelli del gioco, i tuoi e quelli registrati
 let registrati = [];
 const conBrano = g => g.options?.some(o => o.id === 'brano');
@@ -305,7 +304,7 @@ async function prendi(id) { const c = await caches.open('musica-1'); for (const 
 
 /* ---------- avvio ---------- */
 if (!framed) addEventListener('hashchange', route);
-[games, registrati] = await Promise.all(['games/index.json', 'music/index.json'].map(f => fetch(f).then(r => r.json()))); completa(); contaNovita();
+[games, registrati] = await Promise.all(['games/index.json', 'music/index.json'].map(f => fetch(f).then(r => r.json()))); completa();
 if (!framed && location.hash.startsWith('#/gioca')) history.replaceState(null, '', '#/');
 route();
 caricaMiei().then(L => { if (!L.length) return; completa(); if (nav.at.startsWith('#/g/') && !run) route(); setTimeout(avviaMiei, 4000); });

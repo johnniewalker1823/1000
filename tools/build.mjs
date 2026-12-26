@@ -2,12 +2,16 @@
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, relative } from 'node:path';
+import { execFileSync } from 'node:child_process';
 const root = join(import.meta.dirname, '..');
+// quando è arrivato ogni gioco (dalla storia di git, in secondi): Novità li mostra tutti in quest'ordine. Se git non c'è, resta quello che era già scritto
+const nato = {}; try { for (const g of JSON.parse(readFileSync(join(root, 'games/index.json'), 'utf8'))) if (g.nato) nato[g.id] = g.nato; } catch { }
+try { let t = 0; for (const l of execFileSync('git', ['log', '--diff-filter=A', '--format=@%ct', '--name-only', '--', 'games/*/meta.json'], { cwd: root, encoding: 'utf8', maxBuffer: 1e8 }).split('\n')) if (l[0] === '@') t = +l.slice(1); else if (l) nato[l.split('/')[1]] = t; } catch { }
 const games = readdirSync(join(root, 'games'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => {
   for (const f of ['meta.json', 'game.js', 'icon.svg']) if (!existsSync(join(root, 'games', d.name, f))) { if (process.env.BOZZE) return null; throw new Error(`games/${d.name}: manca ${f}`); };
   // una copertina malformata non compare: tutti i tag devono aprirsi e chiudersi, con un solo <svg>
   const svg = readFileSync(join(root, 'games', d.name, 'icon.svg'), 'utf8').trim(), pila = []; let fuori = false; for (const [, fine, tag, vuoto] of svg.matchAll(/<(\/?)([a-zA-Z]+)(?:"[^"]*"|'[^']*'|[^>"'])*?(\/?)>/g)) { if (fuori) throw new Error(`games/${d.name}/icon.svg: c’è qualcosa dopo la fine`); if (fine) { if (pila.pop() !== tag) throw new Error(`games/${d.name}/icon.svg: </${tag}> non torna`); if (!pila.length) fuori = true; } else if (!vuoto) pila.push(tag); } if (!fuori || pila.length || !svg.startsWith('<svg')) throw new Error(`games/${d.name}/icon.svg: non è un SVG completo`);
-  return { id: d.name, ...JSON.parse(readFileSync(join(root, 'games', d.name, 'meta.json'), 'utf8')) };
+  return { id: d.name, ...JSON.parse(readFileSync(join(root, 'games', d.name, 'meta.json'), 'utf8')), nato: nato[d.name] ?? Math.floor(Date.now() / 1000) };
 }).filter(Boolean).sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.title.localeCompare(b.title));
 writeFileSync(join(root, 'games/index.json'), JSON.stringify(games, null, 1) + '\n');
 const walk = d => readdirSync(join(root, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]);
