@@ -38,6 +38,8 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 
 ## Il resto
 - Contenuti finiti: dire quanti ne restano da vedere e poterne creare altri con l'AI (`scorta`). L'AI è sempre facoltativa e spenta in partenza. Le chiavi stanno solo sul telefono: mai nel codice, mai chieste in chat.
+- **Un contenuto creato sul telefono si trova sempre**: se la ricerca non riesce in fretta si passa a una forma più facile, mai «non riuscito». Una parola senza definizione non si chiede.
+- Il menu (`#casa`) resta sempre in pagina con uno scorrimento suo, le altre schermate (`#view`) gli stanno sopra: mai rifarlo o rimetterlo a posto tornando da un gioco.
 - Regolamenti veri con la fonte (federazioni, codici di gara), mai inventati.
 - **Prima di creare o riscrivere un file comune in `js/`, guardare se esiste già e chi lo usa.** Dopo una modifica comune si provano tutti i giochi che la usano, non solo quello nuovo.
 - Le decisioni già prese non si richiedono; le idee non scelte non si ripropongono. L'elenco è in `idee/README.md`.
