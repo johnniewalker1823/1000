@@ -22108,6 +22108,42 @@
   "nato": 1798305333
  },
  {
+  "id": "squadra",
+  "order": 1806,
+  "title": "Serra e Molina",
+  "family": "storie",
+  "tags": [
+   "visual novel",
+   "poliziesco",
+   "giallo",
+   "telefilm",
+   "serie",
+   "puntate",
+   "indagine",
+   "commissariato",
+   "investigatori",
+   "detective",
+   "furto",
+   "rapimento",
+   "delitto",
+   "interrogatorio"
+  ],
+  "blurb": "Lei controlla tutto due volte, lui guida contromano. Sei puntate, sei casi, un commissario che urla, e qualcuno che da mesi tira i fili di tutta la città.",
+  "how": [
+   "Sei puntate di circa venti minuti. Si scelgono dall’elenco, e quelle finite si possono rigiocare.",
+   "Sul posto si tocca quello che si vuole guardare da vicino. Quello che conta finisce nel taccuino.",
+   "Negli interrogatori si tocca una frase: si può chiedere di più, oppure smentirla con una prova del taccuino.",
+   "Alla fine si ricostruisce il caso sulla lavagna e si fa un nome. Gli scudi in alto sono la fiducia del capo: ogni errore ne toglie uno, e quando finiscono il caso lo chiude lui.",
+   "Un caso chiuso male non ferma la serie, ma toglie una prova contro l’avversario dell’ultima puntata. Quattro finali."
+  ],
+  "options": [],
+  "muto": true,
+  "scorta": {
+   "sempre": "serie completa: sei puntate, quattro finali"
+  },
+  "nato": 1798308946
+ },
+ {
   "id": "culla",
   "order": 1810,
   "title": "Fino alla maturità",
