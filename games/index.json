@@ -21664,6 +21664,37 @@
   "nato": 1798282295
  },
  {
+  "id": "ladri",
+  "order": 1850,
+  "title": "L’esame dei ladri",
+  "family": "avventura",
+  "tags": [
+   "avventura grafica",
+   "punta e clicca",
+   "commedia",
+   "enigmi",
+   "ladri",
+   "oca",
+   "Monkey Island",
+   "Day of the Tentacle",
+   "King’s Quest",
+   "Indiana Jones"
+  ],
+  "blurb": "Per entrare nella gilda Milo deve rubare tre cose impossibili in una notte: una campana, un ritratto e un’oca. La campana è il problema più piccolo.",
+  "how": [
+   "Tocca un punto per camminare, una cosa o una persona per decidere che cosa farne. Tieni premuto sulla scena per vedere tutto quello che si può toccare.",
+   "Gli oggetti stanno in basso: toccane uno e poi ciò a cui serve, oppure trascinalo. Si possono anche unire fra loro.",
+   "Nel taccuino trovi quello che hai capito e, se vuoi, un consiglio alla volta: tre gradini per ogni problema.",
+   "Non si muore e non ci si può bloccare. La partita si salva da sola. Tre finali."
+  ],
+  "options": [],
+  "muto": true,
+  "scorta": {
+   "sempre": "avventura completa in quattro atti, tre finali"
+  },
+  "nato": 1798299552
+ },
+ {
   "id": "nomicose",
   "order": 1890,
   "title": "Nomi, cose, città",

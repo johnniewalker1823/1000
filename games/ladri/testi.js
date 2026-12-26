@@ -1,0 +1,3 @@
+// Tutti i testi, per chi un domani li traduce: i brani, le risposte agli oggetti, i nomi.
+export { default as atto1 } from './testi/atto1.js'; export { default as atto2 } from './testi/atto2.js'; export { default as atto3 } from './testi/atto3.js'; export { default as atto4 } from './testi/atto4.js'; export { default as sguardi } from './testi/sguardi.js'; export { default as comuni } from './testi/comuni.js'; export { default as reazioni } from './testi/reazioni.js'; import { LUOGHI, PERSONE, COLORI, OGGETTI, COSE, MANI, ATTI, APPUNTI, UI } from './testi/nomi.js';
+export const nomi = { LUOGHI, PERSONE, COLORI, OGGETTI, COSE, MANI, ATTI, APPUNTI, UI };
