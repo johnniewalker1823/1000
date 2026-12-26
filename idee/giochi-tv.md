@@ -2,7 +2,7 @@
 
 Una sezione sua. Nome, conduttore, studio e domande originali; dal programma si prende solo il meccanismo. Tu contro due o tre concorrenti con una faccia, che pensano, sbagliano e rischiano. Le regole di ognuno si controllano prima di farlo.
 
-**Scelti:** la ruota con la frase nascosta, i prezzi, la catena di prove con la parola finale (in lavorazione) · poi 1, 4, 7, 8, 9, 11 e Jeopardy.
+**Scelti:** la ruota con la frase nascosta, i prezzi, la catena di prove con la parola finale (in lavorazione) · poi 1, 4, 7, 8, 9, 11, 16, 20, 22, 28.
 
 ## Dagli altri paesi, e quelli saltati
 
@@ -35,7 +35,7 @@ Una sezione sua. Nome, conduttore, studio e domande originali; dal programma si 
 - **35. Giochi senza frontiere** *(Europa)* Squadre di paesi, costumi enormi, acqua e scivoloni. Il jolly raddoppia una prova.
 - **36. Il castello** *(Giappone, Takeshi)* Cento concorrenti e prove a ostacoli: quasi tutti finiscono nel fango.
 
-**Terrei 17, 19, 20, 21, 27, 28 e 30.** Le regole le controllo sulle fonti prima di fare ognuno.
+Scelti 16, 20, 22, 28. Gli altri non si ripropongono. Le regole le controllo sulle fonti prima di fare ognuno.
 
 ## La canzone in poche note (numero 4): da dove viene la musica
 
