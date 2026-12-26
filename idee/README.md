@@ -336,3 +336,4 @@ Il gioco delle parole usa anche quei brani: testo scaricato in base a titolo e c
 - **Pubblicato il 26 dicembre:** Fino alla maturità (genitori 1).
 - **Pubblicato il 26 dicembre:** Torto e ragione (95 cause vere, rilette tutte sulla fonte).
 - **Pubblicato il 26 dicembre:** Due quadri, una frase (crittografie mnemoniche).
+- **Pubblicato il 26 dicembre:** Qualcosa non torna (suspense). «E perché mai?» (arzigogolo) in rilettura sulle fonti.
