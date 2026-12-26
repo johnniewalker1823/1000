@@ -2,7 +2,7 @@
 
 Famiglia nuova `avventura` («Punta e tocca»), ordini da 1850. Giochi interi, non prove. Amati da chi gioca: Monkey Island, Day of the Tentacle, King's Quest, Indiana Jones. Paura dichiarata: non ritrovare la stessa immersione, lo stesso mood, lo stesso divertimento. Il lavoro si misura su questo.
 
-Da fare: 1850 L'esame dei ladri (qui sotto) · 1851 la fiaba (tipo King's Quest) · 1852 la cartografa e l'isola che non esiste · 1853 il signore del castello (vampiro; da discutere) · poi tre epoche e le tascabili. Le ambientazioni A–V sono rifiutate.
+Da fare: 1850 L'esame dei ladri (qui sotto) · 1853 Quarto di questo nome · 1851, 1852, 1854, 1855 e la paura in `coda.md`, con premesse classiche. Le ambientazioni A–V sono rifiutate.
 
 ## Regole di tutte le avventure
 - **Mai bloccarsi per sempre**: nessuna mossa toglie la possibilità di finire. Lo dimostra una prova automatica che esplora gli stati.
