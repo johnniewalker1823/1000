@@ -21452,7 +21452,92 @@
   ],
   "muto": true,
   "dritto": true,
-  "nato": 1798286775
+  "nato": 1798286776
+ },
+ {
+  "id": "altraparte",
+  "order": 1812,
+  "title": "Dall’altra parte",
+  "family": "scelte",
+  "tags": [
+   "chinese parents",
+   "genitori",
+   "famiglia",
+   "crescere",
+   "casa",
+   "simulazione",
+   "educare",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Sei il genitore. Non dai ordini: guardi la casa vivere e scegli quando avvicinarti.",
+  "how": [
+   "Chi cresce fa da sé: gioca, litiga, si nasconde, mente. Tocca una stanza per andarci e guarda: i puntini si accendono e il pensiero prende forma.",
+   "Scegli un tono e poi un gesto. Quando grida le parole rimbalzano: aspetta che l’onda scenda.",
+   "Impara da come reagisci: quello che ottiene qualcosa, lo rifarà. Lo stesso gesto aiuta un carattere e ne ferisce un altro.",
+   "Un limite va mantenuto. E la tazza dice quanta calma ti resta: toccala per prendere fiato.",
+   "Ogni volta scrivi dietro una foto che cosa c’era sotto. A diciott’anni sentirai l’altra versione.",
+   "La storia si legge in cinque lingue: tocca una parola per il suo significato in quella frase."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 42,
+   "tanti": "episodi",
+   "f": 0,
+   "mai": "vissuti"
+  },
+  "dritto": true,
+  "nato": 1798287953
  },
  {
   "id": "principessa",
