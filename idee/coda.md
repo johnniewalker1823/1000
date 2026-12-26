@@ -51,7 +51,7 @@ Formule classiche, eseguite bene. La paura viene da come si gioca: niente spaven
 ## Aggiunti il 26 dicembre, sera (dal brainstorm grande: 133, 140, 141, 143, 152 e uno tipo Luftrausers)
 - **133 Il tassista:** DECISO (26 dic), progetto in `idee/tassista.md`. **Mai la mappa mentre si guida.** Si comincia con **Roma**, strade vere da OpenStreetMap (ODbL, fonte scritta nel gioco); altre città si scaricano dal telefono, una volta sola. Chi gioca sceglie **da che zona partire** e **quando e come allargarla**: a mano, oppure con aumenti automatici man mano che si impara. Dati presi da `overpass-api.de` (da aggiungere anche alla Content-Security-Policy).
 - **140 Dizione** `dizione`, parole 1111: è e é, ò e ó, s e z sorde e sonore, scioglilingua, fiato. Pronunce solo da fonte letta (Wikizionario o dizionari), mai a memoria.
-- **141 Commedia romantica** `ripicca`, storie 1805: la formula pura, da nemici a innamorati. Motore romanzo, cinque lingue.
+- **FATTA** 141 Commedia romantica `ripicca`, storie 1805: la formula pura, da nemici a innamorati. Motore romanzo, cinque lingue.
 - **143 Serie a puntate** `squadra`, storie 1806: coppia di investigatori classica, un caso chiuso per puntata, una storia sotto. Sei puntate. Formula da telefilm, si indaga davvero.
 - **152:** c'è già, è «Fuori pedana» (`pedana`). Proposta: ampliarlo, si aspetta la risposta.
 - **Tipo Luftrausers** `raffica`, proiettili 1510: duello aereo con inerzia, aereo a pezzi.
@@ -60,3 +60,5 @@ Formule classiche, eseguite bene. La paura viene da come si gioca: niente spaven
 - **1511 `prigioniera` «La torre dei sigilli»** (Ahegal con altro tema): pubblicato.
 
 - **Sospesa (26 dic): sezione per adulti dentro l’app completa.** Non come file da scaricare. Contenuti non fatti da qui; con altri strumenti, se un giorno se ne riparla. Non riproporla.
+
+- **26 dicembre, sera:** pubblicati Il tassista (133), Per ripicca (141). «L’eredità» (`unapercinque`) riportata alla prima versione su richiesta: scelte da toccare, ritmo svelto, niente tastiera.

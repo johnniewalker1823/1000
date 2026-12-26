@@ -44,7 +44,7 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 - **Prima di creare o riscrivere un file comune in `js/`, guardare se esiste già e chi lo usa.** Dopo una modifica comune si provano tutti i giochi che la usano, non solo quello nuovo.
 - Le decisioni già prese non si richiedono; le idee non scelte non si ripropongono. L'elenco è in `idee/README.md`.
 - **Si prova con il dito, non chiamando le azioni:** `ONLY=id FOTO=cartella node tests/dito.mjs` tocca i tasti veri a 360×640, dice quali mancano o sono coperti e quanto si aspetta. Trascinamenti provati anche lenti.
-- **Giochi tv** (`js/studio.js`): prima si legge il regolamento vero; ogni prova ha spiegazione, esempio e un tocco per cominciare; dove in tv si parla, si scrive; i turni degli altri si possono saltare.
+- **Giochi tv** (`js/studio.js`): prima si legge il regolamento vero; ogni prova ha spiegazione, esempio e un tocco per cominciare; si risponde toccando una scelta o poche lettere grandi, **mai scrivendo di fretta su una tastiera**; il ritmo è svelto e i turni degli altri si possono saltare.
 - Uscendo da un gioco non deve restare niente acceso: `node tests/resta.mjs`.
 - Dopo ogni modifica: guardare le schermate, `ONLY=id node tests/continua.mjs` (la partita a metà si riprende e si può ricominciare), `node tests/pezzi.mjs` (nessun gioco usa un pezzo che non c'è più), `node tests/quick.mjs`, `node tests/stabile.mjs`, `node tests/menu.mjs`; poi `node tools/build.mjs`.
 - **Chi cammina usa `js/passo.js`** (passi, gambe che si alternano, svolte graduali): mai gambe mosse a mano nei singoli giochi.
