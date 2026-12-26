@@ -1,0 +1,48 @@
+// Cinque al valico: la campagna fra una missione e l'altra, senza disegno. Stato JSON.
+import { RUOLI, TRATTI, genera } from './regole.js';
+import { rng } from '../../js/util.js';
+export const SETT = 8;
+export const ZONE = {
+  borgo: { n: 'Borgo Fontanalta', tema: 'borgo', b: 'Un letto in più in infermeria, e volontari ogni due settimane.', chi: 'Quattrocento persone e l’unico medico della valle.' },
+  scalo: { n: 'Scalo di Tramonte', tema: 'scalo', b: 'Gli studi finiscono in una settimana invece di due.', chi: 'Vagoni fermi, attrezzi, ferro: quello che serve all’officina.' },
+  bosco: { n: 'Casere del Lupo', tema: 'bosco', b: 'Le vedette dicono dove sta il primo gruppo avversario.', chi: 'I pastori che conoscono ogni sentiero.' },
+};
+export const STUDI = {
+  denso: { n: 'Fumo denso', t: 'I fumogeni durano due turni e tolgono 40 punti invece di 30.' }, pronto: { n: 'Borsa grande', t: 'Chi porta le medicazioni ne ha una in più.' },
+  breccia: { n: 'Cariche da breccia', t: 'Le granate cancellano anche le coperture alte.' }, racchette: { n: 'Racchette da neve', t: 'Tutti si muovono di una casella in più.' },
+  piastre: { n: 'Piastre', t: 'Un punto di vita in più, ma una casella in meno a ogni movimento.' }, brande: { n: 'Turni di riposo', t: 'Ci si stanca una missione più tardi.' },
+};
+export const STORIA = [
+  ['La strada è chiusa', 'La neve ha chiuso il valico alle nostre spalle. Di sotto, la Compagnia Achter, pagata per fare la guardia alle dighe, ha tagliato i telefoni e si prende le case a una a una. All’Ospizio siamo in otto, più Ilde alla radio. Il primo camion passerà col disgelo: fra otto settimane.'],
+  ['Le buste vuote', 'Nelle tasche dei loro abbiamo trovato le buste paga. L’ultima è di ottobre. «Nessuno li paga più», dice Ilde, «e sparano lo stesso. Vorrei sapere per chi».'],
+  ['Tramonte', 'Un ferroviere è salito a piedi di notte. Ha raccontato che cosa è successo a Tramonte la prima settimana: undici case bruciate, dentro c’era gente. L’ordine lo aveva dato il colonnello Achter, a voce, senza firmare niente.'],
+  ['Una voce in chiaro', 'Alle quattro del mattino la radio ha preso trenta secondi di una stazione lontana. «…il cessate il fuoco, in vigore dal giorno nove…» Poi più niente. Il giorno nove era tre settimane fa.'],
+  ['Quello che sanno loro', 'Un loro soldato, diciannove anni, si è seduto accanto alla stufa e ha chiesto se adesso lo fucilavamo. Così gli avevano detto. Della tregua non sapeva nulla. A noi, di loro, avevano detto la stessa cosa.'],
+  ['Il motivo', 'Achter sa della tregua: è lui che ha fatto tagliare i cavi. Con la pace arrivano i giudici, e i giudici arrivano a Tramonte. Finché qui si spara, nessuno sale a fare domande.'],
+  ['Dieci minuti', 'Sul valico c’è il vecchio ripetitore. Se sta acceso dieci minuti, la notizia della tregua la sentono tutte le radio della valle: anche le loro. Ilde dice che può rimetterlo in funzione. Resta una settimana per prepararsi.'],
+  ['Il ripetitore', 'Ilde è già ai fili. Achter ha capito e manda su tutto quello che gli resta. Non serve sconfiggerli: serve che la voce arrivi fino in fondo.'],
+];
+const FN = 'Alba|Bianca|Dora|Elsa|Greta|Ines|Livia|Marta|Nives|Olga|Petra|Rosa|Tilde|Vera|Zita|Amina|Gioia|Norma'.split('|'), MN = 'Aldo|Bruno|Corrado|Dino|Elia|Fabio|Guido|Ivo|Luca|Mirko|Nico|Oscar|Pietro|Renzo|Samir|Tullio|Vasco|Zeno'.split('|'), CN = 'Alverà|Bressan|Corona|Dal Farra|Dorigo|Ferrin|Gasser|Lanz|Moser|Nardin|Pante|Pra|Rech|Sief|Tabacchi|Tormen|Valt|Zandonella|Zoldan|Costa'.split('|');
+const PRIMA = ['Lavorava alla segheria', 'Insegnava alle elementari', 'Guidava lo spazzaneve', 'Batteva le piste', 'Teneva le api', 'Riparava orologi', 'Faceva il pane a Fontanalta', 'Portava la posta a piedi', 'Era guida alpina', 'Studiava da infermiera', 'Mungeva quaranta vacche', 'Suonava il clarinetto in banda', 'Costruiva muri a secco', 'Lavorava alla diga', 'Era in servizio al confine', 'Faceva il fabbro', 'Raccoglieva funghi per i ristoranti', 'Guidava la corriera'];
+export function persona(r, id, ruolo, usati = [], gr = 0) { const f = r() < .45 ? 1 : 0; let nome; for (let k = 0; k < 30; k++) { nome = r.pick(f ? FN : MN); if (!usati.includes(nome)) break; } let prima = r.pick(PRIMA.filter(x => !f || true)); if (!f) prima = prima.replace('infermiera', 'infermiere'); return { id, f, nome, cog: r.pick(CN), ruolo, gr, tr: r.pick(Object.keys(TRATTI)), prima, seme: r.int(1, 1e8), eta: r.int(19, 52), ferite: 0, fat: 0, miss: gr * 2, tolti: 0, zaino: { fuciliere: 'granata', esploratore: 'fumo', tiratore: 'kit', appoggio: 'kit', geniere: 'granata' }[ruolo] }; }
+export const gruppo = (r, n = 5, gr = 0) => { const R = ['fuciliere', 'esploratore', 'tiratore', 'appoggio', 'geniere', 'fuciliere', 'esploratore', 'appoggio'], u = []; return R.slice(0, n).map((k, j) => { const p = persona(r, 'p' + j, k, u, gr ? r.int(0, gr) : j === 0 || j === 3 ? 1 : 0); u.push(p.nome); return p; }); };
+export function nuovaCampagna(seme, liv = 1) { const r = rng(seme), c = { seme, liv, sett: 1, gente: gruppo(r, 8), nid: 8, zone: { borgo: 2, scalo: 2, bosco: 2 }, studi: [], studio: null, letti: [], diario: [], vinte: 0, perse: 0, caduti: [], squadra: [], fine: '' }; offre(c); return c; }
+const dado = (c, k) => rng(c.seme + c.sett * 991 + k * 77);
+export const nLetti = c => c.zone.borgo >= 2 ? 3 : 2, tempoStudio = c => c.zone.scalo >= 2 ? 1 : 2, stancoDa = c => c.studi.includes('brande') ? 3 : 2, stanco = (c, p) => p.fat >= stancoDa(c);
+// chi ha una settimana di cure e un letto torna in squadra subito
+export const pronto = (c, p) => p.ferite - (c.letti.includes(p.id) ? 1 : 0) <= 0, pronti = c => c.gente.filter(p => pronto(c, p)), perse = c => Object.values(c.zone).filter(v => !v).length;
+// ogni settimana sono minacciati due posti: si va in uno, l'altro resta scoperto
+function offre(c) { const r = dado(c, 1); if (c.sett === SETT) { c.op = [{ z: 'valico', tipo: 'tieni', seme: r.int(1, 1e8) }]; return; } const Z = r.shuffle(Object.keys(ZONE)).sort((a, b) => (c.ult === a) - (c.ult === b)).slice(0, 2), T = r.shuffle(c.sett === 1 ? ['sgombera', 'sabota'] : ['sgombera', 'recupera', 'sabota', 'tieni']); c.op = Z.map((z, k) => ({ z, tipo: c.zone[z] ? T[k] : 'sgombera', seme: r.int(1, 1e8) })); }
+export function missione(c, k, ids) { const o = c.op[k], sq = ids.map(id => c.gente.find(p => p.id === id)).filter(p => p && pronto(c, p)).slice(0, 5); c.scelta = k; c.squadra = sq.map(p => p.id); return genera({ seme: o.seme, tipo: o.tipo, tema: o.z === 'valico' ? 'valico' : ZONE[o.z].tema, sett: c.sett, liv: c.liv, squadra: sq.map(p => ({ ...p, nome: p.nome, stanco: stanco(c, p) })), studi: c.studi, extra: perse(c), piu: -.6, vedette: c.zone.bosco >= 2 ? 1 : 0, titolo: o.z === 'valico' ? 'Il valico' : ZONE[o.z].n }); }
+// chiude la settimana: chi è ferito, chi è morto, come stanno i posti. Restituisce le righe del resoconto
+export function chiudi(c, s) {
+  for (const p of c.gente) if (p.ferite && !c.squadra.includes(p.id)) p.ferite = Math.max(0, p.ferite - 1 - (c.letti.includes(p.id) ? 1 : 0));
+  const o = c.op[c.scelta], V = s.esito === 'vinta', righe = [], nome = p => p.nome + ' ' + p.cog; for (const u of s.U) if (u.l === 0) { const p = c.gente.find(x => x.id === u.id); if (!p) continue; p.fat++; p.tolti += u.tolti || 0; if (u.morto || u.terra && !V) { p.ko = 1; c.caduti.push({ id: p.id, nome: p.nome, cog: p.cog, seme: p.seme, f: p.f, eta: p.eta, ruolo: p.ruolo, sett: c.sett, prima: p.prima }); righe.push(['morto', p.id, `${nome(p)} non è tornat${p.f ? 'a' : 'o'}.`]); continue; } p.miss++; const g = Math.min(3, Math.floor(p.miss / 2)); if (g > p.gr) { p.gr = g; righe.push(['grado', p.id, `${p.nome} sale di grado.`]); } const gi = u.terra || u.caduto ? 2 : u.hp <= u.mx * .5 ? 1 : 0; p.ferite = gi; if (gi) righe.push(['ferito', p.id, `${p.nome}: ${gi > 1 ? 'ferite gravi, due settimane' : 'ferite, una settimana'} di cure.`]); }
+  for (const p of c.gente) if (!c.squadra.includes(p.id)) p.fat = 0; c.gente = c.gente.filter(p => !p.ko); V ? c.vinte++ : c.perse++;
+  if (o.z !== 'valico') { const z = ZONE[o.z], era = c.zone[o.z]; c.zone[o.z] = V ? Math.min(3, era + 1) : Math.max(0, era - 1); righe.push([V ? 'su' : 'giu', o.z, V ? era ? `${z.n} ha retto.` : `${z.n} è di nuovo libero.` : c.zone[o.z] ? `${z.n} è più debole.` : `${z.n} è in mano alla Compagnia.`]); const a = c.op[1 - c.scelta]; if (a) { const e2 = c.zone[a.z]; c.zone[a.z] = Math.max(0, e2 - 1); if (e2) righe.push(['giu', a.z, c.zone[a.z] ? `${ZONE[a.z].n}, rimasto senza di noi, è più debole.` : `${ZONE[a.z].n} è caduto: non c’era nessuno a difenderlo.`]); } c.ult = o.z; }
+  if (c.sett >= SETT) { c.fine = V ? 'vinta' : 'persa'; return c.res = { V, righe, z: o.z }; }
+  // passa la settimana: letti, studio, volontari
+  c.letti = []; c.sett++; if (c.studio) { c.studio.m = (c.studio.m || 0) + 1; if (c.studio.m >= tempoStudio(c)) { c.studi.push(c.studio.k); righe.push(['studio', c.studio.k, `L’officina ha finito: ${STUDI[c.studio.k].n}.`]); c.studio = null; } }
+  const r = dado(c, 5), vol = (c.sett % 2 === 1 && c.zone.borgo >= 2 ? 1 : 0) + (c.sett === 4 || c.sett === 7 ? 1 : 0); for (let k = 0; k < vol && c.gente.length < 10; k++) { const N = {}; for (const q of Object.keys(RUOLI)) N[q] = c.gente.filter(p => p.ruolo === q).length; const q = Object.keys(RUOLI).sort((a, b) => N[a] - N[b])[0], p = persona(r, 'p' + c.nid++, q, c.gente.concat(c.caduti).map(x => x.nome), c.sett > 4 ? 1 : 0); c.gente.push(p); righe.push(['nuovo', p.id, `${nome(p)} si unisce a noi.`]); }
+  offre(c); if (perse(c) === 3 || !c.gente.length) c.fine = 'persa'; return c.res = { V, righe, z: o.z };
+}

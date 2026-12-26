@@ -83,7 +83,7 @@ function list() {
 }
 // Novità: i giochi arrivati (o rifatti: campo «rifatto» in meta.json) con l'ultima versione che ne ha portati. Ogni telefono tiene il suo conto
 let nuovi = new Set();
-function contaNovita() { const K = games.map(g => g.id + (g.rifatto ? '.' + g.rifatto : '')), q = store.get('novita'); let n = q ? K.filter(k => !q.visti.includes(k)) : store.get('menu') || store.get('best') ? ['stretta', 'testimoni', 'comandanti', 'versodopo', 'bancone', 'maturita', 'duementi', 'reinverno', 'nebbia', 'trovalo', 'goscuola', 'orecchiomente', 'girate.1', 'orchestra.1', 'goproblemi', 'circologo', 'fotogrammi.1'].filter(k => K.includes(k)) : []; if (!n.length) n = q?.nuovi || []; nuovi = new Set(n.map(k => k.split('.')[0])); store.set('novita', { visti: K, nuovi: n }); }
+function contaNovita() { const K = games.map(g => g.id + (g.rifatto ? '.' + g.rifatto : '')), q = store.get('novita'); let n = q ? K.filter(k => !q.visti.includes(k)) : store.get('menu') || store.get('best') ? ['squadra5', 'cinquesecondi', 'duesponde', 'genero', 'quattroporte', 'stretta', 'testimoni', 'comandanti', 'versodopo', 'bancone', 'maturita', 'duementi', 'reinverno', 'nebbia', 'trovalo', 'goscuola', 'orecchiomente', 'girate.1', 'orchestra.1', 'goproblemi', 'circologo', 'fotogrammi.1'].filter(k => K.includes(k)) : []; if (!n.length) n = q?.nuovi || []; nuovi = new Set(n.map(k => k.split('.')[0])); store.set('novita', { visti: K, nuovi: n }); }
 // Scelta del brano: quelli del gioco, i tuoi e quelli registrati
 let registrati = [];
 const conBrano = g => g.options?.some(o => o.id === 'brano');

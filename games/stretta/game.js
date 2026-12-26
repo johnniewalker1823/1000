@@ -1,6 +1,6 @@
 // La stretta: pochi pezzi, una valle stretta, e si vede già tutto quello che succederà.
 import { Base, C, clamp, text } from '../../js/base.js'; import { passi, volta } from '../../js/passo.js'; import { rumore } from '../../js/rumori.js';
-import * as L from './logica.js'; import { LIVELLI } from './livelli.js'; import { suolo, COSE, TIPI, casa } from './disegni.js';
+import * as L from './logica.js'; import { LIVELLI } from './livelli.js'; import { suolo, COSE, TIPI, casa } from '../../js/assedio.js';
 const { NX, NY, PEZZI, GENTE } = L, { min, max, floor, abs, hypot, PI } = Math, TAU = PI * 2, ORD = ['torre', 'balestra', 'mortaio', 'mulino', 'muro', 'fossa'];
 const DUR = { tira: .5, muore: .28, spinge: .42, sbatte: .4, fossa: .5, crolla: .35, va: .3, passa: .6, sfonda: .45, rovina: .45, entra: .24 };
 export default class extends Base {
