@@ -73,7 +73,7 @@ export class Storia {
   passo() {
     const s = this.s; while (s.coda.length) {
       const x = s.coda.shift(), [a, v] = x; if (a === 'l' || a === 'suono' || a === 'pausa') return x; if (a === 'manca') { (this.mancano ??= new Set()).add(v); continue; }
-      if (a === 'b') { const B = this.G.B.get(v); if (!B) throw new Error('manca il brano ' + v); const n = s.v[v] = (s.v[v] || 0) + 1, P = B.parti[Math.min(n, B.parti.length) - 1]; s.coda.unshift(...P.l.map(y => [...y])); }
+      if (a === 'b') { s.bb = v; const B = this.G.B.get(v); if (!B) throw new Error('manca il brano ' + v); const n = s.v[v] = (s.v[v] || 0) + 1, P = B.parti[Math.min(n, B.parti.length) - 1]; s.coda.unshift(...P.l.map(y => [...y])); }
       else if (a === '+') { if (this.G.nomi.OGGETTI[v]) { if (!this.ha(v)) s.inv.push(v); return ['preso', v]; } s.f[v] = 1; }
       else if (a === '-') { if (this.G.nomi.OGGETTI[v]) s.inv = s.inv.filter(o => o !== v); else delete s.f[v]; }
       else if (a === '!') { const nuovo = !s.f[v]; s.f[v] = 1; if (nuovo && this.G.nomi.APPUNTI[v]) return ['appunto', v]; }
@@ -90,7 +90,7 @@ export class Storia {
   menu() { return this.s.menu && this.G.menu[this.s.menu]; }
   testoVoce(b) { const B = this.G.B.get(b); if (!B) throw new Error('manca il brano ' + b); const P = B.parti[Math.min(this.volte(b), B.parti.length - 1)]; return P.voce || B.parti[0].voce; }
   voci() {
-    const M = this.menu(); if (!M) return []; return M.voci.filter(o => { const n = this.volte([o.b].flat()[0]); if (o.se && !o.se(this)) return false; return o.resta || n < (o.volte || 1); }).map(o => ({ b: o.n || o.b, t: this.testoVoce([o.b].flat()[0]), gia: this.volte([o.b].flat()[0]) > 0 }));
+    const M = this.menu(); if (!M) return []; return M.voci.filter(o => { const n = this.volte([o.b].flat()[0]); if (o.se && !o.se(this)) return false; return o.resta || n < (o.volte || 1); }).map(o => ({ b: o.n || o.b, t: this.testoVoce([o.b].flat()[0]), gia: this.volte([o.b].flat()[0]) > 0, br: [o.b].flat()[0] }));
   }
   scegli(b) {
     const s = this.s, m = s.menu, o = m && this.G.menu[m].voci.find(x => (x.n || x.b) === b); if (!o || s.coda.length) return false; s.menu = null; this.metti(o.b); if (o.fa) this.val(typeof o.fa === 'function' ? () => o.fa(this) : 0); if (typeof o.fa === 'string') s.coda.push(...gesto(o.fa)); s.coda.push(o.fine ? ['menu', null] : ['poi', m, b]); return true;
@@ -162,16 +162,25 @@ const CSS = `.foglio.avv{padding:0;gap:0;overflow:hidden;background:#1a1220;colo
 .av-f{position:absolute;z-index:9;width:64px;height:64px;margin:-52px 0 0 -32px;pointer-events:none}
 .av-q{position:absolute!important;inset:0;z-index:7;width:100%;height:100%;background:#0c0812b0!important;display:grid!important;place-items:center;align-content:center;gap:14px;text-align:center;padding:24px!important}.av-q b{font:800 34px/1.12 Display,sans-serif;color:#ffd98a}.av-q span{font-size:17px;color:#c8b0a0}`;
 
+// solo nelle altre lingue: parole toccabili, scelte con la freccia, il tasto che mostra la frase italiana
+const CSSL = `.avv .pa{cursor:pointer;border-radius:4px}.avv .pa.on{background:#ffc857;color:#241a2e}.avv [lang=zh]{line-height:1.5}.avv button [lang=zh],.avv h3 [lang=zh]{line-height:1.3}.av-d p [lang=zh]{line-height:1.42}
+.av-r{flex:none;display:flex;align-items:center;gap:8px;min-height:50px;padding:3px 3px 3px 12px;border-radius:11px;background:#3a2b48;border:1px solid #5c4668;font-size:17px;line-height:1.3;touch-action:pan-y}.av-r>div{flex:1;min-width:0;padding:4px 0}.av-r:has([lang=zh]){font-size:18px}.av-v .av-r button{width:52px;min-height:44px;padding:0;display:grid;place-items:center;background:#5e4570;border:0;color:#ffd98a}.av-r.av-y{color:#c0b0c4;background:#2b2036}
+.avv .av-it{display:grid;place-items:center;width:52px;height:44px;flex:none;cursor:pointer;font-size:15px;font-weight:700;color:#f0d8a8}.avv .av-it i{font-style:normal;border:1.500px solid #8a6a48;border-radius:8px;padding:3px 9px;background:#2c2038}.avv .av-it[aria-pressed=true] i{background:#ffc857;color:#241a2e}
+.av-d .av-it{position:absolute;left:26px;bottom:2px}.av-d.sola .av-it{left:6px}.av-d u{pointer-events:none}.av-v .av-it{align-self:flex-start}.av-o .pie .av-it{height:50px}
+.largo .av-d:not(.sola),.av-d.sola{padding-bottom:44px!important}.largo .av-d .av-it{left:6px}.av-d.fitto{padding-bottom:36px!important;row-gap:3px!important}.av-d.fitto p{line-height:1.24}`;
+
 const DPR = () => min(devicePixelRatio || 1, 2);
 export class Avventura extends Base {
-  // G: la logica. V: { SCENE, persona, volto, oggetto, musica, ambiente, suoni, primi, carta, strade, guidata }
+  // G: la logica. V: { SCENE, persona, volto, oggetto, musica, ambiente, suoni, primi, carta, strade, guidata, lingua }   lingua: un Traduci di js/avvlingue.js, o niente per l'italiano
   constructor(api, G, V) {
     super(api); this.G = G; this.V = V; const c = api.nuova ? null : api.load('partita'); this.st = new Storia(G, c?.v === undefined ? null : c); this.N = G.nomi; this.st.s.fase = ''; this.muta = api.load('muta') === 1; this.sel = null; this.fondi = new Map(); this.terre = {}; this.cam = 0; this.camV = 0; this.aut = true; this.tt = 0; this.per = {}; this.velo = 0; this.veloA = 0; this.coda = null; this.att = null; this.attesa = 0; this.ovr = ''; this.lampo = false;
-    const el = this.el = document.createElement('div'); el.className = 'foglio avv'; el.innerHTML = `<style>${CSS}</style><div class="av-s"><canvas></canvas><div class="av-h"></div><button class="av-l sx" data-a="v" data-v="sx" aria-label="Guarda a sinistra" hidden><i>${ICO.vai}</i></button><button class="av-l dx" data-a="v" data-v="dx" aria-label="Guarda a destra" hidden><i>${ICO.vai}</i></button><div class="av-n"></div></div><div class="av-p"></div><div class="av-i"><div class="av-g"></div><div class="av-t"></div></div>`; document.querySelector('#pause').before(el);
+    const el = this.el = document.createElement('div'); el.className = 'foglio avv'; el.innerHTML = `<style>${CSS}${V.lingua ? CSSL : ''}</style><div class="av-s"><canvas></canvas><div class="av-h"></div><button class="av-l sx" data-a="v" data-v="sx" aria-label="${esc(this.t('Guarda a sinistra'))}" hidden><i>${ICO.vai}</i></button><button class="av-l dx" data-a="v" data-v="dx" aria-label="${esc(this.t('Guarda a destra'))}" hidden><i>${ICO.vai}</i></button><div class="av-n"></div></div><div class="av-p"></div><div class="av-i"><div class="av-g"></div><div class="av-t"></div></div>`; document.querySelector('#pause').before(el);
     const q = k => el.querySelector(k); this.eS = q('.av-s'); this.cv = q('canvas'); this.eH = q('.av-h'); this.eP = q('.av-p'); this.eI = q('.av-i'); this.eG = q('.av-g'); this.eT = q('.av-t'); this.eN = q('.av-n'); this.cg = this.cv.getContext('2d');
     this.mu = new Musica(this.A, V.musica || {}); this.mu.on = !this.muta; this.rum = {}; this.gesti(); this.misure(); this.entra(this.s.scena, true); if (this.s.ora) this.mostra(this.s.ora); else this.avanza();
   }
-  get s() { return this.st.s; } set s(v) { } t(x) { return x; }
+  get s() { return this.st.s; } set s(v) { }
+  // ciò che si scrive: in italiano com'è, altrimenti tradotto (b: il brano da cui viene). ht: con le parole toccabili
+  get lin() { return this.V.lingua; } t(x, b) { return this.lin ? this.lin.liscio(x, b) : x; } ht(x, b) { return this.lin ? this.lin.html(x, b) : esc(x); }
   tieni() { if (!this.s.finito && !this.over) this.api.save('partita', this.s); }
   // ---- misure e riquadri
   resize() { if (this.el) { this.misure(); this.fondi.clear(); this.segui(true); this.inventario(); this.pannello(); } }
@@ -222,26 +231,30 @@ export class Avventura extends Base {
   }
   buio(fn) { this.veloA = 1; this.dopoVelo = fn; }
   mostra(x) {
-    this.ora = x; this.da0 = this.tt; if (x[0] === 'l') { const p = this.gente_().find(q => q.p === x[1]); if (p) { this.occhio = p.x; this.aut = true; } if (p) this.mi.d0 = p.x > this.mi.x ? 1 : -1; this.quanto = min(4, .5 + x[2].length * .045); this.fase('dice'); } else if (x[0] === 'preso') { this.suona('preso'); this.fase('preso'); } else if (x[0] === 'atto') { this.fase('atto'); }
+    this.ora = x; this.da0 = this.tt; this.itx = false; if (x[0] === 'l') { const p = this.gente_().find(q => q.p === x[1]); if (p) { this.occhio = p.x; this.aut = true; } if (p) this.mi.d0 = p.x > this.mi.x ? 1 : -1; this.quanto = min(4, .5 + x[2].length * .045); this.fase('dice'); } else if (x[0] === 'preso') { this.suona('preso'); this.fase('preso'); } else if (x[0] === 'atto') { this.fase('atto'); }
   }
-  libero() { this.ora = this.s.ora = null; this.sel = null; if (!this.s.menu) this.occhio = undefined; this.fase(this.s.menu ? 'scelta:' + this.s.menu + ':' + (this.nv = (this.nv || 0) + 1) : 'libero'); this.inventario(); this.tieni(); }
+  libero() { this.ora = this.s.ora = null; this.sel = null; this.itx = false; if (!this.s.menu) this.occhio = undefined; this.fase(this.s.menu ? 'scelta:' + this.s.menu + ':' + (this.nv = (this.nv || 0) + 1) : 'libero'); this.inventario(); this.tieni(); }
   fase(f) { this.s.fase = f; this.pannello(); }
   nota() { this.nuova_ = true; this.eN.innerHTML = ICO.note.replace(/26/g, '20') + esc(this.t(this.N.UI.taccuino)); this.eN.classList.add('on'); this.spegniN = this.tt + 2.6; this.strumenti(); }
-  finale_(v) { this.s.ora = null; const n = Object.keys(this.G.nomi.APPUNTI).filter(k => this.st.h(k)).length; this.api.save('partita', null); const F = this.G.finali?.[v] || {}; this.over = true; this.api.finish({ score: F.punti ?? 100, stars: 3, title: this.t(F.titolo || ''), stats: (this.G.conti?.(this.st) || [['Appunti nel taccuino', n]]) }); }
+  finale_(v) { this.s.ora = null; const n = Object.keys(this.G.nomi.APPUNTI).filter(k => this.st.h(k)).length; this.api.save('partita', null); const F = this.G.finali?.[v] || {}; this.over = true; this.api.finish({ score: F.punti ?? 100, stars: 3, title: this.t(F.titolo || ''), stats: (this.G.conti?.(this.st) || [['Appunti nel taccuino', n]]).map(([a, b]) => [this.t(a), typeof b === 'string' ? this.t(b) : b]) }); }
   // ---- il pannello
   tela_(k, w) { const c = document.createElement('canvas'), d = DPR(); c.width = c.height = w * d; const g = c.getContext('2d'); g.scale(d, d); g.translate(w * .04, w * .04); try { this.V.oggetto(g, k, w * .92); } catch (e) { console.error(e); } return c; }
   pannello() {
-    const P = this.eP, f = this.s.fase, U = this.N.UI, x = this.ora, t = v => esc(this.t(v)); this.vo = null; this.el.querySelector('.av-q')?.remove();
-    if (f === 'dice') { const sola = x[1] === '_' || x[1] === 'voce'; P.innerHTML = `<button class="av-d${sola ? ' sola' : ''}" data-a="av">${sola ? '' : '<canvas width="152" height="152"></canvas>'}<div>${sola ? '' : `<b style="color:${this.N.COLORI[x[1]] || '#fff'}">${t(this.N.PERSONE[x[1]] || '')}</b>`}<p>${t(x[2])}</p></div><u>${ICO.vai.replace(/26/g, '20')}</u></button>`; const c = P.querySelector('canvas'); if (c) this.vo = { g: c.getContext('2d'), id: x[1], e: x[3] || 'normale' }; const p = P.querySelector('p'), d = P.firstChild; let k = 18; while (d.scrollHeight > d.clientHeight + 1 && k > 14) p.style.fontSize = --k + 'px'; }
-    else if (f === 'preso') { P.innerHTML = `<button class="av-d sola" data-a="av"><div><b></b><p style="font-style:normal">${t(this.N.OGGETTI[x[1]])}</p></div></button>`; const c = this.tela_(x[1], 76); c.style.background = 'none'; P.querySelector('b').append(c); }
-    else if (f === 'atto') { P.innerHTML = ''; const b = document.createElement('button'), [a, c = ''] = this.t(this.N.ATTI[x[1]]).split(' · '); b.className = 'av-q'; b.dataset.a = 'av'; b.innerHTML = `<span>${esc(c ? a : '')}</span><b>${esc(c || a)}</b>`; this.el.append(b); }
-    else if (f.startsWith('scelta')) P.innerHTML = `<div class="av-v${this.st.voci().every(v => this.t(v.t).length < 15) ? ' due' : ''}">${this.st.voci().map(v => `<button data-a="voce" data-v="${v.b}" class="${v.gia ? 'av-y' : ''}">${t(v.t)}</button>`).join('')}</div>`;
+    const P = this.eP, f = this.s.fase, U = this.N.UI, x = this.ora, t = v => esc(this.t(v)); this.vo = null; this.el.querySelector('.av-q')?.remove(); if (this.lin) this.lin.togli(this.el);
+    if (f === 'dice') { const sola = x[1] === '_' || x[1] === 'voce'; P.innerHTML = `<button class="av-d${sola ? ' sola' : ''}" data-a="av">${sola ? '' : '<canvas width="152" height="152"></canvas>'}<div>${sola ? '' : `<b style="color:${this.N.COLORI[x[1]] || '#fff'}">${t(this.N.PERSONE[x[1]] || '')}</b>`}<p>${this.ht(x[2], this.s.bb)}</p></div>${this.lin ? this.tastoIt() : ''}<u>${ICO.vai.replace(/26/g, '20')}</u></button>`; const c = P.querySelector('canvas'); if (c) this.vo = { g: c.getContext('2d'), id: x[1], e: x[3] || 'normale' }; this.stringi(); }
+    else if (f === 'preso') { P.innerHTML = `<button class="av-d sola" data-a="av"><div><b></b><p style="font-style:normal">${this.ht(this.N.OGGETTI[x[1]])}</p></div></button>`; const c = this.tela_(x[1], 76); c.style.background = 'none'; P.querySelector('b').append(c); }
+    else if (f === 'atto') { P.innerHTML = ''; const b = document.createElement('button'), [a, c = ''] = this.t(this.N.ATTI[x[1]]).split(this.lin ? /\s*·\s*/ : ' · '); b.className = 'av-q'; b.dataset.a = 'av'; b.innerHTML = `<span>${esc(c ? a : '')}</span><b>${esc(c || a)}</b>`; this.el.append(b); }
+    else if (f.startsWith('scelta') && this.lin && !this.st.voci().every(v => this.t(v.t, v.br).length < (this.lin.l === 'zh' ? 8 : 15))) P.innerHTML = `<div class="av-v">${this.st.voci().map(v => `<div class="av-r${v.gia ? ' av-y' : ''}"><div>${this.itx ? esc(v.t) : this.ht(v.t, v.br)}</div><button data-a="voce" data-v="${v.b}" aria-label="${esc(this.lin.scegli)}">${ICO.vai}</button></div>`).join('')}${this.tastoIt()}</div>`;
+    else if (f.startsWith('scelta')) P.innerHTML = `<div class="av-v${this.st.voci().every(v => this.t(v.t, v.br).length < 15) ? ' due' : ''}">${this.st.voci().map(v => `<button data-a="voce" data-v="${v.b}" class="${v.gia ? 'av-y' : ''}">${esc(this.t(v.t, v.br))}</button>`).join('')}</div>`;
     else if (f.startsWith('su:')) {
-      const q = this.sel; if (q.o) { P.innerHTML = `<div class="av-a"><h3>${t(this.N.OGGETTI[q.o])}</h3><button class="av-x" data-a="z" data-v="via" aria-label="${t(U.chiudi)}">${ICO.via}</button><div class="av-b"><button data-a="z" data-v="inv">${ICO.guarda}${t(U.guarda)}</button></div><p>${t(U.dare)}</p></div>`; P.querySelector('h3').prepend(this.tela_(q.o, 46)); }
-      else P.innerHTML = `<div class="av-a"><h3 style="color:${q.p ? this.N.COLORI[q.p] : '#ffe6b8'}">${t(q.nome)}</h3><button class="av-x" data-a="z" data-v="via" aria-label="${t(U.chiudi)}">${ICO.via}</button><div class="av-b">${this.st.azioni(q).map(a => `<button data-a="z" data-v="${a}">${ICO[a]}${t(a === 'usa' ? this.st.verbo(q) : U[a])}</button>`).join('')}</div></div>`;
-    } else if (f === 'libero') P.innerHTML = `<div class="av-a"><h3 style="color:#ffd98a">${t(this.N.LUOGHI[this.vi])}</h3><p>${t(U.aiuto)}</p></div>`; else P.innerHTML = '';
+      const q = this.sel; if (q.o) { P.innerHTML = `<div class="av-a"><h3>${this.ht(this.N.OGGETTI[q.o])}</h3><button class="av-x" data-a="z" data-v="via" aria-label="${t(U.chiudi)}">${ICO.via}</button><div class="av-b"><button data-a="z" data-v="inv">${ICO.guarda}${t(U.guarda)}</button></div><p>${this.ht(U.dare)}</p></div>`; P.querySelector('h3').prepend(this.tela_(q.o, 46)); }
+      else P.innerHTML = `<div class="av-a"><h3 style="color:${q.p ? this.N.COLORI[q.p] : '#ffe6b8'}">${this.ht(q.nome)}</h3><button class="av-x" data-a="z" data-v="via" aria-label="${t(U.chiudi)}">${ICO.via}</button><div class="av-b">${this.st.azioni(q).map(a => `<button data-a="z" data-v="${a}">${ICO[a]}${t(a === 'usa' ? this.st.verbo(q) : U[a])}</button>`).join('')}</div></div>`;
+    } else if (f === 'libero') P.innerHTML = `<div class="av-a"><h3 style="color:#ffd98a">${this.ht(this.N.LUOGHI[this.vi])}</h3><p>${this.ht(U.aiuto)}</p></div>`; else P.innerHTML = '';
     this.strumenti();
   }
+  // il carattere scende finché la battuta sta nel riquadro
+  stringi() { const p = this.eP.querySelector('p'), d = this.eP.firstChild; if (this.lin) d.classList.remove('fitto'); let k = this.lin && !this.itx ? this.lin.corpo : 18; if (k !== 18 || p.style.fontSize) p.style.fontSize = k + 'px'; while (d.scrollHeight > d.clientHeight + 1 && k > 14) p.style.fontSize = --k + 'px'; if (this.lin) d.classList.toggle('fitto', d.scrollHeight > d.clientHeight + 1); }
+  tastoIt() { return `<span role="button" class="av-it" data-a="it" aria-pressed="${!!this.itx}" aria-label="${esc(this.lin.ita)}"><i>IT</i></span>`; }
   inventario() {
     const I = this.s.inv, k = I.join() + '|' + (this.sel?.o || ''); if (k === this.ik && this.eG.childElementCount) return; const n0 = this.in0 || 0; this.ik = k; this.eG.innerHTML = ''; const m = this.oriz ? 10 : 12; for (const o of I) { const b = document.createElement('button'); b.dataset.a = 'o'; b.dataset.v = o; b.setAttribute('aria-label', this.t(this.N.OGGETTI[o])); if (this.sel?.o === o) b.className = 'on'; const c = (this.ico ||= {})[o] ||= this.tela_(o, 44); b.append(c); this.eG.append(b); } for (let i = I.length; i < m; i++) this.eG.append(document.createElement('i')); if (I.length > n0 && n0) this.eG.lastElementChild && this.eG.querySelector(`[data-v="${I.at(-1)}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (I.length < n0) this.eG.scrollLeft = this.eG.scrollTop = 0; this.in0 = I.length;
   }
@@ -254,19 +267,27 @@ export class Avventura extends Base {
     } else { this.nuova_ = false; this.taccuino(); }
   }
   taccuino() {
-    const U = this.N.UI, t = v => esc(this.t(v)), A = this.st.appunti().reverse(), H = this.st.aiuti(), su = this.ov.querySelector('.av-z')?.scrollTop || 0;
-    this.ov.innerHTML = `<h2>${t(U.taccuino)}</h2><div class="av-z">${H.length ? `<h3>${t(U.aperto)}</h3>` + H.map(a => { const l = this.G.B.get('h.' + a.id).parti[0].l.filter(x => x[0] === 'l'), n = this.s.h[a.id] || 0; return `<div class="av-m"><b>${t(l[0][2])}</b>${l.slice(1, 1 + n).map(x => `<p>${t(x[2])}</p>`).join('')}${n < 3 ? `<button data-a="h" data-v="${a.id}">${t(n ? U.altro : U.chiedi || 'Un consiglio')}</button>` : ''}</div>`; }).join('') : ''}<h3>${t(U.capito)}</h3><ul>${A.map(k => `<li>${t(this.N.APPUNTI[k])}</li>`).join('') || `<li>${t(U.niente)}</li>`}</ul></div><div class="pie"><button data-a="u">${t(U.musica)}: ${t(this.muta ? U.no : U.si).toLowerCase()}</button><button data-a="x">${t(U.chiudi)}</button></div>`; this.ov.querySelector('.av-z').scrollTop = su;
+    const U = this.N.UI, t = v => esc(this.t(v)), A = this.st.appunti().reverse(), H = this.st.aiuti(), su = this.ov.querySelector('.av-z')?.scrollTop || 0; if (this.lin) this.lin.togli(this.el);
+    this.ov.innerHTML = `<h2>${t(U.taccuino)}</h2><div class="av-z">${H.length ? `<h3>${t(U.aperto)}</h3>` + H.map(a => { const l = this.G.B.get('h.' + a.id).parti[0].l.filter(x => x[0] === 'l'), n = this.s.h[a.id] || 0; return `<div class="av-m"><b>${this.nt_(l[0][2], 'h.' + a.id)}</b>${l.slice(1, 1 + n).map(x => `<p>${this.nt_(x[2], 'h.' + a.id)}</p>`).join('')}${n < 3 ? `<button data-a="h" data-v="${a.id}">${t(n ? U.altro : U.chiedi || 'Un consiglio')}</button>` : ''}</div>`; }).join('') : ''}<h3>${t(U.capito)}</h3><ul>${A.map(k => `<li>${this.nt_(this.N.APPUNTI[k])}</li>`).join('') || `<li>${t(U.niente)}</li>`}</ul></div><div class="pie">${this.lin ? this.tastoIt() : ''}<button data-a="u">${t(U.musica)}: ${t(this.muta ? U.no : U.si).toLowerCase()}</button><button data-a="x">${t(U.chiudi)}</button></div>`; this.ov.querySelector('.av-z').scrollTop = su;
   }
-  chiudi() { if (!this.ov) return; this.ov.remove(); this.ov = null; this.ovr = ''; this.libero(); }
+  nt_(x, b) { return this.itx ? esc(x) : this.ht(x, b); }
+  chiudi() { if (!this.ov) return; if (this.lin) this.lin.togli(this.el); this.ov.remove(); this.ov = null; this.ovr = ''; this.libero(); }
   // ---- che cosa si tocca
   fai(a, v) {
-    const f = this.s.fase; if (this.over) return; if (a === 'av') { if (f === 'dice' || f === 'preso' || f === 'atto') { if (!this.lampo && this.tt - this.da0 < .16) return; this.avanza(); } return; }
+    const f = this.s.fase; if (this.over) return; if (a === 'parola' || a === 'it') return this.parola(a, f);
+    if (a === 'av') { if (f === 'dice' || f === 'preso' || f === 'atto') { if (!this.lampo && this.tt - this.da0 < .16) return; this.avanza(); } return; }
     if (a === 'voce') { if (this.st.scegli(v)) this.avanza(); return; } if (a === 'x') return this.chiudi(); if (a === 'u') { this.muta = !this.muta; this.api.save('muta', this.muta ? 1 : 0); this.mu.on = !this.muta; this.mu.k = null; this.mu.vai(this.muta ? null : this.V.colonna?.(this.vi, this.st) || this.vi); return this.taccuino(); }
     if (a === 'h') { this.s.h[v] = min(3, (this.s.h[v] || 0) + 1); this.tieni(); return this.taccuino(); } if (a === 'm') { this.chiudi(); if (v !== this.s.scena && this.st.fai('mappa', v)) this.avanza(); return; }
     if (f !== 'libero' && !f.startsWith('su:')) return; if (a === 't') return this.apri(v); if (a === 'v') { this.aut = false; this.camT = strette(this.cam + (v === 'dx' ? 1 : -1) * this.lv * .6, 0, max(0, this.S.w - this.lv)); if (this.lampo) this.cam = this.camT; return; }
     if (a === 'o') { const o = this.sel?.o; if (o && o !== v) return this.compi('unisci', o, v); this.sel = o === v ? null : { o: v }; this.api.buzz(6); this.inventario(); return this.fase(this.sel ? 'su:' + v : 'libero'); }
     if (a === 'c') { const q = this.toccabili().find(x => x.id === v); if (!q) return; if (this.sel?.o) return this.verso(q, 'con', this.sel.o); this.api.buzz(6); if (q.tipo === 'uscita') return this.verso(q, 'vai'); this.sel = q; if (!this.lampo) this.cammina(...this.accanto(q, q.r), () => this.guardaVerso(q)); return this.fase('su:' + v); }
     if (a === 'z') { const q = this.sel; if (!q) return; if (v === 'via') { this.sel = null; this.inventario(); return this.fase('libero'); } if (v === 'inv') return this.compi('inv', null, q.o); return this.verso(q, v); }
+  }
+  // toccare una parola ne mostra il senso; toccarla di nuovo, mentre qualcuno parla, manda avanti come il resto del riquadro
+  parola(a, f) {
+    if (!this.lin) return; if (a === 'parola') { if (!this.lin.tocca(this.toccato, this.el) && (f === 'dice' || f === 'preso')) this.fai('av'); return; }
+    this.itx = !this.itx; if (this.ovr) return this.taccuino(); if (f !== 'dice') { const y = this.eP.firstChild.scrollTop; this.pannello(); this.eP.firstChild.scrollTop = y; return; }
+    this.lin.togli(this.el); const x = this.ora, p = this.eP.querySelector('p'); p.innerHTML = this.itx ? esc(x[2]) : this.ht(x[2], this.s.bb); this.stringi(); this.eP.querySelector('.av-it').setAttribute('aria-pressed', !!this.itx);
   }
   guardaVerso(q) { const r = q.r || this.posto(q), x = r.x + r.w / 2; if (abs(x - this.mi.x) > 8) this.mi.d0 = x > this.mi.x ? 1 : -1; }
   verso(q, verbo, ogg) { const stesso = this.mira === q.id + verbo && this.mi.via.length, r = this.posto(q) || q.r; this.mira = q.id + verbo; if (stesso) { const p = this.mi.via.at(-1); this.mi.x = p[0]; this.mi.y = p[1]; this.mi.via = []; return this.arrivato(); } this.cammina(...this.accanto(q, r), () => { this.guardaVerso(q); this.compi(verbo, q.id, ogg); }); }
@@ -290,7 +311,8 @@ export class Avventura extends Base {
       this.saltaClic = performance.now(); if (q.l) { this.mostraTutti = this.tt + 1.2; return; } if (q.m) return; const f = this.s.fase; if (f === 'dice' || f === 'preso') return this.fai('av'); if (f !== 'libero' && !f.startsWith('su:')) return; const c = this.colpito(q.p[0], q.p[1]); if (c) return this.fai('c', c.id); if (this.sel) { this.sel = null; this.inventario(); this.fase('libero'); } this.cammina(q.p[0], q.p[1]);
     };
     el.addEventListener('pointerup', su); el.addEventListener('pointercancel', () => { this.sopra = null; if (g?.l) this.mostraTutti = this.tt + 1; fine(); }); el.addEventListener('contextmenu', e => e.preventDefault());
-    el.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; if (this.eS.contains(b) && b.dataset.a !== 'v') { if (performance.now() - (this.saltaClic || -999) < 500) return; } else if (b.dataset.a === 'o' && performance.now() - (this.saltaClic || -999) < 80) return; this.fai(b.dataset.a, b.dataset.v); });
+    el.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; if (this.eS.contains(b) && b.dataset.a !== 'v') { if (performance.now() - (this.saltaClic || -999) < 500) return; } else if (b.dataset.a === 'o' && performance.now() - (this.saltaClic || -999) < 80) return; this.toccato = b; this.fai(b.dataset.a, b.dataset.v); });
+    if (this.lin) { el.addEventListener('click', e => { if (!e.target.closest('[data-a]')) this.lin.togli(el); }); el.addEventListener('scroll', () => this.lin.togli(el), true); }
   }
   // ---- suoni
   suona(k) { const f = this.V.suoni?.[k]; if (f) f((i, m, at = 0, d = .3, v = .7) => this.play(i, m, this.A.ora + at, d, v), rumore); else rumore(k, .5); }
