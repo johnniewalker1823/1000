@@ -348,3 +348,5 @@ Il gioco delle parole usa anche quei brani: testo scaricato in base a titolo e c
 **26 dicembre, avventure:** niente prova, si fanno intere («falli interi, fai del tuo meglio»). Tutto in `idee/avventure.md`. Aggiunta da chi gioca: **il vampiro signore del castello**, punta e tocca: castello e paese, epoca moderna in cui la nobiltà pesa ma non comanda; fare davvero cose da vampiro con discrezione, mentre la gente dice brutte cose di lui (alcune vere, alcune inventate, alcune esagerate); e insieme intrighi, affari, questioni da risolvere, rivalità.
 
 **26 dicembre:** voce del conte approvata; progetto completo di 1853 «Quarto di questo nome» in `idee/avventure.md`. Si costruisce appena il motore `js/avventura.js` è pronto. Poi i giochi già scelti senza storia (59, 65, 66, 87, 88, 93, 99–102, 111, 119, 122–124, 126).
+
+**26 dicembre:** via libera a tutto il resto, senza chiedere l’ok sulle ambientazioni. Elenco, id e progetti in `idee/coda.md`.
