@@ -68,7 +68,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798120973
  },
  {
   "id": "cerchi",
@@ -139,7 +140,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798120973
  },
  {
   "id": "risposta",
@@ -176,7 +178,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798120973
  },
  {
   "id": "metronomo",
@@ -213,7 +216,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798120973
  },
  {
   "id": "sparano",
@@ -264,7 +268,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798120973
  },
  {
   "id": "dungeon",
@@ -311,7 +316,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798120973
  },
  {
   "id": "tamburo",
@@ -382,7 +388,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "mania",
@@ -472,7 +479,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "chitarra",
@@ -544,7 +552,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "linea",
@@ -614,7 +623,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "corsa",
@@ -687,7 +697,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "editor",
@@ -706,7 +717,8 @@
    "Correggi le caselle una per una, poi gioca il tuo livello.",
    "I livelli restano salvati su questo telefono."
   ],
-  "options": []
+  "options": [],
+  "nato": 1798139768
  },
  {
   "id": "eco",
@@ -744,7 +756,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "poliritmia",
@@ -783,7 +796,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "pianista",
@@ -873,7 +887,8 @@
     ]
    }
   ],
-  "registrati": false
+  "registrati": false,
+  "nato": 1798139768
  },
  {
   "id": "batterista",
@@ -910,7 +925,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "improvvisa",
@@ -948,7 +964,8 @@
     ]
    }
   ],
-  "dritto": true
+  "dritto": true,
+  "nato": 1798139768
  },
  {
   "id": "accordi",
@@ -1030,7 +1047,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798157799
  },
  {
   "id": "secondavoce",
@@ -1103,7 +1121,8 @@
     ]
    }
   ],
-  "registrati": false
+  "registrati": false,
+  "nato": 1798139768
  },
  {
   "id": "duetti",
@@ -1281,7 +1300,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798157799
  },
  {
   "id": "direttore",
@@ -1355,7 +1375,8 @@
    }
   ],
   "registrati": false,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798139768
  },
  {
   "id": "pianobatteria",
@@ -1486,7 +1507,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798157799
  },
  {
   "id": "dettato",
@@ -1538,7 +1560,8 @@
     ]
    }
   ],
-  "dritto": true
+  "dritto": true,
+  "nato": 1798139768
  },
  {
   "id": "accordatore",
@@ -1576,7 +1599,8 @@
     ]
    }
   ],
-  "dritto": true
+  "dritto": true,
+  "nato": 1798139768
  },
  {
   "id": "primavista",
@@ -1628,7 +1652,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "aorecchio",
@@ -1668,7 +1693,8 @@
   ],
   "scorta": {
    "unica": "Dieci melodie in tutto: conosciute, e sempre quelle. Cambia la tonalità."
-  }
+  },
+  "nato": 1798139768
  },
  {
   "id": "basso",
@@ -1707,7 +1733,8 @@
     ]
    }
   ],
-  "dritto": true
+  "dritto": true,
+  "nato": 1798139768
  },
  {
   "id": "dettatoritmico",
@@ -1746,7 +1773,8 @@
     ]
    }
   ],
-  "dritto": true
+  "dritto": true,
+  "nato": 1798139768
  },
  {
   "id": "errore",
@@ -1784,7 +1812,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "giro",
@@ -1822,7 +1851,8 @@
     ]
    }
   ],
-  "dritto": true
+  "dritto": true,
+  "nato": 1798139768
  },
  {
   "id": "fonico",
@@ -1860,7 +1890,8 @@
     ]
    }
   ],
-  "dritto": true
+  "dritto": true,
+  "nato": 1798139768
  },
  {
   "id": "diecisecondi",
@@ -1897,7 +1928,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "giocoliere",
@@ -1934,7 +1966,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "duemani",
@@ -1971,7 +2004,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "dividi",
@@ -2009,7 +2043,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "irregolare",
@@ -2047,7 +2082,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "intruso",
@@ -2084,7 +2120,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "resistenza",
@@ -2121,7 +2158,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "schivare",
@@ -2193,7 +2231,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "scatto",
@@ -2264,7 +2303,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "polarita",
@@ -2335,7 +2375,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "bossrush",
@@ -2372,7 +2413,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "seituboss",
@@ -2443,7 +2485,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "arena",
@@ -2491,7 +2534,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "binari",
@@ -2562,7 +2606,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "galleria",
@@ -2648,7 +2693,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "duello",
@@ -2695,7 +2741,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "colpobattito",
@@ -2742,7 +2789,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "mazzo",
@@ -2780,7 +2828,8 @@
     ]
    }
   ],
-  "dritto": true
+  "dritto": true,
+  "nato": 1798139768
  },
  {
   "id": "costruisci",
@@ -2817,7 +2866,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "sopravvissuti",
@@ -2864,7 +2914,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798139768
  },
  {
   "id": "tattico",
@@ -2912,7 +2963,8 @@
     ]
    }
   ],
-  "dritto": true
+  "dritto": true,
+  "nato": 1798139768
  },
  {
   "id": "versodopo",
@@ -2994,7 +3046,8 @@
   "muto": true,
   "scorta": {
    "sempre": "più di 500 canzoni, e qualsiasi altra si può cercare"
-  }
+  },
+  "nato": 1798245676
  },
  {
   "id": "scalata",
@@ -3033,7 +3086,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150098
  },
  {
   "id": "mercato",
@@ -3071,7 +3125,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150098
  },
  {
   "id": "trecorsie",
@@ -3111,7 +3166,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150098
  },
  {
   "id": "slot",
@@ -3150,7 +3206,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150098
  },
  {
   "id": "dadi",
@@ -3189,7 +3246,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150098
  },
  {
   "id": "processo",
@@ -3235,7 +3293,8 @@
    "mai": "visti",
    "ai": 4
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150098
  },
  {
   "id": "colonia",
@@ -3274,7 +3333,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150098
  },
  {
   "id": "armonico",
@@ -3312,7 +3372,8 @@
     ]
    }
   ],
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150098
  },
  {
   "id": "coppie",
@@ -3391,7 +3452,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150296
  },
  {
   "id": "coppiesonore",
@@ -3448,7 +3510,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150296
  },
  {
   "id": "indietro",
@@ -3522,7 +3585,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150296
  },
  {
   "id": "cambiato",
@@ -3563,7 +3627,8 @@
   "scorta": {
    "sempre": "stanze composte al momento"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150296
  },
  {
   "id": "cameriere",
@@ -3601,7 +3666,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150296
  },
  {
   "id": "testimone",
@@ -3642,7 +3708,8 @@
   "scorta": {
    "sempre": "scene composte al momento"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150334
  },
  {
   "id": "bugiardo",
@@ -3683,7 +3750,8 @@
   "scorta": {
    "sempre": "racconti composti al momento"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150334
  },
  {
   "id": "palazzo",
@@ -3722,7 +3790,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150334
  },
  {
   "id": "passeggiata",
@@ -3820,7 +3889,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798152484
  },
  {
   "id": "istantanea",
@@ -3903,7 +3973,8 @@
   "scorta": {
    "sempre": "fotografie scelte ogni volta fra quelle di Wikimedia Commons"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798152484
  },
  {
   "id": "gare",
@@ -4073,7 +4144,8 @@
   "scorta": {
    "sempre": "materiale nuovo a ogni prova"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798161580
  },
  {
   "id": "ascolta",
@@ -4208,7 +4280,8 @@
    "f": 0,
    "mai": "uditi"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798189502
  },
  {
   "id": "amemoria",
@@ -4357,7 +4430,8 @@
   "scorta": {
    "sempre": "Musica composta ogni volta: non finisce mai."
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798185429
  },
  {
   "id": "kart",
@@ -4428,7 +4502,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798150964
  },
  {
   "id": "gravita",
@@ -4511,7 +4586,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798151433
  },
  {
   "id": "tramonto",
@@ -4581,7 +4657,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798151433
  },
  {
   "id": "rally",
@@ -4670,7 +4747,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798151433
  },
  {
   "id": "contromano",
@@ -4722,7 +4800,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798151433
  },
  {
   "id": "micro",
@@ -4800,7 +4879,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798151433
  },
  {
   "id": "undito",
@@ -4838,7 +4918,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798151433
  },
  {
   "id": "battaglia",
@@ -4912,7 +4993,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798151831
  },
  {
   "id": "fuga",
@@ -4968,7 +5050,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798151831
  },
  {
   "id": "moto",
@@ -5036,7 +5119,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798151831
  },
  {
   "id": "corsarogue",
@@ -5088,7 +5172,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798151831
  },
  {
   "id": "biliardo",
@@ -5255,7 +5340,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798154269
  },
  {
   "id": "minigolf",
@@ -5337,7 +5423,8 @@
   "scorta": {
    "unica": "Diciotto buche in tutto."
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798154269
  },
  {
   "id": "rigori",
@@ -5443,7 +5530,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798154269
  },
  {
   "id": "scherma",
@@ -5533,7 +5621,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798154834
  },
  {
   "id": "tennis",
@@ -5621,7 +5710,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798154834
  },
  {
   "id": "padel",
@@ -5691,7 +5781,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798154834
  },
  {
   "id": "pingpong",
@@ -5764,7 +5855,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798154834
  },
  {
   "id": "calcio",
@@ -5888,7 +5980,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798155323
  },
  {
   "id": "mira",
@@ -6033,7 +6126,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798156049
  },
  {
   "id": "padeltattico",
@@ -6117,7 +6211,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798158133
  },
  {
   "id": "hockey",
@@ -6221,7 +6316,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798158271
  },
  {
   "id": "pigskin",
@@ -6309,7 +6405,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798158482
  },
  {
   "id": "basket",
@@ -6380,7 +6477,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798158546
  },
  {
   "id": "biliardino",
@@ -6465,7 +6563,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798158870
  },
  {
   "id": "puntadito",
@@ -6550,7 +6649,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798158870
  },
  {
   "id": "pugilato",
@@ -6630,7 +6730,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798159027
  },
  {
   "id": "beachvolley",
@@ -6714,7 +6815,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798159206
  },
  {
   "id": "atletica",
@@ -6809,7 +6911,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798159395
  },
  {
   "id": "skate",
@@ -6879,7 +6982,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798159541
  },
  {
   "id": "neve",
@@ -6947,7 +7051,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798159994
  },
  {
   "id": "volley",
@@ -7028,7 +7133,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798160168
  },
  {
   "id": "scopa",
@@ -7113,7 +7219,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798152803
  },
  {
   "id": "scopone",
@@ -7180,7 +7287,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798152803
  },
  {
   "id": "briscola",
@@ -7254,7 +7362,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798152803
  },
  {
   "id": "tressette",
@@ -7325,7 +7434,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798152803
  },
  {
   "id": "ultima",
@@ -7414,7 +7524,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798152803
  },
  {
   "id": "scala40",
@@ -7489,7 +7600,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798153112
  },
  {
   "id": "machiavelli",
@@ -7546,7 +7658,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798153112
  },
  {
   "id": "burraco",
@@ -7678,7 +7791,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798153112
  },
  {
   "id": "poker",
@@ -7799,7 +7913,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798150098
  },
  {
   "id": "lama",
@@ -7859,7 +7974,8 @@
    "mai": "visti",
    "ai": 8
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798162611
  },
  {
   "id": "contro",
@@ -7919,7 +8035,8 @@
    "mai": "viste",
    "ai": 8
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798162611
  },
  {
   "id": "dibattito",
@@ -7978,7 +8095,8 @@
    "mai": "viste",
    "ai": 8
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798162611
  },
  {
   "id": "rime",
@@ -8052,7 +8170,8 @@
    "mai": "visti",
    "ai": 6
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798162611
  },
  {
   "id": "salotto",
@@ -8111,7 +8230,8 @@
    "mai": "viste",
    "ai": 8
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798162611
  },
  {
   "id": "mercante",
@@ -8166,7 +8286,8 @@
   "scorta": {
    "sempre": "merci, venditori e trattative cambiano ogni volta"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798162611
  },
  {
   "id": "interrogato",
@@ -8239,7 +8360,8 @@
    "mai": "viste",
    "ai": 4
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798162611
  },
  {
   "id": "comizio",
@@ -8298,7 +8420,8 @@
    "mai": "viste",
    "ai": 8
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798162611
  },
  {
   "id": "indovinelli",
@@ -8386,7 +8509,8 @@
    "mai": "visti",
    "ai": 8
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798162611
  },
  {
   "id": "sparigrossa",
@@ -8442,7 +8566,8 @@
   "scorta": {
    "sempre": "racconti composti ogni volta da pezzi diversi"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798162611
  },
  {
   "id": "ottostili",
@@ -8507,7 +8632,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798163792
  },
  {
   "id": "karate",
@@ -8559,7 +8685,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798163792
  },
  {
   "id": "quartiere",
@@ -8640,7 +8767,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798163792
  },
  {
   "id": "lottaterra",
@@ -8678,7 +8806,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798164292
  },
  {
   "id": "pedana",
@@ -8733,7 +8862,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798163792
  },
  {
   "id": "lettura",
@@ -8770,7 +8900,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798164292
  },
  {
   "id": "scuolalotta",
@@ -8859,7 +8990,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798163792
  },
  {
   "id": "duelloomini",
@@ -8896,7 +9028,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798164944
  },
  {
   "id": "arcieri",
@@ -8933,7 +9066,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798164944
  },
  {
   "id": "cecchino",
@@ -8973,7 +9107,8 @@
   "muto": true,
   "scorta": {
    "sempre": "persone e descrizioni nuove ogni volta"
-  }
+  },
+  "nato": 1798165584
  },
  {
   "id": "bici",
@@ -9028,7 +9163,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798165584
  },
  {
   "id": "aiuto",
@@ -9068,7 +9204,8 @@
   "muto": true,
   "scorta": {
    "unica": "Quattordici stanze in tutto."
-  }
+  },
+  "nato": 1798165584
  },
  {
   "id": "fotogrammi",
@@ -9136,7 +9273,8 @@
   ],
   "muto": true,
   "dritto": true,
-  "rifatto": 1
+  "rifatto": 1,
+  "nato": 1798164944
  },
  {
   "id": "evasione",
@@ -9158,7 +9296,8 @@
   "scorta": {
    "unica": "Tre fughe, con molti finali. Finite quelle, il gioco è finito."
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798165912
  },
  {
   "id": "componenti",
@@ -9277,7 +9416,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798168056
  },
  {
   "id": "ruzzle",
@@ -9426,7 +9566,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798168056
  },
  {
   "id": "wordle",
@@ -9583,7 +9724,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798168056
  },
  {
   "id": "scarabeo",
@@ -9714,7 +9856,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798168056
  },
  {
   "id": "catena",
@@ -9881,7 +10024,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798168056
  },
  {
   "id": "anagrammi",
@@ -9997,7 +10141,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798168056
  },
  {
   "id": "cruciverba",
@@ -10142,7 +10287,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798168056
  },
  {
   "id": "connessioni",
@@ -10245,7 +10391,8 @@
    "tanti": "gruppi di parole",
    "f": 0
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798168056
  },
  {
   "id": "codici",
@@ -10390,7 +10537,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798168056
  },
  {
   "id": "dattilografo",
@@ -10534,7 +10682,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798168056
  },
  {
   "id": "duementi",
@@ -10626,7 +10775,8 @@
   "scorta": {
    "sempre": "partite sempre nuove, più la storia"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798245676
  },
  {
   "id": "pianeti",
@@ -10720,7 +10870,8 @@
   "scorta": {
    "livelli": "stelle",
    "n": 40
-  }
+  },
+  "nato": 1798263777
  },
  {
   "id": "cinquesecondi",
@@ -10803,7 +10954,8 @@
   "dritto": true,
   "scorta": {
    "sempre": "edifici e squadre cambiano ogni volta"
-  }
+  },
+  "nato": 1798247176
  },
  {
   "id": "squadra5",
@@ -10902,7 +11054,8 @@
   "dritto": true,
   "scorta": {
    "sempre": "a ogni partita il terreno, le squadre e le persone sono nuovi"
-  }
+  },
+  "nato": 1798247176
  },
  {
   "id": "altopiano",
@@ -10990,7 +11143,8 @@
   "dritto": true,
   "scorta": {
    "sempre": "il terreno cambia ogni volta"
-  }
+  },
+  "nato": 1798263777
  },
  {
   "id": "accademia",
@@ -11037,7 +11191,8 @@
   "dritto": true,
   "scorta": {
    "unica": "Una storia sola, con un finale vero. Gli allenamenti salgono per sessanta livelli e le sfide si possono sempre ripetere."
-  }
+  },
+  "nato": 1798263777
  },
  {
   "id": "conca",
@@ -11084,7 +11239,8 @@
   "muto": true,
   "scorta": {
    "unica": "un’avventura lunga: 48 luoghi, sei Opere, sedici tavolette"
-  }
+  },
+  "nato": 1798263777
  },
  {
   "id": "isola",
@@ -11118,7 +11274,8 @@
   "dritto": true,
   "scorta": {
    "unica": "storia completa, quattro finali"
-  }
+  },
+  "nato": 1798263777
  },
  {
   "id": "barman",
@@ -11216,7 +11373,8 @@
   "scorta": {
    "sempre": "49 ricette ufficiali, con clienti, comande ed errori composti ogni volta"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798168443
  },
  {
   "id": "caffetteria",
@@ -11292,7 +11450,8 @@
    "mai": "visti",
    "ai": 5
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798168833
  },
  {
   "id": "cucina",
@@ -11360,7 +11519,8 @@
    "mai": "viste",
    "ai": 10
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798168833
  },
  {
   "id": "pane",
@@ -11428,7 +11588,8 @@
    "mai": "viste",
    "ai": 10
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798168833
  },
  {
   "id": "vino",
@@ -11500,7 +11661,8 @@
    "mai": "viste",
    "ai": 10
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798168833
  },
  {
   "id": "nodi",
@@ -11568,7 +11730,8 @@
   "scorta": {
    "unica": "Otto nodi in tutto: sono quelli che servono. Poi conta farli a memoria."
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798169093
  },
  {
   "id": "dj",
@@ -11661,7 +11824,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798169746
  },
  {
   "id": "parcheggio",
@@ -11753,7 +11917,8 @@
   "scorta": {
    "unica": "Dodici manovre in tutto: poi si rifanno in esame, o con altri mezzi."
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798169746
  },
  {
   "id": "pulizie",
@@ -11821,7 +11986,8 @@
    "mai": "viste",
    "ai": 10
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798169998
  },
  {
   "id": "pedinamenti",
@@ -11880,7 +12046,8 @@
    "f": 0,
    "mai": "visti",
    "ai": 6
-  }
+  },
+  "nato": 1798170408
  },
  {
   "id": "inmacchina",
@@ -11968,7 +12135,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798171290
  },
  {
   "id": "ingresso",
@@ -12106,7 +12274,8 @@
    "mai": "viste",
    "ai": 8
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798171779
  },
  {
   "id": "piega",
@@ -12165,7 +12334,8 @@
   "scorta": {
    "sempre": "pieghe e tagli nuovi ogni volta"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798172110
  },
  {
   "id": "girate",
@@ -12327,7 +12497,8 @@
    "sempre": "figure e passaggi creati al momento"
   },
   "dritto": true,
-  "rifatto": 1
+  "rifatto": 1,
+  "nato": 1798172110
  },
  {
   "id": "orecchiomente",
@@ -12481,7 +12652,8 @@
   "scorta": {
    "sempre": "suoni e passaggi creati al momento"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798240066
  },
  {
   "id": "sezioni",
@@ -12540,7 +12712,8 @@
   "scorta": {
    "sempre": "solidi e tagli nuovi ogni volta"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798172110
  },
  {
   "id": "ombre",
@@ -12600,7 +12773,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798172110
  },
  {
   "id": "labirinto",
@@ -12681,7 +12855,8 @@
   "scorta": {
    "sempre": "strade nuove ogni volta"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798172110
  },
  {
   "id": "cieca",
@@ -12763,7 +12938,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798172471
  },
  {
   "id": "muta",
@@ -12825,7 +13001,8 @@
   "scorta": {
    "sempre": "melodie composte al momento"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798172471
  },
  {
   "id": "orchestra",
@@ -12929,7 +13106,8 @@
    "sempre": "brani composti al momento"
   },
   "dritto": true,
-  "rifatto": 1
+  "rifatto": 1,
+  "nato": 1798172471
  },
  {
   "id": "telefonata",
@@ -12984,7 +13162,8 @@
    "mai": "viste",
    "ai": 4
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798172471
  },
  {
   "id": "contrario",
@@ -13072,7 +13251,8 @@
    "mai": "visti",
    "ai": 6
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798172471
  },
  {
   "id": "bocca",
@@ -13131,7 +13311,8 @@
    "mai": "visti",
    "ai": 4
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798172822
  },
  {
   "id": "missaggio",
@@ -13186,7 +13367,8 @@
   "scorta": {
    "sempre": "brani composti al momento"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798172822
  },
  {
   "id": "atavola",
@@ -13241,7 +13423,8 @@
   "scorta": {
    "sempre": "tavolate nuove ogni volta"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798172822
  },
  {
   "id": "scena",
@@ -13295,7 +13478,8 @@
   "scorta": {
    "sempre": "scene composte al momento"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798172822
  },
  {
   "id": "villaggio",
@@ -13350,7 +13534,8 @@
   "scorta": {
    "sempre": "usanze ed eccezioni inventate ogni volta"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798172822
  },
  {
   "id": "ragionamento",
@@ -13422,7 +13607,8 @@
    "f": 0,
    "mai": "visti"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798172822
  },
  {
   "id": "promessa",
@@ -13477,7 +13663,8 @@
   "scorta": {
    "sempre": "persone e promesse nuove ogni volta"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798172822
  },
  {
   "id": "nuvole",
@@ -13529,7 +13716,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798173210
  },
  {
   "id": "viaggio",
@@ -13583,7 +13771,8 @@
    "f": 0,
    "mai": "visti"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798173210
  },
  {
   "id": "ricostruisci",
@@ -13635,7 +13824,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798173210
  },
  {
   "id": "treoggetti",
@@ -13694,7 +13884,8 @@
    "mai": "visti",
    "ai": 6
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798173210
  },
  {
   "id": "racconta",
@@ -13763,7 +13954,8 @@
   "scorta": {
    "sempre": "carte pescate in combinazioni sempre diverse"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798173210
  },
  {
   "id": "cornice",
@@ -13807,7 +13999,8 @@
    "f": 0,
    "mai": "visti"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798185591
  },
  {
   "id": "dentro",
@@ -13890,7 +14083,8 @@
    "mai": "vissute",
    "ai": 1
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798203815
  },
  {
   "id": "intensita",
@@ -13949,7 +14143,8 @@
    "f": 0,
    "mai": "visti",
    "ai": 28
-  }
+  },
+  "nato": 1798204470
  },
  {
   "id": "attore",
@@ -14009,7 +14204,8 @@
    "mai": "dette",
    "ai": 12
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798204614
  },
  {
   "id": "astratto",
@@ -14088,7 +14284,8 @@
    "mai": "viste",
    "ai": 8
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798204614
  },
  {
   "id": "trasforma",
@@ -14152,7 +14349,8 @@
    "f": 1,
    "mai": "viste",
    "ai": 3
-  }
+  },
+  "nato": 1798204470
  },
  {
   "id": "crescente",
@@ -14232,7 +14430,8 @@
    "mai": "usate",
    "ai": 20
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798204649
  },
  {
   "id": "sogno",
@@ -14315,7 +14514,8 @@
    "mai": "fatti",
    "ai": 1
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798203986
  },
  {
   "id": "istante",
@@ -14398,7 +14598,57 @@
    "mai": "viste",
    "ai": 6
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798203986
+ },
+ {
+  "id": "davanti",
+  "order": 1333,
+  "title": "Al suo posto",
+  "family": "immaginazione",
+  "tags": [
+   "empatia",
+   "emozioni",
+   "intelligenza emotiva",
+   "psicologia",
+   "persone",
+   "storie vere",
+   "diari",
+   "romanzi",
+   "film",
+   "storia"
+  ],
+  "blurb": "Un momento preso da un diario, un romanzo, un film. Ricostruisci chi lo sta vivendo, poi scopri che cosa ha fatto.",
+  "how": [
+   "Leggi la situazione: si ferma sul momento più difficile. Non ti dico chi è.",
+   "Tocca i punti accesi sulla figura: ognuno è una domanda. La risposta la costruisci nella tua testa, senza scriverla.",
+   "Poi scopri, uno alla volta, i gesti che quella persona ha fatto. Ognuno deve tornare con chi hai immaginato: se non torna, cambia il pezzo che non regge.",
+   "Alla fine leggi le sue parole, chi era e da dove viene la storia. Nessun voto."
+  ],
+  "options": [
+   {
+    "id": "voce",
+    "label": "Il racconto",
+    "values": [
+     [
+      "leggi",
+      "Scritto"
+     ],
+     [
+      "voce",
+      "Anche a voce"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 15,
+   "tanti": "persone",
+   "f": 1,
+   "mai": "incontrate"
+  },
+  "nato": 1798265210
  },
  {
   "id": "occhio",
@@ -14466,7 +14716,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798173732
  },
  {
   "id": "orecchioteso",
@@ -14535,7 +14786,8 @@
   "scorta": {
    "sempre": "annunci e compiti composti al momento"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798173732
  },
  {
   "id": "manoferma",
@@ -14602,7 +14854,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798173732
  },
  {
   "id": "allalettera",
@@ -14643,7 +14896,8 @@
   "scorta": {
    "sempre": "istruzioni composte al momento"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798173732
  },
  {
   "id": "parolecorsa",
@@ -14736,7 +14990,8 @@
    "mai": "visti",
    "ai": 4
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798173732
  },
  {
   "id": "duecose",
@@ -14773,7 +15028,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798173732
  },
  {
   "id": "trovalo",
@@ -14895,7 +15151,8 @@
   "scorta": {
    "sempre": "documenti creati al momento"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798242519
  },
  {
   "id": "voci",
@@ -15017,7 +15274,8 @@
    "f": 0,
    "mai": "uditi"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798189502
  },
  {
   "id": "petali",
@@ -15086,7 +15344,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798174400
  },
  {
   "id": "squadriglia",
@@ -15123,7 +15382,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798174400
  },
  {
   "id": "lanterne",
@@ -15178,7 +15438,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798175291
  },
  {
   "id": "stanze",
@@ -15229,7 +15490,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798175291
  },
  {
   "id": "guardiani",
@@ -15266,7 +15528,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798175291
  },
  {
   "id": "griglia",
@@ -15331,7 +15594,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798175291
  },
  {
   "id": "comandanti",
@@ -15392,7 +15656,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798245676
  },
  {
   "id": "dite",
@@ -15489,7 +15754,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798176342
  },
  {
   "id": "quota",
@@ -15648,7 +15914,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798176342
  },
  {
   "id": "fermo",
@@ -15717,7 +15984,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798177003
  },
  {
   "id": "pedale",
@@ -15787,7 +16055,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798177003
  },
  {
   "id": "irruzione",
@@ -15882,7 +16151,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798177003
  },
  {
   "id": "vena",
@@ -15993,7 +16263,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798177294
  },
  {
   "id": "torre",
@@ -16076,7 +16347,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798177553
  },
  {
   "id": "frontiera",
@@ -16173,7 +16445,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798177721
  },
  {
   "id": "circolo",
@@ -16249,7 +16522,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798233570
  },
  {
   "id": "base9",
@@ -16301,7 +16575,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798178698
  },
  {
   "id": "sorte",
@@ -16350,7 +16625,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798233570
  },
  {
   "id": "squarci",
@@ -16415,7 +16691,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798179005
  },
  {
   "id": "trentanove",
@@ -16491,7 +16768,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798233570
  },
  {
   "id": "diga",
@@ -16574,7 +16852,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798179194
  },
  {
   "id": "mentemano",
@@ -16649,7 +16928,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798233570
  },
  {
   "id": "pozzo",
@@ -16730,7 +17010,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798179212
  },
  {
   "id": "duescacchiere",
@@ -16789,7 +17070,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798233570
  },
  {
   "id": "guarnigione",
@@ -16843,7 +17125,8 @@
   "muto": true,
   "scorta": {
    "sempre": "persone, colpe e fatti si combinano in ogni inverno"
-  }
+  },
+  "nato": 1798179631
  },
  {
   "id": "seipersei",
@@ -16898,7 +17181,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798233570
  },
  {
   "id": "corva",
@@ -17014,7 +17298,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798180521
  },
  {
   "id": "resolo",
@@ -17067,7 +17352,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798233570
  },
  {
   "id": "rearmato",
@@ -17107,7 +17393,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798233570
  },
  {
   "id": "diventa",
@@ -17127,7 +17414,8 @@
    "Il pedone avanza verso l’alto e prende in diagonale. In cima diventa donna.",
    "I livelli sono sempre nuovi e non finiscono."
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798233570
  },
  {
   "id": "goscuola",
@@ -17150,7 +17438,8 @@
    "Alla fine c’è una partita con i consigli della maestra."
   ],
   "options": [],
-  "muto": true
+  "muto": true,
+  "nato": 1798242519
  },
  {
   "id": "tuttinsieme",
@@ -17211,7 +17500,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798233570
  },
  {
   "id": "circologo",
@@ -17310,7 +17600,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798238121
  },
  {
   "id": "tattica",
@@ -17381,7 +17672,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798233570
  },
  {
   "id": "minaccia",
@@ -17416,7 +17708,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798233570
  },
  {
   "id": "quantovale",
@@ -17451,7 +17744,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798233570
  },
  {
   "id": "maestri",
@@ -17493,7 +17787,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798233570
  },
  {
   "id": "finali",
@@ -17530,7 +17825,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798233570
  },
  {
   "id": "piano",
@@ -17566,7 +17862,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "nato": 1798233570
  },
  {
   "id": "goproblemi",
@@ -17617,7 +17914,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798238551
  },
  {
   "id": "nebbia",
@@ -17676,7 +17974,8 @@
   "muto": true,
   "scorta": {
    "sempre": "storia completa, quattro finali"
-  }
+  },
+  "nato": 1798233570
  },
  {
   "id": "testimoni",
@@ -17740,7 +18039,8 @@
   "muto": true,
   "scorta": {
    "sempre": "storia completa, sei finali"
-  }
+  },
+  "nato": 1798246194
  },
  {
   "id": "bancone",
@@ -17801,7 +18101,8 @@
   "muto": true,
   "scorta": {
    "sempre": "storia completa, sette finali"
-  }
+  },
+  "nato": 1798245676
  },
  {
   "id": "maturita",
@@ -17863,7 +18164,8 @@
   "muto": true,
   "scorta": {
    "sempre": "storia completa, sei finali"
-  }
+  },
+  "nato": 1798245676
  },
  {
   "id": "reinverno",
@@ -17925,7 +18227,8 @@
   "muto": true,
   "scorta": {
    "sempre": "storia completa, sei finali"
-  }
+  },
+  "nato": 1798245676
  },
  {
   "id": "genero",
@@ -17988,7 +18291,8 @@
   "muto": true,
   "scorta": {
    "sempre": "storia completa, sette finali"
-  }
+  },
+  "nato": 1798247176
  },
  {
   "id": "quattroporte",
@@ -18051,7 +18355,8 @@
   "muto": true,
   "scorta": {
    "sempre": "storia completa, sei finali"
-  }
+  },
+  "nato": 1798247176
  },
  {
   "id": "lettere",
@@ -18114,7 +18419,8 @@
   "muto": true,
   "scorta": {
    "sempre": "storia completa, sette finali"
-  }
+  },
+  "nato": 1798263777
  },
  {
   "id": "lampade",
@@ -18175,7 +18481,8 @@
   "muto": true,
   "scorta": {
    "sempre": "storia completa, sei finali"
-  }
+  },
+  "nato": 1798263777
  },
  {
   "id": "paratoia",
@@ -18236,7 +18543,70 @@
   "muto": true,
   "scorta": {
    "sempre": "storia completa, sette finali"
-  }
+  },
+  "nato": 1798263777
+ },
+ {
+  "id": "faccia",
+  "order": 1799.2,
+  "title": "La faccia giusta",
+  "family": "storie",
+  "tags": [
+   "visual novel",
+   "espressioni",
+   "volto",
+   "segreti",
+   "famiglia",
+   "mistero",
+   "Who's Lila",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Una malattia ha fermato la faccia di Lia: adesso la muove lei, un pezzo alla volta. E una voce, di notte, le ha confessato una cosa.",
+  "how": [
+   "È una storia da leggere: tocca per andare avanti. Le parole di Lia sono già scritte. Tu scegli la faccia con cui le dice.",
+   "Muovi sopracciglia, occhi e bocca con le frecce, o trascinandoli con un dito. Più ti allontani dalla faccia vera, più fiato serve.",
+   "Ognuno guarda una parte sola, cerchiata nel suo colore. Ci crede se almeno un’altra parte le dà ragione. La stessa faccia può dire due cose a due persone.",
+   "In alto a destra vedi quanto sospetta Landi: a tre punti si muove prima di te. Sei finali: dal disegno a rami riparti da una scena qualsiasi.",
+   "Si legge in cinque lingue: tocca una parola per il suo significato in quella frase, oppure traduci la frase intera."
+  ],
+  "options": [
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "storia completa, sei finali"
+  },
+  "nato": 1798265210
  },
  {
   "id": "risveglio",
@@ -18292,7 +18662,8 @@
   "scorta": {
    "unica": "Una storia sola, con quattro verità possibili su chi vi ha sepolto: cambia a ogni partita."
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798180865
  },
  {
   "id": "mezzosangue",
@@ -18352,7 +18723,8 @@
    "mai": "viste",
    "ai": 6
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798180898
  },
  {
   "id": "suoceri",
@@ -18440,7 +18812,8 @@
   "muto": true,
   "scorta": {
    "unica": "Una situazione sola: ospiti, parenti e imprevisti si muovono in modo diverso a ogni partita."
-  }
+  },
+  "nato": 1798181336
  },
  {
   "id": "liceo",
@@ -18496,7 +18869,8 @@
   "scorta": {
    "unica": "Una storia sola. A ogni anno cambiano la scuola, le persone e gli incontri, e il finale dipende da te."
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798181381
  },
  {
   "id": "ottavia",
@@ -18589,7 +18963,8 @@
    "mai": "viste",
    "ai": 6
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798181757
  },
  {
   "id": "nomicose",
@@ -18681,7 +19056,8 @@
   "muto": true,
   "scorta": {
    "sempre": "lettere, avversari e risposte cambiano ogni volta"
-  }
+  },
+  "nato": 1798200937
  },
  {
   "id": "equilibrio",
@@ -18751,7 +19127,8 @@
   "scorta": {
    "sempre": "le crisi e le mosse dell’altra potenza cambiano a ogni partita"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798181786
  },
  {
   "id": "santelmo",
@@ -18810,7 +19187,8 @@
    "mai": "viste",
    "ai": 4
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798182099
  },
  {
   "id": "mandato",
@@ -18866,7 +19244,8 @@
   "scorta": {
    "sempre": "eventi, umori e alleati cambiano a ogni mandato"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798182202
  },
  {
   "id": "diplomazia",
@@ -18964,7 +19343,8 @@
   "scorta": {
    "sempre": "gli altri sei decidono da capo a ogni partita"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798182551
  },
  {
   "id": "piano13",
@@ -19023,7 +19403,8 @@
    "mai": "visti",
    "ai": 3
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798182792
  },
  {
   "id": "clan",
@@ -19083,7 +19464,8 @@
    "mai": "visti",
    "ai": 6
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798183004
  },
  {
   "id": "corrente",
@@ -19143,7 +19525,8 @@
    "mai": "visti",
    "ai": 5
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798174400
  },
  {
   "id": "pastelli",
@@ -19192,7 +19575,8 @@
   "scorta": {
    "unica": "Ventiquattro disegni da risolvere, ciascuno in molti modi."
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798183904
  },
  {
   "id": "creatura",
@@ -19263,7 +19647,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798184371
  },
  {
   "id": "segni",
@@ -19314,7 +19699,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798184490
  },
  {
   "id": "indovina",
@@ -19384,7 +19770,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798185429
  },
  {
   "id": "falsario",
@@ -19422,7 +19809,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798185429
  },
  {
   "id": "calligrafia",
@@ -19491,7 +19879,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798185429
  },
  {
   "id": "cinque",
@@ -19528,7 +19917,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798185429
  },
  {
   "id": "marea",
@@ -19566,7 +19956,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798186116
  },
  {
   "id": "corona",
@@ -19603,7 +19994,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798186116
  },
  {
   "id": "bastioni",
@@ -19641,7 +20033,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798186569
  },
  {
   "id": "riparo",
@@ -19683,7 +20076,8 @@
    "livelli": "st",
    "n": 24
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798186569
  },
  {
   "id": "fantasmi",
@@ -19720,7 +20114,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798151433
  },
  {
   "id": "assediante",
@@ -19788,7 +20183,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798234674
  },
  {
   "id": "stretta",
@@ -19815,7 +20211,8 @@
   "scorta": {
    "sempre": "100 livelli pronti, poi se ne creano altri"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798246194
  },
  {
   "id": "duesponde",
@@ -19860,7 +20257,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798247176
  },
  {
   "id": "svela",
@@ -19897,7 +20295,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798186859
  },
  {
   "id": "bolle",
@@ -19934,7 +20333,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798186859
  },
  {
   "id": "disco",
@@ -19987,7 +20387,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798187484
  },
  {
   "id": "corrida",
@@ -20024,7 +20425,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798187484
  },
  {
   "id": "circo",
@@ -20061,7 +20463,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798187484
  },
  {
   "id": "assalto",
@@ -20098,7 +20501,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798188269
  },
  {
   "id": "copertura",
@@ -20135,7 +20539,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798190143
  },
  {
   "id": "spirito",
@@ -20172,7 +20577,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798190805
  },
  {
   "id": "incastri",
@@ -20240,7 +20646,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798231120
  },
  {
   "id": "millenni",
@@ -20298,7 +20705,8 @@
    "f": 0,
    "mai": "visti"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798191582
  },
  {
   "id": "giuramenti",
@@ -20339,7 +20747,8 @@
   "scorta": {
    "sempre": "luoghi, incontri e giuramenti si combinano ogni volta"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798191582
  },
  {
   "id": "settanta",
@@ -20384,7 +20793,8 @@
    "mai": "visti",
    "ai": 6
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798192603
  },
  {
   "id": "terre",
@@ -20425,7 +20835,8 @@
   "scorta": {
    "unica": "Un mondo solo, con 47 luoghi collegati. Non si allunga, ma non si vede tutto in una partita."
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798192603
  },
  {
   "id": "custode",
@@ -20466,7 +20877,8 @@
   "scorta": {
    "unica": "Un librogame scritto: la storia è una sola, le strade per attraversarla molte. Il personaggio e i duelli cambiano."
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798192847
  },
  {
   "id": "dubito",
@@ -20543,7 +20955,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798194246
  },
  {
   "id": "calma",
@@ -20638,7 +21051,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798194246
  },
  {
   "id": "ricercato",
@@ -20707,7 +21121,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798194246
  },
  {
   "id": "bandiera",
@@ -20775,7 +21190,8 @@
    }
   ],
   "muto": true,
-  "dritto": true
+  "dritto": true,
+  "nato": 1798194246
  },
  {
   "id": "villa",
@@ -20853,7 +21269,8 @@
   "scorta": {
    "sempre": "colpevole, arma e stanza cambiano ogni volta"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798194842
  },
  {
   "id": "rioni",
@@ -20941,7 +21358,8 @@
    "f": 1,
    "mai": "viste",
    "ai": 1
-  }
+  },
+  "nato": 1798205037
  },
  {
   "id": "mondo",
@@ -21048,7 +21466,8 @@
   "muto": true,
   "scorta": {
    "sempre": "ogni partita ha una carta, dei nomi e degli obiettivi nuovi"
-  }
+  },
+  "nato": 1798205324
  },
  {
   "id": "mahjong",
@@ -21221,7 +21640,8 @@
   "scorta": {
    "sempre": "mani ed esercizi sempre nuovi"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798208664
  },
  {
   "id": "fionda",
@@ -21278,7 +21698,8 @@
   "scorta": {
    "livelli": "stelle",
    "n": 60
-  }
+  },
+  "nato": 1798194842
  },
  {
   "id": "battito",
@@ -21329,7 +21750,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798194842
  },
  {
   "id": "pasticceria",
@@ -21373,7 +21795,8 @@
    "livelli": "stelle",
    "n": 240
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798195475
  },
  {
   "id": "torri",
@@ -21398,7 +21821,8 @@
    "livelli": "fatti",
    "n": 120
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798196729
  },
  {
   "id": "vialibera",
@@ -21442,7 +21866,8 @@
    "livelli": "stelle",
    "n": 240
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798196000
  },
  {
   "id": "caduta",
@@ -21481,7 +21906,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798196000
  },
  {
   "id": "pulsa",
@@ -21518,7 +21944,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798196000
  },
  {
   "id": "alba",
@@ -21580,7 +22007,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798178698
  },
  {
   "id": "cucciolo",
@@ -21615,7 +22043,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798197470
  },
  {
   "id": "tribu",
@@ -21726,7 +22155,8 @@
     ]
    }
   ],
-  "muto": true
+  "muto": true,
+  "nato": 1798198389
  },
  {
   "id": "focolaio",
@@ -21782,7 +22212,8 @@
   "muto": true,
   "scorta": {
    "sempre": "la malattia e il mondo reagiscono in modo diverso ogni volta"
-  }
+  },
+  "nato": 1798198389
  },
  {
   "id": "confessione",
@@ -21867,7 +22298,8 @@
    "f": 0,
    "ai": 8
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798199081
  },
  {
   "id": "lacena",
@@ -21909,7 +22341,8 @@
   "scorta": {
    "sempre": "invitati, legami, segreti e obiettivo cambiano ogni sera"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798199115
  },
  {
   "id": "giudice",
@@ -21954,7 +22387,8 @@
    "f": 0,
    "ai": 8
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798200213
  },
  {
   "id": "unavita",
@@ -22023,7 +22457,8 @@
    "mai": "vissuti",
    "ai": 16
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798201308
  },
  {
   "id": "borgo",
@@ -22070,7 +22505,8 @@
    "mai": "viste",
    "ai": 14
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798201428
  },
  {
   "id": "sala",
@@ -22118,7 +22554,8 @@
    "mai": "viste",
    "ai": 5
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798201619
  },
  {
   "id": "erede",
@@ -22165,7 +22602,8 @@
    "mai": "giocate",
    "ai": 1
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798201961
  },
  {
   "id": "lago",
@@ -22213,7 +22651,8 @@
    "mai": "viste",
    "ai": 1
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798202203
  },
  {
   "id": "compagnia",
@@ -22261,7 +22700,8 @@
    "mai": "viste",
    "ai": 10
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798202382
  },
  {
   "id": "inquisitore",
@@ -22309,7 +22749,8 @@
    "mai": "visti",
    "ai": 4
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798202411
  },
  {
   "id": "decreti",
@@ -22357,7 +22798,8 @@
    "mai": "viste",
    "ai": 8
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798202881
  },
  {
   "id": "rovina",
@@ -22405,7 +22847,8 @@
    "mai": "viste",
    "ai": 1
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798202969
  },
  {
   "id": "consiglio",
@@ -22448,7 +22891,8 @@
   "muto": true,
   "scorta": {
    "sempre": "Campi, eserciti e ordini cambiano a ogni battaglia."
-  }
+  },
+  "nato": 1798203381
  },
  {
   "id": "tombola",
@@ -22540,7 +22984,8 @@
    "mai": "sentite",
    "ai": 60
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798199551
  },
  {
   "id": "fiera",
@@ -22618,7 +23063,8 @@
    "mai": "sentite",
    "ai": 60
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798200049
  },
  {
   "id": "ilmorto",
@@ -22726,7 +23172,8 @@
    "mai": "sentite",
    "ai": 60
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798200419
  },
  {
   "id": "senzafili",
@@ -22796,7 +23243,8 @@
   "scorta": {
    "sempre": "frase, ordine e malintesi cambiano ogni volta"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798200758
  },
  {
   "id": "morra",
@@ -22884,7 +23332,8 @@
   "scorta": {
    "sempre": "parenti, dita e grida non si ripetono"
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798200568
  },
  {
   "id": "ciuccio",
@@ -22980,6 +23429,7 @@
    "mai": "sentite",
    "ai": 60
   },
-  "dritto": true
+  "dritto": true,
+  "nato": 1798200758
  }
 ]

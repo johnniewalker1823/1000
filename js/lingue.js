@@ -3,6 +3,7 @@
 // Il gioco ha un file lingue.js con: export default `…` (testi), export const voci = { en, de, ru, zh } (parole ricorrenti), export const fuori = […] (frasi che restano in italiano)
 //   Casa <c> aveva fame.                <c> è un pezzo che cambia (un nome, un numero): se è fra i testi si traduce anche lui
 //     en House <c> was{era} hungry{affamata}.      parola{senso qui}, come nelle storie; in cinese parole separate da spazi, in russo accento scritto
+//   Se una persona può essere uomo o donna: nella frase italiana {o|a} (vale per tutte e due le forme), nella traduzione <he|she>, anche dentro un significato; decide T.sesso ('m' o 'f'), messo dal gioco prima di scrivere la frase
 // Pagine (Tavolo):   class extends InLingue(Tavolo, lingue) → ${this.tt(frase)}   ${this.scelta(frase, azione, valore)}   ${this.tastoTra()}
 // Disegnati (Base):  const T = new Testi(lingue); T.liscio(l, frase); righe(g, frase, larghezza, l); new Lettura(...) per fermarsi a leggere
 import { pezzi, liscia, voci as leggiVoci } from './romanzo.js';
@@ -10,21 +11,24 @@ import { carica } from './parole.js';
 import { bt, esc } from './tavolo.js';
 export const LI = ['en', 'de', 'ru', 'zh'];
 const re = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// <uomo|donna> → la forma giusta; dentro ci possono stare significati {senso|pinyin}
+export const genere = (t, s) => t.replace(/<((?:[^<>|{}]|\{[^{}]*\})*)\|((?:[^<>|{}]|\{[^{}]*\})*)>/g, s === 'f' ? '$2' : '$1');
+const duplici = it => { const r = /\{([^{}|]*)\|([^{}]*)\}/g; return r.test(it) ? [it.replace(r, '$1'), it.replace(r, '$2')] : [it]; };
 export class Testi {
   constructor({ default: testo, voci = {} }) {
     this.per = new Map(); this.forme = []; let x; for (const [k, r] of testo.split('\n').entries()) {
       if (!r.trim()) continue; const m = /^\s+(en|de|ru|zh)\s+(.*)$/.exec(r); if (m) { if (!x) throw new Error(`lingue, riga ${k + 1}: traduzione senza frase`); x[m[1]] = m[2].trim(); continue; }
-      const it = r.trim(); if (this.per.has(it)) throw new Error(`lingue, riga ${k + 1}: «${it}» c’è due volte`); this.per.set(it, x = {}); const n = [...it.matchAll(/<(\w)>/g)].map(q => q[1]); if (n.length) this.forme.push({ n, x, r: new RegExp('^' + it.split(/<\w>/).map(re).join('(.+?)') + '$'), l: it.length });
+      x = {}; for (const it of duplici(r.trim())) { if (this.per.has(it)) throw new Error(`lingue, riga ${k + 1}: «${it}» c’è due volte`); this.per.set(it, x); const n = [...it.matchAll(/<(\w)>/g)].map(q => q[1]); if (n.length) this.forme.push({ n, x, r: new RegExp('^' + it.split(/<\w>/).map(re).join('(.+?)') + '$'), l: it.length }); }
     }
     this.forme.sort((a, b) => b.l - a.l); this.V = Object.fromEntries(LI.map(l => [l, { ...leggiVoci(COMUNI[l]), ...leggiVoci(voci[l]) }])); this.mem = new Map(); this.senza = new Set();
   }
   // frase italiana → traduzione con i significati dentro, o null
   di(l, it) {
-    const k = l + it; if (this.mem.has(k)) return this.mem.get(k); let t = this.per.get(it)?.[l] || null; if (!t) for (const f of this.forme) { const m = f.r.exec(it); if (!m || !f.x[l]) continue; t = f.n.reduce((s, n, i) => s.replaceAll(`<${n}>`, () => this.di(l, m[i + 1]) || m[i + 1]), f.x[l]); break; }
+    const k = l + (this.sesso || '') + it; if (this.mem.has(k)) return this.mem.get(k); let t = this.per.get(it)?.[l] || null; if (!t) for (const f of this.forme) { const m = f.r.exec(it); if (!m || !f.x[l]) continue; t = f.n.reduce((s, n, i) => s.replaceAll(`<${n}>`, () => this.di(l, m[i + 1]) || m[i + 1]), f.x[l]); break; } if (t) t = genere(t, this.sesso);
     if (!t && /\p{L}/u.test(it)) this.senza.add(it); if (this.mem.size > 900) this.mem.clear(); this.mem.set(k, t); return t;
   }
   pezzi(l, it) { const t = this.di(l, it); return t && pezzi(t, l, this.V[l]); }
-  liscio(l, it) { if (l === 'it') return it; const k = '=' + l + it; if (!this.mem.has(k)) { const t = this.di(l, it); this.mem.set(k, t ? liscia(t, l) : it); } return this.mem.get(k); }
+  liscio(l, it) { if (l === 'it') return it; const k = '=' + l + (this.sesso || '') + it; if (!this.mem.has(k)) { const t = this.di(l, it); this.mem.set(k, t ? liscia(t, l) : it); } return this.mem.get(k); }
   // parole toccabili; senza traduzione (lettere create con l’AI) resta l’italiano
   html(l, it, tr) { const P = l !== 'it' && this.pezzi(l, it); if (!P) return esc(it); return `<span lang="${l}">${P.map(p => p.s !== undefined ? esc(p.s) : `<span class="pa" data-a="parola" data-no data-muto data-w="${esc(l === 'ru' ? p.a : p.w)}" data-g="${esc(p.g)}"${p.p ? ` data-p="${esc(p.p)}"` : ''}>${esc(p.w)}</span>`).join('')}</span>${tr ? `<span class="ltr">${esc(it)}</span>` : ''}`; }
 }
