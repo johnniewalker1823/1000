@@ -300,7 +300,7 @@ Il gioco delle parole usa anche quei brani: testo scaricato in base a titolo e c
 **Gioco per chi ha amato i Soprano:** proposta in `idee/due-famiglie.md`, in attesa di un sì.
 
 ## 26 dicembre: stato
-- **Fatti:** Nebbia di sale (`nebbia`), La compagnia del re d'inverno (`reinverno`, B14), Il bar vicino alla stazione (`bancone`, B8), L'ultimo anno (`maturita`, B9), Atto di morte (`duementi`, il duello tipo Death Note), Cinque comandanti (`comandanti`, bullet hell con comandanti giganti), Il verso dopo (`versodopo`, parole delle canzoni: testi presi dal telefono da lrclib.net, mai nel repo), Il secondo testimone (`testimoni`, B1), La stretta (`stretta`, D9).
-- **In lavorazione:** `lettere` (B18), `accademia` (tennis con storia), `genero` (B16), `quattroporte` (B21), `pianeti` (R3), `cinquesecondi` (T6), `squadra5` (T1).
-- **Da fare:** B19, B23–B28; R1, R2, R4, R7, T2, T4, T5, T7, T9; D5; RPG (O11, creature, A1, A6, A7, A8, A12, A13); lingue nelle cinque storie vecchie (risveglio, mezzosangue, suoceri, liceo, ottavia).
+- **Fatti:** Nebbia di sale (`nebbia`), La compagnia del re d'inverno (`reinverno`, B14), Il bar vicino alla stazione (`bancone`, B8), L'ultimo anno (`maturita`, B9), Atto di morte (`duementi`, il duello tipo Death Note), Cinque comandanti (`comandanti`, bullet hell con comandanti giganti), Il verso dopo (`versodopo`, parole delle canzoni: testi presi dal telefono da lrclib.net, mai nel repo), Il secondo testimone (`testimoni`, B1), La stretta (`stretta`, D9), Due sponde (`duesponde`, D5), Tira piano (`genero`, B16), Una porta per sera (`quattroporte`, B21), Il quinto secondo (`cinquesecondi`, T6), Cinque al valico (`squadra5`, T1).
+- **In lavorazione:** `lettere` (B18), `accademia` (tennis con storia), `pianeti` (R3), B23, R1.
+- **Da fare:** B19, B24–B28; R2, R4, R7, T2, T4, T5, T7, T9; RPG (O11, creature, A1, A6, A7, A8, A12, A13); lingue nelle cinque storie vecchie (risveglio, mezzosangue, suoceri, liceo, ottavia).
 - Pubblicare solo giochi finiti: si costruisce da una copia pulita, lasciando fuori le cartelle in lavorazione.

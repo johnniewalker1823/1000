@@ -10629,6 +10629,188 @@
   "dritto": true
  },
  {
+  "id": "cinquesecondi",
+  "order": 1182,
+  "title": "Il quinto secondo",
+  "family": "strategia",
+  "tags": [
+   "tattica",
+   "turni insieme",
+   "squadra",
+   "previsione",
+   "Frozen Synapse",
+   "edificio",
+   "simulazione"
+  ],
+  "blurb": "Due squadre scrivono gli ordini di nascosto. Poi cinque secondi succedono insieme, per tutti.",
+  "how": [
+   "Tocca una persona e traccia la strada con il dito. Su ogni punto puoi dire dove guardare, dove mirare, quanto aspettare, quando stare giù.",
+   "Tocca anche chi hai contro e traccia quello che pensi che farà: la prova ti mostra come finirebbe.",
+   "Niente caso: chi è fermo e in mira batte chi si muove, il riparo conta, e conta chi vede per primo.",
+   "Dopo ogni azione puoi rivederla piano e leggere perché è andata così."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Chi comanda l’altra squadra",
+    "values": [
+     [
+      "facile",
+      "Impulsivo"
+     ],
+     [
+      "medio",
+      "Accorto"
+     ],
+     [
+      "difficile",
+      "Calcolatore"
+     ]
+    ]
+   },
+   {
+    "id": "prove",
+    "label": "Le tre prove",
+    "values": [
+     [
+      "miste",
+      "Tutte diverse"
+     ],
+     [
+      "elimina",
+      "Solo scontri"
+     ],
+     [
+      "difendi",
+      "Solo la sala"
+     ],
+     [
+      "scorta",
+      "Solo l’accompagnamento"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Azione",
+    "values": [
+     [
+      "calmo",
+      "Calma"
+     ],
+     [
+      "vero",
+      "Tempo vero"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "sempre": "edifici e squadre cambiano ogni volta"
+  }
+ },
+ {
+  "id": "squadra5",
+  "order": 1183,
+  "title": "Cinque al valico",
+  "family": "strategia",
+  "tags": [
+   "xcom",
+   "squadra",
+   "soldati",
+   "coperture",
+   "turni",
+   "tattica"
+  ],
+  "blurb": "Cinque alla volta, dietro un muretto, con la neve alle spalle. Chi muore non torna.",
+  "how": [
+   "Tocca uno dei tuoi, poi dove mandarlo: prima di muovere vedi la strada, le coperture e chi ti vede da lì.",
+   "Tocca un avversario per la probabilità di colpirlo, voce per voce. Chi è preso senza copertura dal suo lato è facile da colpire e soffre di più.",
+   "Fra una missione e l’altra scegli chi mandare, chi curare, che cosa studiare e quale posto lasciare scoperto."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Partita",
+    "values": [
+     [
+      "campagna",
+      "Campagna, otto settimane"
+     ],
+     [
+      "singola",
+      "Missione singola"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "tipo",
+    "label": "Missione singola",
+    "values": [
+     [
+      "caso",
+      "A caso"
+     ],
+     [
+      "sgombera",
+      "Sgombero"
+     ],
+     [
+      "recupera",
+      "Recupero"
+     ],
+     [
+      "sabota",
+      "Sabotaggio"
+     ],
+     [
+      "tieni",
+      "Tenuta"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Mosse degli avversari",
+    "values": [
+     [
+      "calmo",
+      "Con calma"
+     ],
+     [
+      "svelto",
+      "Svelte"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "sempre": "a ogni partita il terreno, le squadre e le persone sono nuovi"
+  }
+ },
+ {
   "id": "barman",
   "order": 1200,
   "title": "Il barman",
@@ -17436,6 +17618,132 @@
   }
  },
  {
+  "id": "genero",
+  "order": 1795,
+  "title": "Tira piano",
+  "family": "storie",
+  "tags": [
+   "visual novel",
+   "famiglia",
+   "matrimonio",
+   "padre e figlia",
+   "provincia",
+   "pesca",
+   "commedia",
+   "I'm against this marriage",
+   "我反对这门婚事",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Un padre senza più lavoro, una figlia che si sposa fra due anni, un fidanzato che misura i muri di casa. Avrà ragione a non fidarsi?",
+  "how": [
+   "È una storia da leggere: tocca per andare avanti e scegli che cosa fare. Una scena alla volta si salva da sola.",
+   "In alto a destra vedi i soldi in casa e il filo fra Ettore e la figlia: più c’è fiducia, più sono vicini. Se il filo è rosso e teso, sta per rompersi.",
+   "Tocca quel riquadro per aprire il quaderno di casa: due anni di stagioni, con quello che è entrato e uscito.",
+   "Quello che dici, o che tieni nascosto, torna fuori scene dopo. Sette finali: dal disegno a rami in alto riparti da una scena qualsiasi.",
+   "Si legge in cinque lingue: tocca una parola per il suo significato in quella frase, oppure traduci la frase intera."
+  ],
+  "options": [
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "storia completa, sette finali"
+  }
+ },
+ {
+  "id": "quattroporte",
+  "order": 1796,
+  "title": "Una porta per sera",
+  "family": "storie",
+  "tags": [
+   "visual novel",
+   "gotico",
+   "mistero",
+   "casa vuota",
+   "epoche",
+   "famiglia",
+   "memoria",
+   "segreti",
+   "The House in Fata Morgana",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Una casa vuota, un custode che ti riconosce, quattro porte e quattro epoche. In ogni stanza c’è la stessa stufa, e qualcuno che ha freddo.",
+  "how": [
+   "È una storia da leggere: tocca per andare avanti e scegli che cosa fare. Una scena alla volta si salva da sola.",
+   "Le quattro porte si aprono nell’ordine che vuoi. Quello che hai già visto cambia ciò che capisci nelle stanze dopo, e la casa si trasforma.",
+   "Alla fine di ogni porta puoi fare una domanda sola. Da quello che chiedi dipende che cosa verrà fuori dietro la quinta.",
+   "Il tasto con la casa mostra le stanze viste e le cose che tornano sempre. Dopo la quinta porta raccontano altro.",
+   "Sei finali. Dal disegno a rami in alto rivedi le scene passate e riparti da una qualsiasi. Si legge in cinque lingue: tocca una parola per il suo significato in quella frase."
+  ],
+  "options": [
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "storia completa, sei finali"
+  }
+ },
+ {
   "id": "risveglio",
   "order": 1800,
   "title": "Il risveglio",
@@ -18946,6 +19254,51 @@
   "scorta": {
    "sempre": "100 livelli pronti, poi se ne creano altri"
   },
+  "dritto": true
+ },
+ {
+  "id": "duesponde",
+  "order": 2112,
+  "title": "Due sponde",
+  "family": "difesa",
+  "tags": [
+   "assalto",
+   "castelli",
+   "strategia",
+   "simultaneo",
+   "bluff",
+   "tower defense"
+  ],
+  "blurb": "Difendi e attacchi nello stesso momento, contro chi sta facendo lo stesso. Ogni moneta va nelle mura o nell’assalto.",
+  "how": [
+   "Tre strade fra due castelli. Tutti e due danno gli ordini in segreto, poi partono insieme.",
+   "Tocca una carta e poi una strada. Le truppe combattono in questo turno; mura, torri e mulini restano.",
+   "Picchieri battono cavalieri, cavalieri battono arieti, arieti battono mura. Le torri fermano chi va piano.",
+   "Chi attacca su una strada la difende anche: le due schiere si incontrano a metà.",
+   "Un mulino dà una moneta in più a ogni turno, ma è il primo a bruciare. Dopo 12 turni vince il castello più intero.",
+   "L’avversario non vede i tuoi ordini. Al livello difficile, però, impara su quali strade attacchi di solito."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
   "dritto": true
  },
  {
