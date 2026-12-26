@@ -16006,79 +16006,6 @@
   "muto": true
  },
  {
-  "id": "nebbia",
-  "order": 1704,
-  "title": "Scacchi nella nebbia",
-  "family": "scacchi",
-  "tags": [
-   "scacchi",
-   "dark chess",
-   "nebbia",
-   "deduzione"
-  ],
-  "blurb": "Vedi solo le caselle che i tuoi pezzi possono raggiungere. Il resto va dedotto.",
-  "how": [
-   "Le caselle scure sono nella nebbia: lì può esserci di tutto.",
-   "Nessuno ti avvisa dello scacco. Vince chi prende il re.",
-   "Le ombre chiare ricordano dove hai visto un pezzo l’ultima volta. Potrebbe essersi già spostato.",
-   "Anche l’avversario vede solo quello che raggiungono i suoi pezzi."
-  ],
-  "options": [
-   {
-    "id": "livello",
-    "label": "Avversario",
-    "values": [
-     [
-      "medio",
-      "Medio"
-     ],
-     [
-      "facile",
-      "Facile"
-     ],
-     [
-      "difficile",
-      "Forte"
-     ],
-     [
-      "maestro",
-      "Fortissimo"
-     ]
-    ]
-   },
-   {
-    "id": "appunti",
-    "label": "Ombre dei pezzi visti",
-    "values": [
-     [
-      "si",
-      "Sì"
-     ],
-     [
-      "no",
-      "No, le tengo a mente"
-     ]
-    ]
-   },
-   {
-    "id": "vista",
-    "label": "Scacchiera",
-    "comune": "scacchi",
-    "values": [
-     [
-      "piana",
-      "Dall’alto"
-     ],
-     [
-      "3d",
-      "In 3D"
-     ]
-    ]
-   }
-  ],
-  "muto": true
- },
- {
   "id": "duescacchiere",
   "order": 1705,
   "title": "Due scacchiere",
@@ -16964,6 +16891,65 @@
    }
   ],
   "muto": true
+ },
+ {
+  "id": "nebbia",
+  "order": 1790,
+  "title": "Nebbia di sale",
+  "family": "storie",
+  "tags": [
+   "visual novel",
+   "viaggi nel tempo",
+   "famiglie",
+   "generazioni",
+   "segreti",
+   "Dark",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Il traghetto di tuo nonno, nelle notti di nebbia, attracca in un altro anno. Tre famiglie, tre epoche, una ragazza che nessuno ha visto morire.",
+  "how": [
+   "È una storia da leggere: tocca per andare avanti e scegli che cosa fare. Una scena alla volta si salva da sola.",
+   "Quello che qualcuno ha visto non si può cambiare. Quello che nessuno ha visto è ancora da decidere: lì contano le tue scelte.",
+   "Quattro finali. Dal disegno a rami in alto rivedi le scene passate e riparti da una qualsiasi per provare un’altra strada.",
+   "Si legge in cinque lingue: tocca una parola per il suo significato in quella frase, oppure traduci la frase intera."
+  ],
+  "options": [
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "lingua",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "storia completa, quattro finali"
+  }
  },
  {
   "id": "risveglio",

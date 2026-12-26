@@ -297,3 +297,4 @@ Il gioco delle parole usa anche quei brani: testo scaricato in base a titolo e c
 **Lingue nelle storie:** toccando una parola si vede il significato **in quella frase**, e un tasto traduce l'intera frase. Le traduzioni si scrivono insieme al testo (funzionano senza rete), non prese da un vocabolario generico.
 **Visual novel con l'atmosfera di Dark: sì** (scelta da chi gioca). Una telenovela con i viaggi nel tempo: le stesse famiglie in epoche diverse, i rapporti fra le generazioni. Trama, luogo, personaggi e meccanismo del tempo del tutto nuovi.
 **Storie ispirate a opere esistenti:** mai la stessa trama con i dettagli cambiati. Chi gioca conosce gli originali: si copiano solo le dinamiche e l'atmosfera, mai svolte, personaggi, finali o rivelazioni. Vale per le visual novel, il duello alla Death Note, i giochi di ruolo.
+**Gioco per chi ha amato i Soprano:** proposta in `idee/due-famiglie.md`, in attesa di un sì.

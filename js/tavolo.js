@@ -14,7 +14,7 @@ export class Tavolo extends Base {
     this.el.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled && !this.over) { api.buzz(8); this.fai(b.dataset.a, b.dataset.v, b); } });
     const m = this.constructor.musica; if (m && store.get('sottofondo', false)) { const r = this.r; this.startSong(`gen:${m}:${[0, 0, 0, 0].map(() => r.int(1, 46000)).join(':')}`, { loop: true, delay: .6, count: 0 }); this.pl.out.gain.value *= this.constructor.vol ?? .4; }
   }
-  get chiave() { return 'partita:' + Object.values(this.api.opt).join('/'); }
+  get chiave() { return 'partita:' + Object.entries(this.api.opt).filter(x => x[0] !== 'testo').map(x => x[1]).join('/'); }
   // da chiamare alla fine del costruttore del gioco
   avvia() { const v = !this.api.nuova && this.api.load(this.chiave); if (v) { this.s = v; this.ripresa = true; } else this.s = this.nuova(); this.disegna(); }
   salva() { if (!this.over && this.s) this.api.save(this.chiave, this.s); }

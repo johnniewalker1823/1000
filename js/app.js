@@ -83,7 +83,7 @@ function list() {
 }
 // Novità: i giochi arrivati (o rifatti: campo «rifatto» in meta.json) con l'ultima versione che ne ha portati. Ogni telefono tiene il suo conto
 let nuovi = new Set();
-function contaNovita() { const K = games.map(g => g.id + (g.rifatto ? '.' + g.rifatto : '')), q = store.get('novita'); let n = q ? K.filter(k => !q.visti.includes(k)) : store.get('menu') || store.get('best') ? ['trovalo', 'goscuola', 'orecchiomente', 'girate.1', 'orchestra.1', 'goproblemi', 'circologo', 'fotogrammi.1'].filter(k => K.includes(k)) : []; if (!n.length) n = q?.nuovi || []; nuovi = new Set(n.map(k => k.split('.')[0])); store.set('novita', { visti: K, nuovi: n }); }
+function contaNovita() { const K = games.map(g => g.id + (g.rifatto ? '.' + g.rifatto : '')), q = store.get('novita'); let n = q ? K.filter(k => !q.visti.includes(k)) : store.get('menu') || store.get('best') ? ['nebbia', 'trovalo', 'goscuola', 'orecchiomente', 'girate.1', 'orchestra.1', 'goproblemi', 'circologo', 'fotogrammi.1'].filter(k => K.includes(k)) : []; if (!n.length) n = q?.nuovi || []; nuovi = new Set(n.map(k => k.split('.')[0])); store.set('novita', { visti: K, nuovi: n }); }
 // Scelta del brano: quelli del gioco, i tuoi e quelli registrati
 let registrati = [];
 const conBrano = g => g.options?.some(o => o.id === 'brano');
@@ -93,7 +93,7 @@ const completa = () => games.forEach(g => (g.options || []).forEach(o => {
 }));
 const optsOf = g => { const saved = store.get('opt:' + g.id, {}); return Object.fromEntries((g.options || []).map(o => [o.id, (q => o.values.some(v => v[0] === q) ? q : o.values[0][0])((o.comune && store.get('comune:' + o.comune)) || saved[o.id])])); };
 // la vista non cambia il gioco: record e partite in corso sono gli stessi
-const scelte = o => Object.entries(o).filter(x => x[0] !== 'vista' && x[0] !== 'traccia').map(x => x[1]).join('/'), keyOf = o => scelte(o) || '-';
+const scelte = o => Object.entries(o).filter(x => x[0] !== 'vista' && x[0] !== 'traccia' && x[0] !== 'testo').map(x => x[1]).join('/'), keyOf = o => scelte(o) || '-';
 // i brani di chi gioca possono essere centinaia: se ne vedono pochi, gli altri si cercano
 const tuoi = (o, vs, ora) => { const u = store.get('mieiultimi', []).map(x => 'mio:' + x), primi = [vs[0], ...vs.slice(1).filter(v => v[0] === ora), ...vs.slice(1).filter(v => v[0] !== ora).sort((a, b) => (u.indexOf(b[0]) >= 0) - (u.indexOf(a[0]) >= 0))].slice(0, 7), c = ([v, l]) => `<button class="chip" role="radio" data-o="${o.id}" data-v="${v}" aria-checked="${ora === v}">${esc(l)}</button>`; return `<small>La tua musica</small><div id="mpochi">${primi.map(c).join('')}</div>${vs.length > 7 ? `<input class="search" id="mtrova" placeholder="Cerca fra ${vs.length - 1} brani" aria-label="Cerca fra i tuoi brani" style="margin-top:10px">` : ''}`; };
 function detail(g) {
@@ -241,6 +241,7 @@ function start(meta, opt, Game, nuova) {
     g: cv.getContext('2d'), W: 0, H: 0, opt, nuova, fx: new Fx(), audio,
     loadSong, brani: () => { completa(); return [...store.get('musica', []).map(x => [x.id, x.n]), ...registrati.map(x => ['reg:' + x.id, x.title]), ...miei.pronti().map(b => ['mio:' + b.id, miei.titolo(b)])]; },
     buzz: ms => { if (store.get('vibra', true)) navigator.vibrate?.(ms); },
+    comune: (id, k, v) => { store.set('comune:' + k, v); store.set('opt:' + meta.id, { ...store.get('opt:' + meta.id, {}), [id]: v }); },
     load: k => store.get(`g:${meta.id}:${k}`), save: (k, v) => store.set(`g:${meta.id}:${k}`, v),
     // Mostra delle scelte sopra il gioco: choose(titolo, [[nome, descrizione]]) → indice
     choose: (title, items) => new Promise(res => {
