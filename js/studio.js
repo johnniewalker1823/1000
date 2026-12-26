@@ -83,7 +83,9 @@ export class Studio extends Tavolo {
   }
   // un tocco sullo studio fa passare subito quello che si sta aspettando
   svelto() { if (this.scad) this.scad.t = 0; }
-  disegna() { if (this.over) return; this.scad = null; this.scena_(this.scena()); const h = this.html(); if (h !== this.uh) { const era = prima(this.corpo), top = this.corpo.scrollTop, uguale = this.pagina === this.s.fase; this.corpo.innerHTML = h; this.uh = h; this.corpo.scrollTop = uguale ? top : 0; if (uguale) dopo(this.corpo, era, {}); this.pagina = this.s.fase; } this.orol(); this.dopo?.(); }
+  disegna() { if (this.over) return; this.scad = null; this.scena_(this.scena()); const h = this.html(); if (h !== this.uh) { const era = prima(this.corpo), top = this.corpo.scrollTop, uguale = this.pagina === this.s.fase; this.pagina_(h, uguale); this.uh = h; this.corpo.scrollTop = uguale ? top : 0; if (uguale) dopo(this.corpo, era, {}); this.pagina = this.s.fase; } this.orol(); this.dopo?.(); }
+  // nella stessa fase si cambiano solo i pezzi diversi: la tastiera resta la stessa sotto le dita, e due lettere veloci non si perdono
+  pagina_(h, uguale) { const t = document.createElement('template'); t.innerHTML = h; const N = [...t.content.children], X = N.map(e => e.outerHTML), V = [...this.corpo.children]; if (uguale && this.ux && V.length === N.length && this.ux.length === N.length) N.forEach((e, i) => { if (X[i] !== this.ux[i]) V[i].replaceWith(e); }); else this.corpo.replaceChildren(...N); this.ux = X; }
   scena_(S) {
     if (this.visti.che !== S.che) { this.visti.che = S.che; this.prec = {}; }
     const co = this.palco.querySelector('.stu-co'), kc = S.cond.es || 'sorride'; if (this.visti.co !== kc) { this.visti.co = kc; co.innerHTML = attore(this.cond.a, kc); }
