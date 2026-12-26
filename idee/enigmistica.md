@@ -2,7 +2,10 @@
 
 In lavorazione: **Rebus** (indizi e spiegazione completa) e **La pagina degli enigmi** (sciarada, scarto, zeppa, lucchetto, bifronte, indovinelli… ognuno con il tasto che spiega come funziona). I **Cruciverba** sono già spostati qui.
 
-Dimmi i numeri che vuoi tenere. Con ★ quelli da cui comincerei io.
+**Scelti: 1, 2, 7, 9, 11, 17, 21.** Gli altri non si ripropongono. In più, chiesto dalla persona: il **cruciverba criptico** all'inglese (come quello del Financial Times), in inglese, con una scuola.
+La 7 (crittografie mnemoniche) non era chiara: la spiegazione deve essere la parte più curata.
+
+Ordini: crittografate 1353, Bersaglio 1354, mnemoniche 1355, sudoku 1356, quesiti logici 1357, quesiti con la storia 1358, ispettore 1359, criptico 1360.
 
 ## Parole
 1. **Parole crociate crittografate** ★ Nessuna definizione: a numero uguale corrisponde lettera uguale, e si parte da due o tre lettere date.
