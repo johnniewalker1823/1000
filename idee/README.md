@@ -324,3 +324,4 @@ Il gioco delle parole usa anche quei brani: testo scaricato in base a titolo e c
 - **«Possiamo fare che non la scordi più?» (26 dicembre):** la regola «un difetto si cerca in tutti i giochi» diventa un registro che blocca la pubblicazione (`tests/difetti.json`).
 - **Giochi tv sbagliati (26 dicembre):** ruota che non gira e lettere che non si scelgono, risposte da scrivere e non da toccare, tempi troppo veloci per capire. Prima di rifare un programma si legge il regolamento.
 - **Kart e Gravità zero (26 dicembre):** controllare se la derapata funziona bene; e se in Gravità zero la folla, con cui è difficilissimo passare senza urtare, fa parte del gioco.
+- **Tipo Chinese Parents (26 dicembre):** chiesta una lista di idee: `idee/genitori.md`, venti voci. In attesa della scelta; quelle non scelte non si ripropongono.
