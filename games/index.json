@@ -4434,6 +4434,82 @@
   "nato": 1798185429
  },
  {
+  "id": "tassista",
+  "order": 314,
+  "title": "Il tassista",
+  "family": "memoria",
+  "tags": [
+   "taxi",
+   "Roma",
+   "strade",
+   "mappa",
+   "orientamento",
+   "città",
+   "guida",
+   "The Knowledge",
+   "vie"
+  ],
+  "blurb": "Le strade vere di Roma, da imparare a memoria. Guardi la mappa prima, poi guidi senza.",
+  "how": [
+   "Sale un cliente e dice dove va. Guarda la mappa quanto vuoi, o fatti spiegare la strada una volta: poi sparisce tutto.",
+   "In viaggio vedi solo quello che hai attorno. Tocca una strada per prenderla; se non tocchi niente il taxi tira dritto finché può.",
+   "Nessuno ti dice se sbagli. Torna indietro, fai il giro, vai piano per leggere civici e insegne, cerca la targa della via.",
+   "Quando pensi di essere davanti alla porta giusta, premi «È qui». Solo dopo vedi dove sei passato e dove hai sbagliato.",
+   "Le vie percorse restano nella tua mappa. La zona si allarga da sola quando la conosci, oppure la allarghi dove vuoi."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Corse",
+    "values": [
+     [
+      "facile",
+      "Corte"
+     ],
+     [
+      "medio",
+      "Medie"
+     ],
+     [
+      "difficile",
+      "Lunghe"
+     ]
+    ]
+   },
+   {
+    "id": "nomi",
+    "label": "Nomi delle vie",
+    "values": [
+     [
+      "vista",
+      "In vista"
+     ],
+     [
+      "targa",
+      "Da cercare"
+     ]
+    ]
+   },
+   {
+    "id": "incroci",
+    "label": "Agli incroci",
+    "values": [
+     [
+      "dritto",
+      "Tira dritto"
+     ],
+     [
+      "fermo",
+      "Si ferma"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "nato": 1798305333
+ },
+ {
   "id": "kart",
   "order": 400,
   "title": "Gran Premio Kart",
@@ -21540,6 +21616,71 @@
   },
   "dritto": true,
   "nato": 1798181757
+ },
+ {
+  "id": "ripicca",
+  "order": 1805,
+  "title": "Per ripicca",
+  "family": "storie",
+  "tags": [
+   "visual novel",
+   "commedia romantica",
+   "romantico",
+   "amore",
+   "Londra",
+   "matrimonio",
+   "Natale",
+   "rivali",
+   "finti fidanzati",
+   "litigi",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Nina e Theo organizzano matrimoni e non si sopportano. Hanno quattro settimane, una sposa indecisa, un solo ombrello, e una nonna convinta che siano fidanzati.",
+  "how": [
+   "È una storia da leggere: tocca per andare avanti e scegli che cosa dire e dove guardare.",
+   "Quando Theo punzecchia Nina comincia il botta e risposta: guarda la sua faccia e scegli attacco, parata o verità. Se la risposta è a tono si accende una lampadina della ghirlanda. Non c’è fretta.",
+   "Dove c’è l’occhio si sceglie che cosa notare. Nina ha scritto dieci difetti di Theo: guardando bene, qualcuno si corregge. L’elenco si apre in alto.",
+   "Quattro finali: dipendono dalle lampadine, dall’elenco e dalla corsa dell’ultima sera. Dal disegno a rami riparti da una scena qualsiasi.",
+   "Si legge in cinque lingue: tocca una parola per il suo significato in quella frase."
+  ],
+  "options": [
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "storia completa, quattro finali"
+  },
+  "nato": 1798305333
  },
  {
   "id": "culla",
