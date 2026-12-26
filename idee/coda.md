@@ -58,3 +58,5 @@ Formule classiche, eseguite bene. La paura viene da come si gioca: niente spaven
 
 - **Amazing Cultivation Simulator:** lasciato stare per il momento (26 dic), non riproporlo.
 - **1511 `prigioniera` «La torre dei sigilli»** (Ahegal con altro tema): pubblicato.
+
+- **Sospesa (26 dic): sezione per adulti dentro l’app completa.** Non come file da scaricare. Contenuti non fatti da qui; con altri strumenti, se un giorno se ne riparla. Non riproporla.

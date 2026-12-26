@@ -6,7 +6,7 @@
 > **Deciso il 26 dic (sera):** si studia la mappa o si ascolta una spiegazione sola, poi si guida vedendo solo l'incrocio in cui si è (forma vera, resto buio, niente nord); chi si perde torna indietro, fa ipotesi, segna dove crede di essere e scopre alla fine se era giusto; le vie percorse entrano nella mappa personale; le vie dimenticate tornano più spesso; la zona cresce a mano o da sola.
 > **Nomi delle vie: opzione** vederli o no («darebbero un aiuto che nella realtà spesso non c'è»).
 > **Niente foto vere** (ci vorrebbe un account: «allora lascia stare»). Non riproporle.
-> **Ancora da decidere insieme:** come si capisce di essere arrivati.
+> **Arrivo (approvato, «fallo poi provo e capiamo»):** il gioco non dice mai che si è arrivati; si accosta e si preme «È qui». Andando piano si vedono civici e insegne; coi nomi spenti si cerca la targa (costa tempo, a volte manca); un passante dice solo se la via è quella giusta. Dopo: com'è andata, quanto si era lontani, dove si è sbagliato; si riprova o si chiude.
 > **Dati:** Overture Maps, uscita 2026-12-16 (strade da OpenStreetMap, licenza ODbL: va scritta la fonte nel gioco). Contiene forma delle vie, nomi, sensi, divieti di svolta.
 
 **Che cosa allena:** sapersi muovere in una città vera, in modo che valga anche fuori dal gioco. Regola di chi gioca (26 dic): «non possiamo semplicemente mostrare la mappa intera, se no si capirebbe da lì dove andare. Bisogna simulare le stesse sfide che ci sono normalmente per uno che guida».
