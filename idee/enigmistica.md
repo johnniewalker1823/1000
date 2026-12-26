@@ -38,3 +38,9 @@ Ordini: crittografate 1353, Bersaglio 1354, mnemoniche 1355, sudoku 1356, quesit
 24. **Pezzi mancanti** Una figura tagliata in tessere girate: quale completa il disegno?
 
 Non li metto perché ci sono già: anagrammi, gruppi di parole legate, griglia di parole (nella sezione Parole). Se vuoi, si spostano qui anche quelli.
+
+## Chieste dalla persona il 26 dicembre: tre rubriche classiche
+Nomi, testi e disegni nostri; il nome della rubrica solo fra le etichette di ricerca.
+- **Tipo «Suspense!»** (1361). Un fatto strano, disegnato. «Sappiate che»: un elenco di fatti che tolgono di mezzo le spiegazioni facili. Resta quella vera, sempre semplice e credibile. Nel gioco: si scartano le ipotesi indicando il fatto che le smentisce, poi si compone la spiegazione.
+- **Tipo «Se voi foste il giudice»** (1362). Solo cause vere: pronunce di Cassazione lette alla fonte, con numero e anno. Le due parti espongono, si decide e si indica l'argomento che pesa, poi si legge com'è andata e perché. Diverso da «Il giudice», che è un gioco di scelte inventato.
+- **Tipo «L'arzigogolo»** (1363). La domanda molto difficile: una scena colta, un comportamento o una frase che sembrano assurdi, e il perché vero. Aiuti a gradini. Fatti storici e culturali veri, con la fonte.
