@@ -16377,6 +16377,73 @@
   "nato": 1798271284
  },
  {
+  "id": "torto",
+  "order": 1362,
+  "title": "Torto e ragione",
+  "family": "enigmistica",
+  "tags": [
+   "se voi foste il giudice",
+   "settimana enigmistica",
+   "enigmistica",
+   "tribunale",
+   "giudice",
+   "sentenze",
+   "cassazione",
+   "cause",
+   "legge",
+   "condominio",
+   "liti",
+   "logica"
+  ],
+  "blurb": "Due persone litigano davanti al giudice, per una causa vera. Chi ha ragione, e perché?",
+  "how": [
+   "Guarda il fatto e ascolta tutt’e due le parti, una alla volta. Poi tocca chi ha ragione.",
+   "Scegli l’argomento che ha pesato di più: vale quanto l’esito. Le precisazioni aiutano, ma ognuna costa un punto.",
+   "Alla fine leggi com’è andata davvero, con la pronuncia. Fatti ed esiti sono veri, nomi e battute no. Non è un parere legale."
+  ],
+  "options": [
+   {
+    "id": "tema",
+    "label": "Materia",
+    "values": [
+     [
+      "tutte",
+      "Tutte"
+     ],
+     [
+      "casa",
+      "Casa e vicini"
+     ],
+     [
+      "mondo",
+      "Animali e incidenti"
+     ],
+     [
+      "affari",
+      "Acquisti e viaggi"
+     ],
+     [
+      "famiglia",
+      "Famiglia"
+     ],
+     [
+      "lavoro",
+      "Lavoro"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 95,
+   "uno": "causa",
+   "tanti": "cause",
+   "f": 1
+  },
+  "dritto": true,
+  "nato": 1798282636
+ },
+ {
   "id": "occhio",
   "order": 1400,
   "title": "Tenere d’occhio",
@@ -21145,7 +21212,7 @@
    "mai": "vissuti"
   },
   "dritto": true,
-  "nato": 1798282462
+  "nato": 1798282463
  },
  {
   "id": "principessa",
