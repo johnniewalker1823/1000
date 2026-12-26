@@ -16143,7 +16143,7 @@
    "mai": "risolte",
    "ai": 12
   },
-  "nato": 1798282954
+  "nato": 1798282955
  },
  {
   "id": "sudoku",
@@ -16406,6 +16406,55 @@
   },
   "muto": true,
   "nato": 1798271284
+ },
+ {
+  "id": "nontorna",
+  "order": 1361,
+  "title": "Qualcosa non torna",
+  "family": "enigmistica",
+  "tags": [
+   "suspense",
+   "enigmistica",
+   "mistero",
+   "indizi",
+   "deduzione",
+   "ipotesi",
+   "logica",
+   "pensiero laterale",
+   "settimana enigmistica"
+  ],
+  "blurb": "Un fatto inquietante, quattro ipotesi sbagliate, pochi indizi. La spiegazione vera è semplice, e bisogna trovarla.",
+  "how": [
+   "Leggi il fatto strano. Quattro amici propongono un’ipotesi a testa, e sono tutte sbagliate: toccane una, poi tocca il particolare che la smentisce.",
+   "I fatti si scoprono uno alla volta, e chiederne di meno vale di più.",
+   "Quando ne hai scartate almeno due, componi la spiegazione con tre pezzi. Le prove sono tre, e se un pezzo non regge viene detto quale.",
+   "Alla fine la scena si rivede com’è andata davvero, con ogni indizio spiegato."
+  ],
+  "options": [
+   {
+    "id": "domande",
+    "label": "Domande libere con l’AI",
+    "values": [
+     [
+      "no",
+      "Spente"
+     ],
+     [
+      "si",
+      "Accese (serve una chiave)"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 48,
+   "uno": "caso",
+   "tanti": "casi",
+   "f": 0,
+   "mai": "risolti"
+  },
+  "nato": 1798283403
  },
  {
   "id": "torto",
