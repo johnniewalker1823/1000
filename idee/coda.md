@@ -62,3 +62,5 @@ Formule classiche, eseguite bene. La paura viene da come si gioca: niente spaven
 - **Sospesa (26 dic): sezione per adulti dentro l’app completa.** Non come file da scaricare. Contenuti non fatti da qui; con altri strumenti, se un giorno se ne riparla. Non riproporla.
 
 - **26 dicembre, sera:** pubblicati Il tassista (133), Per ripicca (141). «L’eredità» (`unapercinque`) riportata alla prima versione su richiesta: scelte da toccare, ritmo svelto, niente tastiera.
+
+- **Inclinazione del telefono in altri giochi (Moto e salti, Bicicletta e slitta, Sci e snowboard, Squadriglia, Raffica), con sensibilità e posizione dritta:** proposta il 26 dicembre, risposta «no per ora no». Sospesa, non riproporre.
