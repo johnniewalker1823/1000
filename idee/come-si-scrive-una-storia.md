@@ -19,7 +19,7 @@ Ogni frase, scelta e titolo di finale in italiano, inglese, tedesco, russo, cine
 - Dentro `storia.js` niente accento grave e niente `${`.
 
 ## Personaggi e luoghi
-- Ogni personaggio ha `n nr nz` (nome, russo, cinese), `col` (colore chiaro del nome), e aspetto ben diverso dagli altri: taglio, capelli, vestiti, età, occhiali, barba. Più vestiti o epoche = più voci nel cast. Al massimo tre in scena.
+- Ogni personaggio ha `n nr nz` (nome, russo, cinese; `ne nd` se in inglese o tedesco cambia), `col` (colore chiaro del nome), e aspetto ben diverso dagli altri: taglio, capelli, vestiti, età, occhiali, barba. Più vestiti o epoche = più voci nel cast. Al massimo tre in scena.
 - Tagli: corti ordinati riga spettinati rasati stempiati ricci lunghi mossi caschetto raccolti coda treccia. Abiti: camicia giacca cappotto maglione vestito grembiule divisa maglietta tunica pelliccia. Espressioni: calmo sorride ride triste piange rabbia duro stupore paura pensa chiusi imbarazzo.
 - I luoghi che mancano si disegnano nel `game.js` della storia con `aggiungi({ nome: h => svg })` e gli `attrezzi` di `js/luoghi.js`, stessa cura e stessi colori: prospettiva, luce, oggetti che raccontano chi ci vive. Il centro (x 250–750) è quello che si vede sul telefono in verticale; sotto y 700 è coperto dal testo. I nomi nuovi si registrano prima di esportare, così il controllo li trova.
 

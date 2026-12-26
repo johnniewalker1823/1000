@@ -4,11 +4,11 @@ import { createHash } from 'node:crypto';
 import { join, relative } from 'node:path';
 const root = join(import.meta.dirname, '..');
 const games = readdirSync(join(root, 'games'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => {
-  for (const f of ['meta.json', 'game.js', 'icon.svg']) if (!existsSync(join(root, 'games', d.name, f))) throw new Error(`games/${d.name}: manca ${f}`);
+  for (const f of ['meta.json', 'game.js', 'icon.svg']) if (!existsSync(join(root, 'games', d.name, f))) { if (process.env.BOZZE) return null; throw new Error(`games/${d.name}: manca ${f}`); };
   // una copertina malformata non compare: tutti i tag devono aprirsi e chiudersi, con un solo <svg>
   const svg = readFileSync(join(root, 'games', d.name, 'icon.svg'), 'utf8').trim(), pila = []; let fuori = false; for (const [, fine, tag, vuoto] of svg.matchAll(/<(\/?)([a-zA-Z]+)(?:"[^"]*"|'[^']*'|[^>"'])*?(\/?)>/g)) { if (fuori) throw new Error(`games/${d.name}/icon.svg: c’è qualcosa dopo la fine`); if (fine) { if (pila.pop() !== tag) throw new Error(`games/${d.name}/icon.svg: </${tag}> non torna`); if (!pila.length) fuori = true; } else if (!vuoto) pila.push(tag); } if (!fuori || pila.length || !svg.startsWith('<svg')) throw new Error(`games/${d.name}/icon.svg: non è un SVG completo`);
   return { id: d.name, ...JSON.parse(readFileSync(join(root, 'games', d.name, 'meta.json'), 'utf8')) };
-}).sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.title.localeCompare(b.title));
+}).filter(Boolean).sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.title.localeCompare(b.title));
 writeFileSync(join(root, 'games/index.json'), JSON.stringify(games, null, 1) + '\n');
 const walk = d => readdirSync(join(root, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]);
 const files = ['index.html', 'manifest.webmanifest', ...['css', 'js', 'fonts', 'icons', 'games', 'quadri', 'dati'].filter(d => existsSync(join(root, d))).flatMap(walk), 'music/index.json'].sort();

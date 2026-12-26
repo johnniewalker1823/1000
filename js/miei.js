@@ -31,6 +31,8 @@ export const conCartella = async () => !!await leggi('altro', 'cartella').catch(
 export async function togli(id) { await via('brani', id); await via('dati', id); await via('file', id); elenco = elenco.filter(b => b.id !== id); avvisa(); }
 export async function togliTutti() { for (const n of ['brani', 'dati', 'file', 'altro']) await vuota(n); elenco = []; avvisa(); }
 async function prendiFile(id, chiedi) { const f = await leggi('file', id); if (!f) throw new Error('manca'); if (f instanceof Blob) return f; if (await f.queryPermission({ mode: 'read' }) !== 'granted' && (!chiedi || await f.requestPermission({ mode: 'read' }) !== 'granted')) { const c = chiedi && await leggi('altro', 'cartella'); if (!c || await c.requestPermission({ mode: 'read' }) !== 'granted') throw new Error('permesso'); } return f.getFile(); }
+// il file com’è, per chi lo vuole solo far sentire
+export const fileDi = id => prendiFile(id, true);
 // ---- analisi, un brano alla volta
 let aiutante; const pensa = (x, dice) => new Promise((ok, no) => { aiutante ||= new Worker(new URL('./analisi.js', import.meta.url), { type: 'module' }); aiutante.onmessage = e => { if (e.data.k !== undefined) dice?.(e.data.k); else if (e.data.errore) no(new Error(e.data.errore)); else ok(e.data.d); }; aiutante.onerror = () => { aiutante = null; no(new Error('analisi')); }; aiutante.postMessage(x, [x.buffer]); });
 const incorso = {};

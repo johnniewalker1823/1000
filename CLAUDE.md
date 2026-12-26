@@ -39,3 +39,5 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 - **Chi cammina usa `js/passo.js`** (passi, gambe che si alternano, svolte graduali): mai gambe mosse a mano nei singoli giochi.
 - **Difficoltà:** dove si allena una capacità il livello sale e scende da solo (`js/sali.js`, 60 livelli), si parte facile, e il massimo deve essere davvero difficile. Le prove si generano a parte dal disegno, così si controllano a migliaia con node.
 - Prove a orecchio: `js/sentire.js` (ascolti contati, tasti, ritmi, file di suoni, tempo nel silenzio). Chiedere di **rifare**, non solo di riconoscere.
+- **Storie (visual novel):** motore `js/romanzo.js`, figure `js/attori.js`, luoghi `js/luoghi.js`; guida in `idee/come-si-scrive-una-storia.md`, controllo `node tests/storie.mjs <id>`. Sempre nelle cinque lingue, con parole toccabili. Per gli altri giochi la guida è `idee/come-si-fa-un-gioco.md`.
+- Un indirizzo nuovo in rete va aggiunto anche alla Content-Security-Policy di `index.html`, altrimenti il telefono lo rifiuta.
