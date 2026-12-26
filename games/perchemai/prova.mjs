@@ -1,0 +1,15 @@
+// Controllo dei quesiti e partite simulate: node games/perchemai/prova.mjs
+import { QUESITI, MAT, inizio, tocca, metti, conferma, avanti, aiuto, vale, seme, buchi, giusto, ERRORI } from './logica.js';
+let ko = 0; const no = (q, t) => { ko++; console.log(q.id, '·', t); }, ids = new Set(), tipi = {}, mat = {};
+for (const q of QUESITI) {
+  if (ids.has(q.id)) no(q, 'id doppio'); ids.add(q.id); mat[q.m] = (mat[q.m] || 0) + 1; if (!MAT[q.m]) no(q, 'materia ' + q.m); if (q.a.length !== 3) no(q, 'aiuti'); if (q.p.length !== 3) no(q, 'passi'); if (!q.f.length || q.f.some(f => !/^(it|en)\|./.test(f))) no(q, 'fonte');
+  if (new Set(q.p.map(f => f.k)).size < 2) no(q, 'passi tutti uguali'); if (q.x.length > 300) no(q, 'racconto lungo ' + q.x.length); if (q.e.length > 400) no(q, 'spiegazione lunga ' + q.e.length);
+  for (const f of q.p) { tipi[f.k] = (tipi[f.k] || 0) + 1; if (!f.n) no(q, 'senza nota'); const V = f.k === 'n' ? [] : f.k === 'c' ? f.v.map(x => x[1]) : f.k === 'p' ? [...f.v, ...f.x] : f.v; if (new Set(V).size !== V.length) no(q, 'voci uguali: ' + f.d); if (V.some(v => v.length > 62)) no(q, 'voce lunga: ' + V.find(v => v.length > 62));
+    if (f.k === 's' && f.v.length !== 4) no(q, 'voci'); if (f.k === 'p' && (buchi(f) !== f.v.length || f.x.length < 1)) no(q, 'buchi: ' + f.d); if (f.k === 't' && f.v.filter(giusto).length !== 1) no(q, 'tocca: ' + f.v); if (f.k === 'n' && !(f.v >= f.r[0] && f.v <= f.r[1] && ((f.v - f.r[0]) % f.r[2] <= f.tol))) no(q, 'numero'); if ((f.k === 'c' || f.k === 'o') && f.v.length < 2) no(q, 'pochi'); }
+  const g = inizio(q); let n = 0; while (!g.fine && n++ < 60) { const f = q.p[g.i], w = g.w; if (w.fatto) { avanti(q, g); continue; } if (f.k === 's') tocca(q, g, 0); else if (f.k === 't') tocca(q, g, f.v.findIndex(giusto)); else if (f.k === 'c') tocca(q, g, w.sx); else if (f.k === 'o') tocca(q, g, w.ok.length); else if (f.k === 'p') { f.v.forEach(v => metti(q, g, w.par.indexOf(v))); conferma(q, g); } else { w.val = f.v; conferma(q, g); } }
+  if (g.fine !== 1 || g.er || vale(g) !== 100) no(q, 'la strada giusta non arriva in fondo');
+}
+console.log(QUESITI.length, 'quesiti |', Object.entries(mat).map(x => x.join(' ')).join(', '), '| passi', JSON.stringify(tipi), '| tradizioni', QUESITI.filter(q => q.l).length);
+const r = seme('prova'), pick = L => L[r() * L.length | 0]; let ok = 0, pt = 0, N = 4000;
+for (let k = 0; k < N; k++) { const q = pick(QUESITI), g = inizio(q); let n = 0; while (!g.fine && n++ < 200) { const f = q.p[g.i], w = g.w; if (w.fatto) { avanti(q, g); continue; } if (f.k === 'p') { while (w.posti.includes(-1)) metti(q, g, pick(w.par.map((_, j) => j).filter(j => !w.posti.includes(j)))); conferma(q, g); } else if (f.k === 'n') { const L = []; for (let v = f.r[0]; v <= f.r[1]; v += f.r[2]) L.push(v); w.val = pick(L); conferma(q, g); } else tocca(q, g, pick(f.v.map((_, j) => j).filter(j => !w.no.includes(j) && !(w.ok || []).includes(j)))); } if (g.fine === 1) { ok++; pt += vale(g); } }
+console.log(`a caso: risolti ${(ok / N * 100).toFixed(1)}%, ${(pt / N).toFixed(0)} punti medi | errori permessi ${ERRORI - 1}`, ko ? `| ${ko} DA GUARDARE` : '| nessun errore');

@@ -16454,7 +16454,7 @@
    "f": 0,
    "mai": "risolti"
   },
-  "nato": 1798283403
+  "nato": 1798283404
  },
  {
   "id": "torto",
@@ -16522,6 +16522,41 @@
   },
   "dritto": true,
   "nato": 1798282638
+ },
+ {
+  "id": "perchemai",
+  "order": 1363,
+  "title": "E perché mai?",
+  "family": "enigmistica",
+  "tags": [
+   "arzigogolo",
+   "quesito molto difficile",
+   "enigmistica",
+   "settimana enigmistica",
+   "curiosità",
+   "storia",
+   "cultura generale",
+   "perché",
+   "difficile",
+   "fatti veri"
+  ],
+  "blurb": "Qualcuno fa una cosa che sembra senza senso. Il perché è vero, difficile, e ci si arriva un passo alla volta.",
+  "how": [
+   "Guarda la scena e leggi il racconto. Alla fine c’è una domanda sola: perché?",
+   "Si risponde in tre passi, sempre diversi: scegliere, collegare, mettere in ordine, completare, stimare un numero.",
+   "Tre lumi sono gli aiuti: ognuno racconta un fatto vero, e costa 15 punti. Un errore ne costa 10, e al quarto il quesito si chiude.",
+   "La spiegazione finale dice sempre da dove viene. Se una storia è solo tramandata, c’è scritto."
+  ],
+  "options": [],
+  "muto": true,
+  "scorta": {
+   "n": 51,
+   "uno": "quesito",
+   "tanti": "quesiti",
+   "f": 0,
+   "mai": "risolti"
+  },
+  "nato": 1798283646
  },
  {
   "id": "occhio",
