@@ -1,0 +1,83 @@
+// Le pagine lette per ogni numero: titolo, lingua di Wikipedia, versione esatta della pagina. Tutte lette il 26 dicembre 2026.
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+export const LETTA = '26 dicembre 2026';
+export const S = {
+  garda: ["Lago di Garda", 'it', 153614311],
+  parmigiano: ["Parmigiano Reggiano", 'it', 153516410],
+  asinelli: ["Torre degli Asinelli", 'it', 149738867],
+  commedia: ["Divina Commedia", 'it', 153877265],
+  duomofi: ["Florence Cathedral", 'en', 1392666803],
+  cupola: ["Cupola del Brunelleschi", 'it', 151904572],
+  pasta: ["Pasta", 'it', 153764788],
+  demografia: ["Demografia d'Italia", 'it', 153919683],
+  vino: ["Vino", 'it', 153943163],
+  italia: ["Italia", 'it', 153912245],
+  seriea: ["Serie A 2023-2024", 'it', 153948950],
+  giro: ["Giro d'Italia 2024", 'it', 153284460],
+  monza: ["Gran Premio d'Italia 2024", 'it', 153231736],
+  metromi: ["Metropolitana di Milano", 'it', 153764762],
+  pirelli: ["Grattacielo Pirelli", 'it', 153327405],
+  bncf: ["Biblioteca Nazionale Centrale di Firenze", 'it', 152641910],
+  sanpietro: ["Basilica di San Pietro in Vaticano", 'it', 153929796],
+  francigena: ["Via Francigena", 'it', 152760681],
+  fiat500: ["Fiat Nuova 500", 'it', 153874424],
+  vespa: ["Piaggio Vespa", 'it', 153562205],
+  fiumicino: ["Aeroporto di Roma-Fiumicino", 'it', 153946613],
+  trasporti: ["Trasporti in Italia", 'it', 153135219],
+  medico: ["Medico di medicina generale", 'it', 153587393],
+  veicoli: ["List of countries and territories by motor vehicles per capita", 'en', 1393394752],
+  uovo: ["Uovo (alimento)", 'it', 153660383],
+  pizza: ["Pizza", 'it', 153751082],
+  venezia: ["Venezia", 'it', 153574703],
+  olio: ["Olio di oliva", 'it', 153416452],
+  nutella: ["Nutella", 'it', 153707319],
+  pisa: ["Torre di Pisa", 'it', 153870665],
+  a1: ["Autostrada A1 (Italia)", 'it', 153866997],
+  traforo: ["Traforo del Monte Bianco", 'it', 153971136],
+  piscina: ["Piscina olimpica", 'it', 137809186],
+  grana: ["Grana Padano", 'it', 153565321],
+  po: ["Po", 'it', 153591405],
+  duomomi: ["Duomo di Milano", 'it', 152961509],
+  doccia: ["Shower", 'en', 1379910332],
+  parole: ["Words per minute", 'en', 1384723245],
+  cuore: ["Cuore", 'it', 151043280],
+  respiro: ["Respiratory rate", 'en', 1315131792],
+  ciglia: ["Blinking", 'en', 1389999568],
+  capelli: ["Capelli", 'it', 153968424],
+  globuli: ["Red blood cell", 'en', 1380241183],
+  eritrocita: ["Eritrocita", 'it', 150378819],
+  neurone: ["Neuron", 'en', 1391087152],
+  dna: ["DNA", 'it', 153213291],
+  cd: ["Compact disc", 'it', 153926363],
+  cheope: ["Piramide di Cheope", 'it', 153896651],
+  eiffel: ["Torre Eiffel", 'it', 153836202],
+  gottardo: ["Galleria di base del San Gottardo", 'it', 152531259],
+  empire: ["Empire State Building", 'en', 1391548040],
+  colosseum: ["Colosseum", 'en', 1392680605],
+  oceano: ["Oceano", 'it', 153407618],
+  terra: ["Terra", 'it', 153900923],
+  atlantico: ["Oceano Atlantico", 'it', 153408270],
+  atmosfera: ["Atmosfera terrestre", 'it', 151764448],
+  eratostene: ["Eratostene", 'it', 151275606],
+  iss: ["Stazione spaziale internazionale", 'it', 153983048],
+  luna: ["Luna", 'it', 153825984],
+  sole: ["Sole", 'it', 153964214],
+  giove: ["Giove (astronomia)", 'it', 153802053],
+  riso: ["Rice", 'en', 1389563191],
+  mondo: ["Popolazione mondiale", 'it', 153605265],
+  albero: ["Tree", 'en', 1390401056],
+  formica: ["Ant", 'en', 1391873732],
+  caffe: ["Caffè", 'it', 153333109],
+  sterna: ["Arctic tern", 'en', 1383677899],
+  apollo: ["Apollo 11", 'en', 1391145865],
+};
+export const indirizzo = k => { const [t, l] = S[k]; return `${l}.wikipedia.org/wiki/${t.replace(/ /g, '_')}`; };
+const pagina = k => { const [t, l, r] = S[k]; return `Wikipedia ${l === 'it' ? 'in italiano' : 'in inglese'}, «${esc(t)}», <span class="stm-ind">${esc(indirizzo(k))}</span>, versione ${r}`; };
+// la riga di fonte sotto un numero. x = pezzo o domanda { s, q, q2 }
+export function fonte(x, d) {
+  const q = x.q ? `${esc(x.q[0].toUpperCase() + x.q.slice(1))}. ` : '';
+  if (x.def) return 'Conversione, o numero già scritto nella domanda.'; if (d?.ai) return 'Scritto dall’AI: non verificato.';
+  if (x.s === 'ded') return `${q}Deduzione nostra: la risposta divisa per gli altri pezzi. Nessuna pagina lo dice così.`;
+  if (x.s?.startsWith('c:')) return `${q}Conto nostro: ${esc(x.s.slice(2))}. Dati da ${x.q2.split(',').map(pagina).join('; ')}.`;
+  return S[x.s] ? `${q}${pagina(x.s)}.` : 'Senza fonte.';
+}
