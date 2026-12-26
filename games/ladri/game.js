@@ -20,4 +20,10 @@ function forziere(g, W, H, st, t, oggetto) {
 }
 gioco.finali = { resta: { titolo: 'Milo Tarr, ladro della gilda' }, salpa: { titolo: 'Due ladri e una barca' }, chiave: { titolo: 'La chiave di casa' } };
 gioco.conti = st => [['Finale', { resta: 'uno di tre', salpa: 'uno di tre', chiave: 'quello nascosto' }[st.s.finito]], ['Appunti nel taccuino', Object.keys(gioco.nomi.APPUNTI).filter(k => st.h(k)).length], ['Consigli chiesti', Object.values(st.s.h).reduce((a, b) => a + b, 0)]];
-export default class extends Avventura { constructor(api) { super(api, gioco, { SCENE, persona, volto, oggetto, musica, colonna, ambiente, suoni, carta, strade, guidata, primi: { serratura, forziere } }); } }
+// in un'altra lingua: i testi si caricano solo quando qualcuno la sceglie, prima che il gioco cominci
+let lingua = null;
+export default class extends Avventura {
+  static async prepara(opt) { const l = opt?.testo; lingua = !l || l === 'it' ? null : await (await import('../../js/avvlingue.js')).traduci(l, x => import(`./lingue/${x}.js`), gioco); }
+  static get testi() { return { senza: lingua?.senza || new Set() }; }
+  constructor(api) { super(api, gioco, { SCENE, persona, volto, oggetto, musica, colonna, ambiente, suoni, carta, strade, guidata, primi: { serratura, forziere }, lingua: api.opt?.testo && api.opt.testo !== 'it' ? lingua : null }); }
+}

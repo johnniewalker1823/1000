@@ -21892,16 +21892,50 @@
    "Monkey Island",
    "Day of the Tentacle",
    "King’s Quest",
-   "Indiana Jones"
+   "Indiana Jones",
+   "lingue",
+   "inglese",
+   "tedesco",
+   "russo",
+   "cinese"
   ],
   "blurb": "Per entrare nella gilda Milo deve rubare tre cose impossibili in una notte: una campana, un ritratto e un’oca. La campana è il problema più piccolo.",
   "how": [
    "Tocca un punto per camminare, una cosa o una persona per decidere che cosa farne. Tieni premuto sulla scena per vedere tutto quello che si può toccare.",
    "Gli oggetti stanno in basso: toccane uno e poi ciò a cui serve, oppure trascinalo. Si possono anche unire fra loro.",
    "Nel taccuino trovi quello che hai capito e, se vuoi, un consiglio alla volta: tre gradini per ogni problema.",
-   "Non si muore e non ci si può bloccare. La partita si salva da sola. Tre finali."
+   "Non si muore e non ci si può bloccare. La partita si salva da sola. Tre finali.",
+   "L’avventura si legge in cinque lingue: tocca una parola per sapere che cosa vuol dire in quella frase, e IT per vedere la battuta italiana."
   ],
-  "options": [],
+  "options": [
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
   "muto": true,
   "scorta": {
    "sempre": "avventura completa in quattro atti, tre finali"

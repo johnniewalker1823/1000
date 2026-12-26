@@ -1,8 +1,15 @@
-// node games/ladri/prova.mjs [semi]   Prova la logica: niente vicoli ciechi, tre finali, indizi prima degli enigmi, ogni combinazione ha una risposta.
-import { gioco as G } from './logica.js'; import { Storia, leggi } from '../../js/avventura.js'; import { soluzione, guidata } from './soluzione.js';
+// [LINGUA=en|de|ru|zh] node games/ladri/prova.mjs [semi]   Prova la logica: niente vicoli ciechi, tre finali, indizi prima degli enigmi, ogni combinazione ha una risposta.
+import { gioco as G } from './logica.js'; import { Storia, leggi, leggiReazioni } from '../../js/avventura.js'; import { soluzione, guidata } from './soluzione.js';
 let male = 0; const no = (...a) => { male++; if (male < 40) console.log('NO', ...a); }, N = G.nomi, t0 = Date.now();
 const nuovo = () => new Storia(G), copia = s => new Storia(G, structuredClone(s.s));
 G.B = leggi(G.testi, G.alias);
+// ---- 0. in un'altra lingua: stessi brani, stesse varianti, stessa regia, stesse espressioni; poi tutta la logica si rifà con quei testi
+const LG = process.env.LINGUA; if (LG && LG !== 'it') {
+  globalThis.matchMedia ??= () => ({ matches: false, addEventListener() { } }); globalThis.localStorage ??= { getItem: () => null, setItem() { }, removeItem() { } }; globalThis.addEventListener ??= () => { }; globalThis.document ??= new Proxy(function () { }, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : globalThis.document, apply: () => globalThis.document, set: () => true });
+  const { Traduci } = await import('../../js/avvlingue.js'), m = await import(`./lingue/${LG}.js`), T = new Traduci(LG, m, G); for (const g of T.guai) no(LG, g); const f = x => /^[A-Z]/.test(x) && x.split(' ').length < 3;
+  for (const v of [N.LUOGHI, N.PERSONE, N.OGGETTI, N.MANI, N.APPUNTI, N.UI, N.ATTI]) for (const x of Object.values(v)) T.di(x); for (const C of Object.values(N.COSE)) for (const x of Object.values(C)) { T.di(x[0]); if (x[2]) T.di(x[2]); } for (const x of T.senza) no(LG, 'nome senza traduzione', x); let uguali = 0; for (const [a, b] of T.gen) if (a === b && /\p{L}{3}/u.test(a) && !f(a)) { uguali++; no(LG, 'rimasto in italiano', a); }
+  console.log(`${LG}: ${T.brani.size} brani, ${T.gen.size} frasi diverse, ${T.nomi.size} nomi, regia ed espressioni ${T.guai.length ? 'da rivedere' : 'uguali all’italiano'}`); G.testi = m.testi; G.reazioni = leggiReazioni(m.reazioni); G.B = leggi(G.testi, G.alias);
+}
 // ---- 1. tutto quello che è nominato esiste
 const src = (await import('node:fs')).readFileSync(new URL('./logica.js', import.meta.url), 'utf8'); for (const M of Object.values(G.menu)) for (const o of M.voci) for (const b of [o.b].flat()) if (!G.B.has(b)) no('manca il brano', b); for (const M of Object.values(G.menu)) for (const o of M.voci) if (!G.B.get([o.b].flat()[0])?.parti[0].voce) no('voce senza scritta', o.b);
 for (const [sc, C] of Object.entries(N.COSE)) for (const k of Object.keys(C)) for (const b of [`g.${sc}.${k}`]) if (!G.B.has(b) && !G.guarda[`${sc}.${k}`]) no('non si guarda', b); for (const o of Object.keys(N.OGGETTI)) if (!G.B.has('i.' + o)) no('oggetto senza descrizione', o); for (const a of G.aiuti) if (G.B.get('h.' + a.id)?.parti[0].l.length !== 4) no('aiuto senza tre gradini', a.id, G.B.get('h.' + a.id)?.parti[0].l.length);
