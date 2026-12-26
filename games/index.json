@@ -16046,7 +16046,7 @@
    "f": 0,
    "mai": "risolti"
   },
-  "nato": 1798276911
+  "nato": 1798276912
  },
  {
   "id": "bersaglio",
@@ -16112,7 +16112,7 @@
    "mai": "risolti",
    "ai": 6
   },
-  "nato": 1798276911
+  "nato": 1798276912
  },
  {
   "id": "sudoku",
@@ -16207,7 +16207,125 @@
   "scorta": {
    "sempre": "ogni volta lo schema cambia posizioni e numeri"
   },
-  "nato": 1798276911
+  "nato": 1798276912
+ },
+ {
+  "id": "casarossa",
+  "order": 1357,
+  "title": "Chi abita nella casa rossa?",
+  "family": "enigmistica",
+  "tags": [
+   "quesiti logici",
+   "enigmistica",
+   "logica",
+   "griglia",
+   "tabella",
+   "deduzione",
+   "zebra",
+   "einstein",
+   "settimana enigmistica",
+   "indizi"
+  ],
+  "blurb": "Quesiti logici: pochi indizi, una tabella da riempire, e alla fine si sa tutto di tutti.",
+  "how": [
+   "Leggi gli indizi e segna sulla tabella: un tocco mette la croce, due il segno di sì, tre cancella.",
+   "Le tabelle piccole in alto sono tutte le coppie: toccane una e si apre grande. Tocca un indizio per vedere di chi parla.",
+   "Si arriva in fondo ragionando, senza mai tirare a indovinare. L’aiuto dice quale indizio usare, poi perché, e solo alla fine lo segna."
+  ],
+  "options": [
+   {
+    "id": "croci",
+    "label": "Croci che si mettono da sole",
+    "values": [
+     [
+      "riga",
+      "Quelle della stessa fila"
+     ],
+     [
+      "tutte",
+      "Anche da una tabella all’altra"
+     ],
+     [
+      "no",
+      "Nessuna, le metto io"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "14 ambienti, dieci livelli, e ogni quesito nasce sul momento con una sola soluzione"
+  },
+  "nato": 1798277129
+ },
+ {
+  "id": "quesiti",
+  "order": 1358,
+  "title": "Quesiti con la storia",
+  "family": "enigmistica",
+  "tags": [
+   "logica",
+   "indovinelli",
+   "enigmistica",
+   "travasi",
+   "bilancia",
+   "traversata",
+   "bugiardi",
+   "clessidre",
+   "orologi",
+   "percorsi",
+   "problemi",
+   "settimana enigmistica"
+  ],
+  "blurb": "Barche, bilance, clessidre, bugiardi: problemi di ragionamento raccontati, e quasi tutti si provano davvero.",
+  "how": [
+   "Leggi il racconto, poi prova: si muove la barca, si versa l’acqua, si pesa, si disegna la strada. Dove c’è da rispondere, si risponde.",
+   "Gli aiuti sono tre, uno alla volta: il primo fa solo guardare dalla parte giusta.",
+   "Alla fine c’è sempre la spiegazione, e si può rivedere la soluzione passo per passo."
+  ],
+  "options": [],
+  "muto": true,
+  "scorta": {
+   "n": 80,
+   "uno": "quesito",
+   "tanti": "quesiti",
+   "f": 0,
+   "mai": "risolti"
+  },
+  "nato": 1798277129
+ },
+ {
+  "id": "ispettore",
+  "order": 1359,
+  "title": "Il caso dell’ispettore",
+  "family": "enigmistica",
+  "tags": [
+   "giallo",
+   "indagine",
+   "enigmistica",
+   "detective",
+   "chi mente",
+   "osservazione",
+   "logica",
+   "settimana enigmistica",
+   "polizia"
+  ],
+  "blurb": "Una scena, una testimonianza, una bugia. Trova il dettaglio che la smentisce.",
+  "how": [
+   "Leggi il caso e guarda la scena: ogni oggetto si può toccare per vederlo da vicino.",
+   "Una frase del testimone non può essere vera. Scegli il dettaglio che lo prova e la frase che smentisce.",
+   "Gli aiuti sono tre, dal più vago al più preciso. Alla fine c’è la spiegazione."
+  ],
+  "options": [],
+  "muto": true,
+  "scorta": {
+   "n": 39,
+   "uno": "caso",
+   "tanti": "casi",
+   "f": 0,
+   "mai": "risolti"
+  },
+  "nato": 1798277129
  },
  {
   "id": "sottotraccia",
