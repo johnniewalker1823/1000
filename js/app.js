@@ -42,11 +42,16 @@ const nav = {
 
 /* ---------- pagine ---------- */
 let homeY = menu.y || 0, lascia = null, inCasa = false;
-const ricorda = () => { if (inCasa && !run) homeY = scrollY; store.set('menu', { f: filter, q: query, y: homeY }); };
-addEventListener('scroll', () => { if (!inCasa || run) return; clearTimeout(ricorda.t); ricorda.t = setTimeout(ricorda, 150); }, { passive: true });
+const ricorda = () => { store.set('menu', { f: filter, q: query, y: homeY }); };
+try { history.scrollRestoration = 'manual'; } catch { /* la posizione la rimette l'app, non il browser */ }
+addEventListener('scroll', () => { if (!inCasa || run) return; homeY = scrollY; clearTimeout(ricorda.t); ricorda.t = setTimeout(ricorda, 150); }, { passive: true });
 addEventListener('pagehide', ricorda); document.addEventListener('visibilitychange', () => document.hidden && ricorda());
+// uscendo dal menu le sue figure si mettono da parte così come sono, e al ritorno si rimettono: rifarle tutte (sono centinaia) faceva scattare lo scorrimento
+let messoVia = null; const visti = new Set(), firma = () => [filter, query, store.get('fav', []).join(), games.length].join('|');
+const mettiVia = () => { if (!inCasa || !$('#list')) return; const c = $('.chips'); messoVia = { f: firma(), x: c.scrollLeft, n: [...view.childNodes] }; view.replaceChildren(); };
+function rimetti() { if (messoVia?.f !== firma()) { messoVia = null; return false; } view.replaceChildren(...messoVia.n); $('.chips').scrollLeft = messoVia.x; messoVia = null; for (const id of visti) { const n = store.stars(id); if (n) view.querySelectorAll(`[data-go="#/g/${id}"] .st`).forEach(e => { e.innerHTML = starStr(n); }); } visti.clear(); return true; }
 function route() {
-  const [, page, id] = nav.at.split('/'); lascia?.(); lascia = null; clearTimeout(ricorda.t); inCasa = false;
+  const [, page, id] = nav.at.split('/'); lascia?.(); lascia = null; if (inCasa) { clearTimeout(ricorda.t); ricorda(); mettiVia(); } inCasa = false; if (page === 'g') visti.add(id);
   if (run && page !== 'gioca') endRun();
   const g = games.find(x => x.id === id);
   if (page === 'g' && g) detail(g);
@@ -62,6 +67,7 @@ function route() {
 const daCapo = () => { const y = $('.top').offsetTop + $('.top').offsetHeight; if (scrollY > y) scrollTo(0, y); };
 function home() {
   if (!['tutti', 'pref', 'novita'].includes(filter) && !games.some(g => g.family === filter)) filter = 'tutti';
+  if (rimetti()) return;
   view.innerHTML = `<div class="top"><h1>Mille</h1><div><button class="link" id="rnd">A caso</button> <button class="link" data-go="#/opzioni">Opzioni</button></div></div>
   <div class="menubar"><input class="search" type="search" placeholder="Cerca fra ${games.length} giochi" aria-label="Cerca un gioco" value="${esc(query)}">
   <div class="chips"></div></div><button class="fai" data-go="#/musica" hidden><b>Fai musica</b><span>Scegli un genere, l’app compone il brano e tu lo cambi. Poi lo giochi.</span></button><div id="list"></div>`;
@@ -300,7 +306,7 @@ function pause() {
 }
 function endRun() {
   const me = run; run = null; cancelAnimationFrame(me.raf); if (!me.done) me.game.stop?.(); audio.resume();
-  stage.hidden = true; view.hidden = false; $('#gira').hidden = true; sciogli(); lock?.release().catch(() => {}); lock = null;
+  stage.hidden = true; cv.width = cv.height = 1; view.hidden = false; $('#gira').hidden = true; sciogli(); lock?.release().catch(() => {}); lock = null;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 let lock = null;
