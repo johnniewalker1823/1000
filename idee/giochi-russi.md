@@ -1,6 +1,6 @@
 # Giochi popolari russi
 
-Dimmi i numeri che vuoi tenere. Con ★ quelli da cui comincerei io.
+**Scelti: 1 Durak, 3 Preferans con la scuola, 6 King.** Vanno nella sezione Carte che c'è già, non in una categoria russa. Gli altri non si ripropongono.
 
 ## Carte
 1. **Durak** ★ Il più giocato di tutti, con 36 carte. Uno attacca, l'altro si difende con carte più alte o con la briscola, e gli altri possono rincarare. Non c'è un vincitore: c'è solo chi resta con le carte in mano, «lo scemo». Dentro metterei le due forme più note, quella in cui si rincara e quella in cui l'attacco si può girare al vicino, e il due contro due.

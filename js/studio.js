@@ -3,7 +3,7 @@
 //   nuova() → stato JSON · scena() → { cond: { es, dice }, gente: [{ id, es, dice, punti, attivo, via, spento, sotto }], tu: { punti, attivo, nota }, luci: 'norma' | 'festa' | 'buio' }
 //   che: che cosa dicono i numeri sui leggii (quando cambia, il salto non si mostra come un guadagno)
 //   html() → pagina sotto lo studio · auto() → null se tocca a chi gioca, altrimenti [secondi, funzione]: è così che gli altri giocano da soli, uno alla volta
-//   facoltativi: scaduto() quando s.oro arriva a zero (scorre se corre() è vero), tasto(k) per la tastiera vera, sul(dt, now) a ogni fotogramma
+//   static css: stili propri del gioco (con un prefisso suo) · facoltativi: scaduto() quando s.oro arriva a zero (scorre se corre() è vero), tasto(k) per la tastiera vera, sul(dt, now) a ogni fotogramma
 import { Tavolo, bt, esc } from './tavolo.js';
 import { attore } from './attori.js';
 import { audio } from './audio.js';
@@ -56,7 +56,7 @@ export const STILE = `<style>
 .stu-co{position:absolute;left:-8px;bottom:-6px;width:124px;height:78%;pointer-events:none}.stu-co svg{position:absolute;left:50%;top:-24px;width:196px;height:372px;margin-left:-98px;max-width:none}
 .stu-fu{position:absolute;left:104px;right:62px;top:7px;min-height:44px;background:#fff8e8;color:#1b1f33;border-radius:13px;padding:7px 11px;font:600 16px/1.24 Body,sans-serif;box-shadow:0 3px 9px #0007;display:flex;align-items:center;z-index:4}.stu-fu:before{content:'';position:absolute;left:-9px;top:20px;border:7px solid transparent;border-right-color:#fff8e8;border-left:0}.stu-fu:empty{display:none}
 .stu-ge{position:absolute;left:108px;right:2px;bottom:0;height:calc(100% - 76px);display:flex;justify-content:space-evenly;align-items:flex-end}
-.stu-g{position:relative;flex:1 1 0;max-width:112px;height:100%;min-width:0;transition:opacity .8s,filter .4s,transform .8s}.stu-g.spe{filter:brightness(.62)}.stu-g.via{opacity:0;transform:translateY(60%)}
+.stu-g{position:relative;flex:1 1 0;max-width:118px;height:100%;min-width:0;transition:opacity .8s,filter .4s,transform .8s}.stu-g.spe{filter:brightness(.62)}.stu-g.via{opacity:0;transform:translateY(60%)}
 .stu-g .pe{position:absolute;left:0;right:0;bottom:40px;top:0;overflow:hidden;clip-path:inset(-60px -30px 0 -30px);overflow:visible}.stu-g .pe svg{position:absolute;left:50%;bottom:calc(-1.02*var(--w));width:var(--w);height:calc(1.9*var(--w));margin-left:calc(var(--w)/-2);max-width:none;transition:transform .25s}.stu-g.att .pe svg{transform:translateY(-6px)}
 .stu-ge{--w:142px}.stu-ge.n4,.stu-ge.n5{--w:122px}
 .stu-le{position:absolute;left:3px;right:3px;bottom:0;height:46px;border-radius:9px 9px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 34%,#10142b),#10142b);border-top:4px solid var(--c);text-align:center;box-shadow:0 -2px 8px #0006;padding-top:2px;z-index:2}.stu-g.att .stu-le{box-shadow:0 0 0 2px var(--c),0 0 18px var(--c)}
@@ -69,17 +69,17 @@ export const STILE = `<style>
 .stu .giu{margin-top:auto!important}
 .stu-or{position:relative;height:26px;border-radius:7px;background:#060a18;overflow:hidden}.stu-or i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#5fe0b0,#ffc233);transition:width .15s linear}.stu-or.cor i{background:#ff5a3c}.stu-or em{position:relative;display:block;text-align:center;font:800 18px/27px Display,sans-serif;font-style:normal;color:#fff;text-shadow:0 1px 3px #000}
 .stu-pi{position:absolute;z-index:9;font:800 24px/1 Display,sans-serif;pointer-events:none;text-shadow:0 2px 4px #000;animation:stsu 1.5s both}@keyframes stsu{0%{opacity:0;transform:translateY(8px)}20%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translateY(-46px)}}
-@media (max-height:700px) and (orientation:portrait){.stu-k .tb{min-height:42px}.stu-c{padding-block:6px;gap:6px}}
-@media (orientation:landscape) and (max-height:560px){.foglio.stu{grid-template:minmax(0,1fr) auto/42% 58%}.stu-p{height:auto;grid-area:1/1}.stu-tu{grid-area:2/1}.stu-c{grid-area:1/2/3/3;padding:8px 12px 8px}.stu-c>:first-child{margin-right:54px;width:auto}.stu-fu{right:8px}.stu-k .tb{min-height:40px}.stu-ge{height:calc(100% - 108px)}.stu-co{height:66%}}
+.stu-pi.mio{animation-name:stfe}@keyframes stfe{0%,100%{opacity:0}15%,75%{opacity:1}}
+@media (max-height:700px) and (orientation:portrait){.stu-p{height:206px}.stu-ge{--w:114px!important}.stu-fu{font-size:15px;padding:5px 10px}.stu-k .tb{min-height:42px}.stu-c{padding-block:6px;gap:6px}}
+@media (orientation:landscape) and (max-height:560px){.foglio.stu{grid-template:minmax(0,1fr) auto/42% 58%}.stu-p{height:auto;grid-area:1/1}.stu-tu{grid-area:2/1}.stu-c{grid-area:1/2/3/3;padding:8px 12px 8px}.stu-c>:first-child{margin-right:54px;width:auto}.stu-fu{right:8px}.stu-k .tb{min-height:40px}.stu-ge{height:calc(100% - 108px)}.stu-co{height:74%;width:150px;left:-14px}.stu-co svg{width:240px;height:456px;margin-left:-120px;top:-30px}.stu-ge{left:122px}.stu-ge.n2,.stu-ge.n3{--w:172px}}
 @media (prefers-reduced-motion:reduce){.fas,.lam circle,.festa .pu{animation:none!important}}
 </style>`;
 export class Studio extends Tavolo {
   // tema: { a basso, b alto, c alone, l luci, p pavimento }
   constructor(api, tema, cond) {
     super(api); this.cond = CONDUTTORI[cond]; this.el.classList.add('stu'); this.visti = {}; this.prec = {};
-    this.el.innerHTML = STILE + `<div class="stu-p" role="img" aria-label="Lo studio">${sfondo(tema)}<div class="stu-co"></div><div class="stu-ge"></div><div class="stu-fu" aria-live="polite"></div></div><div class="stu-tu"></div><div class="stu-c"></div>`;
+    this.el.innerHTML = STILE + `<style>${this.constructor.css || ''}</style><div class="stu-p" role="img" aria-label="Lo studio">${sfondo(tema)}<div class="stu-co"></div><div class="stu-ge"></div><div class="stu-fu" aria-live="polite"></div></div><div class="stu-tu"></div><div class="stu-c"></div>`;
     [this.palco, this.mio, this.corpo] = ['.stu-p', '.stu-tu', '.stu-c'].map(q => this.el.querySelector(q)); this.palco.addEventListener('click', () => this.svelto());
-    this.el.firstElementChild.style.display = 'none';
   }
   // un tocco sullo studio fa passare subito quello che si sta aspettando
   svelto() { if (this.scad) this.scad.t = 0; }
@@ -94,7 +94,7 @@ export class Studio extends Tavolo {
     this.palco.className = 'stu-p ' + (S.luci || 'norma');
   }
   // il numero sul leggio sale piano, e la differenza vola via
-  punti_(id, e, v) { if (v === undefined || v === null) { e.textContent = ''; return; } if (typeof v === 'string') { e.textContent = v; return; } const p = this.prec[id]; this.prec[id] = v; if (p === undefined || p === v) { if (!e.dataset.sale || p === undefined) e.textContent = mila(v); return; } const d = v - p, R = e.getBoundingClientRect(), Q = this.el.getBoundingClientRect(), z = document.createElement('div'); z.className = 'stu-pi'; z.textContent = (d > 0 ? '+' : '−') + mila(Math.abs(d)); z.style.cssText = `left:${id === 'tu' ? R.left - Q.left + 96 : Math.max(4, Math.min(Q.width - 90, R.left - Q.left - 8))}px;top:${R.top - Q.top - (id === 'tu' ? 3 : 36)}px;color:${d > 0 ? '#8df0b8' : '#ff8a70'};width:auto`; this.el.append(z); setTimeout(() => z.remove(), 1500); e.dataset.sale = 1; const t0 = performance.now(), va = () => { if (!e.isConnected || this.over) return; const k = Math.min(1, (performance.now() - t0) / 700); e.textContent = mila(p + d * k); if (k < 1 && this.prec[id] === v) requestAnimationFrame(va); else { delete e.dataset.sale; e.textContent = mila(this.prec[id]); } }; va(); }
+  punti_(id, e, v) { if (v === undefined || v === null) { e.textContent = ''; return; } if (typeof v === 'string') { e.textContent = v; return; } const p = this.prec[id]; this.prec[id] = v; if (p === undefined || p === v) { if (!e.dataset.sale || p === undefined) e.textContent = mila(v); return; } const d = v - p, R = e.getBoundingClientRect(), Q = this.el.getBoundingClientRect(), z = document.createElement('div'); z.className = 'stu-pi' + (id === 'tu' ? ' mio' : ''); z.textContent = (d > 0 ? '+' : '−') + mila(Math.abs(d)); z.style.cssText = `left:${id === 'tu' ? R.left - Q.left + 96 : Math.max(4, Math.min(Q.width - 90, R.left - Q.left - 8))}px;top:${R.top - Q.top - (id === 'tu' ? 3 : 36)}px;color:${d > 0 ? '#8df0b8' : '#ff8a70'};width:auto`; this.el.append(z); setTimeout(() => z.remove(), 1500); e.dataset.sale = 1; const t0 = performance.now(), va = () => { if (!e.isConnected || this.over) return; const k = Math.min(1, (performance.now() - t0) / 700); e.textContent = mila(p + d * k); if (k < 1 && this.prec[id] === v) requestAnimationFrame(va); else { delete e.dataset.sale; e.textContent = mila(this.prec[id]); } }; va(); }
   posto(id) { return id === 'tu' ? this.mio : this.palco.querySelector(`[data-g="${id}"] .pe`); }
   // qualcosa parte da un concorrente (o da chi gioca, 'tu') e arriva a un punto della pagina
   manda(id, q, html, o) { const a = this.posto(id), b = typeof q === 'string' ? this.corpo.querySelector(q) : q; if (a && b) vola(this.el, a, b, html, o); }

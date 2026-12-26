@@ -312,4 +312,4 @@ Il gioco delle parole usa anche quei brani: testo scaricato in base a titolo e c
 - **Giochi tv (26 dicembre):** scelti La ruota della fortuna, Ok il prezzo è giusto, L'eredità (in lavorazione). Poi 1, 4, 7, 8, 9, 11 e Jeopardy; non scelti 2, 3, 5, 6, 10, 12-15. Seconda lista in `idee/giochi-tv.md`: scelti 16 Jeopardy, 20 Pointless, 22 Che cosa dove quando, 28 La talpa; gli altri no. Canzone in poche note: solo col riquadro ufficiale di YouTube, telefono a faccia in giù; Apple e Deezer lo vietano (letto nelle loro condizioni il 26 dicembre).
 - **Novità (26 dicembre):** tutti i giochi, in ordine di arrivo; niente sparisce più.
 - **«Com'è nato» (26 dicembre):** nella scheda di ogni gioco ispirazione, idea e ragionamento in breve. Si nasconde dalle Opzioni; `ATTIVO` in `js/origini.js` lo toglie del tutto senza perdere i testi.
-- **Giochi russi:** elenco di 25 in `idee/giochi-russi.md`, da scegliere.
+- **Giochi russi:** scelti Durak, Preferans con la scuola e King (`idee/giochi-russi.md`), nella sezione Carte che c'è già; gli altri no. Vale in generale: i giochi di un paese vanno nelle sezioni esistenti, mai in una categoria nazionale.
