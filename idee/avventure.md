@@ -61,3 +61,25 @@ Finch non legge i nomi: sorride alle persone, e loro tacciono. Bisogna che parli
 
 ## Misure
 15–18 luoghi (otto anche in versione diurna), 16 persone, circa 30 enigmi, 25 oggetti, 900–1200 battute in italiano, 3–4 ore la prima volta. Aiuto: Ottoline e poi Perpetua, tre gradini per ogni enigma aperto.
+
+# 1853. Il signore del castello (titolo da trovare) — in discussione
+
+Chiesto da chi gioca: vampiro nel suo castello, con un paese sotto; epoca abbastanza moderna, la nobiltà pesa ma non comanda; fare davvero cose da vampiro con discrezione, mentre la gente dice brutte cose, alcune vere, alcune inventate, alcune esagerate; e affari, intrighi, questioni, rivalità. **Tono: come «Магам можно всё» dei Djačenko, né comico né serio e realistico.** Estratto gratuito di LitRes letto il 26 dicembre (prologo, capitolo primo, inizio del secondo).
+
+## Il tono, letto nel testo
+- Prima persona. Chi racconta è vanitoso, pigro, spiritoso, cortesissimo; si guarda essere meschino e lo dice. L'ironia è sua, mai dell'autore sopra di lui.
+- Cortesia usata come lama: formule fisse a cui tutti credono poco, inchini, titoli detti con disprezzo. Il divertimento sta fra ciò che si dice e ciò che si sa.
+- La magia è amministrazione: gradi, commissioni, quote arretrate, moduli. Nessuno se ne stupisce.
+- Paragoni domestici e concreti, corpi un po' ridicoli, oggetti precisi. Frasi lunghe che finiscono con una cosa piccola.
+- Sulle dicerie: ne corrono di enormi, e la verità, meno vistosa, nessuno la crederebbe.
+- **Sotto è scuro davvero.** Una cosa terribile arriva a metà di una pagina leggera, raccontata con la stessa voce, senza musica e senza commento: per questo fa male. Il potere rende la gente cattiva un poco alla volta, anche chi racconta.
+- Mai ammiccare, mai battuta per la battuta, mai morale.
+- **Da non prendere:** gufi, araldica, quesiti da libro di scuola, il padre tornato, la statuetta, i maghi. Solo il tono.
+
+## Bozza
+Provincia di un impero stanco, circa 1900: ferrovia in arrivo, sindaco eletto, giornale, gendarmi, un medico giovane. Il conte ha tre secoli e mezzo e ufficialmente è il quarto con quel nome: ogni cinquant'anni muore, ed eredita da sé stesso. Ha ancora il mulino, il bosco, il ponte e un banco in chiesa dove nessuno l'ha mai visto.
+- **Le notti.** Ogni notte ha poche ore. Si va, si parla, si combina, ci si nutre (di chi, come, e che cosa ne resta il giorno dopo), si torna prima dell'alba.
+- **Dicono di me.** Le voci si raccolgono: vere, esagerate, inventate. Si smentiscono, si lasciano correre, si coprono con una più grossa. Una voce inventata ha una sua utilità.
+- **Regole da vampiro come enigmi:** senza invito non si entra; niente specchi né fotografie; niente giorno, quindi scuse per ogni riunione; acqua corrente; l'aglio della cuoca del sindaco; la stessa faccia nei quadri di tre secoli.
+- **Affari:** la ferrovia vuole passare dove c'è la cripta; tassa di successione; l'amministratore che ruba (e a cui conviene lasciar rubare); una cugina che rivendica il castello con documenti veri.
+- Le scelte pesano: si può essere un signore quasi per bene o un mostro educato, e il gioco non commenta.
