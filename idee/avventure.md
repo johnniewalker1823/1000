@@ -125,3 +125,31 @@ Almeno sei, secondo ciò che si è fatto e non da una domanda finale: morire anc
 
 ## Misure
 12 notti, 16 luoghi, 14 persone, circa 1200 battute, partita di 3–4 ore, da rifare. Cinque lingue; la versione russa è quella che più deve tenere il tono (resta al livello B1).
+
+# 1851. La montagna di vetro (cartella `fiaba`)
+
+La formula, dichiarata e fatta bene: un drago ha portato via la principessa, il re promette mezzo regno, un giovane cavaliere parte. Tipo King's Quest: si gira liberamente per un regno grande, si muore in molti modi e si riparte un attimo prima, quasi ogni ostacolo ha più di una soluzione, si fanno punti. Tono: fiaba vera, calda, avventurosa, con un narratore; spiritosa come un buon narratore, senza strizzare l'occhio, senza rovesciare la fiaba, senza battute moderne.
+
+## Persone
+- **Rolando** di Valverde, vent'anni, ultimo dei cavalieri del re: coraggioso, educato, un po' testardo. Vuole riportare a casa la principessa, che conosce da quando erano piccoli.
+- **Principessa Elena.** Sveglia, impaziente, sa leggere la lingua dei draghi. Nella terza parte si gioca anche lei, dentro la montagna: i due si aiutano senza vedersi.
+- **Re Guglielmo**, buono e disperato. **Morgana**, sorella della regina morta, che consola il re: è lei che ha chiamato il drago (l'antagonista classica; chi osserva lo capisce prima).
+- **Fulgor**, il drago. **La strega del bosco** e la sua casa. **Il gigante Brom** e la sua arpa. **Le tre sirene.** **Il vecchio del ponte**, che fa indovinelli. **La volpe** ferita, che ricambia. **Barbarossa Tenaglia**, fabbro nano, brontolone e onesto. **Il principe Ottone**, rivale vanitoso con molto seguito.
+
+## Struttura
+1. **Il regno.** Il re affida l'impresa. Regno aperto di 12–14 luoghi: castello, villaggio, mulino, bosco incantato, casa della strega, ponte, palude, lago, fata della fonte, grotta, fianco del gigante, riva delle sirene. Servono tre cose, ciascuna custodita e con almeno due vie (astuzia o gentilezza dà più punti, forza ne dà meno): **lo scudo che non brucia** (gigante), **la chiave d'argento** (sirene), **le scarpe di ferro** per salire il vetro (nano).
+2. **La strada.** Il passo, il mare, la montagna di vetro. Ottone bara, e poi ha bisogno di aiuto.
+3. **Dentro la montagna.** Elena e Rolando, a turni liberi: lei dentro le stanze, lui sulle pareti; ciò che fa uno apre la strada all'altro. Il drago è legato da un giuramento a Morgana, scritto nella lingua dei draghi.
+4. **Il ritorno.** Morgana ha quasi il trono. Prova finale al castello.
+
+## Leggi delle fiabe, che sono la logica degli enigmi
+La gentilezza torna indietro. Chi mangia da un ospite gli deve qualcosa. Chi conosce il nome vero comanda. La terza volta è diversa. Una promessa si mantiene, anche fatta a una rana. Tutto si impara giocando, da due indizi per ogni enigma.
+
+## Morire
+Almeno 30 morti, ciascuna con il suo disegno breve e una riga del narratore, mai crudele; si riparte un passo prima, senza perdere niente. Mai morti senza preavviso, mai partita bloccata: ciò che si spreca si ritrova.
+
+## Finali
+Tre, secondo il modo in cui si è giocato: il drago sconfitto, il drago liberato (serve il nome vero), e quello a punteggio pieno. Si finisce come deve finire una fiaba.
+
+## Misure
+Circa 20 luoghi, 30 enigmi, 800–1000 battute, 200 punti. Musica originale. Disegno da libro illustrato antico: acquerello caldo, contorni a inchiostro, cornice miniata, luce dorata. Italiano prima, poi le altre quattro lingue.
