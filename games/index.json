@@ -15981,6 +15981,235 @@
   "nato": 1798271284
  },
  {
+  "id": "crittografate",
+  "order": 1353,
+  "title": "Crociate crittografate",
+  "family": "enigmistica",
+  "tags": [
+   "parole crociate crittografate",
+   "cruciverba",
+   "enigmistica",
+   "numeri",
+   "codice",
+   "codeword",
+   "settimana enigmistica"
+  ],
+  "blurb": "Un cruciverba senza definizioni: a numero uguale, lettera uguale.",
+  "how": [
+   "Ogni numero nasconde sempre la stessa lettera, in tutto lo schema. Numeri diversi, lettere diverse.",
+   "Si parte da poche lettere già date. Tocca una casella e scegli la lettera: compare dappertutto.",
+   "Guarda le parole corte, le doppie e le vocali in fondo. Se ti fermi, l’aiuto mostra dove guardare e perché, e solo alla fine la lettera."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Schemi",
+    "values": [
+     [
+      "facile",
+      "Facili: 9 × 9, quattro lettere date"
+     ],
+     [
+      "medio",
+      "Medi: 10 × 10, tre lettere"
+     ],
+     [
+      "difficile",
+      "Difficili: 11 × 11, due lettere"
+     ],
+     [
+      "maestro",
+      "Durissimi: 11 × 11, una lettera"
+     ]
+    ]
+   },
+   {
+    "id": "subito",
+    "label": "Lettere sbagliate",
+    "values": [
+     [
+      "no",
+      "Le segno solo se lo chiedo"
+     ],
+     [
+      "si",
+      "Segnale subito"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 1354,
+   "uno": "schema",
+   "tanti": "schemi",
+   "f": 0,
+   "mai": "risolti"
+  },
+  "nato": 1798276911
+ },
+ {
+  "id": "bersaglio",
+  "order": 1354,
+  "title": "Bersaglio",
+  "family": "enigmistica",
+  "tags": [
+   "enigmistica",
+   "parole",
+   "sinonimi",
+   "contrari",
+   "anagrammi",
+   "titoli",
+   "settimana enigmistica",
+   "coppie"
+  ],
+  "blurb": "Un mucchio di parole che si eliminano a due a due. Una sola resta, ed è il bersaglio.",
+  "how": [
+   "Tocca due parole che hanno un legame: spariscono insieme. L’ultima, quella che non si lega a niente, è il bersaglio.",
+   "I legami sono sette: sinonimi, contrari, anagrammi, cambio di una lettera, titoli, coppie famose, parole composte.",
+   "Attenzione alle false piste: una parola può legarsi a due altre, ma una sola strada arriva in fondo. L’aiuto spiega quale, e perché."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Schemi",
+    "values": [
+     [
+      "facile",
+      "Facili: 11 parole"
+     ],
+     [
+      "medio",
+      "Medi: 15 parole"
+     ],
+     [
+      "difficile",
+      "Difficili: 19 parole"
+     ]
+    ]
+   },
+   {
+    "id": "piste",
+    "label": "False piste",
+    "values": [
+     [
+      "dopo",
+      "Le scopri da te"
+     ],
+     [
+      "subito",
+      "Avvisami subito"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 75,
+   "uno": "schema",
+   "tanti": "schemi",
+   "f": 0,
+   "mai": "risolti",
+   "ai": 6
+  },
+  "nato": 1798276911
+ },
+ {
+  "id": "sudoku",
+  "order": 1356,
+  "title": "Sudoku",
+  "family": "enigmistica",
+  "tags": [
+   "numeri",
+   "logica",
+   "enigmistica",
+   "killer sudoku",
+   "sudoku diagonale",
+   "jigsaw",
+   "sudoku x",
+   "settimana enigmistica"
+  ],
+  "blurb": "Quello classico, con le diagonali, con le gabbie da sommare e con le zone storte. Mai da indovinare.",
+  "how": [
+   "Ogni riga, ogni colonna e ogni riquadro contiene i numeri da 1 a 9, una volta sola.",
+   "Diagonali: valgono anche le due diagonali. Gabbie: il numerino è la somma delle caselle tratteggiate, senza ripetizioni. Zone storte: al posto dei riquadri ci sono forme irregolari.",
+   "Ogni schema si risolve ragionando. L’aiuto accende le caselle e spiega il ragionamento, un passo alla volta: il numero lo trovi tu."
+  ],
+  "options": [
+   {
+    "id": "variante",
+    "label": "Quale",
+    "values": [
+     [
+      "c",
+      "Classico"
+     ],
+     [
+      "d",
+      "Con le diagonali"
+     ],
+     [
+      "g",
+      "Con le gabbie"
+     ],
+     [
+      "i",
+      "Con le zone storte"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Difficoltà",
+    "values": [
+     [
+      "auto",
+      "Sale e scende da sola"
+     ],
+     [
+      "1",
+      "Molto facile"
+     ],
+     [
+      "2",
+      "Facile"
+     ],
+     [
+      "3",
+      "Media"
+     ],
+     [
+      "4",
+      "Difficile"
+     ],
+     [
+      "5",
+      "Durissima"
+     ]
+    ]
+   },
+   {
+    "id": "errori",
+    "label": "Numeri sbagliati",
+    "values": [
+     [
+      "no",
+      "Li segno solo se lo chiedo"
+     ],
+     [
+      "si",
+      "Segnali subito"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "ogni volta lo schema cambia posizioni e numeri"
+  },
+  "nato": 1798276911
+ },
+ {
   "id": "sottotraccia",
   "order": 1360,
   "title": "Sottotraccia",
@@ -17111,7 +17340,7 @@
    }
   ],
   "muto": true,
-  "nato": 1798275714
+  "nato": 1798275715
  },
  {
   "id": "dite",
