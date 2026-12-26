@@ -14,7 +14,7 @@ Deciso: «Fai pure tutte le altre cose che abbiamo detto, senza chiedermi l'ok p
 | ~~99~~ FATTO | `flipper` | sala 2209 | Fisica seria (palla che ruota, elastici, flipper con tempismo vero), quattro tavoli molto diversi con missioni; nudge; niente finali regalati |
 | 100 | `bombe` | sala 2210 | Tre avversari che ragionano (scappano, incastrano), arene diverse, torneo |
 | 101 | `colline` | sala 2211 | Terreno distruttibile, vento, squadre a turni, una dozzina di armi credibili nel loro mondo, avversari che sbagliano da umani |
-| 102 | `salvali` | sala 2212 | Compiti da dare a pochi; almeno 40 livelli verificati da un risolutore, generatore per altri |
+| ~~102~~ FATTO | `salvali` | sala 2212 | Compiti da dare a pochi; almeno 40 livelli verificati da un risolutore, generatore per altri |
 | ~~111~~ FATTO | `freccette` | sport 621 | Lancio col dito con mira e rilascio, 501 con chiusura doppia, consigli di chiusura, avversari da pub e torneo |
 | 119 | `slot` → usare id `pista` se libero | corse 412 | Un dito sul gas; assetto delle curve, corsie, spinta di chi esce, piste montate a pezzi |
 | 122 | `manopole` | musica 40 | Si sente un suono e lo si rifà: un parametro alla volta (onda, filtro, inviluppo, modulazione), 60 livelli |
