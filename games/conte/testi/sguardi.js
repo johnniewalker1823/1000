@@ -250,7 +250,7 @@ Gli spilli erano aumentati. La dottoressa non aveva tirato righe, ma si vedeva c
 ## g.ambulatorio.lettino
 Un lettino con un lenzuolo pulito. Nessuno mi ha mai chiesto di stendermici, e per un momento mi sentii escluso.
 --
-È dieci centimetri più corto di me. Prendo sempre le misure, è un'abitudine da cassa.
+È dieci centimetri più corto di me. Prendo sempre le misure, chi dorme in una cassa ci fa l'abitudine.
 ## g.ambulatorio.microscopio
 Ci guardai dentro. Tante monete rosse, piccole, tutte uguali. Tre secoli che ne bevo, e non sapevo che faccia avessero.
 --
@@ -300,7 +300,7 @@ Il banco di Berta, segnato da quarant'anni di gomiti. Un'incisione dice «Jan am
 --
 Una fila di boccali. Berta li conta quando entro e li riconta quando esco. Non per me: così, in generale.
 ## g.locanda.scale
-Le scale per le camere. In cima dorme mezza valle di passaggio. È, se mi si passa l'espressione, la mia dispensa buona.
+Le scale per le camere. In cima dorme chi è di passaggio nella valle. È, se mi si passa l'espressione, la mia dispensa buona.
 --
 Il terzo gradino è silenzioso, il quinto no. In certi mestieri sono cose che si sanno.
 ## g.locanda.ospiti
@@ -480,7 +480,7 @@ Me stesso, dall'altra parte della piazza, che disprezzavo una fontana. Fa un eff
 --
 Il mantello gli tirava sulle spalle. Al buio non si vedeva, e lui usciva solo al buio, ormai, o a mezzogiorno in punto.
 ## g.berta
-Berta, locandiera. Ha braccia da fornaio e il cuore a corone. Tutte le volte che qualcuno sparisce lei tiene il suo cappello per un anno, poi lo vende.
+Berta, locandiera. Ha braccia da fornaio e il cuore tenero, fino al conto. Tutte le volte che qualcuno sparisce lei tiene il suo cappello per un anno, poi lo vende.
 --
 Canta mentre lava i boccali. Smette quando mi avvicino. Non per paura: è timida.
 ## g.macellaio

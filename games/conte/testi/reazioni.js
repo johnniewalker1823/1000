@@ -335,7 +335,7 @@ altro: Lo metta lì. Se domani c'è ancora, vuol dire che non è un sogno.
 v_lupi: Gliel'ho detto. La sopportano.
 v_eterno: Quando ero bambina lei era già vecchio. Adesso sono vecchia io, e lei è rimasto indietro.
 v_spose: La seconda la vedevo alla finestra. Mi salutava. Non è facile, da quella finestra.
-v_orn: Con mio marito mi ha fatto un favore, e con quella no. La gente dovrebbe morire tutta della stessa parte.
+v_orn: Con mio marito mi ha fatto un favore, e con quella no. La gente dovrebbe decidersi: o buona o cattiva.
 altre: Quassù le voci arrivano stanche. Si siedono e poi non dicono niente.
 altre: E lei perché me la porta? Si sente solo anche delle chiacchiere?
 

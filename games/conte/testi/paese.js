@@ -2,7 +2,7 @@
 export default `
 ## porta.farmacia
 La porta della farmacia era aperta, la luce accesa, e in mezzo c'era la soglia. Rimasi fuori con l'aria di uno che sta scegliendo.
-Sulla mia porta di casa c'è scritto «Morvany». Sulla loro non c'è scritto niente, e da niente nessuno mi ha invitato.
+Sulla mia porta di casa c'è scritto «Morvany». Sulla loro non c'è scritto niente, e un invito ci vuole.
 ## porta.ambulatorio
 La dottoressa Lindt lascia la porta accostata. È una crudeltà involontaria. Restai sul gradino a leggere la targa finché non la seppi a memoria.
 ## porta.giornale
@@ -186,7 +186,7 @@ Le brillarono gli occhi. Era una buona ipotesi, l'avevo preparata per due giorni
 [!vera_acqua !centro_fatto]
 ## centro.si
 > Non sbaglia.
-Non gridò. Prese la matita da dietro l'orecchio, la guardò, la rimise. Poi andò a chiudere la porta, restando dalla mia stessa parte.
+Non gridò. Prese la matita da dietro l'orecchio, la guardò, la rimise. Poi andò a chiudere la porta, restando dentro con me.
 vera: Quanto alla volta?
 c: Come, prego?
 vera: Quanto ne prende alla volta. In grammi. E ogni quanto. E se li lascia stare un mese, tornano su?
@@ -344,7 +344,7 @@ hollar: Le ditte non entrano in cella, signor conte. Ho misurato la porta.
 hollar: Chiuso. Ilic, stagnino. Sua sorella ha scritto. Arriva domenica, a vedere dove abbiamo messo la fotografia dell'assassino.
 hollar: Non ho una fotografia. Le ho detto barba.
 ## hollar.via
-> Stia caldo, sergente.
+> Si copra bene, sergente.
 hollar: Provo.
 --
 > Buona ronda.
@@ -510,7 +510,7 @@ leopoldine: Ascolto. Si sente il suo orologio fin da qui, e il resto di lei non 
 > Venga a cena al castello. Domani.
 leopoldine: Si mangia?
 c: Lei sì.
-leopoldine: Allora lascio il baule a Berta e porto l'appetito. Non lo faccia frugare da nessuno, il baule. È già stato perquisito dai creditori e si è fatto l'orlo.
+leopoldine: Allora lascio il baule a Berta e porto l'appetito. Non lo faccia frugare da nessuno, il baule. L'hanno già perquisito i creditori, e non gli è piaciuto.
 [!leop_fuori]
 ## leop.perizia
 Leopoldine portò la pergamena alla finestra, poi alla candela, poi al naso.
