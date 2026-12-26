@@ -14,7 +14,7 @@ Le Idi di marzo cadono il [primo] del mese|quindici|venti|dieci
 La Gioconda è un dipinto di [Raffaello]|Leonardo|Michelangelo|Tiziano
 La Cappella Sistina fu affrescata da [Caravaggio]|Michelangelo|Canova|Bernini
 L’acqua bolle a cento gradi al livello del [lago]|mare|fiume|suolo
-Il [diamante] rosso è una pietra chiamata rubino|corindone|quarzo|topazio
+Lo smeraldo è una pietra preziosa di colore [rosso]|verde|azzurro|giallo
 La Mole Antonelliana è il simbolo di [Milano]|Torino|Genova|Bologna
 Il pesto alla genovese si fa con il [prezzemolo]|basilico|rosmarino|timo
 Nel tiramisù si usano i savoiardi, il caffè e il [burro]|mascarpone|gorgonzola|torrone
@@ -25,7 +25,7 @@ Una partita di calcio dura [ottanta] minuti|novanta|cento|settanta
 Una squadra di pallavolo ha in campo [cinque] persone|sei|sette|otto
 Una squadra di basket ha in campo [sei] persone|cinque|sette|quattro
 Il pianeta più grande del Sistema solare è [Saturno]|Giove|Nettuno|Urano
-La Luna gira intorno al [Sole]|nostro pianeta|pianeta Marte|pianeta Venere
+Gli anelli più famosi del Sistema solare sono quelli di [Marte]|Saturno|Venere|Mercurio
 Il pianeta più vicino al Sole è [Venere]|Mercurio|Marte|la Terra
 Giuseppe Verdi ha composto l’opera «[Tosca]»|Aida|Norma|Turandot
 Antonio Vivaldi ha composto «Le quattro [nazioni]»|stagioni|marce|sinfonie
