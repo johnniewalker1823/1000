@@ -6,7 +6,7 @@ Deciso: «Fai pure tutte le altre cose che abbiamo detto, senza chiedermi l'ok p
 | N. | Id | Famiglia, ordine | Che cosa conta |
 |---|---|---|---|
 | ~~59~~ FATTO | `allora` | politica 1907 | Decisioni vere, con le sole informazioni di quel giorno, documento per documento. Poi com'è andata, con fonte letta. Niente punteggio alla scelta storica: si valuta se si è visto ciò che contava. Almeno 12 casi, epoche e continenti diversi, non solo guerre. Rilettura indipendente prima di pubblicare |
-| 65 | `stime` | testa 1450 | Stima a pezzi: si sceglie come scomporre, si stimano i pezzi, si vede quale pezzo ha portato l'errore. Risposte vere con fonte e anno. Si impara il metodo |
+| ~~65~~ FATTO | `stime` | testa 1450 | Stima a pezzi: si sceglie come scomporre, si stimano i pezzi, si vede quale pezzo ha portato l'errore. Risposte vere con fonte e anno. Si impara il metodo |
 | ~~66~~ FATTO | `amente` | testa 1451 | Le tecniche vere, una per una, spiegate e poi mescolate; `js/sali.js`, 60 livelli, il massimo davvero difficile. Risposta su tasti stabili, anche a voce ascoltata |
 | ~~87~~ FATTO | `bridge` | carte 712 | Regolamento vero, scuola graduale (prese, atout, dichiarazione naturale quinta nobile), compagno e avversari che dichiarano e giocano con giudizio, senza vedere le carte |
 | ~~88~~ FATTO | `padrone` | carte 713 | Dou Dizhu: regole vere, asta, combinazioni riconosciute da sole, tre livelli |
