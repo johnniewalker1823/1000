@@ -338,3 +338,4 @@ Il gioco delle parole usa anche quei brani: testo scaricato in base a titolo e c
 - **Pubblicato il 26 dicembre:** Due quadri, una frase (crittografie mnemoniche).
 - **Pubblicato il 26 dicembre:** Qualcosa non torna (suspense). «E perché mai?» (arzigogolo) in rilettura sulle fonti.
 - **Pubblicato il 26 dicembre:** E perché mai? (arzigogolo, 51 quesiti riletti sulle fonti).
+- **Scuola di cucina, risposte della persona (26 dicembre), ANCORA IN DISCUSSIONE:** ogni piatto ha una versione base e più varianti d'autore dalle scelte forti; un meccanismo di gioco deve far capire il perché e prevedere l'effetto delle singole scelte. Ricettari separati: italiana, greca, cinese, americana, con regioni o tradizioni specifiche dove serve. I libri propri arriverebbero in PDF ed EPUB. Il gesto realistico non importa (niente tagli col dito); contano informazioni, segnali dei sensi, tempi e quantità precisi, sensibilità per ingredienti e rapporti.
