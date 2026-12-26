@@ -47,3 +47,11 @@ Formule classiche, eseguite bene. La paura viene da come si gioca: niente spaven
 **1873. La casa nuova (psicologico).** Una famiglia si trasferisce, la bambina ha un amico immaginario, le porte non sono dove erano ieri. La formula, con la casa che cambia di poco e chi gioca che deve accorgersene e tenere la pianta a mente.
 
 **1874. Il motel (psicologico).** Pioggia, strada interrotta, una stanza sola libera, un gestore troppo gentile. Una notte che ricomincia, ogni volta con un dettaglio più sbagliato: capire la regola per andarsene.
+
+## Aggiunti il 26 dicembre, sera (dal brainstorm grande: 133, 140, 141, 143, 152 e uno tipo Luftrausers)
+- **133 Il tassista:** domanda aperta su mappe vere. Risposta: sì, con OpenStreetMap (licenza ODbL, citare la fonte), una città alla volta scaricata una volta sola e tenuta nell'app. Serve il permesso per `overpass-api.de` o `download.geofabrik.de` e la scelta delle città: si aspetta la risposta.
+- **140 Dizione** `dizione`, parole 1111: è e é, ò e ó, s e z sorde e sonore, scioglilingua, fiato. Pronunce solo da fonte letta (Wikizionario o dizionari), mai a memoria.
+- **141 Commedia romantica** `ripicca`, storie 1805: la formula pura, da nemici a innamorati. Motore romanzo, cinque lingue.
+- **143 Serie a puntate** `squadra`, storie 1806: coppia di investigatori classica, un caso chiuso per puntata, una storia sotto. Sei puntate. Formula da telefilm, si indaga davvero.
+- **152:** c'è già, è «Fuori pedana» (`pedana`). Proposta: ampliarlo, si aspetta la risposta.
+- **Tipo Luftrausers** `raffica`, proiettili 1508: duello aereo con inerzia, aereo a pezzi.
