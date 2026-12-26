@@ -15,3 +15,5 @@ Regola della persona: non lo stesso gioco con frasi diverse. Ognuno ha un'interf
 | 12. L'accademia di magia | il banco e il libro degli incantesimi | si disegnano rune col dito e si combinano per creare incantesimi | esami pratici: stanze da risolvere in più modi |
 | 13. La mia classe | l'aula con venti banchi | si decidono i posti: chi sta accanto a chi cambia tutti e due | gli esami di ognuno, faccia per faccia |
 | 14. Dirigere la scuola | l'edificio intero, pieno di gente che cammina | si costruiscono aule e orari, si guarda dove si inceppa | l'ispezione e le iscrizioni dell'anno dopo |
+
+**Lingue (chiesto dalla persona per tutti e undici):** varianti di lingua come nelle storie: italiano, inglese, tedesco, russo B1, cinese HSK 4, con parole da toccare (significato in quella frase) e frase da tradurre. Testi separati dal codice fin dall'inizio, una lingua per file; lunghezze provate in tedesco e russo a 360 px.

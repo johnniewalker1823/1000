@@ -95,6 +95,7 @@ export default class extends Tavolo {
   }
   pensa(i) { const C = this.C; this.poi(1 + this.r() * .8, () => { if (this.s.b === null || !this.tk) C.fuoco(i); C.tutti(i, i); C.umore(i, 'pensa'); this.narra(`${this.nome(i)} sceglie che cosa dire.`); }); }
   opz(pr, men, tot) { const s = this.s, r = this.r, l = []; for (let f = 1; f < 7; f++) { const m = this.minimo(f); for (let q = m; q <= min(tot, m + 3); q++) l.push({ q: [q, f], p: pr(q, f), v: 0 }); } if (!l.length) return null; const caso = [.3, .18, .1][this.lv]; for (const o of l) o.v = o.p + (o.p > .55 ? o.q[0] / tot * .7 : 0) + (r() - .5) * caso + (r() < men * .3 ? .25 : 0); return l.sort((a, b) => b.v - a.v)[0]; }
+  svelto() { if (this.fila.length) this.att = 0; }
   tempo(now) {
     this.C.vivi(now); if (this.over || now < this.att) return; const s = this.s;
     if (this.fila.length) { const [d, f] = this.fila.shift(); f(); this.att = now + d * this.ritmo; if (this.tardi !== s.f + s.tu) { this.tardi = s.f + s.tu; this.disegna(); } return; }

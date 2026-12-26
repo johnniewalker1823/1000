@@ -11,7 +11,7 @@ export const barra = (v, max, col = 'var(--red)', t = '') => `<span class="barra
 export class Tavolo extends Base {
   constructor(api) {
     super(api); this.el = document.createElement('div'); this.el.className = 'foglio'; document.querySelector('#pause').before(this.el); this.vola = [];
-    this.el.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled && !this.over) { api.buzz(8); this.fai(b.dataset.a, b.dataset.v, b); } });
+    this.el.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled && !this.over) { api.buzz(8); this.fai(b.dataset.a, b.dataset.v, b); } else if (!b && !this.over && !e.target.closest('button,input,textarea,summary')) this.svelto?.(e); });
     const m = this.constructor.musica; if (m && store.get('sottofondo', false)) { const r = this.r; this.startSong(`gen:${m}:${[0, 0, 0, 0].map(() => r.int(1, 46000)).join(':')}`, { loop: true, delay: .6, count: 0 }); this.pl.out.gain.value *= this.constructor.vol ?? .4; }
   }
   get chiave() { return 'partita:' + Object.entries(this.api.opt).filter(x => x[0] !== 'testo').map(x => x[1]).join('/'); }
@@ -33,6 +33,8 @@ export class Tavolo extends Base {
     F.forEach((e, i) => { const k = nomi[i]; if (h[k] > e.offsetHeight + .5 && !/^H\d/.test(e.tagName) && h[k] - e.offsetHeight < 150) { e.style.minHeight = h[k] + 'px'; if (getComputedStyle(e).display === 'grid') e.style.alignContent = 'start'; } h[k] = Math.max(h[k] || 0, e.offsetHeight); });
     let t = g[0]; while (t.parentElement && t.parentElement !== this.el) t = t.parentElement; const su = t.offsetTop; if (uguali && su < v.su - .5 && v.su - su < 170 && !t.classList.contains('giu')) { t.style.marginTop = v.su - su + 'px'; this.anc = { p, a, n, h, su: v.su }; } else this.anc = { p, a, n, h, su };
   }
+  // un tocco sul tavolo, dove non c'è un tasto, fa arrivare subito la mossa seguente di chi gioca col telefono
+  svelto() { if (this.prx) this.prx = 0; }
   a_esperto(v) { import('./esperto.js').then(m => this.over || m.apri(v)); }
   // numero che sale da un elemento: num('#n0', '-6', 'red')
   num(q, t, c = 'ink') { this.vola.push([q, t, c]); }
