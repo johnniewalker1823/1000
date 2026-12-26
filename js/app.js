@@ -1,6 +1,7 @@
 // Menu, schede dei giochi, impostazioni e palco su cui girano i giochi.
 import { novita } from './novita.js';
 import { scorri } from './scorri.js';
+import { origini } from './origini.js';
 import { store } from './store.js';
 import { audio } from './audio.js';
 import { Fx, clamp } from './util.js';
@@ -103,9 +104,11 @@ function detail(g) {
   const opt = optsOf(g);
   view.innerHTML = `<div class="top"><button class="link" data-go="#/">Tutti i giochi</button></div>
   <div class="hero" style="--c:var(${col(g)})"><img src="games/${g.id}/icon.svg" alt=""><div><h1>${esc(g.title)}</h1><p>${esc(g.blurb)}</p></div></div>
+  <div id="nato">${origini.html(g.id)}</div>
   <ul class="how">${g.how.map(h => `<li>${esc(h)}</li>`).join('')}</ul><div id="scorta">${riquadro(g)}</div>
   ${(g.options || []).map(o => `<div class="opt" role="radiogroup" aria-label="${esc(o.label)}"><b>${esc(o.label)}</b>${(o.groups || [['', o.values]]).map(([t, vs]) => t === 'La tua musica' ? tuoi(o, vs, opt[o.id]) : `${t ? `<small>${t}</small>` : ''}<div>${vs.map(([v, l]) => `<button class="chip" role="radio" data-o="${o.id}" data-v="${v}" aria-checked="${opt[o.id] === v}">${esc(l)}</button>`).join('')}</div>`).join('')}${o.mio && !o.groups.some(x => x[0] === 'La tua musica') ? '<small>La tua musica</small><div><button class="chip" data-go="#/miamusica">Usa i miei brani</button></div>' : ''}</div>`).join('')}
   <p class="best"></p><div class="stick"><button class="big" id="play">Gioca</button><button class="big alt" id="nuova" hidden>Nuova partita</button></div>`;
+  if (!$('#nato').innerHTML) origini.riempi($('#nato'), g.id);
   const inCorso = () => store.get(`g:${g.id}:partita:${scelte(opt)}`);
   const best = () => { const c = !!inCorso(); $('#play').textContent = c ? 'Continua' : 'Gioca'; $('#nuova').hidden = !c; const b = store.best(g.id, keyOf(opt)); $('.best').innerHTML = b ? `Record <span class="num">${num(b.score)}</span> ${starStr(b.stars)}` : 'Nessun record con queste scelte.'; };
   best();
@@ -130,6 +133,7 @@ function settings() {
   <section><h2>La tua musica</h2><p>Scegli una cartella di mp3: i suoi brani si possono usare in tutti i giochi che hanno bisogno di una canzone.${miei.lista().length ? ` Ora: ${miei.lista().length} brani.` : ''}</p><button class="big alt" data-go="#/miamusica">${miei.lista().length ? 'Apri la tua musica' : 'Scegli la tua musica'}</button></section>
   <section><h2>Musica di sottofondo</h2><p>Per i giochi che non sono musicali, come carte e corse. Gli effetti sonori restano.</p><div class="chips" style="margin-bottom:0"><button class="chip" id="sfo" aria-pressed="${store.get('sottofondo', false)}">${store.get('sottofondo', false) ? 'Attiva' : 'Spenta'}</button></div></section>
   ${matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches ? '' : `<section><h2>Schermo intero nel browser</h2><p>Se lo attivi, a ogni partita il browser mostra per qualche secondo il suo avviso su come uscire. L’app installata è già a schermo intero, senza avviso.</p><div class="chips" style="margin-bottom:0"><button class="chip" id="int" aria-pressed="${store.get('intero', false)}">${store.get('intero', false) ? 'Attivo' : 'Spento'}</button></div></section>`}
+  ${origini.attivo ? `<section><h2>Com’è nato ogni gioco</h2><p>Nella scheda di ogni gioco: da dove viene l’idea e perché è stato fatto.</p><div class="chips" style="margin-bottom:0"><button class="chip" id="nat" aria-pressed="${origini.mostra}">${origini.mostra ? 'Visibile' : 'Nascosto'}</button></div></section>` : ''}
   <section><h2>Vibrazione</h2><div class="chips" style="margin-bottom:0"><button class="chip" id="vib" aria-pressed="${store.get('vibra', true)}">${store.get('vibra', true) ? 'Attiva' : 'Spenta'}</button></div></section>
   <section${framed ? ' hidden' : ''}><h2>Salvataggi</h2><p>Record e preferiti restano su questo telefono. Esportali per spostarli.</p><div class="stack"><button class="big alt" id="exp">Esporta</button><button class="big alt" id="imp">Importa</button></div><input id="file" type="file" accept=".json,application/json" hidden></section>
   <section${framed ? ' hidden' : ''}><h2>Aggiornamenti</h2><p id="agv"></p><p id="agm" aria-live="polite"></p><div class="stack"><button class="big alt" id="agg"></button><a class="big alt" href="aggiorna.html" style="display:grid;place-items:center;box-sizing:border-box;text-decoration:none">Aggiorna mostrando il progresso</a></div></section>
@@ -148,6 +152,7 @@ function settings() {
   document.querySelectorAll('[data-ritmo]').forEach(b => b.onclick = () => { store.set('ritmo', b.dataset.ritmo); settings(); });
   $('#sfo').onclick = () => { store.set('sottofondo', !store.get('sottofondo', false)); settings(); };
   if ($('#int')) $('#int').onclick = () => { store.set('intero', !store.get('intero', false)); settings(); };
+  if ($('#nat')) $('#nat').onclick = () => { origini.metti(!origini.mostra); settings(); };
   $('#vib').onclick = () => { store.set('vibra', !store.get('vibra', true)); settings(); navigator.vibrate?.(store.get('vibra') ? 40 : 0); };
   $('#exp').onclick = () => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([store.export()], { type: 'application/json' }));
@@ -307,7 +312,7 @@ async function prendi(id) { const c = await caches.open('musica-1'); for (const 
 
 /* ---------- avvio ---------- */
 if (!framed) addEventListener('hashchange', route);
-[games, registrati] = await Promise.all(['games/index.json', 'music/index.json'].map(f => fetch(f).then(r => r.json()))); completa();
+[games, registrati] = await Promise.all(['games/index.json', 'music/index.json'].map(f => fetch(f).then(r => r.json()))); completa(); origini.carica();
 scorri(view, () => run);
 if (!framed && location.hash.startsWith('#/gioca')) history.replaceState(null, '', '#/');
 route();
