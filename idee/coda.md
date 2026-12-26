@@ -9,7 +9,7 @@ Deciso: «Fai pure tutte le altre cose che abbiamo detto, senza chiedermi l'ok p
 | 65 | `stime` | testa 1450 | Stima a pezzi: si sceglie come scomporre, si stimano i pezzi, si vede quale pezzo ha portato l'errore. Risposte vere con fonte e anno. Si impara il metodo |
 | ~~66~~ FATTO | `amente` | testa 1451 | Le tecniche vere, una per una, spiegate e poi mescolate; `js/sali.js`, 60 livelli, il massimo davvero difficile. Risposta su tasti stabili, anche a voce ascoltata |
 | ~~87~~ FATTO | `bridge` | carte 712 | Regolamento vero, scuola graduale (prese, atout, dichiarazione naturale quinta nobile), compagno e avversari che dichiarano e giocano con giudizio, senza vedere le carte |
-| 88 | `padrone` | carte 713 | Dou Dizhu: regole vere, asta, combinazioni riconosciute da sole, tre livelli |
+| ~~88~~ FATTO | `padrone` | carte 713 | Dou Dizhu: regole vere, asta, combinazioni riconosciute da sole, tre livelli |
 | 93 | `xiangqi`, `shogi` | scacchi 1730, 1731 | Due giochi, ciascuno con scuola da zero; pezzi con ideogrammi veri e figure per chi non li legge; avversario forte a livelli; problemi |
 | ~~99~~ FATTO | `flipper` | sala 2209 | Fisica seria (palla che ruota, elastici, flipper con tempismo vero), quattro tavoli molto diversi con missioni; nudge; niente finali regalati |
 | 100 | `bombe` | sala 2210 | Tre avversari che ragionano (scappano, incastrano), arene diverse, torneo |
