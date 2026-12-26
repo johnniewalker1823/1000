@@ -5370,6 +5370,53 @@
   "nato": 1798151831
  },
  {
+  "id": "pista",
+  "order": 412,
+  "title": "Pista da salotto",
+  "family": "corse",
+  "tags": [
+   "pista elettrica",
+   "slot car",
+   "automobiline",
+   "binari",
+   "due giocatori",
+   "modellini"
+  ],
+  "blurb": "Automobiline sui binari e un dito sul gas: troppo, e si vola fuori.",
+  "how": [
+   "Appoggia il pollice sulla fascia del gas: più in alto lo tieni, più corri. Se lo alzi, il motore frena.",
+   "Guarda la coda: quando comincia a scappare, togli un po’ di gas. Se esce dai binari, una mano la rimette in pista e il tempo passa.",
+   "Il gas sempre al massimo porta fuori. Serve pieno solo sui rettilinei e nel giro della morte.",
+   "Dove le corsie si stringono o si incrociano ci si può urtare: chi arriva dietro alza il gas, o rischia.",
+   "Con «Costruisci» i pezzi si agganciano da soli, e la pista ti dice che cosa manca per chiuderla."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Avversari",
+    "values": [
+     [
+      "facile",
+      "Tranquilli"
+     ],
+     [
+      "medio",
+      "Svegli"
+     ],
+     [
+      "difficile",
+      "Velocissimi"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "Sedici piste montate, più quelle generate e quelle che costruisci."
+  },
+  "nato": 1798314995
+ },
+ {
   "id": "biliardo",
   "order": 600,
   "title": "Biliardo",
