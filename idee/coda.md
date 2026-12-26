@@ -12,7 +12,7 @@ Deciso: «Fai pure tutte le altre cose che abbiamo detto, senza chiedermi l'ok p
 | ~~88~~ FATTO | `padrone` | carte 713 | Dou Dizhu: regole vere, asta, combinazioni riconosciute da sole, tre livelli |
 | 93 | `xiangqi`, `shogi` | scacchi 1730, 1731 | Due giochi, ciascuno con scuola da zero; pezzi con ideogrammi veri e figure per chi non li legge; avversario forte a livelli; problemi |
 | ~~99~~ FATTO | `flipper` | sala 2209 | Fisica seria (palla che ruota, elastici, flipper con tempismo vero), quattro tavoli molto diversi con missioni; nudge; niente finali regalati |
-| 100 | `bombe` | sala 2210 | Tre avversari che ragionano (scappano, incastrano), arene diverse, torneo |
+| ~~100~~ FATTO | `bombe` | sala 2210 | Tre avversari che ragionano (scappano, incastrano), arene diverse, torneo |
 | 101 | `colline` | sala 2211 | Terreno distruttibile, vento, squadre a turni, una dozzina di armi credibili nel loro mondo, avversari che sbagliano da umani |
 | ~~102~~ FATTO | `salvali` | sala 2212 | Compiti da dare a pochi; almeno 40 livelli verificati da un risolutore, generatore per altri |
 | ~~111~~ FATTO | `freccette` | sport 621 | Lancio col dito con mira e rilascio, 501 con chiusura doppia, consigli di chiusura, avversari da pub e torneo |
