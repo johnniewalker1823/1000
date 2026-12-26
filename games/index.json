@@ -8072,7 +8072,7 @@
   ],
   "muto": true,
   "dritto": true,
-  "nato": 1798269896
+  "nato": 1798269897
  },
  {
   "id": "king",
@@ -8202,7 +8202,7 @@
   ],
   "muto": true,
   "dritto": true,
-  "nato": 1798269896
+  "nato": 1798269897
  },
  {
   "id": "lama",
@@ -15157,6 +15157,160 @@
    "mai": "incontrate"
   },
   "nato": 1798265211
+ },
+ {
+  "id": "raggiera",
+  "order": 1340,
+  "title": "La raggiera",
+  "family": "tv",
+  "tags": [
+   "la ruota della fortuna",
+   "wheel of fortune",
+   "quiz",
+   "televisione",
+   "frase nascosta",
+   "impiccato",
+   "studio"
+  ],
+  "blurb": "Lancia la ruota, chiama le lettere, scopri la frase prima degli altri due.",
+  "how": [
+   "Fai girare la ruota con il dito: più forte lanci, più gira. Poi chiama una consonante: ogni volta che c’è nella frase, vale la cifra uscita.",
+   "Una vocale costa 500 €. Se la lettera non c’è, o esce Passa, tocca a un altro. Con Bancarotta perdi anche i soldi della manche. Il jolly salva il turno una volta.",
+   "Chi dice la frase mette al sicuro i soldi della manche, almeno 1.000 €. Gli altri due restano con quello che avevano prima.",
+   "Tre manche, poi chi ha di più gioca da solo la frase finale, con poche lettere e 30 secondi. Un tocco sullo studio fa correre l’attesa."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 299,
+   "tanti": "frasi",
+   "mai": "viste",
+   "ai": 20
+  },
+  "nato": 1798270305
+ },
+ {
+  "id": "cartellino",
+  "order": 1341,
+  "title": "Il cartellino",
+  "family": "tv",
+  "tags": [
+   "ok il prezzo è giusto",
+   "the price is right",
+   "prezzi",
+   "quiz",
+   "televisione",
+   "ruota",
+   "vetrina",
+   "studio"
+  ],
+  "blurb": "Quanto costa davvero? Prezzi veri, giochi sui cartellini, la ruota del cento e la vetrina finale.",
+  "how": [
+   "Prima un oggetto per tutti: ognuno dice un prezzo in euro. Vince chi va più vicino senza superare quello vero.",
+   "Poi un gioco sui prezzi: lo fanno tutti, ma per chi ha vinto vale doppio. Ce ne sono sette, tre per partita.",
+   "Alla ruota hai uno o due lanci: vince chi va più vicino a 100 senza superarlo. In vetrina vanno chi vince la ruota e chi ha più soldi fra gli altri.",
+   "Lì dici cinque prezzi: conta la somma, senza superare quella vera. Ogni prezzo è vero, dell’anno scritto accanto, arrotondato all’euro sopra i 20; viene da Wikipedia e la voce si legge quando si scopre. Un tocco sullo studio fa correre l’attesa."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 76,
+   "tanti": "oggetti",
+   "f": 0,
+   "mai": "visti"
+  },
+  "nato": 1798270305
+ },
+ {
+  "id": "unapercinque",
+  "order": 1342,
+  "title": "Una per cinque",
+  "family": "tv",
+  "tags": [
+   "l'eredità",
+   "eredita",
+   "ghigliottina",
+   "quiz",
+   "televisione",
+   "parole",
+   "domande",
+   "duello",
+   "studio"
+  ],
+  "blurb": "Prove, duelli e cento secondi per arrivare al finale: cinque indizi e una parola sola che li lega.",
+  "how": [
+   "Si parte in sei. Ogni prova è diversa: frasi da correggere, tre indizi, quattro date, nove risposte con una scintilla. Al secondo errore vai al duello e scegli chi sfidare.",
+   "Nel duello si leggono definizioni, una a testa: scrivi la parola e l’orologio passa all’altro. Chi finisce il tempo esce.",
+   "In tre si scelgono materia e valore: chi ha meno soldi esce. In due si gioca per cento secondi: chi sbaglia passa la mano, vince chi ce l’ha alla fine.",
+   "Nel finale scegli gli indizi da cinque coppie: ogni errore dimezza il montepremi. Poi un minuto per una risposta sola. Un tocco sullo studio fa correre l’attesa."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 327,
+   "tanti": "finali",
+   "f": 0,
+   "mai": "visti",
+   "ai": 15
+  },
+  "nato": 1798270305
  },
  {
   "id": "cruciverba",
