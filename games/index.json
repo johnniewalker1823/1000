@@ -24531,6 +24531,150 @@
   "nato": 1798302687
  },
  {
+  "id": "bombe",
+  "order": 2210,
+  "title": "Bombe",
+  "family": "sala",
+  "tags": [
+   "bomberman",
+   "dyna blaster",
+   "labirinto",
+   "esplosioni",
+   "torneo",
+   "griglia",
+   "miccia"
+  ],
+  "blurb": "Quattro artificieri, sette arene, una miccia corta. L’ultimo in piedi vince il round.",
+  "how": [
+   "Appoggia il dito dove vuoi e trascina: la leva nasce lì. Il tasto grande lascia una bomba. Anche un secondo dito altrove la lascia.",
+   "La fiamma va a croce. Le caselle a strisce sono quelle che prenderà: da gialle diventano rosse quando sta per scoppiare.",
+   "Una bomba toccata dalla fiamma scoppia subito anche lei. Attenzione alle catene.",
+   "Sotto le casse: fiamma più lunga, più bombe, passo svelto, il calcio per spingere le bombe, il detonatore per farle scoppiare quando vuoi. Valgono solo per quel round.",
+   "Quando il tempo finisce il campo si stringe, un masso alla volta.",
+   "Nel percorso prendi tutti i nemici, poi cerca l’uscita sotto una cassa. Due colpi per le guardie in corazza."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa giocare",
+    "values": [
+     [
+      "partita",
+      "Partita contro tre"
+     ],
+     [
+      "torneo",
+      "Torneo: tutte le arene"
+     ],
+     [
+      "percorso",
+      "Percorso: 28 livelli"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "arena",
+    "label": "Arena della partita",
+    "values": [
+     [
+      "caso",
+      "A sorte"
+     ],
+     [
+      "giardino",
+      "Giardino"
+     ],
+     [
+      "porto",
+      "Porto"
+     ],
+     [
+      "fabbrica",
+      "Fabbrica"
+     ],
+     [
+      "castello",
+      "Castello"
+     ],
+     [
+      "lago",
+      "Lago gelato"
+     ],
+     [
+      "miniera",
+      "Miniera"
+     ],
+     [
+      "polveriera",
+      "Polveriera"
+     ]
+    ]
+   },
+   {
+    "id": "round",
+    "label": "Al meglio di",
+    "values": [
+     [
+      "3",
+      "Tre round"
+     ],
+     [
+      "5",
+      "Cinque round"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Ritmo",
+    "values": [
+     [
+      "calmo",
+      "Calmo"
+     ],
+     [
+      "svelto",
+      "Svelto"
+     ]
+    ]
+   },
+   {
+    "id": "mano",
+    "label": "Tasto della bomba",
+    "values": [
+     [
+      "destra",
+      "A destra"
+     ],
+     [
+      "sinistra",
+      "A sinistra"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "nato": 1798311562
+ },
+ {
   "id": "salvali",
   "order": 2212,
   "title": "Portali in salvo",
