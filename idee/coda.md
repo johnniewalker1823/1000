@@ -16,7 +16,7 @@ Deciso: «Fai pure tutte le altre cose che abbiamo detto, senza chiedermi l'ok p
 | 101 | `colline` | sala 2211 | Terreno distruttibile, vento, squadre a turni, una dozzina di armi credibili nel loro mondo, avversari che sbagliano da umani |
 | ~~102~~ FATTO | `salvali` | sala 2212 | Compiti da dare a pochi; almeno 40 livelli verificati da un risolutore, generatore per altri |
 | ~~111~~ FATTO | `freccette` | sport 621 | Lancio col dito con mira e rilascio, 501 con chiusura doppia, consigli di chiusura, avversari da pub e torneo |
-| 119 | `slot` → usare id `pista` se libero | corse 412 | Un dito sul gas; assetto delle curve, corsie, spinta di chi esce, piste montate a pezzi |
+| ~~119~~ FATTO | `slot` → usare id `pista` se libero | corse 412 | Un dito sul gas; assetto delle curve, corsie, spinta di chi esce, piste montate a pezzi |
 | ~~122~~ FATTO | `manopole` | musica 40 | Si sente un suono e lo si rifà: un parametro alla volta (onda, filtro, inviluppo, modulazione), 60 livelli |
 | 123 | `canto` | musica 41 | Microfono, tutto sul telefono: intonare, tenere, intervalli, frasi, seconda voce sulla propria registrazione; estensione misurata prima |
 | 124 | `duevoci` | musica 42 | Contrappunto per specie con le regole vere: si scrive sopra un canto dato, l'errore si sente e si spiega |
