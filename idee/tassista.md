@@ -2,6 +2,12 @@
 
 > **DA RIVEDERE prima di costruire (26 dic, sera). Quello che segue non va bene così.** Parole di chi gioca: «Se deve servire a imparare le strade non può darmi indicazioni durante il viaggio, né a voce né in altro modo. Farlo in 3d sarebbe bello ma quello che vedrei non c'entrerebbe nulla con la strada vera. C'è bisogno di un modo per espandere e allenare la memoria della mappa più la possibilità di improvvisare quando ti accorgi che non ricordi le istruzioni, oppure che le avevi interpretate male: capire dove ti potresti essere sbagliato, tornare indietro, fare il giro, usare la conoscenza già acquisita dell'area circostante o l'intuito per fare ipotesi, e se anche alla fine non trovi l'obiettivo, quanto meno hai esplorato la zona e ora la conosci un po' meglio.»
 > Quindi: **niente aiuti in viaggio, niente città finta in 3D.** Prima si studia, poi si va a memoria, perdersi è parte del gioco e non è una sconfitta.
+>
+> **Deciso il 26 dic (sera):** si studia la mappa o si ascolta una spiegazione sola, poi si guida vedendo solo l'incrocio in cui si è (forma vera, resto buio, niente nord); chi si perde torna indietro, fa ipotesi, segna dove crede di essere e scopre alla fine se era giusto; le vie percorse entrano nella mappa personale; le vie dimenticate tornano più spesso; la zona cresce a mano o da sola.
+> **Nomi delle vie: opzione** vederli o no («darebbero un aiuto che nella realtà spesso non c'è»).
+> **Niente foto vere** (ci vorrebbe un account: «allora lascia stare»). Non riproporle.
+> **Ancora da decidere insieme:** come si capisce di essere arrivati.
+> **Dati:** Overture Maps, uscita 2026-12-16 (strade da OpenStreetMap, licenza ODbL: va scritta la fonte nel gioco). Contiene forma delle vie, nomi, sensi, divieti di svolta.
 
 **Che cosa allena:** sapersi muovere in una città vera, in modo che valga anche fuori dal gioco. Regola di chi gioca (26 dic): «non possiamo semplicemente mostrare la mappa intera, se no si capirebbe da lì dove andare. Bisogna simulare le stesse sfide che ci sono normalmente per uno che guida».
 
