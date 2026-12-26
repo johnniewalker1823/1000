@@ -1,5 +1,5 @@
 import { Tavolo, bt, esc } from '../../js/tavolo.js';
-import { carica, scheda, OPZ } from '../../js/parole.js';
+import { carica, scheda, OPZ, uguale } from '../../js/parole.js';
 let D; const ord = w => [...w].sort().join('');
 // w si scrive con le lettere di L?
 const sta = (w, L) => { const r = [...L]; for (const c of w) { const i = r.indexOf(c); if (i < 0) return false; r.splice(i, 1); } return true; };
@@ -20,7 +20,7 @@ export default class extends Tavolo {
     } else if (this.modo === 'coppia') { // una parola che, rimescolata, ne dà un'altra: si dà il significato della seconda
       if (!this.gruppi) { const G = {}; for (const x of D.lex) if (x.w.length > (this.zh ? 1 : 3) && !(D.l === 'en' && x.i > 9000)) (G[ord(x.w)] ??= []).push(x.w); this.gruppi = Object.values(G).map(g => g.filter((w, i) => this.zh || !g.slice(0, i).some(v => v.slice(0, 3) === w.slice(0, 3)))).filter(g => g.length > 1); }
       const fatte = s.storia.map(x => x[0]); let g; do g = r.shuffle([...r.pick(this.gruppi)]); while (fatte.includes(g[0])); s.da = g[1]; s.meta = [g[0]]; s.lett = [...g[1]]; if (this.zh) { while (s.lett.length < 8) { const c = r.pick(r.pick(D.lex).w); if (!s.lett.includes(c)) s.lett.push(c); } r.shuffle(s.lett); }
-    } else { const n = this.zh ? [3, 4] : [[5, 6], [6, 8], [8, 11]][this.lv]; let L = this.noti.filter(x => x.w.length >= n[0] && x.w.length <= n[1] && !s.storia.some(y => y[0] === x.w)); if (this.zh && L.length < 20) L = D.lex.filter(x => x.w.length > 1); const w = r.pick(L).w; s.meta = [w]; s.lett = this.sciogli(w); if (this.zh) { while (s.lett.length < 8) { const c = r.pick(r.pick(D.lex).w); if (!s.lett.includes(c)) s.lett.push(c); } r.shuffle(s.lett); } }
+    } else { const n = this.zh ? [3, 4] : [[5, 6], [6, 8], [8, 11]][this.lv]; let L = this.noti.filter(x => x.w.length >= n[0] && x.w.length <= n[1] && !s.storia.some(y => y[0] === x.w) && (D.l === 'it' || x.d || !uguale(x))); if (this.zh && L.length < 20) L = D.lex.filter(x => x.w.length > 1); const w = r.pick(L).w; s.meta = [w]; s.lett = this.sciogli(w); if (this.zh) { while (s.lett.length < 8) { const c = r.pick(r.pick(D.lex).w); if (!s.lett.includes(c)) s.lett.push(c); } r.shuffle(s.lett); } }
   }
   a_l(i) { const s = this.s; i = +i; const k = s.sel.indexOf(i); if (k >= 0) s.sel.splice(k); else s.sel.push(i); s.msg = ''; if (this.modo !== 'tutte' && s.sel.length === (this.zh ? s.meta[0].length : s.lett.length)) this.a_invio(); }
   a_togli() { this.s.sel.pop(); }
@@ -37,7 +37,7 @@ export default class extends Tavolo {
   tempo(now) { if (!this.s.esito) this.s.t += Math.min(.2, Math.max(0, now - (this.prima ?? now))); this.prima = now; }
   html() {
     const s = this.s, z = `lang="${this.zh ? 'zh-Hans' : D.l}"`, w = s.sel.map(i => s.lett[i]).join(''), n = s.lett.length, px = n > 9 ? 44 : 54;
-    const x = D.senso(this.modo === 'tutte' ? s.sug : s.meta[0]), clue = x && `<p style="margin:0">${this.modo === 'tutte' ? 'Una vuol dire' : 'Vuol dire'}: <b>${esc(x.d && D.l !== 'it' || !x.d ? x.tr : x.d)}</b>${x.d && D.l === 'it' ? ` <span class="dim">(${esc(x.tr)})</span>` : ''}${this.zh ? ` <span class="dim">${x.p}</span>` : ''}</p>`;
+    const x = D.senso(this.modo === 'tutte' ? s.sug : s.meta[0]), ug = x && D.l !== 'it' && uguale(x), clue = x && `<p style="margin:0">${ug && !x.d ? `Comincia per <b>${x.w[0].toUpperCase()}</b>` : `${this.modo === 'tutte' ? 'Una vuol dire' : 'Vuol dire'}: <b>${esc(x.d && D.l !== 'it' && !ug || !x.d ? x.tr : x.d)}</b>`}${x.d && D.l === 'it' ? ` <span class="dim">(${esc(x.tr)})</span>` : ''}${this.zh ? ` <span class="dim">${x.p}</span>` : ''}</p>`;
     const lett = `<div style="display:flex;flex-wrap:wrap;gap:7px;justify-content:center">${s.lett.map((c, i) => `<button data-a="l" data-v="${i}" ${z} style="width:${px}px;height:${px}px;border-radius:10px;background:${s.sel.includes(i) ? '#24484a' : '#f6ecd6'};color:${s.sel.includes(i) ? 'var(--dim)' : '#17292b'};font:800 ${px * .55}px/1 ${this.zh ? '' : 'Body,'}sans-serif">${c.toUpperCase()}</button>`).join('')}</div>`;
     const caselle = `<div ${z} style="min-height:58px;background:#0a1c1d;border-radius:12px;display:grid;place-items:center;font:800 32px/1 ${this.zh ? '' : 'Body,'}sans-serif;letter-spacing:.12em">${w.toUpperCase() || '<span class="dim" style="font:400 17px Body,sans-serif;letter-spacing:0">Tocca le lettere in ordine</span>'}</div>`;
     if (this.modo === 'tutte') { const mostra = s.esito, voci = s.meta.map(m => { const ok = s.ok.includes(m); return `<button class="tb c" ${z} data-a="leggi" data-v="${m}" data-no style="flex:none;min-height:38px;padding:3px 10px;${ok ? 'color:var(--mint)' : mostra ? 'opacity:.75' : 'background:#0a1c1d;color:#3d6163;letter-spacing:.15em'}"${ok || mostra ? '' : ' disabled'}>${ok || mostra ? m : (this.zh ? '□' : '·').repeat(m.length)}</button>`; }).join('');

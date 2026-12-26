@@ -48,3 +48,5 @@ export function scheda(D, w) {
   return `<div class="voce"><b lang="${D.l}">${D.l === 'de' && x.t === 'n' && ART[x.g] ? ART[x.g] + ' ' : ''}${esc(x.s)}</b>${x.p ? ' ' + esc(x.p) : ''} <span${x.ingl ? ' lang="en"' : ''}>${esc(x.tr)}</span>${x.d ? `<br><span class="dim" lang="${D.l}">${esc(x.d)}</span>` : ''}${T}</div>`;
 }
 export const OPZ = o => ({ l: o.lingua || 'it', h: +o.hsk || 3 });
+// una traduzione uguale alla parola (amen = amen) non spiega niente e regala la risposta
+export const uguale = x => x.tr.toLowerCase().split(/[^\p{L}]+/u).includes(x.w);

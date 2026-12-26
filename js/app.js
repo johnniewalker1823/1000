@@ -11,7 +11,7 @@ import { miei, carica as caricaMiei, avvia as avviaMiei, scegliMio, paginaMiei }
 import { ai, SERVIZI } from './ai.js';
 import { riquadro, crea } from './scorta.js';
 
-const $ = s => document.querySelector(s), view = $('#view'), stage = $('#stage'), cv = $('#cv'), over = $('#over');
+const $ = s => document.querySelector(s), casa = $('#casa'), view = $('#view'), stage = $('#stage'), cv = $('#cv'), over = $('#over');
 const FAM = { ritmici: ['Giochi a ritmo', '--red'], musica: ['Suonare e orecchio', '--yel'], proiettili: ['Bullet hell', '--pink'], roguelike: ['Roguelike', '--sky'], fps: ['Sparatutto', '--ink'], sala: ['Sala giochi', '--red'], corse: ['Corse', '--sky'], sport: ['Sport', '--mint'], difesa: ['Difesa', '--ora'], mazzi: ['Costruire il mazzo', '--yel'], carte: ['Carte', '--red'], tavolo: ['Giochi da tavolo', '--mint'], scacchi: ['Scacchi', '--sky'], go: ['Go', '--ora'], telefonino: ['Classici del telefonino', '--red'], feste: ['Feste in casa', '--yel'], scelte: ['Destra o sinistra', '--viola'], gdr: ['Giochi di ruolo', '--viola'], storie: ['Storie', '--pink'], strategia: ['Strategia', '--mint'], gdr: ['Avventure e ruolo', '--yel'], politica: ['Politica', '--ora'], disegno: ['Disegni e gesti', '--mint'], memoria: ['Memoria', '--sky'], parole: ['Parole', '--ink'], enigmistica: ['Enigmistica', '--sky'], tv: ['Giochi tv', '--ora'], duelli: ['Duelli di parole', '--pink'], picchiaduro: ['Picchiaduro', '--red'], omini: ['Omini stilizzati', '--yel'], mestieri: ['Mestieri', '--mint'], immaginazione: ['Immaginazione', '--viola'], concentrazione: ['Concentrazione', '--ora'] };
 // il menu ricorda categoria, ricerca e punto anche dopo la chiusura
 const menu = store.get('menu', {});
@@ -41,17 +41,16 @@ const nav = {
 };
 
 /* ---------- pagine ---------- */
-let homeY = menu.y || 0, lascia = null, inCasa = false;
-const ricorda = () => { store.set('menu', { f: filter, q: query, y: homeY }); };
-try { history.scrollRestoration = 'manual'; } catch { /* la posizione la rimette l'app, non il browser */ }
-addEventListener('scroll', () => { if (!inCasa || run) return; homeY = scrollY; clearTimeout(ricorda.t); ricorda.t = setTimeout(ricorda, 150); }, { passive: true });
+// Il menu sta sempre in pagina, sotto le altre schermate, con uno scorrimento suo: tornando indietro è già lì, fermo dov'era, e non c'è niente da rifare o da rimettere a posto.
+// (toglierlo e rimetterlo a ogni gioco dava uno scatto di assestamento al ritorno)
+// il margine in alto (fotocamera, barra di stato) resta fermo anche se il telefono fa comparire e sparire le sue barre: vale il più grande visto con quell'orientamento
+const alti = {}; const margine = () => { const s = document.createElement('i'); s.style.cssText = 'position:fixed;padding-top:env(safe-area-inset-top)'; document.body.append(s); const h = parseFloat(getComputedStyle(s).paddingTop) || 0; s.remove(); const o = innerWidth > innerHeight ? 'l' : 'p'; alti[o] = Math.max(alti[o] || 0, h); for (const p of [casa, view]) p.style.setProperty('--alto', alti[o] + 'px'); }; margine(); addEventListener('resize', margine);
+let homeY = menu.y || 0, lascia = null, inCasa = false, fatta = ''; const visti = new Set();
+const ricorda = () => { store.set('menu', { f: filter, q: query, y: homeY }); }, firma = () => [filter, query, store.get('fav', []).join(), games.length].join('|');
+casa.addEventListener('scroll', () => { if (!inCasa || run) return; homeY = casa.scrollTop; clearTimeout(ricorda.t); ricorda.t = setTimeout(ricorda, 400); }, { passive: true });
 addEventListener('pagehide', ricorda); document.addEventListener('visibilitychange', () => document.hidden && ricorda());
-// uscendo dal menu le sue figure si mettono da parte così come sono, e al ritorno si rimettono: rifarle tutte (sono centinaia) faceva scattare lo scorrimento
-let messoVia = null; const visti = new Set(), firma = () => [filter, query, store.get('fav', []).join(), games.length].join('|');
-const mettiVia = () => { if (!inCasa || !$('#list')) return; const c = $('.chips'); messoVia = { f: firma(), x: c.scrollLeft, n: [...view.childNodes] }; view.replaceChildren(); };
-function rimetti() { if (messoVia?.f !== firma()) { messoVia = null; return false; } view.replaceChildren(...messoVia.n); $('.chips').scrollLeft = messoVia.x; messoVia = null; for (const id of visti) { const n = store.stars(id); if (n) view.querySelectorAll(`[data-go="#/g/${id}"] .st`).forEach(e => { e.innerHTML = starStr(n); }); } visti.clear(); return true; }
 function route() {
-  const [, page, id] = nav.at.split('/'); lascia?.(); lascia = null; if (inCasa) { clearTimeout(ricorda.t); ricorda(); mettiVia(); } inCasa = false; if (page === 'g') visti.add(id);
+  const [, page, id] = nav.at.split('/'); lascia?.(); lascia = null; if (page === 'g') visti.add(id);
   if (run && page !== 'gioca') endRun();
   const g = games.find(x => x.id === id);
   if (page === 'g' && g) detail(g);
@@ -60,15 +59,17 @@ function route() {
   else if (page === 'calibra') calibrate();
   else if (page === 'musica') lascia = paginaMusica({ view, nav, toast, esc, id, games: games.filter(conBrano) });
   else if (page === 'miamusica') lascia = paginaMiei({ view, toast, esc });
-  else home();
-  const casa = !['g', 'gioca', 'opzioni', 'calibra', 'musica', 'miamusica'].includes(page); scrollTo(0, casa ? homeY : 0); inCasa = casa;
+  else { home(); view.hidden = true; view.replaceChildren(); }
+  inCasa = !['g', 'gioca', 'opzioni', 'calibra', 'musica', 'miamusica'].includes(page); casa.inert = !inCasa; if (!inCasa) { view.hidden = false; view.scrollTop = 0; }
 }
 // cambiata categoria o ricerca, l'elenco riparte dall'inizio: la barra resta dov'è
-const daCapo = () => { const y = $('.top').offsetTop + $('.top').offsetHeight; if (scrollY > y) scrollTo(0, y); };
+const daCapo = () => { const t = casa.querySelector('.top'), y = t.offsetTop + t.offsetHeight; if (casa.scrollTop > y) casa.scrollTop = y; };
 function home() {
   if (!['tutti', 'pref', 'novita'].includes(filter) && !games.some(g => g.family === filter)) filter = 'tutti';
-  if (rimetti()) return;
-  view.innerHTML = `<div class="top"><h1>Mille</h1><div><button class="link" id="rnd">A caso</button> <button class="link" data-go="#/opzioni">Opzioni</button></div></div>
+  if (fatta) { // il menu c'è già: si aggiorna solo quello che è cambiato
+    for (const id of visti) { const n = store.stars(id); if (n) casa.querySelectorAll(`[data-go="#/g/${id}"] .st`).forEach(e => { const t = starStr(n); if (e.textContent !== t) e.textContent = t; }); } visti.clear(); if (fatta !== firma()) list(); return;
+  }
+  casa.innerHTML = `<div class="top"><h1>Mille</h1><div><button class="link" id="rnd">A caso</button> <button class="link" data-go="#/opzioni">Opzioni</button></div></div>
   <div class="menubar"><input class="search" type="search" placeholder="Cerca fra ${games.length} giochi" aria-label="Cerca un gioco" value="${esc(query)}">
   <div class="chips"></div></div><button class="fai" data-go="#/musica" hidden><b>Fai musica</b><span>Scegli un genere, l’app compone il brano e tu lo cambi. Poi lo giochi.</span></button><div id="list"></div>`;
   $('.search').oninput = e => { query = e.target.value; list(); daCapo(); ricorda(); }; $('.search').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
@@ -78,23 +79,27 @@ function home() {
     .map(([v, l]) => `<button class="chip" data-f="${v}" aria-pressed="${v === filter}">${l}</button>`).join('');
   $('.chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); daCapo(); ricorda(); };
   const sc = $('.chips [aria-pressed=true]'); if (sc) $('.chips').scrollLeft = sc.offsetLeft - innerWidth / 2 + sc.offsetWidth / 2;
-  list();
+  list(); casa.scrollTop = homeY;
 }
 // ricerca: accenti, apostrofi e articoli non contano, le parole possono stare in qualsiasi ordine. 2 = titolo, descrizione, etichette o ispirazione; 1 = solo nominato in «Com'è nato»
 const piatto = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), VUOTE = new Set('il lo la i gli le l un uno una di del dello della dei degli delle d da dal in nel nella a al alla e ed o the of and'.split(' '));
 const cercate = q => { const p = piatto(q).split(' ').filter(Boolean), s = p.filter(x => !VUOTE.has(x)); return s.length ? s : p; };
 const trova = (g, ps) => { const o = origini.cerca(g.id), t = ' ' + piatto([g.title, g.blurb, fam(g)[0], g.sotto || '', ...g.tags, o.da].join(' ')), n = t + ' ' + piatto(o.nota); return ps.every(p => t.includes(p)) ? 2 : ps.every(p => n.includes(' ' + p)) ? 1 : 0; };
+// i riquadri stanno a blocchi di tre file: il telefono disegna solo i blocchi vicini allo schermo (farlo riquadro per riquadro costava più di quanto faceva risparmiare)
+let colonne = 0; const quante = () => Math.max(1, Math.floor((Math.min(casa.clientWidth, 760) - 32 + 12) / 170));
+const blocchi = (gs, tile) => { const n = colonne * 3; let h = ''; for (let i = 0; i < gs.length; i += n) { const p = gs.slice(i, i + n); h += `<div class="grid" style="--f:${Math.ceil(p.length / colonne)}">${p.map(tile).join('')}</div>`; } return h; };
 function list() {
+  colonne = quante(); fatta = firma(); const stelle = store.get('best', {}), quanteStelle = id => Math.max(0, ...Object.values(stelle[id] || {}).map(x => x.stars));
   const favs = store.get('fav', []), q = query.trim(), ps = cercate(q), voto = new Map(ps.length ? games.map(g => [g, trova(g, ps)]) : []);
   const qui = games.filter(g => (['tutti', 'novita'].includes(filter) || (filter === 'pref' ? favs.includes(g.id) : g.family === filter)) && (!ps.length || voto.get(g))), altrove = ps.length && !qui.length, tutti = altrove ? games.filter(g => voto.get(g)) : qui, out = ps.length ? tutti.filter(g => voto.get(g) === 2) : tutti, citati = ps.length ? tutti.filter(g => voto.get(g) === 1) : []; // se nella categoria scelta non c'è niente, si guarda in tutte
-  const tile = g => { const s = store.stars(g.id); return `<div class="tile" style="--c:var(${col(g)})"><button class="go" data-go="#/g/${g.id}"><img src="games/${g.id}/icon.svg" alt=""><h2${/\S{17}/.test(g.title) ? ' class="lungo piu"' : /\S{12}/.test(g.title) ? ' class="lungo"' : ''}>${esc(g.title)}</h2><span class="st">${s ? starStr(s) : esc(g.sotto || fam(g)[0])}</span></button>
+  const tile = g => { const s = quanteStelle(g.id); return `<div class="tile" style="--c:var(${col(g)})"><button class="go" data-go="#/g/${g.id}"><img src="games/${g.id}/icon.svg" alt=""><h2${/\S{17}/.test(g.title) ? ' class="lungo piu"' : /\S{12}/.test(g.title) ? ' class="lungo"' : ''}>${esc(g.title)}</h2><span class="st">${s ? starStr(s) : esc(g.sotto || fam(g)[0])}</span></button>
   <button class="fav" data-fav="${g.id}" aria-label="Preferito: ${esc(g.title)}" aria-pressed="${favs.includes(g.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button></div>`; };
   const gruppi = [...new Set(out.map(g => g.sotto || ''))], divisi = FAM[filter] && gruppi.length > 1, titolo = gs => filter === 'novita' ? 'Arrivati il ' + giorno(gs[0]) : divisi ? gs[0].sotto || 'Altri' : fam(gs[0])[0];
   $('.fai').hidden = !['ritmici', 'musica'].includes(filter);
   // Novità: tutti i giochi, dall'ultimo arrivato al primo, divisi per giorno (campo «nato», scritto da tools/build.mjs)
   const giorno = g => new Date(g.nato * 1000).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', ...(new Date(g.nato * 1000).getFullYear() === new Date().getFullYear() ? {} : { year: 'numeric' }) }), arrivi = filter === 'novita' && [...out].sort((a, b) => b.nato - a.nato || a.order - b.order);
   const groups = arrivi ? [...new Set(arrivi.map(giorno))].map(d => [d, arrivi.filter(g => giorno(g) === d)]) : divisi ? Object.keys(SOTTO).concat('').map(s => [s, out.filter(g => (g.sotto || '') === s)]).filter(x => x[1].length) : Object.keys(FAM).map(f => [f, out.filter(g => g.family === f)]).concat([[null, out.filter(g => !FAM[g.family])]]).filter(x => x[1].length);
-  $('#list').innerHTML = (altrove && tutti.length ? '<p class="empty" style="margin-bottom:0">Qui non c’è, ma l’ho trovato in altre categorie:</p>' : '') + groups.map(([f, gs]) => `${groups.length > 1 || arrivi || citati.length ? `<h2 class="fh">${esc(titolo(gs))} <span>${gs.length}</span></h2>` : ''}<div class="grid">${gs.map(tile).join('')}</div>`).join('') + (citati.length ? `<h2 class="fh">Nominato in «Com’è nato» <span>${citati.length}</span></h2><div class="grid">${citati.map(tile).join('')}</div>` : '')
+  $('#list').style.setProperty('--col', colonne); $('#list').innerHTML = (altrove && tutti.length ? '<p class="empty" style="margin-bottom:0">Qui non c’è, ma l’ho trovato in altre categorie:</p>' : '') + groups.map(([f, gs]) => `${groups.length > 1 || arrivi || citati.length ? `<h2 class="fh">${esc(titolo(gs))} <span>${gs.length}</span></h2>` : ''}${blocchi(gs, tile)}`).join('') + (citati.length ? `<h2 class="fh">Nominato in «Com’è nato» <span>${citati.length}</span></h2>${blocchi(citati, tile)}` : '')
     || `<p class="empty">${filter === 'pref' && !q ? 'Tieni premuto un gioco, o toccane il cuore, per ritrovarlo qui.' : 'Nessun gioco trovato.'}</p>`;
 }
 // Scelta del brano: quelli del gioco, i tuoi e quelli registrati
@@ -206,25 +211,25 @@ function calibrate() {
     }
   };
 }
-view.addEventListener('click', e => {
-  const go = e.target.closest('[data-go]'); if (go) { if (go.classList.contains('go')) homeY = scrollY; nav.go(go.dataset.go); return; }
+for (const p of [casa, view]) p.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]'); if (go) { nav.go(go.dataset.go); return; }
   const f = e.target.closest('[data-fav]');
   if (f) preferito(f.dataset.fav);
 });
 function preferito(id) {
   const s = new Set(store.get('fav', [])), via = s.has(id), g = games.find(x => x.id === id); via ? s.delete(id) : s.add(id); store.set('fav', [...s]);
-  if (filter === 'pref' && inCasa) list(); else view.querySelector(`[data-fav="${id}"]`)?.setAttribute('aria-pressed', !via);
+  if (filter === 'pref' && inCasa) list(); else casa.querySelector(`[data-fav="${id}"]`)?.setAttribute('aria-pressed', !via), fatta = firma();
   if (store.get('vibra', true)) navigator.vibrate?.(30); toast(`${g.title}: ${via ? 'tolto dai' : 'aggiunto ai'} preferiti.`);
 }
 // tenere premuto un gioco lo mette o lo toglie dai preferiti; il clic che segue non deve aprirlo, anche se il dito resta giù a lungo
 let lungo = null, presa = false;
 const molla = () => { clearTimeout(lungo?.t); lungo = null; }, scatta = () => { const id = lungo?.id; if (!id) return; molla(); presa = true; preferito(id); };
-view.addEventListener('pointerdown', e => { molla(); presa = false; const t = e.target.closest('.tile .go'); if (!t || e.button) return; lungo = { x: e.clientX, y: e.clientY, id: t.dataset.go.split('/')[2], t: setTimeout(scatta, 400) }; });
-view.addEventListener('click', e => { if (presa) { presa = false; e.stopPropagation(); e.preventDefault(); } }, true);
+casa.addEventListener('pointerdown', e => { molla(); presa = false; const t = e.target.closest('.tile .go'); if (!t || e.button) return; lungo = { x: e.clientX, y: e.clientY, id: t.dataset.go.split('/')[2], t: setTimeout(scatta, 400) }; });
+casa.addEventListener('click', e => { if (presa) { presa = false; e.stopPropagation(); e.preventDefault(); } }, true);
 // il dito trema: conta come scorrimento solo se il browser scorre davvero (pointercancel) o se si va lontano
-view.addEventListener('pointermove', e => { if (lungo && Math.hypot(e.clientX - lungo.x, e.clientY - lungo.y) > 24) molla(); });
-view.addEventListener('pointercancel', () => { molla(); presa = false; }); view.addEventListener('pointerup', () => { molla(); if (presa) setTimeout(() => { presa = false; }, 350); });
-view.addEventListener('contextmenu', e => { if (e.target.closest('.tile')) { e.preventDefault(); scatta(); } });
+casa.addEventListener('pointermove', e => { if (lungo && Math.hypot(e.clientX - lungo.x, e.clientY - lungo.y) > 24) molla(); });
+casa.addEventListener('pointercancel', () => { molla(); presa = false; }); casa.addEventListener('pointerup', () => { molla(); if (presa) setTimeout(() => { presa = false; }, 350); });
+casa.addEventListener('contextmenu', e => { if (e.target.closest('.tile')) { e.preventDefault(); scatta(); } });
 
 /* ---------- palco ---------- */
 async function launch(meta, opt, nuova) {
@@ -245,9 +250,10 @@ async function launch(meta, opt, nuova) {
 // (la tastiera aperta accorcia la pagina: perciò si guarda anche com'è girato lo schermo)
 const coricato = () => innerWidth > innerHeight && innerHeight < 500 && !/^portrait/.test(screen.orientation?.type || '');
 async function raddrizza(meta) {
-  if (!meta.dritto) return; try { await Promise.race([screen.orientation.lock('portrait'), new Promise(f => setTimeout(f, 700))]); for (let i = 0; i < 12 && coricato(); i++) await new Promise(f => setTimeout(f, 60)); } catch { /* si può solo nell'app installata o a schermo intero */ }
+  if (!meta.dritto) return; bloccato = true; try { await Promise.race([screen.orientation.lock('portrait'), new Promise(f => setTimeout(f, 700))]); for (let i = 0; i < 12 && coricato(); i++) await new Promise(f => setTimeout(f, 60)); } catch { /* si può solo nell'app installata o a schermo intero */ }
 }
-const sciogli = () => { try { screen.orientation.unlock(); } catch { /* non era bloccato */ } };
+let bloccato = false; const sciogli = () => { if (!bloccato) return; bloccato = false; try { // solo se l'avevamo bloccato: chiederlo sempre può far riassestare la finestra
+  screen.orientation.unlock(); } catch { /* non era bloccato */ } };
 function storto() {
   const me = run, e = $('#gira'), si = !!me && me.meta.dritto && !me.comunque && !me.done && coricato(); if (e.hidden === !si) return; e.hidden = !si;
   if (si) { me.attesa = !me.paused; if (me.attesa) pause(); } else if (me?.attesa) { me.attesa = false; if (me.paused) riprendi(me); }
@@ -313,7 +319,7 @@ let lock = null;
 async function wake() { try { lock = await navigator.wakeLock?.request('screen'); } catch { /* non disponibile */ } }
 $('#pause').onclick = pause;
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (run) wake(); });
-addEventListener('resize', () => { run?.fit(); storto(); });
+addEventListener('resize', () => { run?.fit(); storto(); if (fatta && inCasa && quante() !== colonne) list(); });
 const pt = e => ({ id: e.pointerId, x: e.clientX, y: e.clientY - stage.offsetTop, t: audio.heard(e.timeStamp) });
 const on = (ev, m) => cv.addEventListener(ev, e => { e.preventDefault(); if (run && !run.paused && !run.done) run.game[m]?.(pt(e)); });
 on('pointerdown', 'down'); on('pointermove', 'move'); on('pointerup', 'up'); on('pointercancel', 'up');
@@ -328,7 +334,7 @@ async function prendi(id) { const c = await caches.open('musica-1'); for (const 
 /* ---------- avvio ---------- */
 if (!framed) addEventListener('hashchange', route);
 [games, registrati] = await Promise.all(['games/index.json', 'music/index.json'].map(f => fetch(f).then(r => r.json()))); completa(); origini.carica()?.then?.(() => { if (query && inCasa && !run) list(); });
-scorri(view, () => run);
+scorri(() => inCasa ? casa : view, () => run);
 if (!framed && location.hash.startsWith('#/gioca')) history.replaceState(null, '', '#/');
 route();
 caricaMiei().then(L => { if (!L.length) return; completa(); if (nav.at.startsWith('#/g/') && !run) route(); setTimeout(avviaMiei, 4000); });
