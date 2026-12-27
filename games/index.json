@@ -13069,6 +13069,120 @@
   "nato": 1798263777
  },
  {
+  "id": "avanzata",
+  "order": 1190,
+  "title": "Prima linea",
+  "family": "strategia",
+  "tags": [
+   "tempo reale",
+   "guerra",
+   "squadre",
+   "copertura",
+   "fuoco di soppressione",
+   "veterani",
+   "carri",
+   "seconda guerra mondiale",
+   "Company of Heroes",
+   "Men of War"
+  ],
+  "blurb": "Poche squadre, uomini con un nome. Contano i ripari, i fianchi e il momento giusto per tornare indietro.",
+  "how": [
+   "Tocca una squadra, poi il terreno: ci va da sola. Oppure trascina dalla squadra e traccia la strada. Gli scudi dicono dove si riparerà ognuno e da quale lato.",
+   "Il fuoco fa abbassare la testa. Una mitragliatrice ferma chi arriva davanti: tienila occupata e passa di fianco, oppure usa fumo e granate.",
+   "Tieni i punti con la bandiera: danno uomini, munizioni e carburante per chiamare altre squadre.",
+   "In pausa si danno gli ordini con calma. La ritirata salva i veterani. Con «A mano» guidi un solo uomo o un carro."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa",
+    "values": [
+     [
+      "campagna",
+      "Campagna"
+     ],
+     [
+      "mischia",
+      "Battaglia"
+     ],
+     [
+      "scuola",
+      "Addestramento"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "L’altro comando",
+    "values": [
+     [
+      "facile",
+      "Inesperto"
+     ],
+     [
+      "medio",
+      "Prudente"
+     ],
+     [
+      "difficile",
+      "Esperto"
+     ],
+     [
+      "veterano",
+      "Esperto, con più rinforzi"
+     ]
+    ]
+   },
+   {
+    "id": "carta",
+    "label": "Luogo (solo battaglia)",
+    "values": [
+     [
+      "nuova",
+      "Sempre diverso"
+     ],
+     [
+      "cascina",
+      "Cascina Bruna"
+     ],
+     [
+      "sanvito",
+      "San Vito al Fosso"
+     ],
+     [
+      "dueponti",
+      "Due ponti"
+     ],
+     [
+      "filari",
+      "I filari"
+     ],
+     [
+      "rocca",
+      "Bosco della Rocca, notte"
+     ],
+     [
+      "valico",
+      "Il valico, neve"
+     ],
+     [
+      "borgorotto",
+      "Borgo Rotto"
+     ],
+     [
+      "arginegrande",
+      "L’argine grande, nebbia"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "nella battaglia il luogo «Sempre diverso» ne crea uno nuovo ogni volta"
+  },
+  "nato": 1798370162
+ },
+ {
   "id": "conca",
   "order": 1191,
   "title": "Il fiume fermo",
@@ -28550,6 +28664,57 @@
    "mai": "fatte"
   },
   "nato": 1798369780
+ },
+ {
+  "id": "granmaestro",
+  "order": 2620,
+  "title": "Il gran maestro",
+  "family": "strategia",
+  "tags": [
+   "società segrete",
+   "gestione",
+   "intrighi",
+   "spie",
+   "storia",
+   "crusader kings",
+   "suzerain",
+   "occultismo"
+  ],
+  "blurb": "Trecento anni di una società segreta, da una guida all’altra. Il difficile non è avere segreti: è decidere a chi dirli.",
+  "how": [
+   "Tocca una persona sulla piramide per vedere che cosa sai di lei e che cosa soltanto supponi. Più segreti le affidi, più è utile, e più è pericolosa.",
+   "Ogni passaggio di tempo hai pochi sigilli: opere, segreti da affidare, persone da spostare o da provare.",
+   "Se il nemico sa qualcosa, guarda chi poteva dirlo. Poi dai a ognuno una versione diversa, e aspetta di vedere quale esce."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 65,
+   "tanti": "lettere",
+   "f": 1,
+   "mai": "lette",
+   "ai": 6
+  },
+  "nato": 1798370162
  },
  {
   "id": "tombola",
