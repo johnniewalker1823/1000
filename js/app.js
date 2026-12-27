@@ -132,11 +132,14 @@ const tuoi = (o, vs, ora) => { const u = store.get('mieiultimi', []).map(x => 'm
 function detail(g) {
   completa(); setTimeout(() => { if (nav.at === '#/g/' + g.id) import(`../games/${g.id}/game.js`).catch(() => {}); }, 120); // intanto che si legge la scheda il gioco si prepara
   const opt = optsOf(g);
+  // che cosa si gioca si sceglie in cima, prima delle spiegazioni: in fondo a un elenco non lo trovava nessuno
+  const inCima = o => (o.id === 'modo' || o.id === 'gioco') && o.values.length > 2, riga = o => `<div class="opt" role="radiogroup" aria-label="${esc(o.label)}"><b>${esc(o.label)}</b>${(o.groups || [['', o.values]]).map(([t, vs]) => t === 'La tua musica' ? tuoi(o, vs, opt[o.id]) : `${t ? `<small>${t}</small>` : ''}<div>${vs.map(([v, l]) => `<button class="chip" role="radio" data-o="${o.id}" data-v="${v}" aria-checked="${opt[o.id] === v}">${esc(l)}</button>`).join('')}</div>`).join('')}${o.mio && !o.groups.some(x => x[0] === 'La tua musica') ? '<small>La tua musica</small><div><button class="chip" data-go="#/miamusica">Usa i miei brani</button></div>' : ''}</div>`;
   view.innerHTML = `<div class="top"><button class="link" data-go="#/">Tutti i giochi</button></div>
   <div class="hero" style="--c:var(${col(g)})"><img src="games/${g.id}/icon.svg" alt=""><div><h1>${esc(g.title)}</h1><p>${esc(g.blurb)}</p></div></div>
+  ${(g.options || []).filter(inCima).map(riga).join('')}
   <div id="nato">${origini.html(g.id)}</div>
   <ul class="how">${g.how.map(h => `<li>${esc(h)}</li>`).join('')}</ul><div id="scorta">${riquadro(g)}</div>
-  ${(g.options || []).map(o => `<div class="opt" role="radiogroup" aria-label="${esc(o.label)}"><b>${esc(o.label)}</b>${(o.groups || [['', o.values]]).map(([t, vs]) => t === 'La tua musica' ? tuoi(o, vs, opt[o.id]) : `${t ? `<small>${t}</small>` : ''}<div>${vs.map(([v, l]) => `<button class="chip" role="radio" data-o="${o.id}" data-v="${v}" aria-checked="${opt[o.id] === v}">${esc(l)}</button>`).join('')}</div>`).join('')}${o.mio && !o.groups.some(x => x[0] === 'La tua musica') ? '<small>La tua musica</small><div><button class="chip" data-go="#/miamusica">Usa i miei brani</button></div>' : ''}</div>`).join('')}
+  ${(g.options || []).filter(o => !inCima(o)).map(riga).join('')}
   <p class="best"></p><div class="stick"><button class="big" id="play">Gioca</button><button class="big alt" id="nuova" hidden>Nuova partita</button></div>`;
   if (!$('#nato').innerHTML) origini.riempi($('#nato'), g.id);
   const inCorso = () => partitaDi(g, opt);

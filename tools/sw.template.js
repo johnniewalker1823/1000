@@ -6,6 +6,9 @@ const DATA = '__DATA__', FILES = __FILES__; // [percorso, impronta del contenuto
 const CASA = 'mille-file', VERS = new Map(FILES), chiave = f => `${f}?v=${VERS.get(f)}`, assoluta = k => new URL(k, self.registration.scope).href;
 const impronta = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].slice(0, 6).map(x => x.toString(16).padStart(2, '0')).join('');
 const avvisa = async m => { for (const c of await self.clients.matchAll({ includeUncontrolled: true })) c.postMessage(m); };
+// si scarica piano, e ci si ferma mentre qualcuno tocca lo schermo: a tutta forza il menu e i giochi andavano a scatti. Di corsa solo la prima volta o se lo si chiede dalle Opzioni
+let tocco = 0, corsa = !self.registration.active, gioca = false; const dormi = t => new Promise(q => setTimeout(q, t));
+const calma = async inizio => { if (corsa) return; await dormi(gioca ? 220 : 45); while (!corsa && Date.now() - tocco < 900 && Date.now() - inizio < 12e4) await dormi(150); };
 const vecchie = async () => (await caches.keys()).filter(k => k.startsWith('mille-') && k !== CASA);
 async function installa() {
   const c = await caches.open(CASA), ho = new Set((await c.keys()).map(r => r.url)), prima = await Promise.all((await vecchie()).map(k => caches.open(k))), coda = FILES.map(x => x[0]).filter(f => !ho.has(assoluta(chiave(f)))), tot = coda.length; let fatti = 0, err = null;
@@ -13,13 +16,13 @@ async function installa() {
     for (const v of prima) { const r = await v.match(f); if (r && r.headers.get('x-h') === h) return c.put(chiave(f), r); } // solo la prima volta: dal vecchio archivio
     for (let k = 0; ; k++) try { const r = await fetch(chiave(f), { cache: 'reload' }); if (!r.ok) throw new Error('rete'); const b = await r.arrayBuffer(); if (await impronta(b) !== h) throw new Error('vecchio'); return await c.put(chiave(f), new Response(b, { headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream', 'x-h': h } })); } catch (e) { if (k > 1) throw e; await new Promise(q => setTimeout(q, 800 * (k + 1))); }
   };
-  await Promise.all(Array.from({ length: 6 }, async () => { while (coda.length && !err) { try { await uno(coda.shift()); } catch (e) { err = e; } if (++fatti % 20 === 0) avvisa({ scarico: fatti / tot }); } }));
+  const inizio = Date.now(); await Promise.all(Array.from({ length: 6 }, async (_, n) => { while (coda.length && !err) { if (n && !corsa) { await dormi(400); continue; } await calma(inizio); if (!coda.length) break; try { await uno(coda.shift()); } catch (e) { err = e; } if (++fatti % 20 === 0) avvisa({ scarico: fatti / tot }); } }));
   if (err) { avvisa({ guasto: 1 }); throw err; }
 }
 self.addEventListener('install', e => e.waitUntil(installa()));
 // quando la versione nuova entra in servizio si buttano i file che non servono più
 self.addEventListener('activate', e => e.waitUntil((async () => { await self.clients.claim(); const c = await caches.open(CASA), buoni = new Set(FILES.map(x => assoluta(chiave(x[0])))); for (const r of await c.keys()) if (!buoni.has(r.url)) await c.delete(r); for (const k of await vecchie()) await caches.delete(k); })()));
-self.addEventListener('message', e => { if (e.data === 'aggiorna') self.skipWaiting(); if (e.data === 'versione') e.source?.postMessage({ versione: DATA }); });
+self.addEventListener('message', e => { if (e.data === 'aggiorna') self.skipWaiting(); if (e.data === 'tocco') tocco = Date.now(); if (e.data === 'corsa') corsa = true; if (e.data?.gioca !== undefined) gioca = e.data.gioca; if (e.data === 'versione') e.source?.postMessage({ versione: DATA }); });
 let casa;
 self.addEventListener('fetch', e => {
   // immagine condivisa da un'altra app: la mette da parte e apre Istantanea
