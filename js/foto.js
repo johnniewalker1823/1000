@@ -1,6 +1,6 @@
 // Base dei giochi di memoria con foto vere: fotocamera, scelta dei fotogrammi, domande preparate dall'AI.
 import { Tavolo, bt, esc } from './tavolo.js';
-import { ai, SERVIZI } from './ai.js';
+import { ai } from './ai.js';
 import { store } from './store.js';
 export { bt, esc, ai };
 const SCHEMA = { type: 'object', additionalProperties: false, required: ['domande'], properties: { domande: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['fotogramma', 'domanda', 'risposta_giusta', 'risposte_sbagliate', 'spiegazione'], properties: { fotogramma: { type: 'integer' }, domanda: { type: 'string' }, risposta_giusta: { type: 'string' }, risposte_sbagliate: { type: 'array', items: { type: 'string' } }, spiegazione: { type: 'string' } } } } } };
@@ -44,14 +44,14 @@ Prepara ${n} domande su ciò che si vede davvero, come: «Che cappello aveva il 
   // schermate comuni; null = la disegna il gioco
   comune() {
     const s = this.s, e = s.err ? `<p style="color:var(--red);font-weight:700">${esc(s.err)}</p>` : '';
-    if (!ai.chiave) return `<div class="testa"></div><h2>Serve un’AI</h2><p>Le domande le inventa un’AI guardando le tue foto. Per usarla serve una chiave tua, che resta su questo telefono: si mette una volta sola nelle Opzioni.</p><p class="dim">Gli altri giochi di Mille non ne hanno bisogno.</p><div class="giu">${bt('Apri le Opzioni', 'opzioni', '', { c: 'c y' })}</div>`;
-    if (!store.get('avvisofoto')) return `<div class="testa"></div><h2>Prima di iniziare</h2><p>Le foto vengono mandate a ${SERVIZI[ai.servizio].n}, che prepara le domande. Mille non le salva e non le manda ad altri.</p><p>Sta a te non inquadrare dati sensibili, tuoi o di altri: documenti, schermi, targhe, volti da vicino.</p><p class="dim">In Passeggiata puoi attivare «Rivedi prima di inviare» per togliere i fotogrammi che non vuoi mandare. Così però li rivedi, e il gioco diventa più facile.</p><div class="giu">${bt('Ho capito', 'avviso', '', { c: 'c y' })}</div>`;
+    if (!ai.puo('foto')) return `<div class="testa"></div><h2>Serve un’AI</h2><p>Le domande le inventa un’AI guardando le tue foto. Per usarla serve una chiave tua, che resta su questo telefono: si mette una volta sola nelle Opzioni.</p><p class="dim">Gli altri giochi di Mille non ne hanno bisogno.</p><div class="giu">${bt('Apri le Opzioni', 'opzioni', '', { c: 'c y' })}</div>`;
+    if (!store.get('avvisofoto')) return `<div class="testa"></div><h2>Prima di iniziare</h2><p>Le foto vengono mandate a ${ai.nome('foto')}, che prepara le domande. Mille non le salva e non le manda ad altri.</p><p>Sta a te non inquadrare dati sensibili, tuoi o di altri: documenti, schermi, targhe, volti da vicino.</p><p class="dim">In Passeggiata puoi attivare «Rivedi prima di inviare» per togliere i fotogrammi che non vuoi mandare. Così però li rivedi, e il gioco diventa più facile.</p><div class="giu">${bt('Ho capito', 'avviso', '', { c: 'c y' })}</div>`;
     if (s.fase === 'pensa') return `<div class="testa"></div><h2 style="margin-top:30vh;text-align:center">L’AI sta guardando</h2><p class="dim" style="text-align:center">Di solito bastano pochi secondi, a volte un minuto. Intanto prova a ricordare.</p>`;
     if (s.fase === 'errore') return `<div class="testa"></div><h2>Non ha funzionato</h2>${e}<p class="dim">Le foto sono ancora qui finché non esci dal gioco.</p><div class="giu col">${bt('Riprova', 'riprova', '', { c: 'c y' })}${bt('Apri le Opzioni', 'opzioni', '', { c: 'c' })}</div>`;
     if (s.fase === 'domande') { const d = s.dom[s.i], f = d.r !== undefined, ancora = s.dom.slice(s.i + 1).some(x => x.f === d.f), ph = this.foto[d.f]; return this.testaq + `<h2 style="text-transform:none;line-height:1.05;margin-top:8px">${esc(d.t)}</h2><div class="col">${d.o.map((o, j) => bt(esc(o), 'risp', j, { c: f ? (o === d.g ? 'm' : j === d.r ? 'r' : '') : '', off: f && o !== d.g && j !== d.r })).join('')}</div>${f ? `<p>${esc(d.sp || '')}</p>${ancora ? '<p class="dim">La foto la vedi più avanti: c’è ancora una domanda che la riguarda.</p>' : `<img src="${ph.url}" alt="La foto della domanda" style="border-radius:12px;max-height:60vh;object-fit:contain">${ph.cr ? `<p class="dim pic">${esc(ph.cr)}</p>` : ''}`}<div class="fondo giu">${bt(s.i + 1 < s.dom.length ? 'Avanti' : 'Risultato', 'poi', '', { c: 'c y' })}</div>` : ''}`; }
     this.errore = e; return null;
   }
   html() { return this.comune() ?? this.pagina_(); }
-  mossa() { const s = this.s; if (s.fase === 'domande') { const d = s.dom[s.i]; return d.r !== undefined ? ['poi'] : ['risp', this.r() < .7 ? d.o.indexOf(d.g) : 0]; } return ai.chiave ? this.auto?.() || ['niente'] : ['niente']; }
+  mossa() { const s = this.s; if (s.fase === 'domande') { const d = s.dom[s.i]; return d.r !== undefined ? ['poi'] : ['risp', this.r() < .7 ? d.o.indexOf(d.g) : 0]; } return ai.puo('foto') ? this.auto?.() || ['niente'] : ['niente']; }
   stop() { this.chiuso = true; this.spegni(); super.stop(); }
 }

@@ -14,7 +14,7 @@ export const COME = { id: 'come', label: 'Come', values: [['leggi', 'Leggere'], 
 export class Guida extends Tavolo {
   constructor(api) { super(api); this.lista_ = null; this.nota_ = ''; this.gesti(); }
   get buio() { return !!this.s?.buio; }
-  get usaAI() { return this.api.opt.come === 'ai' && ai.servizio === 'openrouter' && !!ai.chiave && !this.muta_; }
+  get usaAI() { return this.api.opt.come === 'ai' && ai.puo('voce') && !this.muta_; }
   // da mettere in nuova(): lo stato della guida
   inizio() { return { v: 0, tol: [], buio: this.api.opt.come !== 'leggi' }; }
   azzera() { const s = this.s; s.v = 0; s.tol = []; this.lista_ = null; }
