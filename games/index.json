@@ -28453,6 +28453,56 @@
   "nato": 1798203381
  },
  {
+  "id": "loggia",
+  "order": 2614,
+  "title": "La loggia",
+  "family": "strategia",
+  "tags": [
+   "cultist simulator",
+   "esoterismo",
+   "occulto",
+   "carte",
+   "società segreta",
+   "gestione",
+   "rituali",
+   "horror"
+  ],
+  "blurb": "Un libro in eredità, una scrivania, un sapere che non si dovrebbe avere.",
+  "how": [
+   "Tocca una carta: si accendono gli strumenti che la vogliono. Posala lì, o trascinala. Ogni strumento lavora per conto suo, col suo tempo.",
+   "Le regole non sono scritte: si provano. Quello che scopri resta nel taccuino, anche nella vita dopo.",
+   "L’orologio ferma il tempo, e da fermi si può fare tutto. Attenzione al terzo malanno, alla terza disperazione, alla terza prova."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 272,
+   "tanti": "scoperte",
+   "f": 1,
+   "mai": "fatte"
+  },
+  "nato": 1798369780
+ },
+ {
   "id": "tombola",
   "order": 2701,
   "title": "Tombola",
