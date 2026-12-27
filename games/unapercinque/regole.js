@@ -1,7 +1,7 @@
 // Una per cinque: tutte le regole, senza disegno. Sei al leggio; tre prove, ognuna finisce con un duello che ne fa uscire uno.
 // Poi il terzetto con le materie, i cento secondi in due, e il finale: cinque parole, una parola che le lega.
 import { bravura } from '../../js/studio.js';
-export const VER = 3;
+export const VER = 4;
 export const TIPI = {
   correggi: { n: 'Correggi la frase', d: 'In ogni frase c’è una parola sbagliata. Scegli quella che ci va al suo posto.', mat: 'lingua' },
   indizi: { n: 'Tre indizi', d: 'Tre parole portano a una sola risposta.', mat: 'arte' },
@@ -83,8 +83,15 @@ export function dopoTerzetto(s) {
   s.spar = U; s.n = 0; s.turno = s.vivi.indexOf(U[0]); return null;
 }
 // ---- cento secondi
-export function raffica(s, r, D) { s.vivi.sort((a, b) => s.soldi[b] - s.soldi[a]); s.turno = 0; s.oro = RAFFICA; s.fatte = 0; s.monte = Math.max(20000, s.soldi[s.vivi[0]] + s.soldi[s.vivi[1]]); apri(s, r, D); }
-export function rispondeR(s, i) { const q = s.q; q.i = i; q.ok = i === q.g; if (!q.ok) s.turno = 1 - s.turno; s.fatte++; return q.ok; }
+export function raffica(s, r, D) { s.vivi.sort((a, b) => s.soldi[b] - s.soldi[a]); s.turno = 0; s.oro = RAFFICA; s.fatte = 0; s.ultima = false; s.monte = Math.max(20000, s.soldi[s.vivi[0]] + s.soldi[s.vivi[1]]); apri(s, r, D); }
+// Regola vera (prova dei cento secondi): chi non sa, sbaglia o tace perde la mano, e la STESSA domanda va all'altro. Se la prende l'altro, la mano è sua; se sbaglia anche lui, la mano torna a chi l'aveva.
+// Ogni risposta ha poco tempo, e quando finiscono i cento secondi la domanda aperta si chiude lo stesso: aspettare non serve a niente. i = -1: silenzio
+export const RISP = [10, 8, 6.5], RUBA = [7, 5.5, 4.5];
+export function rispondeR(s, i) {
+  const q = s.q; q.i = i; q.ok = i === q.g;
+  if (!q.ruba) { if (!q.ok) { q.ruba = true; q.mezzo = true; q.spenti = i >= 0 ? [i] : []; s.turno = 1 - s.turno; return 'passa'; } s.fatte++; return 'tiene'; }
+  q.mezzo = false; s.fatte++; if (!q.ok) s.turno = 1 - s.turno; return q.ok ? 'presa' : 'torna';
+}
 // ---- il finale: per ogni indizio un intruso che non leghi con la parola
 export function finale(s, r, D) {
   const k = prende(s, 'finali'), F = D.finali[k], p = nudo(F.p), I = F.i.map(x => x[0]), usati = new Set(I.map(nudo));
