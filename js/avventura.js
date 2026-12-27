@@ -225,7 +225,7 @@ export class Avventura extends Base {
       const x = this.st.passo(); if (!x) break; const [a, v] = x; if (a === 'suono') { this.suona(v); if (this.s.coda.length && !this.lampo) { this.attesa = .45; this.fase('attende'); this.tieni(); return; } continue; }
       if (a === 'pausa') { if (this.lampo) continue; this.attesa = .8; this.fase('attende'); this.tieni(); return; } if (a === 'appunto') { this.nota(); continue; }
       if (a === 'vai') { if (this.lampo) { this.entra(v); continue; } this.fase('attende'); this.suona('passo'); this.tieni(); this.buio(() => { this.entra(v); this.avanza(); }); return; }
-      if (a === 'fine') { this.finale_(v); return; } if (a === 'preso') { this.inventario(); if (this.lampo) continue; } this.s.ora = x; this.tieni(); this.mostra(x); return;
+      if (a === 'fine') { /* riaprendo proprio sul finale la pagina si sta ancora costruendo: aspetta un attimo */ setTimeout(() => !this.over && this.finale_(v)); return; } if (a === 'preso') { this.inventario(); if (this.lampo) continue; } this.s.ora = x; this.tieni(); this.mostra(x); return;
     }
     this.lampo = false; this.libero();
   }
