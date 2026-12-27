@@ -25216,6 +25216,164 @@
   "nato": 1798311562
  },
  {
+  "id": "colline",
+  "order": 2211,
+  "title": "Colline e cannoni",
+  "family": "sala",
+  "tags": [
+   "Worms",
+   "artiglieria",
+   "turni",
+   "squadre",
+   "mortaio",
+   "terreno",
+   "vento",
+   "castelli",
+   "due giocatori",
+   "sfide"
+  ],
+  "blurb": "Due guarnigioni, colline che si sbriciolano e il vento che cambia a ogni turno. Muovi un soldato, scegli l’arma, prendi la mira.",
+  "how": [
+   "Le due squadre giocano un turno a testa, con un soldato per volta. Con le frecce si cammina, con il salto si passano i dislivelli.",
+   "Per mirare trascina il soldato all’indietro, come una fionda: più tiri, più forza. I tasti più e meno correggono di un grado o di un punto. Si spara solo con il tasto Fuoco, così si può sempre cambiare idea.",
+   "La bandiera in alto dice dove tira il vento e quanto. Sposta molto i razzi, poco le granate, per niente il fucile.",
+   "Tocca l’arma per aprire la cassetta: ogni arma ha la sua spiegazione. Corda, piccone, trave e staffetta non finiscono il turno.",
+   "Trascina il disegno per guardare intorno, allarga con due dita, o usa la striscia in alto. Durante il turno degli altri, un tocco accelera.",
+   "Dopo undici giri l’acqua comincia a salire: conviene stare in alto. Chi comincia per secondo ha un po’ di salute in più."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa",
+    "values": [
+     [
+      "partita",
+      "Partita veloce"
+     ],
+     [
+      "torneo",
+      "Torneo: sette guarnigioni"
+     ],
+     [
+      "sfide",
+      "Sfide di precisione"
+     ],
+     [
+      "due",
+      "In due, stesso telefono"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "luogo",
+    "label": "Luogo",
+    "values": [
+     [
+      "caso",
+      "A sorte"
+     ],
+     [
+      "colline",
+      "Colline"
+     ],
+     [
+      "castello",
+      "Castello"
+     ],
+     [
+      "scogliera",
+      "Scogliera"
+     ],
+     [
+      "passo",
+      "Passo innevato"
+     ],
+     [
+      "cava",
+      "Cava"
+     ],
+     [
+      "borgo",
+      "Borgo"
+     ]
+    ]
+   },
+   {
+    "id": "soldati",
+    "label": "Soldati per squadra",
+    "values": [
+     [
+      "4",
+      "Quattro"
+     ],
+     [
+      "3",
+      "Tre"
+     ],
+     [
+      "5",
+      "Cinque"
+     ]
+    ]
+   },
+   {
+    "id": "tempo",
+    "label": "Tempo a turno",
+    "values": [
+     [
+      "no",
+      "Senza tempo"
+     ],
+     [
+      "45",
+      "45 secondi"
+     ],
+     [
+      "25",
+      "25 secondi"
+     ]
+    ]
+   },
+   {
+    "id": "mira",
+    "label": "Mira con il dito",
+    "values": [
+     [
+      "fionda",
+      "Tiro all’indietro"
+     ],
+     [
+      "punta",
+      "Punto dove voglio"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "ogni campo nasce sul momento, in sei luoghi. Le sfide di precisione sono 30"
+  },
+  "nato": 1798363687
+ },
+ {
   "id": "salvali",
   "order": 2212,
   "title": "Portali in salvo",
