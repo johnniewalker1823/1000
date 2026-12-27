@@ -65,7 +65,7 @@ Impiegò mezza giornata a salire e mezzo minuto a scendere. Ne parlano ancora i 
 ## m_vento
 Il vento lo portò a vedere le stelle da vicino. Dicono che da allora, vicino all'Orsa, ce ne sia una con il mantello. Torniamo con le spalle al muro.
 ## m_finestra
-Cadde per molto tempo, abbastanza da finire il capitolo. Il drago, la mattina, trovò la finestra aperta e spense il tè. Richiudiamo la finestra.
+Cadde per molto tempo, abbastanza da finire il capitolo. Il drago, la mattina, trovò la finestra aperta e lasciò raffreddare il tè. Richiudiamo la finestra.
 ## m_bilancia
 La botola portava in cantina, la cantina alle fondamenta, e le fondamenta da nessuna parte. Una principessa è cara, ma la bilancia voleva una cosa sola, e piccola.
 ## m_nome

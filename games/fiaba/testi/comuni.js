@@ -310,7 +310,7 @@ Promettile di riportarla al lago, e poi usala sul lago dopo aver tolto la scagli
 ## h.palude
 > Come si attraversa la palude?
 Ci sono tre lumi. Uno balla, uno chiama, uno sta fermo. Uno solo l'ha messo una persona.
-Nino sa una conta. E la rana dà un consiglio, quando la si saluta.
+Nino sa una conta. E la rana dà un consiglio, quando si va via.
 Vai verso il lume che sta fermo.
 ## h.sirene
 > Come si parla con le sirene?

@@ -201,4 +201,4 @@ export const gioco = {
   },
   finali: { pieno: { titolo: 'E vissero tutti felici e contenti', punti: 200 }, liberato: { titolo: 'La montagna di vetro' }, sconfitto: { titolo: 'Il drago della montagna' } },
 };
-gioco.conti = s => [['Punti', `${s.punti_()} su 200`], ['Finale', { pieno: 'quello in cui vennero tutti', liberato: 'il drago libero', sconfitto: 'il drago vinto' }[s.s.finito]], ['Passi falsi visti', `${Object.keys(s.s.morti || {}).length} su ${[...gioco.B.keys()].filter(k => k.startsWith('m_')).length}`], ['Consigli chiesti', Object.values(s.s.h).reduce((a, b) => a + b, 0)]];
+gioco.conti = s => [['Punti', `${s.punti_()} / 200`], ['Finale', { pieno: 'quello in cui vennero tutti', liberato: 'il drago libero', sconfitto: 'il drago vinto' }[s.s.finito]], ['Passi falsi visti', `${Object.keys(s.s.morti || {}).length} / ${[...gioco.B.keys()].filter(k => k.startsWith('m_')).length}`], ['Consigli chiesti', Object.values(s.s.h).reduce((a, b) => a + b, 0)]];

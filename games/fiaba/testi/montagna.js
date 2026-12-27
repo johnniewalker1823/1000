@@ -296,7 +296,7 @@ Elena toccò il cerchio. Era gelato. Le lettere, sotto le dita, si muovevano com
 Il drago teneva il mento sul collare, per scaldarlo o per nasconderlo. Per leggere bisognava che alzasse la testa. Ma chi alza la testa, da legato?
 ## collare.legge
 Elena lesse girando intorno. Le ci volle un po': era una lingua antica, usata male.
-«Finché soffio, verrai. Finché tengo, terrai. Ti sciolga chi ti chiama, e una lama che non ti vuole male.»
+«Finché soffio, verrai. Finché stringo, starai. Ti sciolga chi ti chiama, e una lama che non ti vuole male.»
 e(pensoso): Chi ti chiama. E una lama. Quindi siamo in due.
 [!giuramento]
 --

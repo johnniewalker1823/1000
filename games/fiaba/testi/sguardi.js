@@ -42,7 +42,7 @@ Il bagaglio del principe Ottone: undici bauli, tre stendardi, una vasca da bagno
 --
 Su ogni baule c'era un cartellino. «Guanti.» «Guanti di ricambio.» «Discorso.»
 ## g.cortile.torre
-La torre di Elena. Alla finestra in alto mancava il davanzale, e un pezzo di tenda azzurra sventolava dalla parte sbagliata.
+La torre di Elena. Alla finestra in alto mancavano i vetri, e un pezzo di tenda azzurra sventolava dalla parte sbagliata.
 --
 Da piccoli ci salivano da fuori, per l'edera. Adesso l'edera arrivava solo a metà.
 ## g.torre.finestra

@@ -43,7 +43,7 @@ export class Fiaba extends Storia {
   passo() {
     const s = this.s, O = this.G.nomi.OGGETTI; while (s.coda.length) {
       const x = s.coda[0], [a, v] = x, via = () => s.coda.shift();
-      if (a === 'b') { via(); const B = this.G.B.get(v); if (!B) throw new Error('manca il brano ' + v); const n = s.v[v] = (s.v[v] || 0) + 1; s.coda.unshift(...B.parti[Math.min(n, B.parti.length) - 1].l.map(y => [...y])); }
+      if (a === 'b') { via(); s.bb = v; const B = this.G.B.get(v); if (!B) throw new Error('manca il brano ' + v); const n = s.v[v] = (s.v[v] || 0) + 1; s.coda.unshift(...B.parti[Math.min(n, B.parti.length) - 1].l.map(y => [...y])); }
       else if (a === 'l') { via(); return x[1] === this.eroe ? ['l', 'milo', ...x.slice(2)] : x; }
       else if (a === 'morte') return this.muori(v);
       else if (a === 'cambia') { via(); if (this.scambia(v)) return ['vai', s.scena]; }

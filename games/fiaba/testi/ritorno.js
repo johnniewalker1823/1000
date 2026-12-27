@@ -332,7 +332,7 @@ re(contento): Tuo padre rispondeva nello stesso modo.
 
 ## fine.liberato
 Fecero la festa il giorno dopo, e poi quello dopo ancora, perché qualcuno era arrivato tardi.
-Il drago Vespero si addormentò sul lago con la testa fra le ninfee. Da allora fa la guardia a Valverde, e il giovedì spolvera. La sera del suo compleanno, dalla montagna si vede una luce, e il giorno dopo qualcuno torna a casa con i capelli che sanno di camino.
+Il drago Vespero si addormentò sul lago con la testa fra le ninfee. Da allora fa la guardia a Valverde, e ogni giovedì spolvera il suo tesoro. La sera del suo compleanno, dalla montagna si vede una luce, e il giorno dopo qualcuno torna a casa con i capelli che sanno di camino.
 Rolando ed Elena si sposarono sotto il tiglio, a maggio. C'erano le ciliegie. Lui le rese il suo terzo, e poi ne mangiarono tutti e due la metà.
 E se il vento viene dalla parte giusta, la sera si sente ancora cantare: «Chiudi le ali, che la notte è di tutti».
 [fine:liberato]
