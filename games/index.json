@@ -23864,6 +23864,39 @@
   "nato": 1798301031
  },
  {
+  "id": "treepoche",
+  "order": 1854,
+  "title": "Il mago di Pietralta",
+  "family": "avventura",
+  "tags": [
+   "avventura grafica",
+   "punta e clicca",
+   "commedia",
+   "tre epoche",
+   "castello",
+   "mago",
+   "viaggi nel tempo",
+   "medioevo",
+   "futuro",
+   "enigmi",
+   "Day of the Tentacle"
+  ],
+  "blurb": "Un mago malvagio, chiuso nella torre dal 1326, sta per uscire. Bice, Tommaso e Nives stanno nello stesso castello, in tre epoche diverse, e si passano le cose attraverso il camino.",
+  "how": [
+   "Guidi tre persone: Bice nel 1326, Tommaso oggi, Nives nel 2126. I due ritratti in basso passano dall’una all’altra, quando vuoi.",
+   "Tocca un punto per camminare, una cosa o una persona per decidere che cosa farne. Tieni premuto sulla scena per vedere tutto quello che si può toccare.",
+   "Gli oggetti stanno in basso: toccane uno e poi ciò a cui serve, oppure trascinalo. Per mandarne uno in un’altra epoca, dallo a Mastra Eufemia, la maga nel camino.",
+   "Quello che cambi nel 1326 si vede oggi e nel 2126: un albero, un quadro, un’amicizia. L’arazzo tiene il conto di che cosa è cambiato.",
+   "Non si può perdere e non ci si può bloccare. Nell’arazzo Eufemia dà un consiglio alla volta. La partita si salva da sola. Tre finali."
+  ],
+  "options": [],
+  "muto": true,
+  "scorta": {
+   "sempre": "avventura completa in cinque atti, tre finali, venticinque luoghi"
+  },
+  "nato": 1798367988
+ },
+ {
   "id": "buio",
   "order": 1872,
   "title": "Al buio",
