@@ -31,11 +31,22 @@ export class Citta {
     // archi che escono da ogni nodo, anche quelli dove un'auto non può andare (si vedono)
     this.ini = new Uint32Array(nn + 1); for (let i = 0; i < nn; i++) this.ini[i + 1] = this.ini[i] + gr[i]; const w = this.ini.slice(); this.esce = new Uint32Array(2 * n); for (let e = 0; e < n; e++) { this.esce[w[this.a[e]]++] = 2 * e; this.esce[w[this.b[e]]++] = 2 * e + 1; }
     this.no = new Set(); for (let k = r.u(); k--;) { const e = r.u(); r.u(); this.no.add(e * n + r.u()); }
-    // divieti che chiuderebbero un’auto senza uscita: sono errori dei dati, si tolgono
-    for (const k of [...this.no]) { const e = floor(k / n); for (const z of [2 * e, 2 * e + 1]) if (this.puo(z)) { const A = [...this.archi(this.al(z))].filter(o => o >> 1 !== e && this.puo(o)); if (A.length && A.every(o => this.no.has(e * n + (o >> 1)))) for (const o of A) this.no.delete(e * n + (o >> 1)); } }
+    this.sciogli();
     this.GL = 200; this.gw = Math.ceil(J.largo / 200) + 1; this.gr = new Map(); for (let e = 0; e < n; e++) { const b = this.bb; for (let j = floor(b[e * 4 + 1] / 200); j <= floor(b[e * 4 + 3] / 200); j++) for (let i = floor(b[e * 4] / 200); i <= floor(b[e * 4 + 2] / 200); i++) { const k = j * this.gw + i; (this.gr.get(k) || this.gr.set(k, []).get(k)).push(e); } }
-    this.perNome = null;
+    this.w = new Float32Array(n); this.lim = new Uint8Array(n); this.ctl = new Map(); this.stri = new Map(); this.fasi = new Map();
+    for (let e = 0; e < n; e++) this.w[e] = LARGHE[this.cl[e]] * (this.ver[e] === 3 || this.cl[e] > 6 ? 1 : .85);
   }
+  // divieti che chiuderebbero un’auto senza uscita: sono errori dei dati, si tolgono
+  sciogli() { const n = this.n; for (const k of [...this.no]) { const e = floor(k / n); for (const z of [2 * e, 2 * e + 1]) if (this.puo(z)) { const A = [...this.archi(this.al(z))].filter(o => o >> 1 !== e && this.puo(o)); if (A.length && A.every(o => this.no.has(e * n + (o >> 1)))) for (const o of A) this.no.delete(e * n + (o >> 1)); } } }
+  // regole.bin: larghezza e limite di ogni via, semafori, stop, precedenze e strisce dove stanno davvero (tools/citta.py). Senza, si guida lo stesso con le larghezze di riserva
+  regole(B) {
+    const r = new Leggi(new Uint8Array(B)), q = this.J.q; if (r.u() !== 2 || r.u() !== this.n) return false; for (let e = 0; e < this.n; e++) { this.w[e] = r.b[r.i++] / 10; this.lim[e] = r.b[r.i++]; } this.vere = true;
+    const metti = (z, o) => (this.ctl.get(z) || this.ctl.set(z, []).get(z)).push(o); let z = 0; for (let k = r.u(); k--;) { z += r.u(); const s = r.u() / q, f = r.u(), n = f >> 1; metti(z, { t: 0, s, n, f: f & 1 }); this.fasi.set(n, (this.fasi.get(n) || 0) | 1 << (f & 1)); }
+    for (const t of [1, 2]) { z = 0; for (let k = r.u(); k--;) { z += r.u(); metti(z, { t, s: r.u() / q }); } }
+    let e = 0; for (let k = r.u(); k--;) { e += r.u(); const f = r.u(); (this.stri.get(e) || this.stri.set(e, []).get(e)).push({ e, s: (f >> 1) / q, luce: f & 1 }); }
+    e = 0; for (let k = r.u(); k--;) { e += r.u(); this.ver[e] = r.b[r.i++] ? 2 : 1; } this.sciogli(); return true;
+  }
+  limite(e) { return this.lim[e] || (this.cl[e] === 6 ? 30 : 50); }
   // ---------- archi
   puo(z) { return this.ver[z >> 1] >> (z & 1) & 1; }
   da(z) { return z & 1 ? this.b[z >> 1] : this.a[z >> 1]; }
@@ -55,27 +66,31 @@ export class Citta {
   accanto(x, y, r, ok = () => 1) {
     let m = null; for (const e of this.strade(x - r, y - r, x + r, y + r)) { if (!ok(e)) continue; const p = this.P[e]; let c = 0; for (let i = 2; i < p.length; i += 2) { const ax = p[i - 2], ay = p[i - 1], dx = p[i] - ax, dy = p[i + 1] - ay, l2 = dx * dx + dy * dy || 1e-9, t = min(1, max(0, ((x - ax) * dx + (y - ay) * dy) / l2)), qx = ax + dx * t, qy = ay + dy * t, d = hypot(x - qx, y - qy), l = Math.sqrt(l2); if (d <= r && (!m || d < m.d)) m = { e, s: c + l * t, d, x: qx, y: qy }; c += l; } } return m;
   }
+  // dove i percorsi possono prevedere un'inversione: la strada più corta non chiede mai una manovra vietata (lo decide Terreno)
+  gira(e, z, s) { return this.girabile ? this.girabile(e, z, s) : true; }
   // ---------- percorsi. Un luogo è { e, s } con s misurato dal capo a.
+  // gli angoli quasi a forcina si evitano, come farebbe chiunque
+  angolo(z, o) { const c = abs(this.curva(z, o)); return c > 2.35 ? 150 : c > .5 ? Citta.SVOLTA : 0; }
   costo(e) { return this.len[e] * [.8, .85, .85, .9, .95, 1, 1.15, 1][this.cl[e]]; }
   static SVOLTA = 14; static INVERTI = 70;
   // quanto manca alla meta dall'inizio di ogni arco, fino a un raggio massimo
   mancante(meta, raggio = 9000) {
     const D = new Map(), Q = new Mucchio(), { e, s } = meta, k = this.costo(e) / this.len[e], L = this.len[e], dai = (z, d) => { if (d < (D.get(z) ?? 1e9) && d < raggio) { D.set(z, d); Q.metti(d, z); } };
     if (this.puo(2 * e)) dai(2 * e, s * k); if (this.puo(2 * e + 1)) dai(2 * e + 1, (L - s) * k); const fatti = new Set();
-    while (Q.n) { const [d, z] = Q.togli(); if (d > D.get(z) || fatti.has(z)) continue; fatti.add(z); const n = this.da(z); for (const o of this.archi(n)) { const p = o ^ 1; if (!this.puo(p) || p === z) continue; if (p >> 1 === z >> 1) { dai(p, d + this.costo(p >> 1) + Citta.INVERTI); continue; } if (this.no.has((p >> 1) * this.n + (z >> 1))) continue; dai(p, d + this.costo(p >> 1) + (abs(this.curva(p, z)) > .5 ? Citta.SVOLTA : 0)); } }
+    while (Q.n) { const [d, z] = Q.togli(); if (d > D.get(z) || fatti.has(z)) continue; fatti.add(z); const n = this.da(z); for (const o of this.archi(n)) { const p = o ^ 1; if (!this.puo(p) || p === z) continue; if (p >> 1 === z >> 1) { if (this.gira(p >> 1)) dai(p, d + this.costo(p >> 1) + Citta.INVERTI); continue; } if (this.no.has((p >> 1) * this.n + (z >> 1))) continue; dai(p, d + this.costo(p >> 1) + this.angolo(p, z)); } }
     return D;
   }
   // il percorso migliore da (arco z, a s metri) alla meta: { archi, lungo, costo }
   percorso(z, s, meta, D = this.mancante(meta)) {
     const suo = q => q >> 1 === meta.e, dove = q => q & 1 ? this.len[meta.e] - meta.s : meta.s, A = [z]; let lungo = -s, c = z;
     if (suo(z) && dove(z) >= s - 1) return { archi: A, lungo: max(0, dove(z) - s), costo: dove(z) - s };
-    if (this.puo(z ^ 1)) { // conviene girarsi subito?
+    if (this.puo(z ^ 1) && this.gira(z >> 1, z, s)) { // conviene girarsi subito?
       const L = this.len[z >> 1], av = this.migliore(z, D), k = this.costo(z >> 1) / L, dritto = av ? (L - s) * k + av[1] : 1e9; let g = 1e9; if (suo(z)) g = (s - dove(z)) * k + Citta.INVERTI; else { const m = this.migliore(z ^ 1, D); if (m) g = s * k + m[1] + Citta.INVERTI; } if (g < dritto) { const r = this.percorso(z ^ 1, L - s, meta, D); return r && { archi: [z, ...r.archi], lungo: r.lungo, costo: g, girato: 1 }; }
     }
     for (let i = 0; i < 900; i++) { lungo += this.len[c >> 1]; const m = this.migliore(c, D); if (!m) return null; c = m[0]; A.push(c); if (suo(c)) { lungo += dove(c); return { archi: A, lungo, costo: 0 }; } }
     return null;
   }
-  migliore(z, D) { let m = null; const U = this.uscite(z), prova = (o, extra) => { const d = D.get(o); if (d !== undefined && (!m || d + extra < m[1])) m = [o, d + extra]; }; for (const o of U) prova(o, abs(this.curva(z, o)) > .5 && o !== (z ^ 1) ? Citta.SVOLTA : o === (z ^ 1) ? Citta.INVERTI : 0); if (this.puo(z ^ 1)) prova(z ^ 1, Citta.INVERTI); return m; }
+  migliore(z, D) { let m = null; const U = this.uscite(z), prova = (o, extra) => { const d = D.get(o); if (d !== undefined && (!m || d + extra < m[1])) m = [o, d + extra]; }; for (const o of U) if (o !== (z ^ 1)) prova(o, this.angolo(z, o)); if (this.puo(z ^ 1) && this.gira(z >> 1)) prova(z ^ 1, Citta.INVERTI); return m; }
   manca(z, s, meta, D) { const p = this.percorso(z, s, meta, D); return p ? p.lungo : 1e9; }
   // ---------- dettagli di un riquadro: aree, palazzi, alberi, civici, insegne
   tessera(i, j) {
@@ -105,6 +120,6 @@ export class Citta {
 const VERSIONE = '2026-12-16b', posto = (id, f) => new URL(`../../citta/${id}/${f}?v=${VERSIONE}`, import.meta.url).href;
 export async function carica(id, passi = () => {}) {
   const C = await globalThis.caches?.open('citta-1').catch(() => null), uno = async (f, k) => { const u = posto(id, f); let r = await C?.match(u); if (!r) { r = await fetch(u); if (!r.ok) throw new Error('rete'); const b = await r.arrayBuffer(); r = new Response(b); await C?.put(u, r.clone()).catch(() => {}); } passi(k); return f.endsWith('json') ? r.json() : r.arrayBuffer(); };
-  const J = await uno('citta.json', .1), S = await uno('strade.bin', .3), D = await uno('dettagli.bin', 1); for (const r of await C?.keys().catch(() => []) || []) if (r.url.includes(`/citta/${id}/`) && !r.url.endsWith(VERSIONE)) await C.delete(r); return new Citta(J, S, D);
+  const J = await uno('citta.json', .1), S = await uno('strade.bin', .3), D = await uno('dettagli.bin', .95), G = await uno('regole.bin', 1).catch(() => null); for (const r of await C?.keys().catch(() => []) || []) if (r.url.includes(`/citta/${id}/`) && !r.url.endsWith(VERSIONE)) await C.delete(r); const Q = new Citta(J, S, D); try { if (G) Q.regole(G); } catch { /* si guida con le larghezze di riserva */ } return Q;
 }
 export async function scaricata(id) { try { const C = await caches.open('citta-1'); return !!await C.match(posto(id, 'dettagli.bin')); } catch { return false; } }

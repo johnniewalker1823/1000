@@ -1,9 +1,7 @@
-// Come si vede la città: dall'alto mentre si guida (solo quello che si ha attorno, col muso sempre in su) e sulla carta (prima e dopo la corsa).
+// La carta della città, che si vede prima e dopo la corsa, le targhe e i simboli dei luoghi. La vista di guida sta in vista.js.
 import { LARGHE } from './mappa.js';
 import { text, clamp } from '../../js/util.js';
 const { sin, cos, min, max, abs, hypot, PI, floor, round } = Math, TAU = 2 * PI;
-const MURI = ['#e2a35f', '#d98b5a', '#e9c07c', '#cf7d56', '#edd2a0', '#dba878', '#c9896a', '#e6b48a', '#f0dcb8'], TETTI = ['#b9694a', '#a95f48', '#c27a55', '#9c5a48', '#b77858', '#cdb394', '#c98f68', '#d6c3a6'];
-export const LARGO = e => LARGHE[e];
 export const TINTA = { farmacia: '#1f9d5b', super: '#d8642c', bar: '#8a5a34', ristorante: '#b8423a', albergo: '#3f5fa8', banca: '#2f6f73', posta: '#d9a51f', chiesa: '#7a5a9a', scuola: '#4a7f3a', ospedale: '#c8323a', museo: '#8a6d2f', monumento: '#8a6d2f', teatro: '#a03a72', metro: '#d2232a', benzina: '#54606e', libreria: '#6a5a3a', gelato: '#d86a94', mercato: '#4a8a4a' };
 // simboli disegnati, raggio 1 attorno a (0,0)
 export function simbolo(g, k, x, y, r) {
@@ -24,51 +22,6 @@ export function targa(g, t, x, y, px = 15, o = {}) {
   x = clamp(x, w / 2 + 4, (o.W || 9999) - w / 2 - 4); g.save(); g.shadowColor = '#0008'; g.shadowBlur = 7; g.shadowOffsetY = 2; g.fillStyle = o.fondo || '#f4efe4'; g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, 3); g.fill(); g.restore(); g.strokeStyle = '#8f8674'; g.lineWidth = 1.2; g.strokeRect(x - w / 2 + 3, y - h / 2 + 3, w - 6, h - 6); g.fillStyle = '#26221c'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `700 ${px}px Body, sans-serif`; R.forEach((q, i) => g.fillText(q, x, y - h / 2 + 6 + (px + 3) * (i + .5) + .5)); return { x: x - w / 2, y: y - h / 2, w, h };
 }
 const via = (g, p) => { g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); };
-export function taxi(g, s = 1, frena = false) { // muso a destra, misure in metri
-  g.save(); g.scale(s, s); g.fillStyle = '#0005'; g.beginPath(); g.roundRect(-2.35, -1.05, 5, 2.4, .8); g.fill(); g.fillStyle = '#20242a'; for (const [x, y] of [[-1.5, -1.05], [1.4, -1.05], [-1.5, .8], [1.4, .8]]) g.fillRect(x - .4, y, .8, .25); g.fillStyle = '#f7f6f2'; g.beginPath(); g.roundRect(-2.4, -.98, 4.8, 1.96, [.45, .75, .75, .45]); g.fill(); g.fillStyle = '#2b3946'; g.beginPath(); g.moveTo(.95, -.78); g.quadraticCurveTo(1.35, 0, .95, .78); g.lineTo(.35, .66); g.lineTo(.35, -.66); g.fill(); g.beginPath(); g.moveTo(-1.75, -.72); g.quadraticCurveTo(-1.95, 0, -1.75, .72); g.lineTo(-1.3, .62); g.lineTo(-1.3, -.62); g.fill(); g.fillStyle = '#e8e6df'; g.beginPath(); g.roundRect(-1.3, -.68, 1.65, 1.36, .2); g.fill(); g.fillStyle = '#ffc233'; g.fillRect(-.68, -.36, .4, .72); g.fillStyle = frena ? '#ff3b2a' : '#a02a20'; g.fillRect(-2.42, -.85, .18, .4); g.fillRect(-2.42, .45, .18, .4); g.fillStyle = '#fff6cf'; g.fillRect(2.15, -.75, .2, .35); g.fillRect(2.15, .4, .2, .35); g.restore();
-}
-// ---------- la vista di guida
-export class Vista {
-  constructor(C) { this.C = C; }
-  // V: { W, H, su (altezza coperta in alto), giu, x, y, a, r: metri visibili }
-  prepara(W, H, su, giu, G, r = 88) { const alt = H - su - giu; this.W = W; this.H = H; this.su = su; this.giu = giu; this.cx = W / 2; this.cy = su + alt * .66; this.k = min(alt * .66 / (r * .86), W / 2 / (r * .5)); this.r = r; this.x = G.x; this.y = G.y; this.ro = -G.a - PI / 2; this.co = cos(this.ro) * this.k; this.si = sin(this.ro) * this.k; }
-  sch(x, y) { const dx = x - this.x, dy = y - this.y; return [this.cx + dx * this.co - dy * this.si, this.cy + dx * this.si + dy * this.co]; }
-  mondo(X, Y) { const dx = (X - this.cx) / this.k, dy = (Y - this.cy) / this.k, c = cos(-this.ro), s = sin(-this.ro); return [this.x + dx * c - dy * s, this.y + dx * s + dy * c]; }
-  disegna(g, G, o) {
-    const { C, W, H, x, y, k } = this, r = this.r + 14, x0 = x - r, y0 = y - r, x1 = x + r, y1 = y + r, T = C.tessere(x0, y0, x1, y1), S = [...C.strade(x0, y0, x1, y1)], px = 1 / k, vic = (p, m) => hypot(p.x - x, p.y - y) < m;
-    g.save(); g.fillStyle = '#d9cbb0'; g.fillRect(0, 0, W, H); g.translate(this.cx, this.cy); g.rotate(this.ro); g.scale(k, k); g.translate(-x, -y); g.lineJoin = 'round'; g.lineCap = 'butt';
-    for (const t of T) for (const a of t.aree) { const p = a.p; if (!(p.bb ||= quadro(p)) || p.bb[0] > x1 || p.bb[2] < x0 || p.bb[1] > y1 || p.bb[3] < y0) continue; g.fillStyle = ['#a9bf7c', '#6fa9bd', '#e4d8c0'][a.t]; g.beginPath(); via(g, p); g.closePath(); g.fill(); }
-    const lar = e => LARGHE[C.cl[e]] * (C.ver[e] === 3 || C.cl[e] > 6 ? 1 : .78), strato = (f, larg, col, cap = 'round') => { g.lineCap = cap; const M = new Map(); for (const e of S) if (f(e)) { const l = larg(e); (M.get(l) || M.set(l, []).get(l)).push(e); } g.strokeStyle = col; for (const [l, E] of M) { g.lineWidth = l; g.beginPath(); for (const e of E) via(g, C.P[e]); g.stroke(); } };
-    const sopra = e => !(C.fl[e] & 1), auto = e => C.ver[e] && sopra(e), pie = e => !C.ver[e] && sopra(e);
-    g.globalAlpha = .5; strato(e => C.fl[e] & 1 && C.ver[e], lar, '#8d8577'); g.globalAlpha = 1;
-    strato(e => sopra(e), e => lar(e) + 3.4, '#cbbd9f'); strato(e => sopra(e), e => lar(e) + 2.9, '#efe6d2'); strato(pie, lar, '#dccfb4'); strato(auto, lar, '#7d7a78');
-    g.setLineDash([3, 4]); strato(e => auto(e) && C.ver[e] === 3 && C.cl[e] < 5, () => .28, '#f3efe6', 'butt'); g.setLineDash([]);
-    // frecce dipinte sull'asfalto nei sensi unici
-    g.fillStyle = '#f3efe6cc'; for (const e of S) if (auto(e) && C.ver[e] !== 3 && C.len[e] > 16) { const z = 2 * e + (C.ver[e] === 2 ? 1 : 0); for (let s = 9; s < C.len[e] - 5; s += 34) { const p = C.punto(z, s); if (!vic(p, r)) continue; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.beginPath(); g.moveTo(2.6, 0); g.lineTo(.6, -1); g.lineTo(.6, -.28); g.lineTo(-2, -.28); g.lineTo(-2, .28); g.lineTo(.6, .28); g.lineTo(.6, 1); g.fill(); g.restore(); } }
-    // la strada scelta
-    if (o.scelta?.length) { g.lineCap = 'round'; g.strokeStyle = '#ffc233'; g.globalAlpha = .55 + .15 * sin(o.t * 5); g.lineWidth = 2.2; g.beginPath(); const p0 = C.punto(G.z, G.s); g.moveTo(p0.x, p0.y); let z = G.z, s = G.s, q = null; const segui = (z, a, b) => { for (let i = a; i < b; i += 3) { const p = C.punto(z, i); g.lineTo(p.x, p.y); } q = C.punto(z, b); g.lineTo(q.x, q.y); }; segui(z, s, C.len[z >> 1]); o.scelta.forEach((z, i) => segui(z, 0, i === o.scelta.length - 1 ? min(22, C.len[z >> 1]) : C.len[z >> 1])); g.stroke(); g.globalAlpha = 1; g.fillStyle = '#ffc233'; g.translate(q.x, q.y); g.rotate(q.a); g.beginPath(); g.moveTo(5.5, 0); g.lineTo(-.5, -3.4); g.lineTo(-.5, 3.4); g.fill(); g.rotate(-q.a); g.translate(-q.x, -q.y); }
-    // palazzi: i tetti si allontanano da chi guarda
-    const B = []; for (const t of T) for (const c of t.case) { const d = hypot(c.x - x, c.y - y); if (d - c.r < r) B.push([d, c]); } B.sort((a, b) => b[0] - a[0]);
-    const luce = [cos(-this.ro - 2.2), sin(-this.ro - 2.2)];
-    for (const [, c] of B) { const p = c.p, n = p.length, f = 1 + min(.2, c.h * .0062), q = new Float32Array(n); for (let i = 0; i < n; i += 2) { q[i] = x + (p[i] - x) * f; q[i + 1] = y + (p[i + 1] - y) * f; }
-      const mu = c.chiesa ? '#efe4cf' : MURI[c.c % MURI.length]; let ar = 0; for (let i = 0, j = n - 2; i < n; j = i, i += 2) ar += p[j] * p[i + 1] - p[i] * p[j + 1];
-      for (let i = 0, j = n - 2; i < n; j = i, i += 2) { const dx = p[i] - p[j], dy = p[i + 1] - p[j + 1], l = hypot(dx, dy) || 1, nx = dy / l * (ar > 0 ? 1 : -1), ny = -dx / l * (ar > 0 ? 1 : -1); if ((x - p[j]) * nx + (y - p[j + 1]) * ny <= 0) continue; const s = nx * luce[0] + ny * luce[1]; g.fillStyle = mu; g.beginPath(); g.moveTo(p[j], p[j + 1]); g.lineTo(p[i], p[i + 1]); g.lineTo(q[i], q[i + 1]); g.lineTo(q[j], q[j + 1]); g.closePath(); g.fill(); g.fillStyle = `rgba(50,24,20,${(.26 - s * .2).toFixed(2)})`; g.fill(); }
-      g.fillStyle = c.chiesa ? '#cdbfa6' : TETTI[c.c % TETTI.length]; g.strokeStyle = '#0002'; g.lineWidth = .4; g.beginPath(); via(g, q); g.closePath(); g.fill(); g.stroke(); if (c.chiesa) { const X = x + (c.x - x) * f, Y = y + (c.y - y) * f, l = min(5, c.r * .3); g.save(); g.translate(X, Y); g.rotate(-this.ro); g.fillStyle = '#8a7657'; g.fillRect(-l * .12, -l, l * .24, l * 2); g.fillRect(-l * .6, -l * .5, l * 1.2, l * .24); g.restore(); } }
-    for (const t of T) for (const a of t.alberi) if (vic(a, r)) { const s = 2 + (abs(a.x * 7 + a.y) % 1.2); g.fillStyle = '#4b6b3a'; g.beginPath(); g.arc(a.x, a.y, s, 0, TAU); g.fill(); g.fillStyle = '#6f9150'; g.beginPath(); g.arc(a.x + luce[0] * s * .25, a.y + luce[1] * s * .25, s * .66, 0, TAU); g.fill(); }
-    // divieti di accesso agli imbocchi contromano
-    for (const e of S) if (auto(e) && C.ver[e] !== 3) { const z = 2 * e + (C.ver[e] === 2 ? 0 : 1), nodo = C.da(z), arr = C.archi(nodo); if (arr.length < 3 || C.len[e] < 9) continue; const p = C.punto(z, min(8, C.len[e] / 2)); if (!vic(p, 62)) continue; const u = LARGHE[C.cl[e]] * .39 + 1.2, X = p.x - sin(p.a) * u, Y = p.y + cos(p.a) * u; g.fillStyle = '#fff'; g.beginPath(); g.arc(X, Y, 1.9, 0, TAU); g.fill(); g.fillStyle = '#d2232a'; g.beginPath(); g.arc(X, Y, 1.65, 0, TAU); g.fill(); g.save(); g.translate(X, Y); g.rotate(-this.ro); g.fillStyle = '#fff'; g.fillRect(-1.15, -.32, 2.3, .64); g.restore(); }
-    g.translate(G.x, G.y); g.rotate(G.a); taxi(g, 1.6, o.frena); g.restore();
-    this.nebbia(g);
-    // scritte: civici e insegne solo andando piano; le cose grandi si vedono sempre
-    const occ = o.occupa || [], posto = (X, Y, w, h) => { if (X - w / 2 < 2 || X + w / 2 > W - 2 || Y - h / 2 < this.su + 2 || Y + h / 2 > H - this.giu - 2) return false; for (const q of occ) if (X - w / 2 < q[2] && X + w / 2 > q[0] && Y - h / 2 < q[3] && Y + h / 2 > q[1]) return false; occ.push([X - w / 2, Y - h / 2, X + w / 2, Y + h / 2]); return true; };
-    occ.push([this.cx - 14, this.cy - 24, this.cx + 14, this.cy + 24]);
-    if (o.targhe) for (const q of o.targhe) { const [X, Y] = this.sch(q.x, q.y), m = targa(g, q.t, 0, 0, 15, { misura: 1 }), xx = clamp(X, m.w / 2 + 6, W - m.w / 2 - 6); for (const dy of [0, -34, 34, -64, 64]) if (posto(xx, Y + dy, m.w + 4, m.h + 4)) { targa(g, q.t, xx, Y + dy, 15, { W }); break; } }
-    const I = []; for (const t of T) for (const p of t.insegne) { const d = hypot(p.x - x, p.y - y), gr = ['chiesa', 'monumento', 'metro', 'museo', 'ospedale'].includes(p.k); if (d < (gr ? 66 : o.piano ? 42 : 0)) I.push([d + (gr ? -20 : 0), p]); }
-    if (o.piano) { const N = []; for (const t of T) for (const c of t.civici) { const d = hypot(c.x - x, c.y - y); if (d < 34) N.push([d, c]); } N.sort((a, b) => a[0] - b[0]); let n = 0; for (const [, c] of N) { const [X, Y] = this.sch(c.x, c.y); g.font = '700 14px Body, sans-serif'; const w = g.measureText(c.t).width + 9; if (!posto(X, Y, w + 2, 21)) continue; g.fillStyle = '#fbfaf5'; g.beginPath(); g.roundRect(X - w / 2, Y - 9.5, w, 19, 3); g.fill(); g.strokeStyle = '#7b6f5c'; g.lineWidth = 1; g.stroke(); text(g, c.t, X, Y + .5, 14, '#26221c', 'center', 700); if (++n > 15) break; } }
-    I.sort((a, b) => a[0] - b[0]); let n = 0; for (const [, p] of I) { if (n > (o.piano ? 7 : 3)) break; const [X, Y] = this.sch(p.x, p.y), t = p.t.length > 22 ? p.t.slice(0, 21).trim() + '…' : p.t; g.font = '700 14px Body, sans-serif'; const w = g.measureText(t).width + 31, xx = clamp(X, w / 2 + 6, W - w / 2 - 6); if (abs(xx - X) > w / 2 || !posto(xx, Y, w, 25)) continue; n++; g.fillStyle = '#14211ff0'; g.beginPath(); g.roundRect(xx - w / 2, Y - 12, w, 24, 12); g.fill(); simbolo(g, p.k, xx - w / 2 + 12, Y, 9.5); text(g, t, xx - w / 2 + 25, Y + .5, 14, '#f6ecd6', 'left', 700); }
-  }
-  nebbia(g) { const R = this.r * this.k, n = g.createRadialGradient(this.cx, this.cy - R * .22, R * .42, this.cx, this.cy - R * .22, R * .98); n.addColorStop(0, '#0d252600'); n.addColorStop(.72, '#0d2526b0'); n.addColorStop(1, '#0d2526'); g.fillStyle = n; g.fillRect(0, 0, this.W, this.H); }
-}
 const quadro = p => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < p.length; i += 2) { a = min(a, p[i]); c = max(c, p[i]); b = min(b, p[i + 1]); d = max(d, p[i + 1]); } return [a, b, c, d]; };
 // ---------- la carta: si sposta con un dito, si ingrandisce con due
 export class Carta {
