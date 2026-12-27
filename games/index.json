@@ -12972,6 +12972,55 @@
   "nato": 1798268702
  },
  {
+  "id": "sorellanza",
+  "order": 1190,
+  "title": "Dodici madri",
+  "family": "strategia",
+  "tags": [
+   "Dune",
+   "Bene Gesserit",
+   "Crusader Kings",
+   "dinastia",
+   "genetica",
+   "intrighi",
+   "società segrete",
+   "profezie",
+   "fantascienza",
+   "albero genealogico"
+  ],
+  "blurb": "Un ordine di donne, sette case, dodici generazioni. Un gesto oggi, l’effetto fra tre generazioni.",
+  "how": [
+   "Guidate l’Ordine del Lino, una Madre dopo l’altra. In dodici generazioni deve nascere una persona con cinque doti insieme.",
+   "A ogni generazione: un’udienza in cui capire dai segni del volto e delle mani chi mente, la scuola, una scelta difficile, poi quattro gesti sull’albero delle famiglie.",
+   "Le doti si ereditano davvero: alcune si vedono con una copia sola, altre restano nascoste. Chi avete ferito torna nei discendenti."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "a ogni partita cambiano le persone, il sangue delle case e ciò che succede"
+  },
+  "nato": 1798369955
+ },
+ {
   "id": "accademia",
   "order": 1190,
   "title": "L’accademia",
