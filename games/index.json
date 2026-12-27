@@ -17264,6 +17264,89 @@
   "nato": 1798390180
  },
  {
+  "id": "alfabeto",
+  "order": 1345,
+  "title": "Dalla A alla Z",
+  "family": "tv",
+  "tags": [
+   "passaparola",
+   "pasapalabra",
+   "the alphabet game",
+   "ruota",
+   "alfabeto",
+   "definizioni",
+   "parole",
+   "vocabolario",
+   "quiz",
+   "televisione",
+   "studio",
+   "lettere"
+  ],
+  "blurb": "Ventuno lettere, una definizione per ognuna, e l’orologio che corre. Chi non sa passa, e ci torna dopo.",
+  "how": [
+   "La ruota: a ogni lettera una definizione. Tocca la parola giusta fra quattro. Se la sai continui, con «Passo» la mano va all’altro e la lettera ti aspetta al giro dopo. Un errore resta un errore.",
+   "Il tuo orologio scorre solo quando tocca a te. Prima della ruota, quattro prove brevi servono a guadagnare secondi: un punto, un secondo, e altri cinque a chi fa meglio.",
+   "Vince chi ha più risposte giuste; a parità chi ha sbagliato meno, poi chi era in carica. Chi vince torna il giorno dopo contro qualcun altro, e il montepremi cresce. Chi riempie tutta la ruota lo porta via.",
+   "Nelle opzioni puoi comporre le parole con le lettere mescolate, con molto più tempo, oppure giocare solo la ruota. Un tocco sullo studio accorcia l’attesa."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Si gioca",
+    "values": [
+     [
+      "puntata",
+      "La puntata intera"
+     ],
+     [
+      "ruota",
+      "Solo la ruota"
+     ]
+    ]
+   },
+   {
+    "id": "risposta",
+    "label": "Risposta",
+    "values": [
+     [
+      "parole",
+      "Fra quattro parole"
+     ],
+     [
+      "lettere",
+      "Con le lettere"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 3254,
+   "tanti": "definizioni",
+   "mai": "viste",
+   "ai": 15
+  },
+  "nato": 1798399957
+ },
+ {
   "id": "cruciverba",
   "order": 1350,
   "title": "Cruciverba",
