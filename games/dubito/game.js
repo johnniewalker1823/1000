@@ -1,8 +1,10 @@
 // Dubito: dadi nascosti sotto il bicchiere. Perudo (cinque dadi a testa) e Tokyo (due dadi, si dichiara sempre di più).
+import { segue, quanto } from '../../js/tavolo.js';
 import { dado, FAC } from './dado.js';
 import { Scena, SPIE } from './scena.js';
 import { passoLento } from '../../js/moti.js';
 import { Tavolo, bt, esc } from '../../js/tavolo.js';
+import { coloreDi } from '../../js/seduti.js';
 const { max, min, ceil, floor } = Math;
 // [nome, quanto mente, quanto dubita, com'è]
 const GENTE = [['Ines', .15, .5, 'dice quasi sempre il vero'], ['Tommaso', .45, .35, 'bluffa volentieri'], ['Irma', .25, .72, 'non crede a nessuno'], ['Fausto', .35, .22, 'lascia correre'], ['Nadia', .3, .5, 'fa bene i conti'], ['Corrado', .55, .55, 'imprevedibile']];
@@ -106,7 +108,7 @@ export default class extends Tavolo {
   disegna() { if (!this.C || this.over) return; if (!this.C.el.isConnected) { this.el.innerHTML = '<div class="testa" id="d-su" style="flex-wrap:nowrap;white-space:nowrap"></div><div id="d-giu" class="col" style="gap:9px"></div>'; this.el.querySelector('#d-su').after(this.C.el); } const [a, b] = this.parti(); for (const [q, h] of [['#d-su', a], ['#d-giu', b]]) { const e = this.el.querySelector(q); if (e._h !== h) { e._h = h; e.innerHTML = h; } } }
   parti() {
     const s = this.s, io = this.io, sco = s.f === 'scopri' && this.quieto, N0 = this.vis.reduce((a, b) => a + b, 0), testa = `<b>${this.tk ? 'Tokyo' : `${N0} dadi in gioco`}</b>${s.pal && !this.tk ? '<span style="color:var(--yel)">Giro secco: uno non jolly</span>' : ''}`, riga = (t, x = '') => `<p style="height:46px;margin:0;font-size:17px;line-height:1.3;display:flex;align-items:center;${x}"><span>${t}</span></p>`;
-    if (sco) return [testa, `<p style="font-size:19px;line-height:1.35;min-height:${this.tk ? 96 : 110}px;margin:0">${s.sc.t}</p>${bt(!this.vivo(0) || s.v.filter(Boolean).length === 1 ? 'Risultato' : 'Altro giro', 'avanti', '', { c: 'p c' })}`];
+    if (sco) return [testa, `<p style="font-size:19px;line-height:1.35;min-height:${this.tk ? 96 : 110}px;margin:0">${s.sc.t}</p>${segue('avanti', quanto(0, s.sc.t) + 1)}`];
     if (this.tk) {
       if (s.f === 'scuoti' && io) return [testa, riga(s.b ? `Ci credi. Ora tira, e dichiara più di ${dT(s.b[0])}.` : 'Cominci tu.') + bt('Scuoti il bicchiere', 'scuoti', '', { c: 'y c', s: 'min-height:84px;font:800 30px/1 Display,sans-serif;text-transform:uppercase' })];
       if (s.f === 'dico' && !s.tu && s.d[0].length && this.quieto) { const da = s.b ? s.b[0] : -1, v = VAL(s.d[0]); return [testa, riga(`Hai <b>${dT(v)}</b>. ${v > da ? 'Puoi dire la verità, o di più.' : 'Non basta: devi bluffare.'}`) + `<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px">${SCALA.map((_, i) => `<button class="tb c" data-a="dt" data-v="${i}" style="min-height:44px;padding:0;${i === v ? 'background:var(--mint);color:var(--bg)' : i === 20 ? 'color:var(--yel)' : ''}"${i <= da ? ' disabled' : ''}>${dT(i)}</button>`).join('')}</div>`]; }
@@ -115,6 +117,8 @@ export default class extends Tavolo {
     const q = io ? this.scelta() : null, miei = s.d[0]?.length && this.visti !== false ? s.d[0].map(x => dado(x, 46)).join('') : '';
     return [testa, `<p style="margin:0;height:22px;font-size:16px;line-height:22px;white-space:nowrap;overflow:hidden;${io ? '' : 'color:var(--dim)'}">${io ? s.b ? `${this.nome(s.chi)} dichiara. Alzi o dubiti?` : 'Cominci tu.' : this.nar || ''}</p><div style="display:flex;gap:6px;height:48px;align-items:center;justify-content:center">${miei}</div><div style="display:flex;gap:6px;align-items:center"><button class="tb c" data-a="q" data-v="-1" data-no style="width:54px;font-size:24px"${io && q && q[0] > this.minimo(q[1]) ? '' : ' disabled'}>−</button><b style="flex:0 0 46px;text-align:center;font:800 34px/1 Display,sans-serif">${q ? q[0] : '·'}</b><button class="tb c" data-a="q" data-v="1" data-no style="width:54px;font-size:24px"${io && q && q[0] < this.tot ? '' : ' disabled'}>+</button><div style="flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:3px">${[1, 2, 3, 4, 5, 6].map(f => `<button data-a="f" data-v="${f}" data-no aria-label="${FAC[f]}" style="padding:6px 0;display:grid;place-items:center;border-radius:8px;${q?.[1] === f ? 'background:var(--yel)' : ''};opacity:${io && this.minimo(f) <= this.tot ? 1 : .3}">${dado(f, 27)}</button>`).join('')}</div></div>${bt(q ? `Dichiara ${q[0]} × ${FAC[q[1]]}` : 'Dichiara', 'dichiara', '', { c: 'y c', off: !q })}<div class="g2">${bt('Dubito', 'dubito', '', { c: 'r c', off: !io || !s.b })}${bt('Esatto', 'esatto', '', { c: 'c', off: !io || !s.b })}</div>`];
   }
+  get turnoVivo() { return true; }
+  chiTocca() { const s = this.s; if (!s || s.f === 'scopri' || s.f === 'fine') return ''; return s.tu ? { n: this.nome(s.tu), c: coloreDi(this.nome(s.tu)) } : this.io ? 'tu' : ''; }
   html() { return ''; }
   mossa() { const s = this.s; if (s.f === 'scopri') return ['avanti']; if (s.tu) return ['nulla']; if (this.tk) { if (s.f === 'scuoti') return ['scuoti']; if (s.f === 'credi') return s.b[0] > 13 ? ['dubito'] : ['credo']; const v = VAL(s.d[0]), da = s.b ? s.b[0] : -1; return ['dt', v > da ? v : min(20, da + 1)]; } if (s.b) { const ig = this.tot - s.v[0], p = bin(ig, s.b[1] === 1 || s.pal ? 1 / 6 : 1 / 3, s.b[0] - this.conta(s.b[1], s.d[0])); if (p < .35 || !this.scelta()) return ['dubito']; } this.scelta(); return ['dichiara']; }
 }

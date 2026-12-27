@@ -2,6 +2,7 @@ import { Mente, bt, esc, clamp, parla } from '../../js/mente.js';
 import { Scacchi, NOMI, ART, cas, daCas, bianco, tavola } from '../../js/scacchi.js';
 const DI = { K: 'del re', Q: 'della donna', R: 'della torre', B: 'dell’alfiere', N: 'del cavallo', P: 'del pedone' }, PL = [['K', 'Re'], ['Q', 'Donna'], ['R', 'Torre'], ['B', 'Alfiere'], ['N', 'Cavallo'], ['P', 'Pedone']], cap = s => s[0].toUpperCase() + s.slice(1);
 export default class extends Mente {
+  sosta() { return 1.5; } // secondi in più per confrontare
   fila() { const m = this.modo, C = []; if (m === 'partita') { const gira = this.r() < .5; return [{ k: 'partita', f: new Scacchi().fen(), gira, L: [], sb: 0, er: 0, pz: null, co: null, st: '' }]; } for (let i = 0; C.length < 10; i++) C.push(...(m === 'segui' ? this.segui(i) : this.eserc(i, m))); return C; }
   caso() { return this.r.int(0, 7) * 16 + this.r.int(0, 7); }
   eserc(i, m) {

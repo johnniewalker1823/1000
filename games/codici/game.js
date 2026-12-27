@@ -1,4 +1,4 @@
-import { Tavolo, bt, esc } from '../../js/tavolo.js';
+import { Tavolo, bt, esc, passoLento } from '../../js/tavolo.js';
 import { carica, scheda, OPZ, LINGUE } from '../../js/parole.js';
 import { vicine, parenti } from '../../js/vicine.js';
 import { ai } from '../../js/ai.js';
@@ -27,14 +27,20 @@ export default class extends Tavolo {
   scelte(k, n, rum) { const s = this.s; return s.P.map((p, i) => [s.su[i] ? -9 : V.sim(k, p) + (this.r() - .5) * rum, i]).sort((a, b) => b[0] - a[0]).filter((x, j) => x[0] > -5 && (j === 0 || x[0] > .2)).slice(0, n); }
   async riprendi() {
     const s = this.s; if (s.finito || this.over) return; s.att = null;
-    if (s.turno === 'r') { this.rivali(); this.salva(); this.disegna(); if (!s.finito) this.riprendi(); return; }
+    if (s.turno === 'r') { await this.rivali(); if (this.over) return; s.att = null; this.salva(); this.disegna(); if (!s.finito) this.riprendi(); return; }
     if (s.ruolo === 'indovina' && !s.ind) {
       if (this.conAI) { s.att = 'Il compagno pensa all’indizio.'; this.disegna(); try { s.ind = await this.aiIndizio(); } catch (e) { s.msg = `${e.message} L’indizio lo do io.`; } s.att = null; if (this.over) return; }
       s.ind ??= this.indizio('n', [.05, .02, 0][this.lv], 1, [1800, 2600, 4000][this.lv])[0]; if (s.ind.k !== undefined) s.usate.push(s.ind.k); s.presi = 0; s.log.push({ c: 'n', w: s.ind.w, n: s.ind.n, per: s.ind.per, t: [] });
     } this.salva(); this.disegna();
   }
   gira(i, c) { const s = this.s; s.su[i] = 1; s.log.at(-1).t.push(i); const x = s.chi[i]; if (x === 'm') { s.finito = c === 'n' ? 2 : 1; s.motivo = c === 'n' ? 'Hai trovato la parola proibita.' : 'I rivali hanno preso la parola proibita.'; } else if (!this.resto('n')) { s.finito = 1; s.motivo = 'Tutte le nostre parole sono scoperte.'; } else if (!this.soli && !this.resto('r')) { s.finito = 2; s.motivo = 'I rivali hanno finito prima.'; } if (s.finito) this.suono(s.finito === 1 ? 'vinci' : 'no'); return x === c; }
-  rivali() { const s = this.s, o = this.indizio('r', .02, 1, 2600)[0]; s.usate.push(o.k); s.log.push({ c: 'r', w: o.w, n: o.n, per: o.per, t: [] }); for (const [, i] of this.scelte(o.k, o.n, [.42, .28, .14][this.lv])) if (!this.gira(i, 'r') || s.finito) break; if (!s.finito) this.cambia(); }
+  // il turno dei rivali si vede: prima l'indizio, poi le parole scoperte una alla volta
+  chiTocca() { const s = this.s; return s.finito ? null : s.turno === 'r' ? { n: '', c: '#f08a78', t: 'Tocca ai rivali' } : s.att ? { n: '', c: '#7cc0f2', t: 'Pensa il compagno' } : 'tu'; }
+  attesa(t) { return new Promise(f => this.after(t * passoLento() / 1.6, f)); }
+  async rivali() {
+    const s = this.s; if (s.log.at(-1)?.c === 'r') s.log.pop(); const o = this.indizio('r', .02, 1, 2600)[0], L = this.scelte(o.k, o.n, [.42, .28, .14][this.lv]); s.usate.push(o.k); s.log.push({ c: 'r', w: o.w, n: o.n, per: o.per, t: [] }); s.msg = ''; s.att = `Indizio dei rivali: <b style="color:#f08a78;font-size:22px">${esc(o.w)}, ${o.n}</b>`; this.disegna();
+    for (const [, i] of L) { await this.attesa(1.3); if (this.over) return; s.ultR = i; const ok = this.gira(i, 'r'); this.suono(ok ? 'colpo' : 'carta'); this.disegna(); if (!ok || s.finito) break; } await this.attesa(1.1); if (this.over) return; if (!s.finito) this.cambia(); s.ultR = null;
+  }
   cambia() { const s = this.s; s.ind = null; s.giro++; if (s.turno === 'n') { if (this.api.opt.ruolo === 'alterna') s.ruolo = s.ruolo === 'indovina' ? 'indizio' : 'indovina'; if (this.soli && ++s.fatti >= s.max || this.soli && (s.fatti ??= 1) >= s.max) { s.finito = 2; s.motivo = 'Gli indizi sono finiti.'; } } s.turno = s.turno === 'n' && !this.soli ? 'r' : 'n'; }
   a_c(i) {
     const s = this.s; i = +i; if (s.finito) { s.info = i; return; } if (s.turno !== 'n' || s.ruolo !== 'indovina' || !s.ind || s.su[i] || s.att) return; if (s.scelta !== i) { s.scelta = i; return; } s.scelta = null;
@@ -59,7 +65,7 @@ export default class extends Tavolo {
   a_esci() { const s = this.s, v = s.finito === 1, r = this.soli ? s.max - (s.fatti || 0) : this.resto('r'); this.score = (v ? 100 + r * 20 : 0) + s.chi.filter((c, i) => c === 'n' && s.su[i]).length * 5; this.fine(v ? r >= 3 ? 3 : r >= 1 ? 2 : 1 : 0, [['Nostre trovate', `${s.chi.filter((c, i) => c === 'n' && s.su[i]).length} su ${s.chi.filter(c => c === 'n').length}`], ['Indizi', s.log.filter(x => x.c === 'n').length]], v ? 'Vinta' : 'Persa'); }
   html() {
     const s = this.s, z = `lang="${this.zh ? 'zh-Hans' : D.l}"`, spia = s.ruolo === 'indizio' || s.finito, mis = w => this.zh ? 21 : w.length > 11 ? 10 : w.length > 9 ? 11.3 : w.length > 7 ? 12.5 : 14.5;
-    const g = `<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px" ${z}>${s.P.map((p, i) => { const w = V.w[p], c = COL[s.chi[i]], su = s.su[i], sc = s.scelta === i; return `<button class="tb c" data-a="c" data-v="${i}" style="min-height:58px;padding:1px;line-height:1.05;overflow-wrap:anywhere;font-size:${mis(w)}px;${su ? `background:${c[0]};color:${c[1]};${spia && !s.finito ? 'opacity:.45' : ''}` : sc ? 'background:var(--yel);color:#17292b' : spia ? `background:var(--up);box-shadow:inset 0 0 0 3px ${s.chi[i] === 'm' ? '#000' : c[0]}${s.chi[i] === 'm' ? ',inset 0 0 0 5px #fff' : ''}` : ''}">${esc(w)}${su && s.chi[i] === 'm' ? '<br>✕' : ''}</button>`; }).join('')}</div>`;
+    const g = `<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px" ${z}>${s.P.map((p, i) => { const w = V.w[p], c = COL[s.chi[i]], su = s.su[i], sc = s.scelta === i; return `<button class="tb c" data-a="c" data-v="${i}" style="position:relative;min-height:58px;padding:1px;line-height:1.05;overflow-wrap:anywhere;font-size:${mis(w)}px;${su ? `background:${c[0]};color:${c[1]};${spia && !s.finito ? 'opacity:.45' : ''}` : sc ? 'background:var(--yel);color:#17292b' : spia ? `background:var(--up);box-shadow:inset 0 0 0 3px ${s.chi[i] === 'm' ? '#000' : c[0]}${s.chi[i] === 'm' ? ',inset 0 0 0 5px #fff' : ''}` : ''}">${s.ultR === i ? '<i style="position:absolute;inset:0;border:4px solid #fff;border-radius:inherit"></i>' : ''}${esc(w)}${su && s.chi[i] === 'm' ? '<br>✕' : ''}</button>`; }).join('')}</div>`;
     const testa = `<div class="riga" style="padding-right:56px;gap:14px;min-height:40px"><b style="color:#7cc0f2">Noi: ${this.resto('n')}</b>${this.soli ? `<span class="dim">Indizi rimasti: ${s.max - (s.fatti || 0)}</span>` : `<b style="color:#f08a78">Rivali: ${this.resto('r')}</b>`}</div>`;
     const riga = (l, fin) => `<div style="padding:5px 2px;border-top:1px solid var(--up)"><b style="color:${l.c === 'n' ? '#7cc0f2' : '#f08a78'}"><span ${z}>${esc(l.w)}</span>, ${l.n}</b> <span ${z}>${l.t.map(i => `<span style="${s.chi[i] === l.c ? '' : 'text-decoration:line-through;opacity:.7'}">${esc(V.w[s.P[i]])}</span>`).join(', ') || '–'}</span>${fin && l.per ? `<br><span class="dim">Pensava a: <span ${z}>${l.per.map(i => esc(V.w[s.P[i]])).join(', ')}</span></span>` : ''}</div>`;
     if (s.finito) { const w = s.info != null && V.w[s.P[s.info]], k = w && (D.per.has(w.toLowerCase()) ? w.toLowerCase() : D.per.has(this.piana(w)) ? this.piana(w) : null); return `${testa}<h2>${s.finito === 1 ? 'Vinta' : 'Persa'}</h2><p style="margin:0">${s.motivo}</p>${g}${k ? scheda(D, k) : '<p class="dim">Tocca una parola per sapere che cosa vuol dire.</p>'}<div>${s.log.map(l => riga(l, true)).join('')}</div><div class="fondo giu">${bt('Continua', 'esci', '', { c: 'p c' })}</div>`; }

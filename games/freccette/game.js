@@ -27,6 +27,7 @@ export default class extends Base {
   bersagliato() { const s = this.s; if (this.modo === 'scuola') return PROVE[s.i]?.q || null; if (this.modo === 'giro') return s.i < 20 ? { n: s.i + 1 } : { n: 25 }; if (this.modo === 'doppi') return s.i < 20 ? { n: s.i + 1, m: 2 } : { n: 25, m: 2 }; return null; }
   // ---- il dito
   get mio() { return this.fase === 'mira' && !this.volo && (!this.duello || this.s.chi === 0) && !this.scelta && !this.fermati; }
+  chiTocca() { return !this.duello ? '' : this.s.chi ? { n: GENTE[this.s.avv[this.s.giro]].nome, c: LUI } : 'tu'; }
   touch(p) { if (this.fermati) { this.fermati = 0; return; } if (this.duello && this.s.chi === 1 || this.fase !== 'mira') { this.fretta = 1; return; } if (!this.mio) return; this.dito = p.id; this.H0 = [[performance.now(), p.x, p.y]]; this.px = p.x; this.py = p.y; this.dt0 = this.now; this.M = [[performance.now(), ...this.mir]]; }
   move(p) { if (p.id !== this.dito) return; const { k } = this.L, z = k * this.z, t = performance.now(); this.mir[0] = clamp(this.mir[0] + (p.x - this.px) / z, -230, 230); this.mir[1] = clamp(this.mir[1] + (p.y - this.py) / z, -230, 230); this.px = p.x; this.py = p.y; this.H0.push([t, p.x, p.y]); this.M.push([t, ...this.mir]); if (this.H0.length > 90) { this.H0.shift(); this.M.shift(); } }
   lift(p) {

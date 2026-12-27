@@ -37,10 +37,12 @@ export class Campo {
   static vel(a, f) { const v = 14 + f * 206; return { vx: Math.cos(a) * v, vy: Math.sin(a) * v }; }
 }
 export default class extends Base {
+  static turni(o) { return +o.giocatori > 1; }
   constructor(api) { super(api); const v = api.opt.percorso; this.l = v === 'fortezza' ? BUCHE.slice(9) : v === 'tutte' ? BUCHE : BUCHE.slice(0, 9); this.n = +api.opt.giocatori || 1; this.col = ['#ffffff', C.yel, C.sky, C.pink]; this.tot = Array(this.n).fill(0); this.uno = 0; this.i = -1; this.ck = 0; this.tiri = Array.from({ length: this.n }, () => []); this.prossima(); }
   get limite() { return this.by(10, 8, 7); }
   prossima() { this.i++; this.gi = 0; if (this.i >= this.l.length) { const par = this.l.reduce((a, b) => a + b.par, 0), d = this.tot[0] - par; this.score = Math.max(100, 3000 - d * 60); if (this.n > 1) { const m = Math.min(...this.tot), w = this.tot.indexOf(m); return this.end(3, this.tot.map((t, k) => [`Giocatore ${k + 1}`, `${t} colpi`]), `Vince il giocatore ${w + 1}`); } return this.end(d <= this.by(4, 1, -2) ? 3 : d <= this.by(10, 6, 3) ? 2 : d <= this.by(20, 14, 10) ? 1 : 0, [['Colpi', this.tot[0]], ['Par', par], ['Differenza', d > 0 ? '+' + d : d], ['Buche in un colpo', this.uno]]); } this.b = this.l[this.i]; this.K = new Campo(this.b); this.tee(); this.titolo = 2; }
   tee() { this.p = { x: this.b.t[0], y: this.b.t[1], vx: 0, vy: 0 }; this.colpi = 0; this.fase = 'mira'; this.tr = null; }
+  chiTocca() { return this.n < 2 ? null : { n: '', c: this.col[this.gi], t: `Tocca a chi ha la palla ${['bianca', 'gialla', 'azzurra', 'rosa'][this.gi]}` }; }
   chiudi() { const c = this.colpi; this.tot[this.gi] += c; this.tiri[this.gi].push(c); if (c === 1) this.uno++; const d = c - this.b.par, s = c === 1 ? 'IN UN COLPO' : d <= -2 ? 'EAGLE' : d === -1 ? 'BIRDIE' : d === 0 ? 'PAR' : `+${d}`; const [x, y] = this.sc(...this.b.h); this.fx.say(s, clamp(x, 90, this.W - 90), y - 40, d <= 0 ? C.yel : C.ink, 40); if (d <= 0) this.fx.burst(x, y, C.yel, 26); if (!this.gi) this.score = Math.max(0, this.score + Math.max(0, 300 - d * 60)); this.fase = 'via'; this.after(1.5, () => { this.gi++; if (this.gi < this.n) { this.tee(); this.titolo = 1.6; } else this.prossima(); }); }
   get k() { return Math.min((this.W - 8) / 100, (this.H - 118) / 156); } sc(x, y) { const k = this.k; return [(this.W - 100 * k) / 2 + x * k, 78 + (y - 6) * k]; }
   touch(p) { if (this.fase === 'mira') this.tr = { id: p.id, x: p.x, y: p.y, dx: 0, dy: 0 }; } move(p) { const t = this.tr; if (t?.id === p.id) { t.dx = p.x - t.x; t.dy = p.y - t.y; } }

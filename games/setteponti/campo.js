@@ -30,6 +30,8 @@ export class Campo extends Tavolo {
   }
   finisci() { this.pulisci(); this.fai_(R.passa(this.b)); }
   passoCampo() { const b = this.b; if (b.prep) { b.prep = 0; this.salva(); return; } if (!this.fermo) return this.salta(); if (b.esito) return this.finito(); if (b.lato === 1) return this.turnoLoro(); const m = ragiona(b); if (!m) { carri(b); return this.finisci(); } this.pulisci(); this.fai_(esegui(b, m[0], m[1])); }
+  get turnoVivo() { return true; }
+  chiTocca() { const b = this.b; return this.s?.pag !== 'campo' ? null : b.esito || b.prep ? '' : b.lato === 1 ? { n: '', c: ROSSO, t: 'Tocca a loro' } : 'tu'; }
   salta() { this.coda = []; this.att = null; this.ban = null; this.duello = null; this.fum = null; this.linea = this.onda = this.riparte = null; this.sincro(); }
   finito() { }
   turnoLoro() { const b = this.b, m = loro(b); if (!m) return this.fai_(R.fineLoro(b)); const [u, q] = m; if (q[2] === 'aspetta' && q[1] === u.i) { R.chiudi(b, u); this.salva(); return; } const E = esegui(b, u, q); if (q[2] !== 'aspetta') E.splice(E.findIndex(e => e.k !== 'va'), 0, { k: 'punta', a: u.id, d: q[3] }); this.fai_(E); }

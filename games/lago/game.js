@@ -1,4 +1,5 @@
 // La casa sul lago: una notte del 1938, vista da bambina, e due ritorni. Le scene sono le stesse, la verità cambia a ogni partita.
+import { segue } from '../../js/tavolo.js';
 import { Spingi, bt, esc } from '../../js/spingi.js';
 import { scorta } from '../../js/scorta.js';
 import { N38, N74, N09, DOMANDE, BASE, NOTTI } from './notti.js';
@@ -48,7 +49,7 @@ export default class extends Spingi {
     if (s.pagina === 'domande') { const [d, R] = DOMANDE[QS[s.q]]; return testa(d, `Domanda ${s.q + 1} di 3`) + foglio(tac(), 'overflow:auto;justify-content:flex-start;gap:10px;min-height:0;flex:1 1 0') + `<div style="display:grid;gap:7px;flex:0 0 auto;min-height:290px;align-content:end">${Object.entries(R).map(([k, t]) => bt(t, 'risposta', k, { c: 'c' })).join('')}</div>` + bt('Domanda di prima', 'indietro', '', { c: 'c', off: !s.q }); }
     if (s.pagina === 'fine') return testa(['La casa non ha parlato', 'Un pezzo di verità', 'Quasi tutta la verità', 'Adesso lo sai'][s.ok], `${s.ok} risposte giuste su 3`) + `<table class="conti" style="width:100%;font-size:16px">${QS.map((q, i) => { const v = this.vera.r[i], g = s.ris[q] === v; return `<tr><td>${DOMANDE[q][0]}</td><td style="text-align:right"><b style="color:var(--${g ? 'mint' : 'red'})">${DOMANDE[q][1][s.ris[q]]}</b>${g ? '' : `<br>${DOMANDE[q][1][v]}`}</td></tr>`; }).join('')}</table>` + foglio(`<p style="font-size:18px;line-height:1.42">${esc(this.vera.fine)}</p>`, 'overflow:auto;min-height:0') + `<p class="dim" style="margin:0;font-size:15px">Hai raccolto ${s.visti.length} indizi veri su ${Object.keys(this.vera.v).length}.</p>` + bt('Chiudi la casa', 'fine', '', { c: 'c y' });
     const cima = testa(s.anno, s.anno === 1938 ? `La notte, ${s.i + 1} di ${N38.length}` : s.anno === 1974 ? LUOGHI[s.luogo] : 'L’ultima visita') + this.casa();
-    if (s.pagina === 'esito') return cima + foglio(`<p style="font-size:21px;line-height:1.4;margin-block:auto">${esc(s.esito)}</p>`) + bt('Avanti', 'avanti', '', { c: 'c y' }) + T;
+    if (s.pagina === 'esito') return cima + foglio(`<p style="font-size:21px;line-height:1.4;margin-block:auto">${esc(s.esito)}</p>`) + segue('avanti') + T;
     const x = this.scena(); return cima + this.carta(`<p style="font-size:21px;line-height:1.4;margin-block:auto">${esc(x[1])}</p>`, esc(x[2]), esc(x[3])) + T;
   }
   mossa() { const s = this.s, r = this.r; switch (s.pagina) { case 'intro': return ['via']; case 'esito': return ['avanti']; case 'epoca': return ['epoca']; case 'luoghi': return ['luogo', r.pick(Object.keys(LUOGHI).filter(k => !s.fatti.v74?.includes(k)))]; case 'taccuino': return ['taccuino']; case 'domande': { const v = this.vera.r[s.q]; return ['risposta', r() < .6 ? v : r.pick(Object.keys(DOMANDE[QS[s.q]][1]))]; } case 'fine': return ['fine']; } return [r.pick(['sx', 'dx'])]; }

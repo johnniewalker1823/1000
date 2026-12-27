@@ -1,3 +1,4 @@
+import { segue } from '../../js/tavolo.js';
 import { Tavolo, bt, esc } from '../../js/tavolo.js';
 import { scorta } from '../../js/scorta.js';
 import { LETTERE, perForma, possibili, passo, ragiona, leggi } from './regole.js';
@@ -77,7 +78,7 @@ export default class extends Tavolo {
     const s = this.s, q = this.q_, a = s.a, sa = { ...q.nd, ...s.m };
     if (s.resa) return `<div class="cc-p"><div><h3>Vuoi vedere la soluzione?</h3><p>Lo schema si chiude, con la spiegazione passo per passo.</p></div><div class="g2">${bt('No, continuo', 'chiudi', '', { c: 'y c' })}${bt('Sì, mostrala', 'resa', '', { c: 'c' })}</div></div>`;
     if (a.t === 'no') return `<div class="cc-p"><div><h3>Prima di andare avanti</h3><p>Una lettera non torna: il <b>${a.n}</b> non è la <b>${G(a.l)}</b>. Guarda le parole dove compare: qualcuna non esiste.</p></div><div class="g2">${bt('Lasciala lì', 'chiudi', '', { c: 'c' })}${bt('Toglila', 'via', '', { c: 'y c' })}</div></div>`;
-    if (a.t === 'voc') return `<div class="cc-p"><div><h3>Comincia dalle vocali</h3><p>Le parole italiane finiscono quasi sempre con una vocale. Qui, su ${a.tot} parole lunghe, ${e2(a.L.map((n, i) => `il <b>${n}</b> ne chiude ${a.f[i]}`))}. Sono vocali.</p><p>Le più comuni in fondo sono O, E, A, I. La U in fondo è rara.</p></div>${bt('Ho capito', 'chiudi', '', { c: 'y c' })}</div>`;
+    if (a.t === 'voc') return `<div class="cc-p"><div><h3>Comincia dalle vocali</h3><p>Le parole italiane finiscono quasi sempre con una vocale. Qui, su ${a.tot} parole lunghe, ${e2(a.L.map((n, i) => `il <b>${n}</b> ne chiude ${a.f[i]}`))}. Sono vocali.</p><p>Le più comuni in fondo sono O, E, A, I. La U in fondo è rara.</p></div>${segue('chiudi')}</div>`;
     const v = q.V[a.k], N = v.N, dop = N.some((n, i) => N.indexOf(n) !== i && !sa[n]), d2 = a.due !== null ? q.V[a.due].N : null, da = a.da.map(x => x[0]);
     const uno = d2 ? `Due parole che si legano nel <b>${da[0]}</b>.` : `${N.length} lettere, ${v.o ? 'in orizzontale' : 'in verticale'}.${dop ? ' I numeri uguali aiutano.' : ''}`;
     return `<div class="cc-p"><div><h3>${['Guarda qui', 'Perché', 'La lettera'][a.g]}</h3><p>${uno}</p><p>${this.riga(N, sa, da)}${d2 ? ' &nbsp; ' + this.riga(d2, sa, da) : ''}</p>${a.g ? `<p>${this.perche(a, sa, a.g > 1)}</p>` : ''}</div><div class="${a.g < 2 ? 'g3' : 'g2'}">${a.g < 2 ? bt('Mi arrendo', 'resa', '', { c: 'c' }) + bt(a.g ? 'Dimmi la lettera' : 'Spiegami perché', 'ancora', '', { c: 'c' }) + bt('Ci provo', 'chiudi', '', { c: 'y c' }) : bt('La metto io', 'chiudi', '', { c: 'c' }) + bt(`Metti la ${G(a.da[0][1])}`, 'metti', '', { c: 'y c' })}</div></div>`;

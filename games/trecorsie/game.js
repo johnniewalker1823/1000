@@ -50,6 +50,7 @@ export default class extends Tavolo {
     for (const r of [b.io, b.ne]) r.forEach(e => { if (!e) return; if (e.s.includes('cura')) r.forEach(o => o && (o.h = Math.min(o.m, o.h + 2))); if (e.s.includes('cresce')) e.a++; });
     b.t++; if (b.t > 11) b.ne.forEach(e => e && (e.a++, e.s = e.s.filter(x => x !== 'cura'))); for (let i = 0; i < 3; i++) if (!b.ne[i] && b.dietro[i]) { b.ne[i] = b.dietro[i]; b.dietro[i] = null; } this.arriva(); b.an = Math.min(9, b.an + 2); this.pesca(1); if (!b.pila.length && !b.mano.length) b.mano.push(this.crea('topo'));
   }
+  chiTocca() { const b = this.s.b; return !b ? null : b.fa == null ? 'tu' : { n: '', c: '#ff8a72', t: 'Si combatte' }; }
   tempo(now) { this.ora = now; const b = this.s.b; if (this.over || !b || b.fa == null || now < this.prx) return; this.a_tic(); if (this.over) return; this.prx = now + .55 * passoLento(); this.salva(); this.disegna(); }
   dopo() { for (const [k, q, dy] of this.moti.splice(0)) { const e = this.el.querySelector(q); k ? setTimeout(() => trema(e), 260) : sporge(e, 0, dy); } }
   vinta() { const s = this.s, b = s.b; if (b.onda.length || b.ne.some(Boolean) || b.dietro.some(Boolean)) return false; s.punti += 100 + s.vita * 3; this.score = s.punti; s.st++; this.suono('vinci'); s.b = null; if (s.st >= ONDE.length) { this.esito(true); return true; } s.vita = Math.min(s.max, s.vita + 3); const r = this.r, l = r.shuffle(Object.keys(C).filter(k => k !== 'topo' && C[k][3] <= 2 + s.st / 2)); s.scelta = l.slice(0, 3); s.pagina = 'premio'; return true; }

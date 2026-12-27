@@ -109,6 +109,7 @@ export class Partita extends Scacchiera {
   comincia(o = {}) { return { f0: INIZIO, H: [], lato: 1, fin: null, ...o }; }
   apri() { const s = this.s; if (!s?.H) return; this.gn++; this.inMoto = false; this.q = []; this.M = new Motore(s.f0, this.oMot?.() || {}); this.b0 = this.M.b.slice(); for (const m of s.H) this.M.fa(m); const v = this.tv; v.b = this.M.b; v.gira = s.lato < 0; const u = s.H.at(-1); v.ult = u ? tipo(u) === 5 ? [a(u)] : [da(u), a(u)] : null; v.anim = []; v.fr = []; v.ev = {}; v.sel = -1; this.turno(); }
   get mio() { return this.M.t === this.s.lato; }
+  chiTocca() { const s = this.s; if (!s?.H || !this.M || !this.el.querySelector('.scx')) return null; if (s.fin) return ''; if (this.mio) return 'tu'; const n = this.el.querySelector('.scx-p .scx-n b')?.textContent; return n ? { n, c: '#ffb39c' } : { n: '', c: '#ffb39c', t: `Muove il ${s.lato > 0 ? 'nero' : 'bianco'}` }; }
   turno() {
     const s = this.s, v = this.tv; v.L = []; if (s.fin) return; const L = this.M.mosse(); this.LL = L; if (this.mio) { v.L = this.limita ? this.limita(L) : L; this.tuoTurno?.(); } else { const g = this.gn, t0 = this.now, H = [...s.H]; this.pensando = true; this.sceglie(H).then(m => this.after(0, () => { if (g !== this.gn || this.over || s.fin || !this.pensando) return; this.after(Math.max(0, this.attesa() - (this.now - t0)), () => { if (g !== this.gn || this.over || s.fin) return; this.pensando = false; if (!L.includes(m)) m = L[0]; this.gioca_(m); }); })); } this.ridis();
   }

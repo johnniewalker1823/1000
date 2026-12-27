@@ -1,3 +1,4 @@
+import { segue, quanto, posto } from '../../js/tavolo.js';
 import { Tavolo, bt, esc } from '../../js/tavolo.js'; import { scorta } from '../../js/scorta.js';
 import { scena } from './scene.js'; import { TR } from '../../js/tracciati.js'; import { QUESITI, MAT, ERRORI, COSTO, inizio, tocca, metti, conferma, avanti, aiuto, vale, stelle, buchi, giusto, seme } from './logica.js';
 const ID = 'perchemai', trova = id => QUESITI.find(q => q.id === id) || QUESITI[0], N = ['Primo', 'Secondo', 'Terzo'], LETTA = '26 dicembre 2026';
@@ -68,7 +69,7 @@ export default class extends Tavolo {
   pag_scuola() {
     return `${this.tit('Come si gioca')}<div class="pm-pg"><p>Qualcuno fa o dice una cosa che sembra senza senso. Un perché c’è, ed è <b>vero</b>: sta nella storia, nella scienza, in una lingua o in un’usanza lontana.</p><p>Sono quesiti difficili. Non serve saperlo già: ci si arriva in <b>tre passi</b>. Se una storia è solo tramandata, alla fine c’è scritto.</p></div>
 <div class="pm-pg"><h3>Un esempio</h3><p>A Capodanno, in Spagna, a mezzanotte tutti inghiottono dodici chicchi d’uva. Perché dodici?</p></div><div class="pm-sa"><p><b>1</b><span>Che cosa succede dodici volte, a mezzanotte? <b>I rintocchi.</b></span></p><p><b>2</b><span>Quindi un chicco per ogni <b>rintocco</b>.</span></p><p><b>3</b><span>E i dodici chicchi sono i <b>mesi</b> che arrivano.</span></p></div>
-<div class="pm-ai"><div class="on">${lume(1)}<span>Tre lumi, cioè tre aiuti. Ognuno racconta qualcosa di vero, e costa ${COSTO.aiuto} punti.</span></div></div><div class="pm-pg"><p>Ogni errore costa ${COSTO.errore} punti. Al quarto il quesito si chiude: si legge la spiegazione, e resta fra quelli da rifare.</p></div><div class="pm-du u fondo">${bt('Ho capito', 'capito', '', { c: 'y' })}</div>`;
+<div class="pm-ai"><div class="on">${lume(1)}<span>Tre lumi, cioè tre aiuti. Ognuno racconta qualcosa di vero, e costa ${COSTO.aiuto} punti.</span></div></div><div class="pm-pg"><p>Ogni errore costa ${COSTO.errore} punti. Al quarto il quesito si chiude: si legge la spiegazione, e resta fra quelli da rifare.</p></div><div class="pm-du u fondo">${segue('capito')}</div>`;
   }
   pag_elenco() { const F = this.fatti, m = MAT[this.s.m] ? this.s.m : 'tempo'; return `${this.tit(MAT[m][0])}<div class="pm-li">${QUESITI.filter(q => q.m === m).map(q => `<button data-a="apri" data-v="${q.id}">${scena(q.s)}<span>${esc(q.t)}</span>${F[q.id] ? st(F[q.id]) : F[q.id] === 0 ? '<small>da rifare</small>' : ''}</button>`).join('')}</div><div class="pm-du u fondo">${bt('Menu', 'indice')}</div>`; }
   pag_quesito() {
@@ -93,7 +94,7 @@ export default class extends Tavolo {
   }
   pag_passo() {
     const g = this.s.g, q = this.qs, f = this.fp, w = g.w, F = w.fatto || g.fine, k = f.k === 'p' || f.k === 'n';
-    const mo = this.mossaHtml(), avantiB = bt(g.fine ? 'La spiegazione' : g.i === 2 && F ? 'Ecco perché' : 'Avanti', 'avanti', '', { c: 'y', off: !F });
+    const mo = this.mossaHtml(), avantiB = F ? segue('avanti', quanto(!g.fine, q.p[g.i]?.n) + 1) : posto;
     return `<div class="pm-te">${this.tit(q.t, 1)}${this.barra()}</div><div class="pm-2">${colonna(`<p class="pm-dom">${esc(f.k === 'p' ? 'Completa la frase.' : f.d)}</p>${mo[0]}`)}${colonna(`${mo[1]}${this.nota()}${g.i ? `<div class="pm-sa">${q.p.slice(0, g.i).map((x, i) => `<p><b>${i + 1}</b><span>${esc(x.n)}</span></p>`).join('')}</div>` : ''}`)}</div><div class="pm-du tre fondo">${bt('Rileggi', 'quesito')}${bt(`Lumi<small>accesi ${g.ai} su 3</small>`, 'lumi')}${k && !F ? bt('Va bene così', 'conferma', '', { c: 'y', off: f.k === 'p' && w.posti.includes(-1) }) : avantiB}</div>`;
   }
   pag_lumi() { const g = this.s.g, q = this.qs; return `${this.tit('I tre lumi', 1)}<p class="dim" style="font-size:16px">${esc(q.d)}</p><div class="pm-ai">${q.a.map((t, i) => `<div class="${i < g.ai ? 'on' : ''}">${lume(i < g.ai)}<span>${i < g.ai ? esc(t) : `${N[i]} lume, spento`}</span></div>`).join('')}</div><div class="pm-du fondo">${bt(g.ai < 3 ? `Accendi il ${['primo', 'secondo', 'terzo'][g.ai]}<small>−${COSTO.aiuto} punti</small>` : 'Sono tutti accesi', 'aiuto', '', { off: g.ai > 2 || !!g.fine })}${bt('Torna al passo', 'passo', '', { c: 'y' })}</div>`; }

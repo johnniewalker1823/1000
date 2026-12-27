@@ -1,6 +1,7 @@
 import { Mente, bt, esc, clamp, parla } from '../../js/mente.js';
 const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], LU = ['una fontana', 'una lampada accesa', 'una porta rossa', 'una statua', 'un pozzo', 'una scala rotta', 'un tappeto', 'uno specchio', 'una finestra murata', 'una panca', 'un orologio fermo', 'un camino'], NUM = ['', 'un passo', 'due passi', 'tre passi', 'quattro passi'], lati = ['avanti', 'a destra', 'indietro', 'a sinistra'];
 export default class extends Mente {
+  sosta() { return 2; } // secondi in più per confrontare
   // labirinto: celle con porte (bit 0 su, 1 destra, 2 giù, 3 sinistra)
   scava(N, giri) { const r = this.r, M = Array(N * N).fill(0), V = new Set([0]), P = [0]; while (P.length) { const c = P.at(-1), x = c % N, y = Math.floor(c / N), O = [0, 1, 2, 3].filter(d => { const a = x + DX[d], b = y + DY[d]; return a >= 0 && b >= 0 && a < N && b < N && !V.has(b * N + a); }); if (!O.length) { P.pop(); continue; } const d = r.pick(O), n = (y + DY[d]) * N + x + DX[d]; M[c] |= 1 << d; M[n] |= 1 << (d + 2) % 4; V.add(n); P.push(n); } for (let i = 0; i < giri; i++) { const x = r.int(0, N - 2), y = r.int(0, N - 2), d = r.int(1, 2), c = y * N + x, n = (y + DY[d]) * N + x + DX[d]; M[c] |= 1 << d; M[n] |= 1 << (d + 2) % 4; } return M; }
   lontano(M, N, a) { const D = Array(N * N).fill(-1); D[a] = 0; const Q = [a]; for (const c of Q) for (let d = 0; d < 4; d++) if (M[c] >> d & 1) { const n = c + DY[d] * N + DX[d]; if (D[n] < 0) { D[n] = D[c] + 1; Q.push(n); } } return D; }

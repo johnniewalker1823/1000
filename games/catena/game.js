@@ -26,6 +26,7 @@ export default class extends Tavolo {
   a_resa() { this.sbaglia(0); }
   // l'avversario conosce le parole più comuni; quando può sceglie finali difficili
   computer(k) { const s = this.s, noti = [2500, 6000, 99999][this.lv], dette = new Set(s.cat.map(x => x[1])), L = (this.ini[this.serve] || []).filter(w => !dette.has(w) && D.per.get(w).i < noti); if (!L.length || this.r() < [.1, .04, .01][this.lv]) return this.sbaglia(k); const v = w => (this.ini[this.coda(w)] || []).length; const c = [...Array(1 + this.lv * 3)].map(() => this.r.pick(L)).filter(w => v(w) > 0 || this.lv === 2); this.metti(k, c.sort((a, b) => v(a) - v(b))[0] || L[0]); }
+  chiTocca() { const s = this.s; return s.fin ? null : s.di ? { n: NOMI[s.di - 1], c: '#ff9fc4' } : 'tu'; }
   tempo(now) {
     const s = this.s, d = Math.min(.2, Math.max(0, now - (this.prima ?? now))); this.prima = now; if (s.fin) return;
     if (s.di) { this.attesa ??= now + 1.5; if (now >= this.attesa) { this.attesa = undefined; this.computer(s.di); this.salva(); this.disegna(); } return; }

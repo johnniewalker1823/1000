@@ -11,6 +11,7 @@ const GUASTI = [['L’espresso scende in 12 secondi, è chiaro e aspro.', 'Macin
 const FOAM = { Cappuccino: [22, 32, 'crema soffice, un buon dito'], 'Flat white': [8, 16, 'appena lucida, sottile'], Macchiato: [30, 45, 'schiuma ricca'], Caffellatte: [8, 18, 'poca, liscia'] };
 scorta.banca('caffetteria', GUASTI);
 export default class extends Mestiere {
+  sosta() { return 2; } // secondi in più per confrontare
   get ris() { return ['coffee-pot','stanza','#c98f5a']; }
   get maestro() { return 'al barista'; }
   get tutti() { return [...Object.keys(BEV), ...Object.keys(METODI)]; }

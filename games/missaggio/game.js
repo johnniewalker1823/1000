@@ -2,6 +2,7 @@ import { Mente, bt, esc, clamp } from '../../js/mente.js';
 import { audio } from '../../js/audio.js';
 const TR = { cassa: ['la cassa', 'bassi'], basso: ['il basso', 'bassi'], piatti: ['i piatti', 'acuti'], piano: ['il pianoforte', 'medi'], organo: ['l’organo', 'medi'], archi: ['gli archi', 'medi'], flauto: ['il flauto', 'acuti'], campane: ['le campane', 'acuti'] }, POS = { '-1': 'a sinistra', 0: 'al centro', 1: 'a destra' }, cap = s => s[0].toUpperCase() + s.slice(1), FR = { flauto: 1, campane: 1 }, plur = t => ['piatti', 'archi', 'campane'].includes(t), VOL = { 0: 0, 1: .3, 2: .65, 3: 1.15 };
 export default class extends Mente {
+  sosta() { return 1.5; } // secondi in più per confrontare
   // banco: ogni strumento { p posizione, v volume 1-3, e taglio: null|'bassi'|'acuti', s lontano }
   fila() {
     const r = this.r, C = []; for (let i = 0; i < 4; i++) { const n = clamp(this.by(3, 4, 5) + (i > 1 ? 1 : 0), 3, 6), S = r.shuffle(Object.keys(TR)).slice(0, n); if (!S.some(s => s === 'basso' || s === 'cassa')) S[0] = 'basso'; const M = {}, L = []; for (const s of S) { M[s] = { p: s === 'cassa' || s === 'basso' ? 0 : r.int(-1, 1), v: r.pick([1, 2, 2, 3]), e: null, s: 0 }; L.push(`${cap(TR[s][0])} ${POS[M[s].p]}, ${['', 'appena percettibile', 'a volume normale', 'forte'][M[s].v]}.`.replace(/^(I piatti|Gli archi|Le campane)(.*)(percettibil|fort)e/, '$1$2$3i')); }

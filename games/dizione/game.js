@@ -1,3 +1,4 @@
+import { segue, quanto, posto as vuoto } from '../../js/tavolo.js';
 import { Sali, bt, esc, clamp } from '../../js/sali.js';
 import { audio } from '../../js/audio.js';
 import { TEC, ORD, prova, pezzi, trova, perche, parole, nuda, regola, RSZ, COPPIE, BRANI, FRASI, SCIO, strada } from './prove.js';
@@ -76,7 +77,7 @@ export default class extends Banco(Sali) {
   pag_segni() {
     return `<div class="dz">${this.palco((g, w, h, now) => { const a = min(h * .8, w * .4), k = .5 - .5 * Math.cos(now * 2); teatro(g, w, h, 1, now, () => { persona(g, w * .28, h * .92, a, GENTE[0], misc('', 'é', k), 1, now); persona(g, w * .72, h * .92, a, GENTE[1], misc('', 'è', k), 1, now); lettera(g, w * .5, h * .3, 16, 'é'); lettera(g, w * .5, h * .62, 16, 'è'); }); })}<div class="dz-q"><h2 style="margin:0">I segni</h2><p>Restano gli stessi in tutto il gioco.</p>${[[`p${S('é')}sce, s${S('ó')}le`, 'azzurro, accento in su: vocale chiusa, bocca meno aperta'], [`s${S('è')}tte, n${S('ò')}tte`, 'arancio, accento in giù: vocale aperta'], [`c${S('à')}ne, l${S('ù')}na`, 'giallo: dove cade l’accento, quando non è una e o una o'], [`ro${S('ṡ')}a, ${S('ż')}ebra`, 'onda rosa: s o z sonora, la gola vibra. Senza onda è sorda'], ['a <span class="dz-z">c</span>casa', 'consonante rosa in più: rafforzamento']].map(([a, b]) => `<div class="dz-l" style="font-size:20px;font-weight:700">${a}<small style="font-weight:400">${b}</small></div>`).join('')}</div>${this.piede('Ho capito', 'lez')}</div>`;
   }
-  piede(t, a, o = {}) { return `<div class="fondo dz-f">${bt(t, a, o.v || '', { c: 'p c', off: o.off, s: 'width:100%' })}</div>`; }
+  piede(t, a, o = {}) { const e = this.s.esito, c = this.c; return `<div class="fondo dz-f">${a === 'ok' && t === 'Avanti' ? o.off ? vuoto : segue('ok', quanto(this.s.voto > .7, c?.p) + 1 + (c?.R?.length || 0)) : a === 'lez' ? segue('lez') : bt(t, a, o.v || '', { c: 'p c', off: o.off, s: 'width:100%' })}</div>`; }
   // ---- lezione: le regole con parole in vista
   esempi(q, n = 3) { return parole().filter(x => x.q === q && x.segue && x.w.length < 11).slice(0, n).map(x => S(x.m)).join(', '); }
   rigaL(q) { const R = regola(q), e = R.ecc.slice(0, 4); return `<div class="dz-l"><span>${R.si} su ${R.tot}</span><b class="${'èò'.includes(R.v) ? 'dz-a' : 'dz-c'}">${esc(R.n)}</b><small style="color:var(--ink)">${this.esempi(q)}</small>${e.length ? `<small>ma: ${e.map(S).join(', ')}${R.ecc.length > 4 ? ` e altre ${R.ecc.length - 4}` : ''}</small>` : ''}</div>`; }

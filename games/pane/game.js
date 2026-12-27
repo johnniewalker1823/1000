@@ -29,6 +29,7 @@ const FOR = { tondo: 'Tondo', lungo: 'Filone' };
 const vel = (T, l) => .52 * Math.pow(l, .7) * Math.max(.02, Math.exp(-(((T - 33) / 13) ** 2)));
 scorta.banca('pane', SA);
 export default class extends Mestiere {
+  sosta() { return 1; } // secondi in più per confrontare
   get ris() { return ['sliced-bread','stanza','#e8b45a']; }
   get maestro() { return 'al fornaio'; }
   get tutti() { return [...new Set(SA.map(x => x[0]))]; }

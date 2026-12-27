@@ -1,4 +1,5 @@
 // Il gran maestro: una società segreta inventata, dal 1614 al 1914. Mappa incisa e piramide sul piano; le regole stanno in regole.js, i testi in testi.js.
+import { segue } from '../../js/tavolo.js';
 import { Tavolo, esc } from '../../js/tavolo.js';
 import { scorta } from '../../js/scorta.js';
 import { rumore } from '../../js/rumori.js';
@@ -14,7 +15,7 @@ const { CITTA, IDC, SEGRETI, ANNI, chi, grado } = R, POSTIVERS = ['al molo', 'al
 const UNO = { sapere: 'libro al sicuro', troni: 'corte nostra', popoli: 'città desta' }, quanto = (n, d) => `${n} ${n === 1 && UNO[d] || T.DISN[d][3]}`;
 // tinte da stampa colorata a mano: ogni persona tiene la sua, sul volto e sul nome
 const TINTE = [['#d9b3a0', '#7d2f1c'], ['#b9c7a6', '#3f5626'], ['#b2c2cc', '#294a66'], ['#e3c98a', '#6d4b08'], ['#cbb3c6', '#643258'], ['#a9c9bf', '#1d5548'], ['#cbc6ba', '#4a443c'], ['#c6bfa0', '#524a1c'], ['#bdb7d3', '#443a77'], ['#e6b07a', '#8a4508']], tinta = p => TINTE[(p.id || p.nr || 0) % 10];
-const B = (t, a, v = '', o = {}) => `<button class="gm-b ${o.c || ''}" data-a="${a}" data-v="${esc(v)}"${o.off ? ' disabled' : ''}>${t}</button>`;
+const B = (t, a, v = '', o = {}) => `<button class="gm-b ${o.c || ''}" data-a="${a}" data-v="${esc(v)}"${o.off ? ' disabled' : ''}${a === 'avanti' && /^(Avanti|Cominciare)/.test(t) ? ' data-segue="0"' : ''}>${t}</button>`;
 const nominativo = p => `${p.n} ${p.cg}`, mest = p => T.MESTIERI[p.m][p.f ? 1 : 0], cm = k => T.SEGN[k][0].toLowerCase(), segnato = (v, x) => (v > 0 ? '+' : '−') + String(Math.abs(v)).replace('.', ',') + (x || '');
 // lettere scritte con l'AI: entrano nel mazzo insieme alle altre
 const EFF = ['oro', 'fede', 'tutti', 'sosp', 'op', 'sig'];

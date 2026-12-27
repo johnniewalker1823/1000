@@ -19,6 +19,7 @@ const FILM = [
 const OPE = [['Hai regalato|monete a un amico', -1], ['Hai trovato|monete per terra', 1], ['Hai speso|monete per un caffè', -1], ['Ti hanno restituito|monete', 1], ['Hai perso|monete dalla tasca', -1], ['Hai vinto|monete a carte', 1]];
 scorta.banca('contrario', FILM);
 export default class extends Mente {
+  sosta() { return 1; } // secondi in più per confrontare
   fila() {
     const r = this.r, m = this.modo, C = [], F = scorta.ordine(r, 'contrario', FILM), P = r.shuffle(PAR.filter(p => p.length <= this.by(6, 8, 10) && p.length >= this.by(5, 6, 7))), T = m === 'misto' ? ['film', 'parole', 'monete', 'strada', 'note'] : [m]; const rov = s => [...s].reverse().join('');
     for (let i = 0; i < 10; i++) { const t = T[i % T.length]; if (t === 'film') { const q = F[(i / T.length | 0) % F.length], [f, ok, no] = FILM[q]; scorta.segna('contrario', q); C.push({ k: 'passi', t: 'Un film che va all’indietro', L: f.split('|') }, { k: 'quiz', q: { t: 'Rimetti il film nel verso giusto. Che cosa è successo?', o: r.shuffle([ok, ...no]), ok, p: `Nel verso giusto si parte dalla fine: ${f.split('|').at(-1).toLowerCase()}`, avv: f.split('|').reverse() } }); }

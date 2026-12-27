@@ -30,14 +30,16 @@ export class Campo extends Tavolo {
   finito() { /* definito dal gioco */ }
   dopoMossa() { const u = this.io; if (this.b.esito) { if (!this.fine_) this.fine_ = 1.3; return; } if (!u || u.morto || u.terra || u.pa < 1) { const n = R.vivi(this.b, 0).filter(z => z.pa > 0).sort((a, b) => u ? R.dist(a.i, u.i) - R.dist(b.i, u.i) : 0)[0]; if (n) this.scegli(n.id); else if (u?.pa < 1) this.zk = ''; } }
   passaTurno() { this.mod = this.ant = this.ber = this.lan = this.inf = null; this.agisci(R.passa(this.b)); }
-  salta() { this.E = []; this.cur = null; this.ban = null; this.sfida = null; this.sincro(); this.dopoMossa(); if (this.b.esito) { this.fine_ = 0; this.finito(); } }
+  get turnoVivo() { return true; }
+  chiTocca() { return this.s?.pag !== 'campo' ? null : this.b.esito ? '' : this.loro ? { n: '', c: NEM, t: 'Tocca a loro' } : 'tu'; }
+  salta() { this.loro = 0; this.E = []; this.cur = null; this.ban = null; this.sfida = null; this.sincro(); this.dopoMossa(); if (this.b.esito) { this.fine_ = 0; this.finito(); } }
   passoCampo() { if (!this.fermo) return this.salta(); if (this.b.esito) return this.finito(); const m = ragiona(this.b); if (!m) return this.passaTurno(); const E = esegui(this.b, m); this.sel = m[1]; if (E) this.agisci(E); else { AZ.guardia(this.b, R.uno(this.b, m[1])); this.sincro(); } }
 
   // ---------- gli avvenimenti, uno alla volta
   inizia(e) {
     const V = this.V, v = V[e.u], w = V[e.t], b = this.b; const segui = z => z && this.guarda_(z.x, z.y - 16), dice = (z, s, c, px = 17) => z && this.vo.push({ s, x: z.x, y: z.y - 74, t: 0, c, px }), faccia = (z, es, t = 1.6) => { if (z) { z.es = es; z.esT = t; } };
     switch (e.k) {
-      case 'turno': this.banner(e.l ? 'Tocca a loro' : 'Tocca a te', e.l ? '' : `Turno ${e.n}`, e.l ? .9 : 1.1, e.l ? NEM : C.yel); this.tu = e.n || this.tu; if (!e.l) { this.fu = { ...b.fumo }; Object.values(V).forEach(z => { if (!z.u.l) { z.st.guardia = z.st.riparo = 0; } else z.st.sopp = 0; }); const p = R.vivi(b, 0)[0]; if (p) this.scegli((R.vivi(b, 0).find(u => u.id === this.sel) || p).id); } else for (const z of Object.values(V)) if (!z.u.l) z.st.sopp = 0; return e.l ? .7 : .6;
+      case 'turno': this.loro = e.l; this.banner(e.l ? 'Tocca a loro' : 'Tocca a te', e.l ? '' : `Turno ${e.n}`, e.l ? .9 : 1.1, e.l ? NEM : C.yel); this.tu = e.n || this.tu; if (!e.l) { this.fu = { ...b.fumo }; Object.values(V).forEach(z => { if (!z.u.l) { z.st.guardia = z.st.riparo = 0; } else z.st.sopp = 0; }); const p = R.vivi(b, 0)[0]; if (p) this.scegli((R.vivi(b, 0).find(u => u.id === this.sel) || p).id); } else for (const z of Object.values(V)) if (!z.u.l) z.st.sopp = 0; return e.l ? .7 : .6;
       case 'parte': v.st.riparo = 0; v.st.guardia = 0; v.sp = 0; v.L = e.L; if (e.v || !v.u.l) { segui(v); if (v.u.l) this.sfida = null; } return v.u.l && e.v ? .35 : 0;
       case 'passo': if (!e.v && v.u.l) { v.x = ptx(e.a); v.y = pty(e.a); return 0; } if (v.al < .5 && v.u.l) { v.x = ptx(e.da); v.y = pty(e.da); } v.st.v = 1; return 9;
       case 'arriva': v.L = null; v.x = ptx(e.i); v.y = pty(e.i); return 0;

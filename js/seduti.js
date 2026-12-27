@@ -22,11 +22,14 @@ export const UM = {
 };
 // u: umore, uno di quelli sopra
 export const faccia = (n, u) => cart({ es: UM[u], ...(GENTE[n] || { seme: [...n].reduce((a, c) => a * 31 + c.charCodeAt(0) & 65535, 7), f: /a$/.test(n), eta: 45 }) });
+// colore proprio di ognuno, schiarito quanto basta per scriverci il nome su fondo scuro
+const COLP = { Rosa: '#ff9a8c', Bruno: '#7fd6a3', Elsa: '#6fd3dd', Dino: '#c3b6f2', Carla: '#ffc766', Nando: '#b6a3ff', Ines: '#8dbcff', Tullio: '#e8a37f', Marta: '#a5e07a', Gino: '#ff9fc4' }, ALTRI = Object.values(COLP);
+export const coloreDi = n => COLP[n] || ALTRI[[...String(n)].reduce((a, c) => a + c.charCodeAt(0), 0) % ALTRI.length];
 // punti sul bordo, in percentuale, dal primo alla sinistra di chi gioca e poi in senso orario
 export const POSTI = { 1: [[50, 0]], 2: [[17, 10], [83, 10]], 3: [[11, 31], [50, 0], [89, 31]], 4: [[11, 41], [28, 3], [72, 3], [89, 41]], 5: [[11, 50], [17, 14], [50, 0], [83, 14], [89, 50]] };
 // P: [{ n nome, d riga sotto, t tocca a lui, via spento, sotto html davanti a lui, id, f ritratto }]
 // o: h altezza css, anti = si gira in senso antiorario (il prossimo sta a destra), mio = html davanti a chi gioca, bordo = colore del bordo, alto = le persone stanno sul lato alto e il resto scorre sotto
-const sedia = ([p, [x, y], i]) => `<div data-sd="${p.sd ?? i + 1}" class="sd ${p.t ? 'tocca' : ''} ${p.via ? 'via' : ''}" ${p.id ? `id="${p.id}"` : ''} style="left:${x}%;top:${y}%"><span class="fa">${p.f || faccia(p.n, p.u)}</span><b>${esc(p.n)}</b><span class="de">${p.d || ''}</span></div>`;
+const sedia = ([p, [x, y], i]) => `<div data-sd="${p.sd ?? i + 1}" class="sd ${p.t ? 'tocca' : ''} ${p.via ? 'via' : ''}" ${p.id ? `id="${p.id}"` : ''} style="--pc:${coloreDi(p.n)};left:${x}%;top:${y}%"><span class="fa">${p.f || faccia(p.n, p.u)}</span><b>${esc(p.n)}</b><span class="de">${p.d || ''}</span></div>`;
 const ALTO = { 0: [], 1: [[50, 0]], 2: [[22, 0], [78, 0]], 3: [[16, 0], [50, 0], [84, 0]] };
 export const inAlto = P => P.map((p, i) => sedia([p, ALTO[P.length][i], i])).join('');
 export function tondo(P, centro, o = {}) {

@@ -27,6 +27,7 @@ const SCUSE = [
 ];
 scorta.banca('ingresso', SCUSE);
 export default class extends Mestiere {
+  sosta() { return 1; } // secondi in più per confrontare
   get ris() { return ['book-cover','stanza','#c0704a']; }
   static async prepara(opt) { if (opt.facce === 'ai' || opt.modo === 'crea') await riserva.carica(); }
   get tutti() { return []; }

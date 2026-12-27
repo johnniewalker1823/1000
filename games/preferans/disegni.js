@@ -67,7 +67,7 @@ export const STILE = `<style>
 .prf-le{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;width:100%;min-height:58px;padding:7px 12px!important}.prf-le b{font-size:17px;display:block}.prf-le small{font-size:15px!important;margin:1px 0 0!important}.prf-le .nu{font:800 22px Display,sans-serif}.prf-le .st{letter-spacing:1px;color:var(--yel)}.prf-le.y .st{color:#17201f}
 .prf-qu{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.prf-qu>div{background:var(--up);border-radius:10px;padding:8px 4px;font-size:15px}.prf-qu b{display:block;font:800 26px/1.1 Display,sans-serif}
 .prf-es{min-height:52px;font-weight:700;margin:0!important;font-size:16.5px}.prf-ba{height:9px;border-radius:5px;background:#0a1c1d;overflow:hidden}.prf-ba i{display:block;height:100%;background:var(--mint)}
-@media (max-height:680px){.prf-ma{grid-template-columns:56px 1fr;gap:10px}.prf-ma .v{width:56px;height:66px}.prf-ma p{font-size:16.5px;line-height:1.38}}
+@media (max-height:680px){.coturno .prf-tv{height:208px!important}.prf-ma{grid-template-columns:56px 1fr;gap:10px}.prf-ma .v{width:56px;height:66px}.prf-ma p{font-size:16.5px;line-height:1.38}}
 .prf-az.f{grid-auto-columns:auto}.prf-az.f .tb{padding:6px 4px;font-size:15.5px}
 .prf .sd.tocca b{background:#0a1c1d;box-shadow:0 0 0 2px var(--yel)}.prf .sd .de{font-size:14px}
 .prf-m .prf-t{padding:0;line-height:1.05;border-bottom-width:1px}.prf-ov.gr{justify-content:center;background:#0d2526;bottom:-70px;gap:6px;padding:10px}.prf .testa>span .dim{white-space:nowrap}

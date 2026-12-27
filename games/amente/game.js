@@ -3,6 +3,7 @@ import { TEC, ORD, prova, f, euro, ora, leggi, sbaglio, GIORNI } from './prove.j
 import { disegna } from './disegno.js';
 const detto = t => t.replace(/−/g, 'meno').replace(/×/g, 'per').replace(/÷/g, 'diviso').replace(/²/g, ' al quadrato').replace(/(\d+)\/(\d+) di/g, '$1 fratto $2 di').replace(/(\d)\.(?=\d{3})/g, '$1').replace(/\+/g, 'più');
 export default class extends Sali {
+  sosta() { return null; } // la strada più corta si studia: si aspetta il tocco
   get via() { return 1; } get quante() { return 14; }
   nuova() { const s = super.nuova(); s.T = []; return s; }
   prova(l) {

@@ -41,6 +41,7 @@ export default class extends Tavolo {
     else if (um && s.f === 'muovi' && this.mosse().length === 1) { if (this.sola == null) { this.sola = now + .35; } if (now > this.sola) { this.sola = null; this.muovi(this.mosse()[0]); cosa = 1; } this.att = now + .05; }
     if (cosa) { this.salva(); this.disegna(); }
   }
+  chiTocca() { const s = this.s; if (s.f === 'fine') return null; const c = COL[s.chi[s.t]]; return !this.umano(s.t) || s.u > 1 ? { n: '', c, t: `Tocca al ${this.nome(s.t).toLowerCase()}` } : 'tu'; }
   html() {
     const s = this.s, N = s.chi.length, m = s.f === 'muovi' && this.umano(s.t) ? this.mosse().map(x => x[0]) : [], q = 34, c = ([x, y]) => [x * q + q / 2 + 3, y * q + q / 2 + 3], L = 11 * q + 6; let g = '';
     for (let p = 0; p < 4; p++) { const [bx, by] = BASE[p], on = s.chi.includes(p); g += `<rect x="${bx * q + 1}" y="${by * q + 1}" width="${2 * q + 4}" height="${2 * q + 4}" rx="16" fill="${SCU[p]}" opacity="${on ? .55 : .2}"/>`; for (let i = 0; i < 4; i++) { const [x, y] = c(dove(p, -1, i)); g += `<circle cx="${x}" cy="${y}" r="13" fill="#0d2526" opacity=".5"/>`; const [u, v] = c(dove(p, 40 + i, i)); g += `<circle cx="${u}" cy="${v}" r="14" fill="${SCU[p]}" stroke="${COL[p]}" stroke-width="2.5" opacity="${on ? 1 : .35}"/>`; } }

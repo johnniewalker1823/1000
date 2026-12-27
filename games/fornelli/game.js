@@ -1,4 +1,5 @@
 // Fornelli: si impara a cucinare piatti veri. Le ricette sono dati (ricette.js), le regole in logica.js, le figure in figure.js, i libri in libri.js e scaffale.js.
+import { segue } from '../../js/tavolo.js';
 import { Tavolo, bt, esc } from '../../js/tavolo.js';
 import { continuo, rumore } from '../../js/rumori.js';
 import RIC from './ricette.js';
@@ -44,7 +45,7 @@ export default class Fornelli extends Tavolo {
   tela(h, fig, o = '') { return `<canvas class="fo-q" style="height:${h > 0 ? h + 'px' : h}" data-fig="${esc(JSON.stringify(fig))}" ${o}></canvas>`; }
   fonte(f, pre = 'Fonte: ') { const x = this.FO[f]; return x ? `<p class="fo-pc">${pre}${esc(x[0])}, ${esc(x[1])}</p>` : ''; }
   assi(a, b) { return `<div class="fo-as">${Object.entries(ASSI).map(([k, x]) => { const A = a[k], B = b ? b[k] : A, d = B - A; return `<button class="fo-voc" data-no data-a="voce" data-v="asse:${k}" style="border:0;text-align:left">${x.n}</button><span>${[1, 2, 3, 4, 5, 6].map(i => `<i class="${i <= Math.min(A, B) ? 'x' : i <= B ? 'su' : i <= A ? 'via' : ''}"></i>`).join('')}</span><em style="color:var(--${d > 0 ? 'mint' : 'red'})">${d ? (d > 0 ? '+' : '−') + Math.abs(d) : ''}</em>`; }).join('')}</div>`; }
-  fondo(l, a = 'avanti', v = '') { return `<div class="fondo giu">${bt(l, a, v, { c: 'p c' })}</div>`; }
+  fondo(l, a = 'avanti', v = '') { return `<div class="fondo giu">${l === 'Avanti' ? segue(a, 0, { v }) : bt(l, a, v, { c: 'p c' })}</div>`; }
   opzioni(a, e) { return `<div class="col">${a.opz.map((o, j) => e && j !== a.ok && j !== e.j ? '' : `<button class="tb ${e ? j === a.ok ? 'm' : 'r' : ''}" data-a="r" data-v="${j}"${e ? ' disabled style="opacity:1"' : ''}>${esc(o)}</button>`).join('')}</div>`; }
   barraG() { const s = this.s, n = s.G.length; return `<div class="fo-bar" aria-label="${s.i + 1} di ${n}">${s.G.length > 26 ? `<span class="dim">${s.i + 1} di ${n}</span>` : s.G.map((_, i) => `<i class="${i < s.i ? 'f' : i === s.i ? 'q' : ''}"></i>`).join('')}</div>`; }
   html() {

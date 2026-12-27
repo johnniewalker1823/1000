@@ -72,6 +72,7 @@ export default class extends Tavolo {
     if (s.ac-- > 0) { const k = this.iaSceglie(p, s.mon); if (k) { s.mon -= K[k].c; s.banco[k]--; p.sc.push(k); this.compra = k; this.di(`L’avversario compra ${K[k].n}.`); this.suono('oro'); return; } }
     this.compra = null; this.chiudi(p); if (this.finita()) return this.esito(); s.chi = 0; s.turno++; if (s.turno > 60) return this.esito(); if (!s.mil) this.inizia();
   }
+  chiTocca() { const s = this.s; return s.chi ? { n: s.nome, c: '#a5e07a' } : 'tu'; }
   tempo(now) { this.ora = now; if (this.over || !this.s.chi || now < this.prx) return; this.a_tic(); if (this.over) return; this.prx = now + .85 * passoLento(); this.salva(); this.disegna(); }
   // avversario: gioca le azioni più utili, poi compra seguendo un piano che cambia col livello
   iaPrende(p, max) { const s = this.s, k = this.iaSceglie(p, max); if (k) { s.banco[k]--; p.sc.push(k); this.di(`L’avversario ottiene ${K[k].n}.`); } }

@@ -1,3 +1,4 @@
+import { segue, quanto } from '../../js/tavolo.js';
 import { Scacchiera, Motore, bt, da, a, pr, tipo, casella, cap, ARTI, pensa, clamp, MATTO, RE, VAL } from '../../js/scacchiera.js';
 let banca; const N = 8, UNA = { 1: 'un pedone', 2: 'un cavallo', 3: 'un alfiere', 4: 'una torre', 5: 'la donna' };
 export default class extends Scacchiera {
@@ -17,7 +18,7 @@ export default class extends Scacchiera {
   a_esci() { const s = this.s; this.score = s.pt; const q = s.pt / Math.max(1, s.n) / 100; this.fine(q > .8 ? 3 : q > .55 ? 2 : q > .3 ? 1 : 0, [['Minacce lette', `${s.ok} su ${s.n}`], ['Risposte buone', `${s.risp} su ${s.n}`]], 'Fine della serie'); }
   html() {
     const s = this.s; if (s.fase === 'carico') return '<p>Preparo le posizioni…</p>'; const tu = this.tv.gira ? 'nero' : 'bianco', su = `<div class="scx-p"><span class="scx-n"><b style="font:800 24px/1 Display,sans-serif">${s.fase === 'risponde' ? 'ADESSO RISPONDI' : 'CHE COSA VUOLE FARE?'}</b><span class="dim">Hai il ${tu}. Posizione ${Math.min(N, s.n + (s.fase === 'fatto' ? 0 : 1))} di ${N}</span></span></div>`;
-    const t = { arriva: 'Guarda la mossa dell’avversario.', indica: 'Muovi un suo pezzo dove vorrebbe andare al prossimo turno, se tu lo lasciassi fare.', conto: 'Controllo…', visto: s.tx, risponde: 'Trova una mossa che non perda niente.', fatto: s.tx }[s.fase], b = s.fase === 'visto' ? bt('Adesso rispondo io', 'rispondo', '', { c: 'c y', s: 'width:100%' }) : s.fase === 'fatto' ? `<div class="g2">${bt('Basta', 'esci', '', { c: 'c' })}${bt(s.n >= N ? 'Risultato' : 'La prossima', 'avanti', '', { c: 'c y' })}</div>` : bt('Niente di serio', 'niente', '', { c: 'c', s: 'width:100%', off: s.fase !== 'indica' });
+    const t = { arriva: 'Guarda la mossa dell’avversario.', indica: 'Muovi un suo pezzo dove vorrebbe andare al prossimo turno, se tu lo lasciassi fare.', conto: 'Controllo…', visto: s.tx, risponde: 'Trova una mossa che non perda niente.', fatto: s.tx }[s.fase], b = s.fase === 'visto' ? bt('Adesso rispondo io', 'rispondo', '', { c: 'c y', s: 'width:100%' }) : s.fase === 'fatto' ? `<div class="g2">${bt('Basta', 'esci', '', { c: 'c' })}${segue('avanti', quanto(s.v2, s.tx) + 1.5)}</div>` : bt('Niente di serio', 'niente', '', { c: 'c', s: 'width:100%', off: s.fase !== 'indica' });
     return this.campo(su, `<p style="min-height:72px">${s.fase === 'visto' ? `<b style="color:var(--${s.v1 ? 'mint' : 'red'})">${s.v1 ? 'Esatto.' : 'No.'}</b> ` : s.fase === 'fatto' ? `<b style="color:var(--${s.v2 ? 'mint' : 'red'})">${s.v2 ? 'Bene.' : 'Attenzione.'}</b> ` : ''}${t}</p><div class="fondo giu">${b}</div>`);
   }
   mossa() { const f = this.s.fase; return f === 'visto' ? ['rispondo'] : f === 'fatto' ? [this.s.n > 2 ? 'esci' : 'avanti'] : ['nulla']; }

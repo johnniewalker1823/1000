@@ -6,6 +6,7 @@ const { sin, cos, min, max, PI } = Math, liscio = k => k * k * (3 - 2 * k);
 // movimenti della carta coperta: angolo e schiacciamento a metà strada
 const ANG = { dx: PI / 2, sx: -PI / 2, giu: PI, md: PI / 4, ms: -PI / 4 }, ORD = ['segni', 'scie', 'griglia', 'coperta', 'solidi', 'pezzi', 'dadi', 'strada', 'giri', 'tagli', 'incroci', 'cose'];
 export default class extends Sali {
+  sosta() { return 2.5; } // secondi in più per confrontare
   prova(l, i) { const r = this.r, m = this.modo; if (PROVE[m]) return PROVE[m](r, l); if (!this.giro?.length) { const D = { giri: 3, tagli: 5, incroci: 8 }; this.giro = r.shuffle(ORD.filter(k => l >= (D[k] || 1) && (k !== 'cose' || l < 14))); } return PROVE[this.giro.pop()](r, l); }
   abbellisci() { }
   // un dato qualunque diventa un disegno

@@ -38,6 +38,7 @@ export default class extends Base {
     const m = K.sposta(M, s, g); if (m) { s.a[m.da] -= m.n; s.a[m.a] += m.n; this.fr = [{ da: m.da, a: m.a, c: '#ffffff', t: this.now }]; } this.fineTurno(); return .5;
   }
   // ---------- dito
+  chiTocca() { const s = this.s; return s.fase === 'finita' || s.fase === 'inizio' && !this.io ? '' : s.fase === 'bot' ? { n: this.nome(s.t), c: PC[s.t] } : 'tu'; }
   touch(p) { const s = this.s; if (s.fase === 'finita' || s.fase === 'inizio') return; const i = this.dove(p); if (i < 0) { this.sel = this.obi = null; this.info = null; return; } this.info = i; if (!this.io) return; const M = this.M;
     if (s.fase === 'rinforzi') { if (s.o[i] === 0) { this.metti(i); this.giu = { id: p.id, i, t: this.now + .42 }; } } else if (s.fase === 'attacco') { if (s.o[i] === 0) { this.sel = s.a[i] > 1 ? i : null; this.obi = null; this.api.buzz(8); } else if (this.sel !== null && M.v[this.sel].includes(i)) { this.obi = i; this.api.buzz(8); } else { const L = M.v[i].filter(j => s.o[j] === 0 && s.a[j] > 1).sort((a, b) => s.a[b] - s.a[a]); if (L.length) { this.sel = L[0]; this.obi = i; this.api.buzz(8); } } } else if (s.fase === 'sposta') { if (s.o[i] !== 0) return; if (this.sel !== null && i !== this.sel && K.raggiunge(M, s, this.sel).has(i)) this.obi = i; else { this.sel = s.a[i] > 1 ? i : null; this.obi = null; } this.api.buzz(8); } }
   lift(p) { if (this.giu?.id === p.id) this.giu = null; } cancel() { this.giu = null; super.cancel(); }

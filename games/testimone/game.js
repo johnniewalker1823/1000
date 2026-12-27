@@ -1,3 +1,4 @@
+import { segue, quanto } from '../../js/tavolo.js';
 import { Tavolo, bt } from '../../js/tavolo.js';
 const COL = { rosso: '#d0452f', verde: '#3f9a6a', giallo: '#e0ac30', azzurro: '#5a9fd0', viola: '#8a68b8', nero: '#20262b', bianco: '#ece4d2' }, KC = Object.keys(COL), PEL = ['#f0c8a0', '#d9a074', '#a8704a', '#7a4c30'], CAP = ['#3a2a20', '#c08a3a', '#a04028', '#c8c4bc'];
 const OGG = { ombrello: 'un ombrello', valigia: 'una valigia', giornale: 'un giornale', borsa: 'una borsa', cane: 'un cane', fiori: 'dei fiori', niente: 'niente' }, CPL = { cappello: 'il cappello', occhiali: 'gli occhiali', barba: 'la barba', sciarpa: 'la sciarpa' };
@@ -30,8 +31,8 @@ export default class extends Tavolo {
   }
   html() {
     const s = this.s, T = `<div class="testa"><b>${s.p}</b><span>Scena ${s.n} di 6</span></div>`; if (s.fase === 'guarda') return T + this.svg() + `<span class="barra" style="height:8px"><i id="tm" style="background:var(--yel);transition:none"></i></span><p class="dim">Fra poco un ispettore ti farà cinque domande. Qualcuna può contenere un dettaglio mai esistito.</p><div class="giu">${bt('Ho visto abbastanza', 'via', '', { c: 'c p' })}</div>`;
-    if (s.fase === 'rivedi') return T + `<p style="font-weight:700">${s.esiti.filter(Boolean).length} risposte giuste su 5. La scena era questa.</p>` + this.svg() + `<div class="giu">${bt(s.n < 6 ? 'Prossima scena' : 'Risultato', 'avanti', '', { c: 'c y' })}</div>`;
-    const d = s.dom[s.i], f = d.r !== undefined; return T + `<p class="dim" style="margin-top:12px">Domanda ${s.i + 1} di 5</p><h2 style="text-transform:none;line-height:1.05;min-height:104px">${d.t}</h2><div class="col">${d.o.map((o, j) => bt(o, 'risp', j, { c: f ? (o === d.g ? 'm' : j === d.r ? 'r' : '') : '', off: f && o !== d.g && j !== d.r })).join('')}</div><div class="giu">${f ? bt('Avanti', 'poi', '', { c: 'c y' }) : ''}</div>`;
+    if (s.fase === 'rivedi') return T + `<p style="font-weight:700">${s.esiti.filter(Boolean).length} risposte giuste su 5. La scena era questa.</p>` + this.svg() + `<div class="giu">${segue('avanti', 5)}</div>`;
+    const d = s.dom[s.i], f = d.r !== undefined; return T + `<p class="dim" style="margin-top:12px">Domanda ${s.i + 1} di 5</p><h2 style="text-transform:none;line-height:1.05;min-height:104px">${d.t}</h2><div class="col">${d.o.map((o, j) => bt(o, 'risp', j, { c: f ? (o === d.g ? 'm' : j === d.r ? 'r' : '') : '', off: f && o !== d.g && j !== d.r })).join('')}</div><div class="giu">${f ? segue('poi', quanto(d.o[d.r] === d.g)) : ''}</div>`;
   }
   mossa() { const s = this.s; if (s.fase === 'domande') { const d = s.dom[s.i]; return d.r !== undefined ? ['poi'] : ['risp', this.r() < .7 ? d.o.indexOf(d.g) : 0]; } return null; }
 }

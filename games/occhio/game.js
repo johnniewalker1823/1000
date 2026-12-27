@@ -2,6 +2,7 @@ import { Mente, bt, esc, clamp } from '../../js/mente.js';
 import { rng } from '../../js/util.js';
 const TAU = Math.PI * 2, COL = ['#ff5a3c', '#ffc233', '#5fe0b0', '#6cc4ff', '#ff8fb8', '#c98a5a', '#b48cff', '#f6ecd6'], CON = { palline: 'Segui quelle che lampeggiano. Poi ritrovale.', piazza: n => n > 1 ? `Segui le ${n} persone segnate. Fra poco piove, e tutti aprono lo stesso ombrello.` : 'Segui la persona segnata. Fra poco piove, e tutti aprono lo stesso ombrello.', bicchieri: 'La pallina è sotto un bicchiere. Non perderla.', valigetta: 'La valigetta passa di mano, nascosta sotto il cappotto. Chi ce l’ha alla fine?', porta: 'Conta chi resta dentro il palazzo alla fine.' };
 export default class extends Mente {
+  sosta() { return 1; } // secondi in più per confrontare
   fila() { const r = this.r, T = ['palline', 'piazza', 'bicchieri', 'valigetta', 'porta'], L = [], m = this.api.opt.modo; for (let i = 0; i < 10; i++) { if (!(i % 5)) r.shuffle(T); L.push({ k: 'oc', t: T.includes(m) ? m : T[i % 5], s: r.int(1, 1e9) }); } return L; }
   get df() { return (this.s.df ??= this.by(0, 2, 4)); }
   // preparazione della scena: tutto dipende dal seme e dalla difficoltà del momento

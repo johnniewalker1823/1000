@@ -4,9 +4,9 @@ export default class extends Dan {
   // ogni pericolo si annuncia in trasparenza e colpisce esattamente sul battito
   spawn(b) {
     const S = this.spb, t = b * S, sec = this.song.sections.findLast(s => s.beat <= b), e = (sec?.energy ?? 1) + this.lv * .5, r = this.r, bar = Math.floor(b / 4), kind = ['raggi', 'cerchi', 'muro', 'croce', 'pioggia'][Math.floor(bar / 2) % 5], P = C.pink;
-    if (kind === 'raggi' && (b % 2 === 0 || e > 2)) for (let i = 0; i < (e > 2 ? 2 : 1); i++) { const v = r() < .5; this.haz.push({ k: 'raggio', v, p: i ? r() : clamp((v ? this.x / 360 : this.y / this.h) + (r() - .5) * .2, .05, .95), w: 26 + e * 6, t, d: S * .7 }); }
-    if (kind === 'cerchi' && b % 2 === 0) this.haz.push({ k: 'cerchio', x: r.int(50, 310), y: r.int(60, this.h - 60), R: 46 + e * 13, t, d: S * 1.1 });
-    if (kind === 'muro' && b % 4 === 0) { const g = r() * .6 + .2; this.haz.push({ k: 'muro', gap: g, gw: this.by(120, 95, 80), t, d: S * 3.4, dir: r() < .5 ? 1 : -1 }); }
+    if (kind === 'raggi' && (b % 2 === 0 || e > 2)) for (let i = 0; i < (e > 2 ? 2 : 1); i++) { const v = r() < .5; this.haz.push({ k: 'raggio', v, p: i ? r() : clamp((v ? this.x / 360 : this.y / this.h) + (r() - .5) * .09, .03, .97), w: 26 + e * 6, t, d: S * .7 }); }
+    if (kind === 'cerchi' && b % 2 === 0) { const su = b % 4 === 0; this.haz.push({ k: 'cerchio', x: su ? this.x : r.int(50, 310), y: su ? this.y : r.int(60, this.h - 60), R: 46 + e * 13, t, d: S * 1.1 }); } // uno su due cade dove ti trovi: da fermi non si resiste
+    if (kind === 'muro' && b % 4 === 0) { const io = this.x / 360; let g = r() * .6 + .2; if (Math.abs(g - io) < .2) g = io < .5 ? io + .2 + r() * .25 : io - .2 - r() * .25; this.haz.push({ k: 'muro', gap: g, gw: this.by(120, 95, 80), t, d: S * 3.4, dir: r() < .5 ? 1 : -1 }); }
     if (kind === 'croce' && b % 4 === 0) this.haz.push({ k: 'croce', x: r.int(110, 250), y: this.h * (.35 + r() * .3), t, d: S * 3, a: r() * 3, w: (r() < .5 ? 1 : -1) * (.5 + e * .12) });
     if (kind === 'pioggia') for (let i = 0; i < 1 + e * .6; i++) this.haz.push({ k: 'goccia', x: r.int(10, 350), t, d: S * 2.4, r: 8 + r() * 8 });
   }

@@ -2,6 +2,7 @@ import { Sali, bt, clamp } from '../../js/sali.js';
 const NI = { flauto: 'un flauto', brass: 'gli ottoni', marimba: 'una marimba', organ: 'un organo', epiano: 'un piano elettrico', piano: 'un pianoforte', archi: 'gli archi', melodica: 'una melodica', campane: 'delle campane' }, PA = { batteria: 'La batteria', basso: 'Il basso', accordi: 'Gli accordi', melodia: 'La melodia' }, SC = { maggiore: [0, 2, 4, 5, 7, 9, 11], minore: [0, 2, 3, 5, 7, 8, 10] };
 const gr = (sc, g) => sc[((g % 7) + 7) % 7] + 12 * Math.floor(g / 7);
 export default class extends Sali {
+  sosta() { return 1; } // secondi in più per confrontare
   // si parte pianissimo: due parti sole, un giro corto che si ripete, differenze evidenti. Tutto il resto arriva un gradino alla volta
   get via() { return 1; } get slancio() { return [1, 2, 2, 3]; } get quante() { return 10; }
   gi(l) { return l < 24 ? 0 : l < 38 ? 3 : l < 50 ? 2 : 1; }

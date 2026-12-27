@@ -48,7 +48,7 @@ export default class extends InLingue(Tavolo, lingue) {
   testa(sotto) { const s = this.s, v = this.v, t = this.tu; return `<div class="cu-t">${ritratto(s.cast.io, t.e, this.umore(), '#4f7a76', 44)}<div><b>${esc(this.nome())}, ${t.e < 1 ? (t.e ? '6 mesi' : 'appena nat' + (v.f ? 'a' : 'o')) : floor(t.e + .01) + (floor(t.e + .01) === 1 ? ' anno' : ' anni')}</b><small>${sotto || t.n + ' · turno ' + (v.t + 1) + ' di ' + M.N}</small></div></div>`; }
   misure() { const v = this.v; return `<div class="cu-m">${STAT.map(([k, i, n, c]) => `<button data-a="cosae" data-v="${k}" data-no aria-label="${n} ${round(v[k])}">${ico(i, 22)}<i><u style="width:${round(v[k])}%;background:${c}"></u></i></button>`).join('')}<button data-a="cosae" data-v="sol" data-no>${ico('soldi', 22)}<span${v.sol < 0 ? ' class="gi"' : ''}>${v.sol}</span></button></div>`; }
   a_cosae(k) { this.info = `<span>${SPIEGA_STAT[k]}${k !== 'sol' ? ` Adesso ${round(this.v[k])} su 100.` : ` Entrano ${M.reddito(this.v)} a turno.`}</span>`; }
-  fondo(t, a = 'avanti', v = '', c = 'y') { return `<div class="fondo">${bt(t, a, v, { c })}</div>`; }
+  fondo(t, a = 'avanti', v = '', c = 'y') { return `<div class="fondo">${bt(t, a, v, { c, ...(t === 'Avanti' || /^Ho capito/.test(t) ? { seg: 0 } : {}) })}</div>`; }
   // ---------- spiegazioni: la prima volta di ogni prova, con un esempio risolto
   prova(k) { if (this.spg.includes(k)) return this.va(k); this.s.sp = k; this.va('spiega'); }
   a_capito() { const k = this.s.sp; this.spg.push(k); this.api.save('spiegati', this.spg); this.va(k); }

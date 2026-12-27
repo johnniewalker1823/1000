@@ -1,3 +1,4 @@
+import { segue, quanto, posto } from '../../js/tavolo.js';
 import { Tavolo, bt, esc } from '../../js/tavolo.js';
 import { TASTI } from '../../js/parole.js';
 import { tocca, togli } from '../../js/lingue.js';
@@ -87,7 +88,7 @@ export default class extends Tavolo {
   a_sciolta() { const f = this.api.load('sciolte') || [], ora = this.s.x?.slice(8), L = LIBERE.filter(x => !f.includes(x) && x !== ora), T = L.length ? L : LIBERE.filter(x => x !== ora); this.s = { pag: 'sciolta', n: (this.s.n || 0) + 1 }; this.eserc('sciolta:' + this.r.pick(T), 'gw'); }
   pg_lez() {
     const s = this.s, p = this.P[s.k], testa = `<div class="stt-testa">${bt('Lezioni', 'casa', '', { c: 'c' })}<span>${esc(LEZ[s.i].n)}</span></div>`; if (s.x) return this.esHtml(testa); if (s.q) return this.sigHtml(testa);
-    const pt = `<div class="stt-pt">${this.P.map((_, i) => `<i class="${i <= s.k ? 'on' : ''}"></i>`).join('')}</div>`, pie = (t, a, v = '') => `<div class="fondo giu"><div class="riga">${s.k ? bt('Indietro', 'torna', '', { c: 'c' }) : ''}${bt(t, a, v, { c: 'y c' })}</div></div>`;
+    const pt = `<div class="stt-pt">${this.P.map((_, i) => `<i class="${i <= s.k ? 'on' : ''}"></i>`).join('')}</div>`, pie = (t, a, v = '') => `<div class="fondo giu"><div class="riga">${s.k ? bt('Indietro', 'torna', '', { c: 'c' }) : ''}${bt(t, a, v, { c: 'y c', ...(a === 'avanti' ? { seg: 0 } : {}) })}</div></div>`;
     if (p.es) { const r = this.riga('scuola:' + p.es); return `${testa}${pt}<h2>Un esempio</h2><p class="stt-v">${p.t}</p><div class="stt-pan stt-def">${this.frase(r)}</div>${pie('Smontala', 'perche', 'scuola:' + p.es)}`; }
     if (p.schema) return `${testa}${pt}<h2>Tocca a te</h2><p class="stt-v">Uno schema piccolo: sei parole di cinque lettere, con tutti i giochi che hai visto. Indizi e spiegazioni restano a portata di mano.</p>${pie('Apri il primo schema', 'inizia', p.schema)}`;
     return `${testa}${pt}<h2>${esc(p.h)}</h2><p class="stt-v">${p.t}</p>${p.f ? this.figura() : ''}${pie('Avanti', 'avanti')}`;
@@ -98,7 +99,7 @@ export default class extends Tavolo {
   esHtml(testa) {
     const s = this.s, r = this.riga(s.x), n = r.sol.length, p = s.pag === 'lez' ? this.P[s.k] : {}, h = s.h, dopo = [...s.m].slice(0, s.j).join(''), mostra = s.ok ? 'dim' : this.colori(h) + (dopo.includes('t') ? 'd' : '') + (dopo.includes('s') ? 'i' : ''); let giu, chiedi = '', sopra = '';
     const cas = `<div class="stt-cas">${[...r.sol].map((c, i) => `<i class="${s.ok ? 'ok' : s.fase === 'w' && i === s.v.length ? 'q' : ''}">${(s.ok ? c : s.v[i] || '').toUpperCase()}</i>`).join('')}</div>`;
-    if (s.ok) { chiedi = s.ok === 2 ? 'Era questa. Guarda come ci si arriva.' : 'Giusta. Sai dire perché?'; giu = `${bt('Guarda la spiegazione', 'perche', s.x, { c: 'y c' })}${bt(s.pag === 'sciolta' ? 'Un’altra' : 'Avanti', 'avanti', '', { c: 'c' })}`; }
+    if (s.ok) { chiedi = s.ok === 2 ? 'Era questa. Guarda come ci si arriva.' : 'Giusta. Sai dire perché?'; giu = `${bt('Guarda la spiegazione', 'perche', s.x, { c: 'y c' })}${segue('avanti', s.ok === 2 ? 0 : 5)}`; }
     else if (s.fase === 't') { chiedi = r.a.op === 'dd' ? 'Dove finisce una definizione e comincia l’altra? Tocca il punto del taglio.' : 'Dove si taglia fra la definizione e il gioco di parole? Tocca il punto.'; sopra = this.tagliaHtml(r); giu = bt('Mostramelo', 'mostra', '', { c: 'c' }); }
     else if (s.fase === 's') { chiedi = 'Quale parola è il segnale? Toccala.'; sopra = this.segnaleHtml(r); giu = bt('Mostramelo', 'mostra', '', { c: 'c' }); }
     else if (s.fase === 'g') { chiedi = 'Prima di risolverla: che gioco è?'; sopra = `<div class="g2">${this.quattro(r).map(k => `<button class="tb c ${s.err === k ? 'r' : ''}" data-a="gioco" data-v="${k}" data-no style="padding:6px 4px;font-size:16px">${TIPI[k][0]}</button>`).join('')}</div>`; giu = bt('Mostramelo', 'mostra', '', { c: 'c' }); }
@@ -200,7 +201,7 @@ export default class extends Tavolo {
   pg_sigle() { return this.sigHtml(`<div class="stt-testa">${bt('Sigle', 'casa', '', { c: 'c' })}<span>Allenamento</span></div>`); }
   sigHtml(testa) {
     const q = this.s.q, d = q.L[q.j]; if (!d) return `${testa}<h2>${q.ok} su ${q.L.length}</h2><p>Quelle sbagliate torneranno per prime.</p><div class="fondo giu"><div class="riga">${bt('Basta così', 'casa', '', { c: 'c' })}${bt('Altre dieci', 'allena', '', { c: 'y c' })}</div></div>`;
-    const x = SIGLE[d.i], f = q.sc; return `${testa}<div class="stt-pt">${q.L.map((_, i) => `<i class="${i <= q.j ? 'on' : ''}"></i>`).join('')}</div><p class="dim">In una definizione leggi</p><h2 lang="en" style="text-transform:none">${esc(d.p)}</h2><p>Quali lettere scrivi?</p><div class="g2 stt-qz">${d.A.map(a => `<button class="tb c ${f && a === d.giu ? 'm' : f === a ? 'r' : ''}" data-a="sig" data-v="${a}" style="font-size:24px;min-height:64px">${a}</button>`).join('')}</div><div style="min-height:84px">${f ? `<p><b>${esc(x[0])}</b>: ${esc(x[1].replace(/ \*/g, ''))}. ${esc(x[2][0].toUpperCase() + x[2].slice(1))}.</p>` : ''}</div><div class="fondo giu">${bt('Avanti', 'segue', '', { c: 'y c', off: !f })}</div>`;
+    const x = SIGLE[d.i], f = q.sc; return `${testa}<div class="stt-pt">${q.L.map((_, i) => `<i class="${i <= q.j ? 'on' : ''}"></i>`).join('')}</div><p class="dim">In una definizione leggi</p><h2 lang="en" style="text-transform:none">${esc(d.p)}</h2><p>Quali lettere scrivi?</p><div class="g2 stt-qz">${d.A.map(a => `<button class="tb c ${f && a === d.giu ? 'm' : f === a ? 'r' : ''}" data-a="sig" data-v="${a}"${f ? ' disabled' : ''} style="opacity:1;font-size:24px;min-height:64px">${a}</button>`).join('')}</div><div style="min-height:84px">${f ? `<p><b>${esc(x[0])}</b>: ${esc(x[1].replace(/ \*/g, ''))}. ${esc(x[2][0].toUpperCase() + x[2].slice(1))}.</p>` : ''}</div><div class="fondo giu">${f ? segue('segue', quanto(f === d.giu, x[1] + ' ' + x[2])) : posto}</div>`;
   }
   stop() { removeEventListener('keydown', this.tasti); super.stop(); this.css.remove(); }
   // ---- gioco automatico per le prove

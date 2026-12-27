@@ -2,6 +2,7 @@ import { Mente, bt, esc, clamp } from '../../js/mente.js';
 const CO = { rosso: ['#ff5a3c', 'rosso', 'rossa', 'rossi', 'rosse'], giallo: ['#ffc233', 'giallo', 'gialla', 'gialli', 'gialle'], verde: ['#5fe0b0', 'verde', 'verde', 'verdi', 'verdi'], azzurro: ['#6cc4ff', 'azzurro', 'azzurra', 'azzurri', 'azzurre'] }, FO = { cerchio: ['m', 'cerchi'], quadrato: ['m', 'quadrati'], stella: ['f', 'stelle'], triangolo: ['m', 'triangoli'] }, cap = s => s[0].toUpperCase() + s.slice(1);
 const pl = (f, c) => `${FO[f][0] === 'm' ? 'i' : 'le'} ${FO[f][1]}${c ? ' ' + CO[c][FO[f][0] === 'm' ? 3 : 4] : ''}`, gli = s => s.replace(/^i st/, 'gli st'), un = (f, c) => `${FO[f][0] === 'm' ? 'il' : 'la'} ${f}${c ? ' ' + CO[c][FO[f][0] === 'm' ? 1 : 2] : ''}`;
 export default class extends Mente {
+  sosta() { return 1; } // secondi in più per confrontare
   fila() { return Array.from({ length: 14 }, (_, i) => this.prova(this.by(0, 1, 2) + Math.floor(i / 5))); }
   // griglia di forme; ogni frase produce l'elenco dei tocchi giusti: L = lista ordinata, ins = insieme in qualunque ordine
   prova(d) {

@@ -31,6 +31,9 @@ export class Carte extends Tavolo {
   // ritardo(): secondi prima del prossimo passo automatico, null se tocca a chi gioca. avanza(): quel passo.
   tempo(now) { if (this.over) return; if (!this.toc) { this.toc = 1; this.el.addEventListener('click', e => { if (e.target.closest('.tondo') && !e.target.closest('[data-a]') && this.pr) this.pr = 0; }); } const d0 = this.ritardo(), d = d0 === null ? null : d0 * passoLento(); if (d === null) { this.pr = null; return; } this.pr ??= now + d; if (now >= this.pr) { this.pr = null; this.chiMuove = this.s.tu ?? this.s.coda?.[0]; this.avanza(); if (!this.over) { this.salva(); this.disegna(); } this.chiMuove = this.versoChi = undefined; } }
   passo() { if (this.over) return; if (this.ritardo() !== null) { this.pr = null; this.avanza(); if (!this.over) { this.salva(); this.disegna(); } } else super.passo(); }
+  // di chi è il turno (js/turno.js): si legge dal tavolo disegnato, così vale per tutti i giochi di carte
+  chiTocca() { const e = this.el.querySelector('.tondo .sd.tocca'); if (e) { const g = getComputedStyle(e); return { n: e.querySelector('b').textContent, c: (g.getPropertyValue('--c') || g.getPropertyValue('--pc')).trim() }; } if (!this.el.querySelector('.tondo')) return null; return this.ritardo() === null && this.puoGiocare() ? 'tu' : ''; }
+  puoGiocare() { return !!this.el.querySelector('.kc[data-a]:not(:disabled)'); }
   // tutti attorno al tavolo; o come in seduti.js
   tavolone(l, centro, o) { l.forEach(x => { x.u ??= x.t ? 'pensa' : ''; }); return tondo(l, centro, o); }
   chiudi(mie, sue, tot, extra = []) { const v = mie > sue; this.score = Math.max(0, Math.round(this.punteggio ?? mie * 100)); this.fine(v ? (mie - sue >= tot * .35 || this.lv === 2 ? 3 : 2) : mie >= sue * .7 ? 1 : 0, [['Punti', `${mie} a ${sue}`], ...extra], v ? 'Hai vinto' : 'Hai perso'); }

@@ -1,9 +1,9 @@
 // Base dei giochi che insegnano un mestiere: una fila di prove (schede, domande, prove pratiche), voto finale e ripasso a distanza di giorni.
-import { Tavolo, bt, esc, clamp } from './tavolo.js';
+import { Tavolo, bt, esc, clamp, segue, quanto } from './tavolo.js';
 import { tastoDomanda } from './esperto.js';
 import { ai } from './ai.js';
 import { pagina } from './illustra.js';
-export { bt, esc, clamp, ai };
+export { bt, esc, clamp, ai, segue, quanto };
 const GIORNI = [0, 1, 3, 7, 16, 35], oggi = () => Math.floor(Date.now() / 864e5);
 export const num1 = x => String(Math.round(x * 10) / 10).replace('.', ',');
 export class Mestiere extends Tavolo {
@@ -25,11 +25,14 @@ export class Mestiere extends Tavolo {
   stats() { return []; }
   get tutti() { return []; }
   chiudi() { const s = this.s, P = s.punti.filter(x => x[1] !== null).map(x => x[1]), m = P.reduce((a, b) => a + b, 0) / Math.max(1, P.length), R = this.rip(), T = this.tutti; this.score = Math.round(m * 100 * Math.sqrt(P.length)); this.fine(m > .87 ? 3 : m > .7 ? 2 : m > .45 ? 1 : 0, [['Risultato', `${Math.round(m * 100)}%`], ...this.stats(), ...(T.length ? [['Imparati', `${T.filter(n => R[n]?.n > 0).length} su ${T.length}`]] : [])], this.modo === 'esame' ? m > .7 ? 'Promosso' : 'Da ripetere' : ''); }
-  get avanti() { return `<div class="fondo giu">${bt('Avanti', 'ok', '', { c: 'p c' })}</div>`; }
+  // dopo un esito si prosegue da soli. daLeggere = le parole della spiegazione, sosta = secondi in più dove c'è un disegno da confrontare (null: si aspetta il tocco)
+  daLeggere(c, e) { return [c.q?.p, c.p, c.ve, e.t, e.r, e.d, e.a, ...(e.R || [])].filter(x => typeof x === 'string').join(' '); }
+  sosta(c, e) { return 0; }
+  get avanti() { const c = this.c, e = this.s.esito, x = e ? this.sosta(c, e) : null, q = x === null ? 0 : quanto(this.s.voto === null || this.s.voto === undefined ? e.ok : this.s.voto > .7, this.daLeggere(c, e)); return `<div class="fondo giu">${segue('ok', q && q + x)}</div>`; }
   testa() { return `<div class="dim" style="padding-right:56px;min-height:26px">${this.s.i + 1} di ${this.s.C.length}</div>${this.s.nota ? `<p class="dim" style="margin:0">${esc(this.s.nota)}</p>` : ''}`; }
   html() {
     const s = this.s, c = this.c, e = s.esito; if (s.att) return `<h2 style="margin-top:30vh">${s.att}</h2><p class="dim">L’AI ci sta lavorando. Può volerci un minuto.</p>`; if (!c) return '';
-    if (c.k === 'scheda') return `${this.testa()}<h2>${esc(c.t)}</h2>${c.p.map(x => `<p style="margin:0">${x}</p>`).join('')}<div class="fondo giu">${bt(c.b || 'Ho capito', 'ok', '', { c: 'p c' })}</div>`;
+    if (c.k === 'scheda') return `${this.testa()}<h2>${esc(c.t)}</h2>${c.p.map(x => `<p style="margin:0">${x}</p>`).join('')}<div class="fondo giu">${segue('ok', 0, { t: c.b })}</div>`;
     if (c.k === 'quiz') { const q = c.q; return `${this.testa()}<p style="font-size:20px;margin:6px 0 4px">${esc(q.t)}</p><div class="col">${q.o.map((o, j) => `<button class="tb ${e ? o === q.ok ? 'm' : e.j === j ? 'r' : '' : ''}" data-a="risp" data-v="${j}"${e ? ' disabled style="opacity:1"' : ''}>${esc(o)}</button>`).join('')}</div>${e ? `<p>${esc(q.p || '')}</p>${tastoDomanda(`${q.t} Risposta giusta: ${q.ok}. ${q.p || ''}`, this.maestro || 'a chi se ne intende')}${this.avanti}` : ''}`; }
     return this.testa() + this['pag_' + c.k](c, e);
   }

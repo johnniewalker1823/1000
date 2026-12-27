@@ -285,6 +285,7 @@ $('#gira button').onclick = () => { if (run) run.comunque = true; storto(); };
 function start(meta, opt, Game, nuova) {
   run?.game.stop?.(); cancelAnimationFrame(run?.raf);
   stage.hidden = false; view.hidden = true; over.className = ''; over.innerHTML = '';
+  stage.classList.toggle('conturno', !!Game.prototype.chiTocca && (!Game.prototype.html || !!Game.prototype.turnoVivo) && (!Game.turni || Game.turni(opt))); // chi è di turno si scrive in cima: il disegno comincia sotto la striscia (js/turno.js)
   // «Nuova partita» butta quella a metà anche nei giochi che non lo fanno da soli («concluso»: la storia è finita e il gioco tiene ciò che si è scoperto)
   if (nuova) for (const k of nomiMeta(meta, opt)) { const v = store.get(`g:${meta.id}:${k}`); if (v && !v.concluso) store.set(`g:${meta.id}:${k}`, null); }
   const me = run = { meta, opt, Game, paused: false, done: false };
@@ -302,7 +303,7 @@ function start(meta, opt, Game, nuova) {
     finish: r => { if (run === me && !me.done) { me.done = true; results(me, r); } },
   };
   me.fit = () => {
-    const d = Math.min(devicePixelRatio || 1, 2), r = stage.getBoundingClientRect(); api.W = r.width; api.H = r.height;
+    const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); api.W = r.width; api.H = r.height;
     cv.width = r.width * d; cv.height = r.height * d; api.g.setTransform(d, 0, 0, d, 0, 0); me.game?.resize?.();
   };
   me.fit(); me.game = new Game(api);
@@ -343,7 +344,7 @@ async function wake() { try { lock = await navigator.wakeLock?.request('screen')
 $('#pause').onclick = pause;
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (run) wake(); });
 addEventListener('resize', () => { run?.fit(); storto(); if (fatta && inCasa && quante() !== colonne) list(); });
-const pt = e => ({ id: e.pointerId, x: e.clientX, y: e.clientY - stage.offsetTop, t: audio.heard(e.timeStamp) });
+const pt = e => ({ id: e.pointerId, x: e.clientX, y: e.clientY - stage.offsetTop - cv.offsetTop, t: audio.heard(e.timeStamp) });
 const on = (ev, m) => cv.addEventListener(ev, e => { e.preventDefault(); if (run && !run.paused && !run.done) run.game[m]?.(pt(e)); });
 on('pointerdown', 'down'); on('pointermove', 'move'); on('pointerup', 'up'); on('pointercancel', 'up');
 cv.addEventListener('contextmenu', e => e.preventDefault());

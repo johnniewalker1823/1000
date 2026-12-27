@@ -1,7 +1,7 @@
 // Base dei giochi di immaginazione: prove in fila come nei mestieri, più figure disegnate nella pagina, passi da seguire a mente e voce.
-import { Mestiere, bt, esc, clamp, ai } from './mestiere.js';
+import { Mestiere, bt, esc, clamp, ai, segue, quanto } from './mestiere.js';
 import { parla, zitto } from './voce.js';
-export { bt, esc, clamp, ai, parla, zitto };
+export { bt, esc, clamp, ai, parla, zitto, segue, quanto };
 export class Mente extends Mestiere {
   html() { this.GG = []; return super.html(); }
   // figura disegnata: f(g, w, h, now); viva = ridisegnata a ogni fotogramma
@@ -10,7 +10,7 @@ export class Mente extends Mestiere {
   tempo(now) { super.tempo(now); for (const [e, f] of this.gv || []) if (e.isConnected) f(now); }
   close() { super.close?.(); zitto(); }
   // passi: una frase alla volta, senza tornare indietro { k: 'passi', t, L: [...] }
-  pag_passi(c) { const i = this.s.pp || 0, sc = this.api.opt.voce !== 'si' || this.leggi; return `<p class="dim" style="margin:0">${esc(c.t || '')}</p><div style="flex:1;display:flex;flex-direction:column;justify-content:center;min-height:200px"><p style="font-size:26px;line-height:1.3;text-align:center;margin:0">${sc ? esc(c.L[i]) : 'Ascolta e immagina.'}</p>${sc ? '' : `<div style="text-align:center;margin-top:20px">${bt('Leggi la frase', 'leggi', '', { c: 'c' })}</div>`}</div><div style="display:flex;gap:4px;justify-content:center">${c.L.map((_, j) => `<i style="width:${Math.min(14, 200 / c.L.length)}px;height:5px;border-radius:3px;background:${j <= i ? 'var(--yel)' : 'var(--up)'}"></i>`).join('')}</div><div class="fondo giu">${bt('Ce l’ho in mente, avanti', 'passo', '', { c: 'p c' })}</div>`; }
+  pag_passi(c) { const i = this.s.pp || 0, sc = this.api.opt.voce !== 'si' || this.leggi; return `<p class="dim" style="margin:0">${esc(c.t || '')}</p><div style="flex:1;display:flex;flex-direction:column;justify-content:center;min-height:200px"><p style="font-size:26px;line-height:1.3;text-align:center;margin:0">${sc ? esc(c.L[i]) : 'Ascolta e immagina.'}</p>${sc ? '' : `<div style="text-align:center;margin-top:20px">${bt('Leggi la frase', 'leggi', '', { c: 'c' })}</div>`}</div><div style="display:flex;gap:4px;justify-content:center">${c.L.map((_, j) => `<i style="width:${Math.min(14, 200 / c.L.length)}px;height:5px;border-radius:3px;background:${j <= i ? 'var(--yel)' : 'var(--up)'}"></i>`).join('')}</div><div class="fondo giu">${segue('passo', 0, { t: 'Ce l’hai in mente? Tocca' })}</div>`; }
   a_leggi() { this.leggi = 1; } a_passo() { const s = this.s; this.leggi = 0; s.pp = (s.pp || 0) + 1; if (s.pp >= this.c.L.length) { s.pp = 0; s.voto = null; this.a_ok(); } }
   bot_passi() { return ['passo']; }
   // fig: scelta fra disegni { k: 'fig', t, o: [dati], ok: indice, p, n: nome per il ripasso }; la sottoclasse disegna con fig(d, g, w, h, c)

@@ -1,3 +1,4 @@
+import { segue } from '../../js/tavolo.js';
 import { scorta } from '../../js/scorta.js';
 import { Duello, bt, barra } from '../../js/duelli.js';
 import { persona } from '../../js/volti.js';
@@ -19,7 +20,7 @@ export default class extends Duello {
     const [tema, t, g, ...R] = D[s.q[s.k]], top = this.testa(tema, `Intervento ${s.k + 1} di ${s.q.length}`) + barra(s.pub, 100, 'var(--mint)', `Pubblico con te: ${Math.round(s.pub)}%`) + (this.t0 && ['parla', 'replica'].includes(s.fase) ? '<span class="barra" style="height:6px"><i id="tb" style="width:100%;background:var(--yel);transition:none"></i></span>' : ''); if (s.attesa) return top + this.attende(); const av = this.dice(s.a, t, { nome: s.a.nome, px: 19 });
     if (s.fase === 'parla') return top + av + `<p>Che trucco sta usando?</p><div class="g2">${s.op.n.map(n => bt(n, 'nome', n, { c: 'c' })).join('')}</div><div class="giu">${bt('Guida ai trucchi', 'guida', '', { c: 'c' })}</div>`;
     if (s.fase === 'replica') return top + av + `<p><b style="color:var(--${s.ok1 ? 'mint' : 'red'})">${s.ok1 ? 'Esatto' : 'No'}: ${g.toLowerCase()}.</b> ${TR[g]}</p><p>Come ribatti?</p><div class="col">${s.op.r.map(i => bt(R[i], 'ribatto', i)).join('')}${this.campo()}</div>`;
-    return top + av + (s.lib ? this.io(s.lib[0]) + this.dice(s.a, s.lib[1], { nome: '', w: 60, px: 17 }) + `<p class="dim">${s.lib[2]}</p>` : this.io(R[s.r]) + `<p><b style="color:var(--${s.r ? 'red' : 'mint'})">${['La sala annuisce.', 'Risposta tiepida: la sala non capisce dove vuoi arrivare.', 'La sala mormora. Hai risposto male a chi parlava male.'][s.r]}</b></p>${s.r ? `<p class="dim">Meglio così: «${R[0]}»</p>` : ''}`) + `<div class="giu fondo">${bt('Avanti', 'poi', '', { c: 'c y' })}</div>`;
+    return top + av + (s.lib ? this.io(s.lib[0]) + this.dice(s.a, s.lib[1], { nome: '', w: 60, px: 17 }) + `<p class="dim">${s.lib[2]}</p>` : this.io(R[s.r]) + `<p><b style="color:var(--${s.r ? 'red' : 'mint'})">${['La sala annuisce.', 'Risposta tiepida: la sala non capisce dove vuoi arrivare.', 'La sala mormora. Hai risposto male a chi parlava male.'][s.r]}</b></p>${s.r ? `<p class="dim">Meglio così: «${R[0]}»</p>` : ''}`) + `<div class="giu fondo">${segue('poi')}</div>`;
   }
   mossa() { const s = this.s; if (s.fase === 'parla') return ['nome', this.r() < .7 ? D[s.q[s.k]][2] : s.op.n[0]]; if (s.fase === 'replica') return ['ribatto', this.r() < .7 ? 0 : 1]; if (s.fase === 'esito') return ['poi']; return ['torna']; }
 }

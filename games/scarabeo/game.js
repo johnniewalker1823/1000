@@ -35,6 +35,7 @@ export default class extends Tavolo {
   a_cambia() { const s = this.s; if (s.cambio) { if (s.cambio.length) { const m = s.g[0].mano, via = s.cambio.map(i => m[i]); s.g[0].mano = m.filter((_, i) => !s.cambio.includes(i)); s.g[0].mano.push(...s.sacco.splice(0, via.length)); s.sacco.push(...via); this.r.shuffle(s.sacco); s.passi++; s.ult = null; s.msg = `Hai cambiato ${via.length} ${via.length > 1 ? 'lettere' : 'lettera'}.`; s.cambio = undefined; this.tocca(); } else s.cambio = undefined; } else { s.giu = []; s.sel = null; s.cambio = []; } }
   a_passo() { this.s.giu = []; this.s.passi++; this.s.msg = 'Hai passato.'; this.tocca(); }
   tocca() { const s = this.s; if (s.fin) return; if (s.passi >= s.g.length * 2) return this.chiudi(-1); s.di = (s.di + 1) % s.g.length; if (s.di) this.attesa = this.now + (this.demo_ ? .01 : .9); }
+  chiTocca() { const s = this.s; return s.fin ? null : s.di ? { n: NOMI[s.di - 1], c: '#ff9fc4' } : 'tu'; }
   tempo(now) { const s = this.s; if (s.fin || !s.di) return; if (this.attesa === undefined) this.attesa = now + .5; if (now < this.attesa) return; this.attesa = undefined; this.computer(s.di); this.salva(); this.disegna(); }
   scegli(mano, lv) {
     const s = this.s, L = CE.mosse(s.t, this.n, mano, this.lett); for (const m of L) { const r = this.conta(m.celle, false); m.pt = r.pt; m.r = r; m.i = D.l === 'zh' ? 0 : D.per.get(m.w)?.i ?? 99999; }

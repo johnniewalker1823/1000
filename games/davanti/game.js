@@ -1,5 +1,6 @@
 // Al suo posto: una situazione presa da una fonte vera (o da un'opera esistente) si ferma sul momento più difficile. Si ricostruisce a mente chi la vive,
 // poi arrivano uno alla volta i gesti che ha fatto: ognuno deve tornare con la persona immaginata. Alla fine le parole e la fonte. Nessun giudizio.
+import { segue } from '../../js/tavolo.js';
 import { Tavolo, bt, esc } from '../../js/tavolo.js';
 import { scorta } from '../../js/scorta.js';
 import { attore } from '../../js/attori.js';
@@ -50,7 +51,7 @@ export default class extends Tavolo {
   html() {
     const s = this.s, p = this.P, W = x => `${STILE}<div class="asp-dav">${x}</div>`;
     if (s.pagina === 'scelta') { const V = scorta.viste('davanti'); return W(`<div class="asp-tx"><div style="padding-right:58px"><h3>Al suo posto</h3></div><p>Momenti presi da diari, storia, romanzi, film. Scegline uno: chi è, lo scopri alla fine.</p><div class="asp-ele">${PERSONE.map(x => `<button class="asp-ca ${V.includes(x.id) ? 'asp-fa' : ''}" data-a="scegli" data-v="${x.id}">${luogo(x.l, { ora: x.h, tempo: x.m })}${this.figura(x, x.e)}<span><small>${x.g}${V.includes(x.id) ? ' · già incontrata' : ''}</small>${esc(x.t)}</span></button>`).join('')}</div></div>`); }
-    if (s.pagina === 'racconto') return W(this.quadro(p.e) + `<div class="asp-tx"><h4>${esc(p.t)}</h4><p data-f="r">${esc(p.r[s.k])}</p><div class="asp-giuu">${bt(s.k < p.r.length - 1 ? 'Avanti' : 'Fermati qui', 'avanti', '', { c: 'y' })}</div></div>`);
+    if (s.pagina === 'racconto') return W(this.quadro(p.e) + `<div class="asp-tx"><h4>${esc(p.t)}</h4><p data-f="r">${esc(p.r[s.k])}</p><div class="asp-giuu">${segue('avanti', 0, { t: s.k < p.r.length - 1 ? '' : 'Fermati qui' })}</div></div>`);
     if (s.pagina === 'dentro') { const n = K.filter(k => s.ok[k]).length, q = s.sel;
       return W(this.quadro(p.e, this.nodi(), 1) + `<div class="asp-tx"><h4>${q ? PEZZI[q][0] : 'Il tempo è fermo'}</h4><p data-f="q">${q ? esc(p.q[q]) : n === K.length ? 'Ora c’è tutta. Guardala un momento: sai che cosa sta per fare?' : 'Entra in questa persona. Tocca un punto acceso, e costruisci la risposta nella tua testa.'}</p><div class="asp-giuu asp-d">${bt(q ? 'Ce l’ho' : 'Rileggo', q ? 'tengo' : 'rileggi', '', { c: q ? 'y' : '' })}${bt('Che cosa ha fatto?', 'pronta', '', { off: n < 1, c: n === K.length && !q ? 'y' : '' })}</div></div>`); }
     if (s.pagina === 'gesti') { const [t, es] = p.f[s.g];

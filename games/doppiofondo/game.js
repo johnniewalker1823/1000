@@ -1,3 +1,4 @@
+import { segue } from '../../js/tavolo.js';
 import { Tavolo, bt, esc, clamp } from '../../js/tavolo.js';
 import { scorta } from '../../js/scorta.js';
 import { icona, illustra, viso, donna } from '../../js/illustra.js';
@@ -133,7 +134,7 @@ export default class extends Tavolo {
   p_soluzione() {
     const s = this.s, g = this.g_, T = TIPI[g.t], P = s.altre && !UNA.has(g.t) ? g.P.map((w, k) => s.altre[k] === piana(w) ? w : s.altre[k]) : g.P, verso = g.k !== 'def', una = g.P.length < 2, ult = s.E.length >= QUANTI;
     const S = g.t === 'indovinello' ? [[esc(g.ti.toLowerCase()), g.ti, 'pare…', gente(g.ti) ? 1 : 0], [esc(P[0]), P[0], 'invece è…']] : g.t === 'bisenso' || g.t === 'accento' ? g.v.map((v, k) => [esc(g.te ? g.te[k] : v[0]), v[0]]) : null;
-    return `<div class="df-h"><b>${s.fatto ? `Risolto <span style="color:var(--mint)">+${s.preso}</span>` : 'La soluzione'}</b>${bt('Come funziona', 'spiega', g.t)}</div><div class="df-pg">${verso ? `<h2>${esc(g.ti)}</h2>` : ''}<p class="df-num">${T.n} (${diagramma(g.t, g.P)})</p>${segnaposto(g.t, P, S)}${riga(g.t, P)}${s.altre ? '<p class="df-fo">Le tue parole vanno bene lo stesso: lo schema regge. ' + (s.altre.some((w, k) => w !== piana(g.P[k])) ? `Il gioco pensava a: ${esc(g.P.join(', '))}.` : '') + '</p>' : ''}${g.P.map((w, k) => `<div class="df-sp">${icona(w + ' ' + (g.te?.[k] || ''), 44, '#6b5a40') || `<span class="df-nu">${una ? '?' : k === g.P.length - 1 && ALTRE3.has(g.t) ? '=' : k + 1}</span>`}<i>${g.v[k].map(esc).join('<br>')}</i><b>${esc(w)}</b><p>${esc(g.s?.[k] || '')}</p></div>`).join('')}<p class="df-fo">${T.r}</p></div><div class="fondo giu">${bt(ult ? 'Fine della pagina' : 'Il prossimo', 'avanti', '', { c: 'y c' })}</div>`;
+    return `<div class="df-h"><b>${s.fatto ? `Risolto <span style="color:var(--mint)">+${s.preso}</span>` : 'La soluzione'}</b>${bt('Come funziona', 'spiega', g.t)}</div><div class="df-pg">${verso ? `<h2>${esc(g.ti)}</h2>` : ''}<p class="df-num">${T.n} (${diagramma(g.t, g.P)})</p>${segnaposto(g.t, P, S)}${riga(g.t, P)}${s.altre ? '<p class="df-fo">Le tue parole vanno bene lo stesso: lo schema regge. ' + (s.altre.some((w, k) => w !== piana(g.P[k])) ? `Il gioco pensava a: ${esc(g.P.join(', '))}.` : '') + '</p>' : ''}${g.P.map((w, k) => `<div class="df-sp">${icona(w + ' ' + (g.te?.[k] || ''), 44, '#6b5a40') || `<span class="df-nu">${una ? '?' : k === g.P.length - 1 && ALTRE3.has(g.t) ? '=' : k + 1}</span>`}<i>${g.v[k].map(esc).join('<br>')}</i><b>${esc(w)}</b><p>${esc(g.s?.[k] || '')}</p></div>`).join('')}<p class="df-fo">${T.r}</p></div><div class="fondo giu">${segue('avanti', 0, { t: ult ? 'Fine della pagina' : '' })}</div>`;
   }
   // la pagina del gioco ha già i suoi posti fissi
   ferme() { if (this.s.pagina !== 'gioco') super.ferme(); }

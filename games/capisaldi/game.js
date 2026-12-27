@@ -19,6 +19,7 @@ export default class extends Base {
     this.c = carta(this.s); this.B = this.c.b; this.pag = 0; this.foto = {}; this.umore = 'neutro'; this.um = 0; this.coda = []; this.lampi = []; this.fumi = []; this.scritte = []; this.vis = new Map(); this.sel = 0; this.meta = -1; this.tgt = 0; this.ponte = -1; this.att = 0; this.scritta = null; this.piena = meteo(this.s) === 'piena' ? 1 : 0; this.allinea(); this.vista(); if (this.ripresa && this.fase === 'gioco') this.dico(this.s.q ? 'Si riprende da dove eri: sta muovendo l’altra parte.' : 'Si riprende da dove eri. Tocca un tuo reparto.', 6);
   }
   dico(s, t = 5, c = INK) { this.scritta = { s, t, c }; }
+  chiTocca() { return this.fase !== 'gioco' ? '' : this.s.q === 1 ? { n: this.lui.n, c: CHI[1] } : 'tu'; }
   salva() { if (this.fase === 'inizio' || this.finito) return; this.api.save(this.K, { ver: 1, s: this.s, prima: this.prima || null }); }
   close() { this.salva(); }
   resize() { this.vista(); }
