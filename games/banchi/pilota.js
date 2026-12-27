@@ -1,0 +1,33 @@
+// Chi gioca da solo, per le prove. L'osservatore usa solo ciò che ha visto o che gli hanno detto (noti, visti, am, no, vo), mai il carattere nascosto.
+import * as C from './classe.js'; import { PER } from './cast.js';
+const r = S => C.caso(S);
+export function valore(S, posti) { // quanto promette una disposizione, da quello che si sa
+  let v = 0; const N = x => S.K[x].noti, cop = new Set();
+  posti.forEach((a, i) => { if (!a) return; const A = N(a), ri = i >> 2, co = i % 4; if (ri === 0 && (A.includes('ansia') || A.includes('timido'))) v -= 1.6; if (ri === 0 && (A.includes('moto') || A.includes('sogna') || A.includes('voce'))) v += 1.4; if (ri >= 2 && A.includes('occhi') && !S.K[a].occ) v -= 2; if (co === 0 && ri && A.includes('sogna')) v -= 1.2; if (co === 0 && ri && A.includes('ansia')) v += 1.4; if (ri === 4 && A.includes('solo')) v += 1.6; if (ri === 4 && (A.includes('voce') || A.includes('moto') || A.includes('copia'))) v -= 1.4; let am = 0;
+    for (const [j, w] of C.vicini('aula', i)) { const b = posti[j]; if (!b) continue; const B = N(b); if (S.K[a].am?.includes(b)) am = 1; if (S.K[a].no === b) v -= 3 * w; if (S.K[a].vo === b) v += 2 * w; for (const t of ['scintilla', 'scopre', 'scambio', 'spiega', 'intesa', 'fiorisce']) if (S.visti[`${t}:${a}:${b}`]) v += (t === 'scintilla' ? 5 : 2) * w; if (S.visti[`dipende:${a}:${b}`]) v -= 3 * w; if (S.visti[`bigl:${a}:${b}`]) v -= 1.2 * w; for (const t of ['disturba', 'schiaccia', 'litigio', 'copia', 'confus']) if (S.visti[`${t}:${a}:${b}`]) v -= 2 * w;
+      if (A.includes('calmo') && (B.includes('moto') || B.includes('ansia'))) v += 2 * w; if (A.includes('gentile') && B.includes('timido')) v += 2.4 * w; if ((A.includes('voce') || A.includes('moto')) && B.includes('timido')) v -= 2 * w; if (A.includes('prepot') && w >= .5) v += (B.includes('solo') || B.includes('calmo') || B.includes('gara') ? 1.6 : B.includes('timido') || B.includes('ansia') || B.includes('gentile') ? -4 : 0) * w; if (A.includes('spiega') && w === 1 && !B.includes('copia') && !(S.ins[C.ch(a, b)] > 5)) v += 1.1; if (A.includes('copia') && B.includes('spiega') && w === 1) v -= 1.5; if (A.includes('buffo') && w === 1 && (B.includes('buffo') || B.includes('voce') || B.includes('moto') || B.includes('sogna'))) v -= 1.6; if (S.K[a].amaNoto && S.K[b].amaNoto && PER[a].ama === PER[b].ama) v += 1.3 * w; }
+    if (am) v += .8; }); return v;
+}
+export function sistema(S, chi, max = 6) {
+  const P = [...S.posti], n = P.length; if (chi === 'caso') { for (let i = 0; i < 4; i++) C.scambia(S, Math.floor(r(S) * n), Math.floor(r(S) * n), P); return P; }
+  const punti = chi === 'osserva' ? Q => valore(S, Q) - Q.filter((x, i) => x && x !== S.posti[i]).reduce((s, x) => s + (S.K[x].mossi.filter(z => z > S.sett - 3).length ? .9 : .25), 0) : Q => { let v = 0; Q.forEach((a, i) => { if (a) for (const [j, w] of C.vicini('aula', i)) if (Q[j]) { const q = C.rel(S, a, Q[j]); v += (chi === 'separa' || chi === 'meta' && !S.K[a].cura && !S.K[Q[j]].cura ? -(q >= 1.5 ? 3 : 0) - (S.ins[C.ch(a, Q[j])] || 0) * .02 : q >= 1.5 ? 3 : q < -1 ? -2 : 0) * w; } }); return v - Q.filter((x, i) => x !== S.posti[i]).length * .01; };
+  let v = punti(P); for (let g = 0, fatte = 0; g < 220 && fatte < max; g++) { const i = Math.floor(r(S) * n), j = Math.floor(r(S) * n); if (i === j || P[i] === P[j]) continue; C.scambia(S, i, j, P); const u = punti(P); if (u > v + .05) { v = u; fatte++; } else C.scambia(S, i, j, P); } return P;
+}
+// una partita intera; chi: caso, separa, amici, meta (cura dieci persone e dimentica le altre), osserva
+export function anno(o, chi) {
+  const S = C.nuova(o), guarda = { caso: .4, separa: .3, amici: .4, meta: .4, osserva: .95 }[chi];
+  if (chi === 'meta') S.ids.slice().sort((a, b) => S.K[b].leg - S.K[a].leg).slice(0, 10).forEach(x => S.K[x].cura = 1);
+  for (; S.sett <= S.a; S.sett++) {
+    if (S.modo === 'anno' && S.sett === C.SCELTA) for (const id of S.ids) { const k = S.K[id], n = { scientifico: 'M', classico: 'L', linguistico: 'I', umane: 'L', tecnico: 'M', economico: 'M' }[PER[id].so]; k.sc = chi === 'osserva' ? (n === PER[id].giu && k.st < 56 ? 'ca' : 'so') : chi === 'separa' ? 'ca' : chi === 'amici' || chi === 'meta' ? 'so' : r(S) < .5 ? 'so' : 'ca'; }
+    if (S.sett === C.GITA) { gita(S, chi); }
+    const M = C.lezione(S); for (const m of M) { if (r(S) > guarda) continue; C.impara(S, m); if (chi === 'osserva' ? !C.BENE.has(m.t) && S.sguardi % 4 < 3 && r(S) < .4 : r(S) < .15) C.intervieni(S, m, chi === 'separa' ? 'sguardo' : chi === 'osserva' ? ['spegne', 'sogna', 'solo', 'telefono', 'dipende'].includes(m.t) ? 'domanda' : [m.a, m.b].some(x => x && ['ansia', 'timido'].some(t => S.K[x].noti.includes(t))) ? 'lascia' : 'sguardo' : ['sguardo', 'domanda', 'lascia'][Math.floor(r(S) * 3)]); }
+    const t = S.cal[S.sett]; if (t) { const e = C.nasce(S, t); if (t === 'nuovo' && e) S.K[e.a].nuovo = 1; if (e) C.decide(S, e, chi === 'osserva' ? 1 : chi === 'separa' ? [2, 3][Math.floor(r(S) * 2)] : 1 + Math.floor(r(S) * 3)); }
+    const V = S.ids.filter(x => S.posti.includes(x)); for (let h = 0; h < 2; h++) {
+      if (chi === 'osserva') { const occ = V.find(x => S.K[x].noti.includes('occhi') && !S.K[x].occ), tr = V.slice().sort((a, b) => S.K[a].ser + S.K[a].fid * 6 - S.K[b].ser - S.K[b].fid * 6)[0], st = V.filter(x => S.sett - S.K[x].rip >= 4).sort((a, b) => S.K[a].st - S.K[b].st)[0]; if (occ) C.famiglia(S, occ, 'bella'); else if (h && st && S.K[st].st < 52) C.ripasso(S, st); else if (r(S) < .25) C.famiglia(S, tr, ['bella', 'casa'][Math.floor(r(S) * 2)]); else C.parla(S, tr, S.K[tr].amaNoto ? S.K[tr].am ? 'come' : 'chi' : ['ama', 'chi'][Math.floor(r(S) * 2)]); }
+      else { const Z = chi === 'meta' ? V.filter(x => S.K[x].cura) : V, id = Z[Math.floor(r(S) * Z.length)], q = chi === 'separa' ? r(S) < .5 ? 1 : 2 : Math.floor(r(S) * 4); if (q === 0) C.parla(S, id, ['come', 'chi', 'ama'][Math.floor(r(S) * 3)]); else if (q === 1) C.interroga(S, id); else if (q === 2) C.ripasso(S, id); else C.famiglia(S, id, ['bella', 'preoc', 'casa'][Math.floor(r(S) * 3)]); }
+    }
+    C.pesa(S, M); const pr = [...S.posti]; S.posti = sistema(S, chi, chi === 'osserva' ? S.sett < 6 ? 6 : 3 : 5); C.segnaMossi(S, pr);
+  }
+  C.scritti(S); for (const id of S.ids) { const k = S.K[id]; C.colloquio(S, id, chi === 'osserva' ? k.ser > 48 || k.fid > 1 ? 'ama' : 'forte' : ['ama', 'forte', 'debole'][Math.floor(r(S) * 3)]); } return S;
+}
+export function gita(S, chi) { for (const lay of ['pullman', 'stanze']) { const P = lay === 'pullman' ? [...S.posti] : C.stanzeVuote(S), M = C.lezione(S, P, lay, 6); C.pesa(S, M, P, lay, 1.5); if (lay === 'stanze') for (const m of M) if (m.b && C.BENE.has(m.t)) S.K[m.a].gita = S.K[m.b].gita = 1; } }
