@@ -24258,6 +24258,72 @@
   "nato": 1798367870
  },
  {
+  "id": "casanuova",
+  "order": 1873,
+  "title": "Di là",
+  "family": "paura",
+  "tags": [
+   "paura",
+   "horror",
+   "psicologico",
+   "casa stregata",
+   "amico immaginario",
+   "famiglia",
+   "misurare",
+   "trova le differenze",
+   "casa in sezione",
+   "Casa di foglie",
+   "Babadook"
+  ],
+  "blurb": "Una casa nuova, una bambina che parla con qualcuno, e una stanza che ieri era più lunga.",
+  "how": [
+   "La casa si vede in sezione. Tocca una stanza per entrarci e guardarla da vicino: di notte qualcosa cambia, sempre di poco.",
+   "Con il metro si tira da un punto all’altro. Le misure sono vere e si confrontano con la pianta del notaio, con le fotografie e con i segni di gesso.",
+   "Il tempo di ogni giorno è contato: misurare, fotografare e parlare costano minuti. La sera scegli con chi stare, e la notte ne tiene conto.",
+   "Quello che dici a Bice conta. Se la ascolti racconta di più. La casa ascolta tutti.",
+   "Dieci giorni, sei finali. La partita si salva da sola."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "facile",
+      "Facile: cambiamenti più grandi"
+     ],
+     [
+      "difficile",
+      "Difficile: pochi centimetri"
+     ]
+    ]
+   },
+   {
+    "id": "io",
+    "label": "Chi sei",
+    "values": [
+     [
+      "marta",
+      "Marta, la mamma"
+     ],
+     [
+      "davide",
+      "Davide, il papà"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "sei finali; le cose che cambiano di notte sono diverse a ogni partita"
+  },
+  "nato": 1798373287
+ },
+ {
   "id": "motel",
   "order": 1874,
   "title": "Offre la casa",
