@@ -11971,14 +11971,22 @@
    "italiano",
    "s sonora",
    "z sonora",
-   "raddoppiamento fonosintattico"
+   "raddoppiamento fonosintattico",
+   "c alla romana",
+   "doppie",
+   "gl",
+   "riconoscimento della voce",
+   "trascrizione",
+   "fonetica"
   ],
   "blurb": "La pronuncia dell’italiano da palcoscenico: regole, orecchio, scioglilingua.",
   "how": [
    "Prima vedi la regola con le parole, poi scegli: aperta o chiusa, sorda o sonora, dove cade l’accento. Quello che sbagli torna.",
    "I segni sono sempre gli stessi: arancio aperta, azzurro chiusa, giallo accento, onda rosa sonora.",
-   "Le pronunce vengono dal Wikizionario, controllate da un programma. Quelle doppie sono dette come tali e non si chiedono.",
-   "Per l’orecchio i suoni li abbiamo costruiti noi: la voce del telefono non la usiamo. Il microfono si accende solo quando lo tocchi, e niente esce dal telefono."
+   "Nel banco di prova scegli o scrivi una parola, anche due o tre insieme, e la dici come vuoi. L’app scrive suono per suono quello che ha sentito e sotto la versione corretta. Tocca un segno per sapere che cos’è e sentire un esempio.",
+   "Un suono non sentito bene resta grigio, con il punto di domanda: l’app non indovina. Il bordo tratteggiato segna i suoni su cui sbaglia spesso. Nella leggenda c’è quanto è sicura su ognuno, e che cosa non sa riconoscere. In «Di’ la parola» dà un voto solo su s, z e doppie.",
+   "Il microfono si accende solo quando lo tocchi, e la tua voce resta sul telefono. Solo se accendi l’AI, e solo quando tocchi «Chiedi all’AI», quella registrazione parte verso il servizio che hai scelto. Con l’AI puoi anche parlare libero.",
+   "Le pronunce vengono dal Wikizionario, controllate da un programma. Quelle doppie sono dette come tali e non si bocciano. L’app ha imparato ad ascoltare da migliaia di voci vere: Multilingual Spoken Words Corpus, da Mozilla Common Voice, licenza CC BY 4.0."
   ],
   "options": [
    {
@@ -12018,6 +12026,14 @@
       "L’orecchio"
      ],
      [
+      "dila",
+      "Di’ la parola: il telefono ascolta"
+     ],
+     [
+      "banco",
+      "Banco di prova: scrive i suoni che dici"
+     ],
+     [
       "leggi",
       "Leggere ad alta voce"
      ],
@@ -12036,6 +12052,20 @@
      [
       "cerca",
       "Cerca una parola"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "label": "AI che ascolta (facoltativa)",
+    "values": [
+     [
+      "no",
+      "Spenta"
+     ],
+     [
+      "si",
+      "Accesa: solo quando tocchi «Chiedi all’AI»"
      ]
     ]
    },
