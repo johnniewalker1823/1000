@@ -23624,7 +23624,12 @@
    "cavaliere",
    "strega",
    "gigante",
-   "King’s Quest"
+   "King’s Quest",
+   "lingue",
+   "inglese",
+   "tedesco",
+   "russo",
+   "cinese"
   ],
   "blurb": "Un drago ha portato la principessa Elena in cima alla montagna di vetro. Rolando parte a piedi, con la spada del padre e un nastro azzurro.",
   "how": [
@@ -23632,9 +23637,38 @@
    "Gli oggetti stanno in basso: toccane uno e poi ciò a cui serve, oppure trascinalo. Molti problemi hanno più di una soluzione, e le più gentili danno più punti.",
    "Si può fare un passo falso, ma si torna subito alla pagina di prima e non si perde niente. Non ci si può bloccare.",
    "Nella montagna si guidano sia Rolando sia Elena: il tasto col ritratto passa dall’uno all’altra. Nel libro c’è chi racconta, che può dare un consiglio alla volta.",
-   "La partita si salva da sola. Duecento punti, tre finali."
+   "La partita si salva da sola. Duecento punti, tre finali.",
+   "L’avventura si legge in cinque lingue: tocca una parola per sapere che cosa vuol dire in quella frase, e IT per vedere la battuta italiana."
   ],
-  "options": [],
+  "options": [
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
   "muto": true,
   "scorta": {
    "sempre": "avventura completa in quattro parti, tre finali, trentotto passi falsi da scoprire"
