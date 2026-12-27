@@ -17102,6 +17102,69 @@
   "nato": 1798270305
  },
  {
+  "id": "talpa",
+  "order": 1344,
+  "title": "Chi rema contro",
+  "family": "tv",
+  "tags": [
+   "la talpa",
+   "de mol",
+   "the mole",
+   "wie is de mol",
+   "televisione",
+   "viaggio",
+   "deduzione",
+   "bluff",
+   "sabotatore",
+   "spia",
+   "portogallo"
+  ],
+  "blurb": "Un viaggio, una cassa comune, dieci persone. Una è pagata per rovinare tutto: guardala bene.",
+  "how": [
+   "Otto tappe in Portogallo. In ogni prova fai la tua parte, poi guardi quella degli altri: chi sbaglia, chi stava guardando, quanto era facile, chi si volta prima di agire. «Rivedi» rimanda la scena, «Segna» la mette sul taccuino.",
+   "Tutti hanno un difetto vero: sbagliare in buona fede e rovinare apposta si somigliano. Tu vedi tutto dalle telecamere, gli altri solo quello che guardano.",
+   "A cena hai tre conversazioni. Si può mentire, anche a te. Se una scusa non torna con le immagini, qualcosa vuol dire.",
+   "Poi dieci domande sulla talpa. Chi ne sa meno esce; a parità esce chi è più lento. In tre si gioca l’ultimo questionario: chi vince prende la cassa.",
+   "Nell’altra modalità la talpa sei tu: svuota la cassa senza far scrivere il tuo nome."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Chi sei",
+    "values": [
+     [
+      "gruppo",
+      "Nel gruppo"
+     ],
+     [
+      "talpa",
+      "La talpa"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "nato": 1798390180
+ },
+ {
   "id": "cruciverba",
   "order": 1350,
   "title": "Cruciverba",
