@@ -11704,6 +11704,161 @@
   "nato": 1798168056
  },
  {
+  "id": "dizione",
+  "order": 1111,
+  "title": "Dizione",
+  "family": "parole",
+  "tags": [
+   "dizione",
+   "pronuncia",
+   "accenti",
+   "vocali aperte e chiuse",
+   "teatro",
+   "doppiaggio",
+   "scioglilingua",
+   "leggere ad alta voce",
+   "voce",
+   "italiano",
+   "s sonora",
+   "z sonora",
+   "raddoppiamento fonosintattico"
+  ],
+  "blurb": "La pronuncia dell’italiano da palcoscenico: regole, orecchio, scioglilingua.",
+  "how": [
+   "Prima vedi la regola con le parole, poi scegli: aperta o chiusa, sorda o sonora, dove cade l’accento. Quello che sbagli torna.",
+   "I segni sono sempre gli stessi: arancio aperta, azzurro chiusa, giallo accento, onda rosa sonora.",
+   "Le pronunce vengono dal Wikizionario, controllate da un programma. Quelle doppie sono dette come tali e non si chiedono.",
+   "Per l’orecchio i suoni li abbiamo costruiti noi: la voce del telefono non la usiamo. Il microfono si accende solo quando lo tocchi, e niente esce dal telefono."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa fare",
+    "values": [
+     [
+      "misto",
+      "Scuola: un po’ di tutto"
+     ],
+     [
+      "eo",
+      "Vocali aperte e chiuse"
+     ],
+     [
+      "sz",
+      "S e z, sorde e sonore"
+     ],
+     [
+      "acc",
+      "Dove cade l’accento"
+     ],
+     [
+      "cop",
+      "Uguali ma diverse"
+     ],
+     [
+      "raf",
+      "Rafforzamento"
+     ],
+     [
+      "bra",
+      "Frasi e brani"
+     ],
+     [
+      "ore",
+      "L’orecchio"
+     ],
+     [
+      "leggi",
+      "Leggere ad alta voce"
+     ],
+     [
+      "voce",
+      "La tua vocale: é o è"
+     ],
+     [
+      "scio",
+      "Scioglilingua"
+     ],
+     [
+      "fiato",
+      "Il fiato"
+     ],
+     [
+      "cerca",
+      "Cerca una parola"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "auto",
+      "Sale e scende da solo"
+     ],
+     [
+      "1",
+      "Fermo a 1"
+     ],
+     [
+      "5",
+      "Fermo a 5"
+     ],
+     [
+      "10",
+      "Fermo a 10"
+     ],
+     [
+      "15",
+      "Fermo a 15"
+     ],
+     [
+      "20",
+      "Fermo a 20"
+     ],
+     [
+      "25",
+      "Fermo a 25"
+     ],
+     [
+      "30",
+      "Fermo a 30"
+     ],
+     [
+      "35",
+      "Fermo a 35"
+     ],
+     [
+      "40",
+      "Fermo a 40"
+     ],
+     [
+      "45",
+      "Fermo a 45"
+     ],
+     [
+      "50",
+      "Fermo a 50"
+     ],
+     [
+      "55",
+      "Fermo a 55"
+     ],
+     [
+      "60",
+      "Fermo a 60"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "prove create al momento da 8.700 parole"
+  },
+  "nato": 1798364588
+ },
+ {
   "id": "duementi",
   "order": 1180,
   "title": "Atto di morte",
