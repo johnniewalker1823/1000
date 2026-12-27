@@ -24122,6 +24122,37 @@
   "nato": 1798367988
  },
  {
+  "id": "unasera",
+  "order": 1855,
+  "title": "Una sera",
+  "family": "avventura",
+  "tags": [
+   "avventura grafica",
+   "punta e clicca",
+   "storie",
+   "rapina",
+   "giallo",
+   "western",
+   "fantascienza",
+   "medioevo",
+   "pirati",
+   "enigmi"
+  ],
+  "blurb": "Sei storie da una sera: una rapina, un delitto al castello, un duello, un’astronave in avaria, una fuga dalla torre, un tesoro dei pirati. Ognuna si finisce in una sera, e i finali sono più di uno.",
+  "how": [
+   "Si sceglie una locandina e si comincia. Una storia si può lasciare a metà e riprendere quando si vuole.",
+   "Tocca un punto per camminare, una cosa o una persona per decidere che cosa farne. Tieni premuto sulla scena per vedere tutto quello che si può toccare.",
+   "In basso ci sono gli oggetti: tocca un oggetto e poi la scena per usarlo, o un altro oggetto per unirli. Si possono anche trascinare.",
+   "Ogni storia ha i suoi momenti forti: una cassaforte da ascoltare, un’accusa da provare, un duello di nervi. C’è sempre un consiglio, e dopo due tentativi si può passare oltre.",
+   "I finali sono almeno tre per storia. La locandina segna quelli già visti."
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "sei avventure complete, con almeno tre finali ciascuna"
+  },
+  "nato": 1798389070
+ },
+ {
   "id": "hallam",
   "order": 1870,
   "title": "L’ultima veglia",
