@@ -126,7 +126,7 @@ export class Terreno {
 }
 // ---- musica: ogni luogo ha il suo brano; si passa dall'uno all'altro sfumando
 const NO = { do: 0, re: 2, mi: 4, fa: 5, sol: 7, la: 9, si: 11 };
-export const spartito = t => t.trim().split(/\s+/).filter(x => x !== '|').map(x => { const [n, d = 1] = x.split(':'), m = /^([a-z]+)([#b]?)(\d)$/.exec(n); return [m ? NO[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + 12 * (+m[3] + 1) : 0, +d]; });
+export const spartito = t => t.trim().split(/\s+/).filter(x => x !== '|').map(x => { const [n, d = 1] = x.split(':'), m = /^([a-z]+?)([#b]?)(\d)$/.exec(n); return [m ? NO[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + 12 * (+m[3] + 1) : 0, +d]; });
 class Musica {
   constructor(A, brani, amb) { this.A = A; this.B = brani; this.amb = amb; this.v = []; this.k = null; this.on = true; }
   vai(k) { if (k === this.k) return; this.k = k; const t = this.A.ora; for (const v of this.v) if (!v.via) { v.via = t + 1.6; v.bus.gain?.setTargetAtTime?.(0, this.A.ctx?.currentTime ?? 0, .45); } if (!k || !this.on || !this.B[k]) return; const bus = this.A.bus(0); bus.gain?.setTargetAtTime?.(this.B[k].vol ?? .5, (this.A.ctx?.currentTime ?? 0) + .3, .6); this.v.push({ b: this.B[k], bus, tr: this.B[k].voci.map(() => ({ i: 0, t: t + .5 })) }); }
