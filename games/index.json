@@ -23864,6 +23864,172 @@
   "nato": 1798301031
  },
  {
+  "id": "buio",
+  "order": 1872,
+  "title": "Al buio",
+  "family": "paura",
+  "tags": [
+   "cuffie",
+   "audio 3D",
+   "ascolto",
+   "fantasmi",
+   "casa infestata",
+   "horror",
+   "a blind legend",
+   "papa sangre"
+  ],
+  "blurb": "La torcia si è spenta. La casa si vede solo con le orecchie.",
+  "how": [
+   "Metti le cuffie e chiudi gli occhi: lo schermo resta nero, i suoni arrivano da dove sono davvero.",
+   "Tieni premuto per camminare, scorri di lato per girarti, tocca per tendere la mano, tocca due volte per battere le mani e sentire l’eco.",
+   "Il bastone che batte è lui. Sente i passi svelti, si ferma se ti fermi, non passa le porte con la campanella.",
+   "Scorri in giù e resta: trattieni il respiro mentre passa."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Gioco",
+    "values": [
+     [
+      "storia",
+      "Dodici notti a Villa Corvi"
+     ],
+     [
+      "casa",
+      "Case sempre nuove"
+     ],
+     [
+      "misto",
+      "Un po’ di tutto"
+     ],
+     [
+      "dove",
+      "Da dove arriva"
+     ],
+     [
+      "fronte",
+      "Davanti o dietro"
+     ],
+     [
+      "lontano",
+      "Quanto è lontano"
+     ],
+     [
+      "eco",
+      "L’eco della stanza"
+     ],
+     [
+      "suolo",
+      "I pavimenti"
+     ],
+     [
+      "coperti",
+      "Suoni coperti"
+     ]
+    ],
+    "groups": [
+     [
+      "Al buio",
+      [
+       [
+        "storia",
+        "Dodici notti a Villa Corvi"
+       ],
+       [
+        "casa",
+        "Case sempre nuove"
+       ]
+      ]
+     ],
+     [
+      "Allena l’orecchio",
+      [
+       [
+        "misto",
+        "Un po’ di tutto"
+       ],
+       [
+        "dove",
+        "Da dove arriva"
+       ],
+       [
+        "fronte",
+        "Davanti o dietro"
+       ],
+       [
+        "lontano",
+        "Quanto è lontano"
+       ],
+       [
+        "eco",
+        "L’eco della stanza"
+       ],
+       [
+        "suolo",
+        "I pavimenti"
+       ],
+       [
+        "coperti",
+        "Suoni coperti"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "vista",
+    "label": "Schermo",
+    "values": [
+     [
+      "buio",
+      "Nero"
+     ],
+     [
+      "segni",
+      "Con i segni"
+     ]
+    ]
+   },
+   {
+    "id": "testo",
+    "label": "Il prossimo compito",
+    "values": [
+     [
+      "scritto",
+      "Scritto"
+     ],
+     [
+      "voce",
+      "Detto dal telefono"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "case e prove d’ascolto composte al momento"
+  },
+  "nato": 1798367870
+ },
+ {
   "id": "nomicose",
   "order": 1890,
   "title": "Nomi, cose, città",
