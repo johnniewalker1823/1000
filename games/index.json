@@ -20947,6 +20947,99 @@
   "nato": 1798476260
  },
  {
+  "id": "rondone",
+  "order": 1517,
+  "title": "Rondone",
+  "family": "proiettili",
+  "tags": [
+   "Galaxy Force II",
+   "Galaxy Force",
+   "Sega",
+   "sala giochi",
+   "1988",
+   "astronave",
+   "spazio",
+   "velocità",
+   "tunnel",
+   "fortezza",
+   "missili",
+   "visto da dietro"
+  ],
+  "blurb": "Un’astronave velocissima, sei mondi occupati. Si vola bassi sul pianeta, si entra nella fortezza e si corre nei cunicoli fino al nucleo.",
+  "how": [
+   "Trascina un dito dove vuoi: la nave si sposta come il dito. Nei cunicoli, prima di una curva, mettiti dalla parte dove gira.",
+   "Il laser spara da solo quando hai un nemico davanti. I missili si agganciano da soli, fino a quattro: toccali per lanciarli insieme.",
+   "L’energia scende sempre. Gli abbattuti riempiono il bonus, che diventa energia uscendo da una fortezza e distruggendo il nucleo. Più nemici con una sola raffica, più bonus.",
+   "Lo scudo assorbe gli urti e non torna. Quando è finito, ogni colpo toglie molta energia e rallenta. A zero energia la partita finisce.",
+   "Con la leva della spinta fai prima e l’energia dura di più, ma le curve arrivano subito. Resta dove la lasci.",
+   "Scegli tu l’ordine dei primi cinque mondi. Il sesto si apre alla fine."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Partita",
+    "values": [
+     [
+      "intera",
+      "Sei mondi"
+     ],
+     [
+      "singolo",
+      "Un mondo solo"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "vista",
+    "label": "Trascinando in su",
+    "values": [
+     [
+      "su",
+      "La nave sale"
+     ],
+     [
+      "giu",
+      "La nave scende"
+     ]
+    ]
+   },
+   {
+    "id": "testo",
+    "label": "Laser",
+    "values": [
+     [
+      "auto",
+      "Spara da solo"
+     ],
+     [
+      "tasto",
+      "Con un tasto"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "nato": 1798478013
+ },
+ {
   "id": "dite",
   "order": 1600,
   "title": "Dite",
