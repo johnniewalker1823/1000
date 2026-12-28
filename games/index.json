@@ -29525,6 +29525,102 @@
   "nato": 1798488498
  },
  {
+  "id": "acquevive",
+  "order": 2218,
+  "title": "Acque vive",
+  "family": "arene",
+  "tags": [
+   "Deeeep.io",
+   "deeeep io",
+   ".io",
+   "mare",
+   "oceano",
+   "animali",
+   "evoluzione",
+   "squadre",
+   "un dito"
+  ],
+  "blurb": "Si nasce pesciolini, si mangia, si evolve: trentadue animali, ognuno con il suo posto nel mare.",
+  "how": [
+   "Trascina il dito per nuotare. Bocconi, pesciolini e chi riesci a prendere danno esperienza: quando basta, in alto compaiono tre animali. Toccane uno per evolvere, quando vuoi.",
+   "Si morde con il muso. Triangolo rosso: gradino più alto del tuo. Triangolo verde: più basso.",
+   "Scatto: un tocco. Tenuto premuto e lasciato, è più lungo e più forte; per annullarlo porta via il dito. Se qualcuno ti tiene, lo scatto aiuta a liberarti.",
+   "Il tasto sopra è l’abilità dell’animale: inchiostro, scossa, volo, corazza, tentacoli… Scatto e abilità usano la stessa carica, che torna da sola e più in fretta mangiando.",
+   "Ogni animale ha il suo posto. Ossigeno, pressione, temperatura e sale: le barre sotto di te dicono quanto resisti, la freccia dove andare.",
+   "Fra le piante chi non è troppo grande non si vede. Nell’abisso si vede poco: chi ci vive vede più lontano.",
+   "Otto minuti: chi viene preso riparte più in basso, vince chi ha più esperienza. Le perle: cinque contro cinque, si rompono le conchiglie viola, prima quella più avanti, e si portano due perle alla propria; per vincere almeno il 15% del lavoro deve essere tuo. Senza fine: una vita sola, a ondate.",
+   "Gli altri sono guidati dal telefono con le tue stesse regole, e vedono solo ciò che si vede da uno schermo."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa giocare",
+    "values": [
+     [
+      "tempo",
+      "Otto minuti"
+     ],
+     [
+      "perle",
+      "Le perle, a squadre"
+     ],
+     [
+      "sempre",
+      "Senza fine"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "vista",
+    "label": "Comando",
+    "values": [
+     [
+      "trascina",
+      "Trascini da dove vuoi"
+     ],
+     [
+      "indica",
+      "Va verso il dito"
+     ]
+    ]
+   },
+   {
+    "id": "tasti",
+    "label": "Tasti",
+    "values": [
+     [
+      "destra",
+      "A destra"
+     ],
+     [
+      "sinistra",
+      "A sinistra"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "nato": 1798492648
+ },
+ {
   "id": "millenni",
   "order": 2300,
   "title": "Mille anni",
