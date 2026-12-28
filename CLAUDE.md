@@ -61,3 +61,8 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 - Quando un gioco racconta persone o fatti veri (`games/davanti`), o scene di opere esistenti: solo ciò che si è letto nella fonte, con la fonte scritta. Mai gesti o citazioni a memoria.
 - Le classi css dei singoli giochi hanno un prefisso proprio: i nomi corti sono quasi tutti già presi in `css/app.css`.
 - Un indirizzo nuovo in rete va aggiunto anche alla Content-Security-Policy di `index.html`, altrimenti il telefono lo rifiuta.
+- **Pezzi comuni da conoscere prima di scrivere:** `js/turno.js` (striscia «Tocca a te», e `segue()` per andare avanti da soli), `js/lingue.js` (testi in cinque lingue per i giochi che non sono romanzi), `js/avventura.js` con `js/avvlingue.js` (avventure punta e tocca), `js/assedio.js` (difese viste di profilo).
+- **Tasti d'azione sempre in vista:** `ONLY=id node tests/fuori.mjs`, anche con `VP=800x360`: nessun tasto che serve a giocare sotto il bordo, coperto o più piccolo di 40 px.
+- **Nelle viste 3D** un dito gira, due dita avvicinano, e agire ha un posto suo.
+- **Musica fuori dai giochi musicali** solo in avventure, giochi di servizio e sezione Fabio, sempre con l'interruttore.
+- **Dopo aver pubblicato** si controlla che la pubblicazione riguardi l'ultimo commit, non solo che sia verde.
