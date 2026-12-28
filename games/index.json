@@ -32310,6 +32310,156 @@
   "nato": 1798483657
  },
  {
+  "id": "corazze",
+  "order": 2655,
+  "title": "Corazze",
+  "family": "sala",
+  "tags": [
+   "Diep.io",
+   "diep io",
+   ".io",
+   "carri",
+   "carro armato",
+   "arena",
+   "evoluzione",
+   "classi",
+   "droni",
+   "squadre",
+   "sparatutto"
+  ],
+  "blurb": "Spacca i cristalli, cresci e scegli quale di 43 carri diventare.",
+  "how": [
+   "Pollice sinistro per guidare, pollice destro per mirare e sparare. Dalle opzioni si può tenere il fuoco sempre acceso, oppure giocare con un pollice solo: allora il carro mira da sé.",
+   "I cristalli e i carri abbattuti danno punti. A ogni livello c'è un punto da mettere in una delle otto doti; ai livelli 15, 30 e 45 si cambia carro. Mentre scegli il tempo è fermo.",
+   "Le otto doti: Riparazione (la vita torna prima), Corazza (più vita), Urto (danno quando tocchi), Volo dei colpi (più svelti e più lontano), Tenacia (i colpi attraversano di più), Potenza (danno), Cadenza (si ricarica prima), Motore (si corre di più).",
+   "Ogni carro si usa a modo suo: droni che seguono la mira, trappole che restano a terra, canne che spingono, corazze fatte per gli urti. Sparare sposta indietro, e toccare le cose fa male.",
+   "Chi cade rientra più piccolo, ma i punti fatti restano. Vale per tutti.",
+   "Tutti contro tutti: sette minuti. Bastioni: quattro torri da prendere e tenere. Le due rocche: abbatti quella rossa. L'ultimo carro: un minuto di tregua, poi il cerchio si stringe. Senza fine: tre carri e avversari sempre più svegli.",
+   "I grandi guardiani arrivano a metà partita: valgono molto, e il premio si divide secondo i danni fatti.",
+   "La crescita vale solo dentro la partita: ogni volta si riparte dal livello 1."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa giocare",
+    "values": [
+     [
+      "tutti",
+      "Tutti contro tutti"
+     ],
+     [
+      "dominio",
+      "Bastioni, a squadre"
+     ],
+     [
+      "rocche",
+      "Le due rocche, a squadre"
+     ],
+     [
+      "ultimo",
+      "L’ultimo carro"
+     ],
+     [
+      "sempre",
+      "Senza fine"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "campo",
+    "label": "Campo",
+    "values": [
+     [
+      "caso",
+      "A sorpresa"
+     ],
+     [
+      "aperto",
+      "Aperto"
+     ],
+     [
+      "rovine",
+      "Rovine"
+     ],
+     [
+      "labirinto",
+      "Labirinto"
+     ]
+    ]
+   },
+   {
+    "id": "comando",
+    "label": "Comando",
+    "values": [
+     [
+      "due",
+      "Due pollici"
+     ],
+     [
+      "fisso",
+      "Due pollici, fuoco sempre acceso"
+     ],
+     [
+      "uno",
+      "Un pollice, mira da solo"
+     ]
+    ]
+   },
+   {
+    "id": "mira",
+    "label": "Aiuto alla mira (due pollici)",
+    "values": [
+     [
+      "leggero",
+      "Leggero"
+     ],
+     [
+      "forte",
+      "Forte"
+     ],
+     [
+      "spento",
+      "Spento"
+     ]
+    ]
+   },
+   {
+    "id": "punti",
+    "label": "Punti delle doti",
+    "values": [
+     [
+      "io",
+      "Li metto io"
+     ],
+     [
+      "auto",
+      "Si mettono da soli"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "nato": 1798486648
+ },
+ {
   "id": "tombola",
   "order": 2701,
   "title": "Tombola",
