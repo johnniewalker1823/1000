@@ -31,3 +31,9 @@ Provocazioni alla radio, assi nemici, mine, musica che cambia col combattimento,
 - Musica: nove temi scritti qui, sintesi a due operatori in `banda.js`. In volo i quattro temi hanno la stessa velocità e si scambiano a ogni battuta.
 - Aiuti: il muso segue il bersaglio solo mentre lo si tiene già vicino al mirino, e il colpo si piega di pochi gradi. Misure in `prova.mjs` (`mira`, `schemi`).
 - I gregari tolgono poco finché chi gioca non ha messo a segno un colpo: la missione non si vince stando a guardare.
+
+## Regole del combattimento, dopo le rifiniture
+- Chi vira e spinge è più difficile da colpire; gli scudi tornano più in fretta con energia da parte.
+- Dopo 110 s di duello un caccia nemico smette di scartare; dopo 5 minuti nello stesso punto i caccia rimasti si ritirano, uno ogni 8 s, ma solo se si è combattuto.
+- Le ondate in più (`AGG`) saltano per chi vola senza gregari o è in volo da troppo tempo.
+- Pesi per livello in `PESI`, tarati con `prova.mjs missioni`.

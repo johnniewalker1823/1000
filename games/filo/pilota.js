@@ -1,0 +1,50 @@
+// Chi gioca da solo: serve alle prove e alla dimostrazione. Ognuno muove un dito vero, a velocità umana: pilota(M, dt) si chiama a ogni passo, prima di M.passo(dt).
+import { semina, libero, vista, distSeg, giro, LA, LU, RP } from './regole.js';
+import { NEMICI } from './dati.js';
+const { hypot, atan2, cos, sin, PI, max, min, abs, floor } = Math, TAU = PI * 2;
+// il dito: segue una lista di punti a velocità v, poi si alza
+class Dito {
+  constructor(v) { this.v = v; this.P = null; } get libero() { return !this.P; }
+  via(M, P) { this.P = P; this.i = 0; this.x = M.p.x; this.y = M.p.y; if (!M.giu()) this.P = null; }
+  muovi(M, dt) { if (M.p.st !== 'traccia') { this.P = null; return; } let q = this.v * dt; while (q > 0 && this.i < this.P.length) { const [a, b] = this.P[this.i], d = hypot(a - this.x, b - this.y), m = min(d, q); if (d <= m + .01) { this.x = a; this.y = b; this.i++; } else { this.x += (a - this.x) / d * m; this.y += (b - this.y) / d * m; } M.punta(this.x, this.y); q -= max(m, .5); } if (this.i >= this.P.length) { this.P = null; M.su(); } }
+}
+// strada fra due punti attorno agli ostacoli (spigoli)
+export function strada(M, a, b) {
+  const O = M.O; if (vista(O, a[0], a[1], b[0], b[1], RP + .5)) return [b]; const V = [a, b], m = RP + 4; for (const o of O) if (o.r) for (let i = 0; i < 8; i++) V.push([o.x + cos(i * PI / 4) * (o.r + m + 2), o.y + sin(i * PI / 4) * (o.r + m + 2)]); else V.push([o.x - m, o.y - m], [o.x + o.w + m, o.y - m], [o.x - m, o.y + o.h + m], [o.x + o.w + m, o.y + o.h + m]);
+  const D = V.map(() => 1e9), C = [], F = V.map((v, i) => i > 1 && !libero(O, v[0], v[1], RP + .5)); D[0] = 0; for (; ;) { let k = -1; for (let i = 0; i < V.length; i++) if (!F[i] && D[i] < 1e9 && (k < 0 || D[i] < D[k])) k = i; if (k < 0) return [b]; if (k === 1) break; F[k] = true; for (let i = 1; i < V.length; i++) { if (F[i]) continue; const d = D[k] + hypot(V[i][0] - V[k][0], V[i][1] - V[k][1]); if (d < D[i] && vista(O, V[k][0], V[k][1], V[i][0], V[i][1], RP + .5)) { D[i] = d; C[i] = k; } } }
+  const R = []; for (let k = 1; k; k = C[k]) R.unshift(V[k]); return R;
+}
+// quanto è pericoloso stare in un punto fra un attimo (via = chi sarà già caduto)
+export function pericolo(M, x, y, via) {
+  let p = 0; for (const e of M.E) { if (via?.has(e.id)) continue; const N = NEMICI[e.k], d = hypot(x - e.x, y - e.y), da = abs(giro(atan2(y - e.y, x - e.x) - e.mira)); if (e.st === 'carica' && e.k !== 'gonzo') { if (N.tiro && e.k !== 'bomba') { if (da < (e.k === 'sayo' ? .6 : .12) && vista(M.O, e.x, e.y, x, y, 3)) p += .5; } else if (N.lancia) { if (distSeg(x, y, e.x, e.y, e.x + cos(e.mira) * N.tiroL, e.y + sin(e.mira) * N.tiroL) < 20) p += 1.2; } else if (N.tiroL && d < N.tiroL + 6 && da < (N.mezzo || 1) + .15) p += 1.2; } else if (N.tiroL && d < N.tiroL) p += .25;
+    if (e.k === 'gonzo' && (e.st === 'mira' || e.st === 'carica') && distSeg(x, y, e.x, e.y, e.x + cos(e.mira) * 500, e.y + sin(e.mira) * 500) < 38) p += 1.5; if (e.st === 'alza' && d < (e.k === 'joken' ? 98 : 80)) p += 1.5; if ((e.k === 'shino' || e.k === 'ren') && (e.st === 'mira' || e.st === 'carica') && distSeg(x, y, e.x, e.y, e.x + cos(e.mira) * 155, e.y + sin(e.mira) * 155) < 34) p += 1.4; if (e.filo && !via?.has(-e.id)) for (let i = 1; i < e.filo.length; i++) if (distSeg(x, y, e.filo[i - 1][0], e.filo[i - 1][1], e.filo[i][0], e.filo[i][1]) < 36) { p += 1.5; break; } }
+  for (const f of M.F) if (!f.mia) { const t = max(0, ((x - f.x) * f.vx + (y - f.y) * f.vy) / (f.vx * f.vx + f.vy * f.vy)); if (t < 1.2 && hypot(f.x + f.vx * t - x, f.y + f.vy * t - y) < 20) p += 1; } for (const b of M.B) if (hypot(x - b.x, y - b.y) < b.r + 12) p += 1.6; return p;
+}
+const provaLinea = (M, W) => { const m = Object.create(M); m.p = { ...M.p, st: 'traccia' }; m.linea = [[M.p.x, M.p.y]]; m.lun = 0; m.ev = []; m.teso = true; for (const w of W) m.punta(w[0], w[1]); m.via_ = m.prevedi(); return m; };
+export function voto(M, W, attento = 1) {
+  const m = provaLinea(M, W); if (m.lun < 17) return [-9]; const via = new Set(); let v = 0, stop = null, n = 0, bombe = []; for (const o of m.via_) { if (o.r === 'cade') { v += 1 + n++ * .12 + (o.e.k === 'insegna' ? .5 : 0) + (o.e.k === 'corazza' ? .3 : 0); via.add(o.e.id); if (o.e.k === 'bomba') bombe.push(o.e); } else if (o.r === 'laccio') v += .6; else if (o.r === 'ferita') { v += 1.6; via.add(o.e.id); } else if (o.r === 'rompe') v += .5; else if (o.r === 'ferma') { v -= .9; stop = [o.x, o.y]; } else if (o.r === 'ferisce') { v -= 4; stop = [o.x, o.y]; } else if (o.r === 'devia') v += .35; else if (o.r === 'coperto') v -= .05; }
+  for (const e of M.E) if (e.st === 'traccia' && e.filo) { let ta = false; for (let i = 0; i < m.linea.length && !ta; i++) for (let j = 1; j < e.filo.length; j++) if (e.filo[j][2] <= e.fatto && distSeg(m.linea[i][0], m.linea[i][1], e.filo[j - 1][0], e.filo[j - 1][1], e.filo[j][0], e.filo[j][1]) < 6) { ta = true; break; } if (ta) { v += 1.3; via.add(-e.id); } }
+  const [x, y] = stop || m.linea.at(-1); let p = pericolo(M, x, y, via); for (const b of bombe) { if (hypot(x - b.x, y - b.y) < 74) p += 2; for (const e of M.E) if (!via.has(e.id) && hypot(e.x - b.x, e.y - b.y) < 55) v += .5; } if (!M.onde.length && M.E.every(e => via.has(e.id) && e.tagli < 2 || via.has(e.id) && !NEMICI[e.k].capo)) p = 0; return [v - p * attento - m.lun * .0012, p, n];
+}
+// da che parte si entra in ognuno, e da che parte si esce
+function attraversa(e, da, r) {
+  const N = NEMICI[e.k], ap = e.st === 'stordito' || e.st === 'recupero', R = N.r + 12, P = (a, d) => [e.x + cos(a) * d, e.y + sin(a) * d]; let a = atan2(da[1] - e.y, da[0] - e.x);
+  if (!ap) { const g = giro(a - e.a), m = e.k === 'iwakage' ? 2.1 : e.scudo || e.k === 'gonzo' ? 1.75 : e.k === 'lancia' ? 1 : 0; if (m && abs(g) < m) { const v = g < 0 ? -1 : 1, k = r() < .75 ? v : -v, z = e.a + k * (m + r() * .7), giri = []; let q = k === v ? abs(g) : -abs(g); for (q += .7; q < m; q += .7) giri.push(P(e.a + k * q, R + 14)); return [...giri, P(z, R + 10), [e.x, e.y], P(z + PI, R)]; } if (e.k === 'joken') { const z = e.varco + (r() - .5) * .9; if (abs(giro(a - z)) > 1.2) { const v = giro(z - a) > 0 ? 1 : -1; const giri = []; for (let q = .8; q < abs(giro(z - a)); q += .8) giri.push(P(a + v * q, R + 18)); return [...giri, P(z, R + 14), [e.x, e.y], P(z + PI, 4)]; } return [P(z, R + 6), [e.x, e.y]]; } }
+  const fuori = P(a + PI + (r() - .5) * .8, R + 6 + r() * 60); return N.tagli === 2 && e.tagli === 2 ? [[e.x, e.y], fuori, P(a + PI + .5, R + 6), [e.x, e.y], P(a, R + 6)] : [[e.x, e.y], fuori];
+}
+export function pianifica(M, r, n, attento) {
+  const p = M.p, T = M.E.filter(e => e.st !== 'entra' && e.st !== 'sparito' && e.st !== 'salta'); let best = null, bv = -1e9; const prova = W => { const v = voto(M, W, attento); if (v[0] > bv) { bv = v[0]; best = W; best.n = v[2]; best.p = v[1]; } }, dritta = M.lama.dritta;
+  for (let i = 0; i < n && T.length; i++) { let c = [p.x, p.y], res = p.filo, W = []; const R = T.slice(), k = 1 + floor(r() * min(5, R.length)); for (let j = 0; j < k && R.length && res > 20; j++) { R.sort((a, b) => hypot(a.x - c[0], a.y - c[1]) * (a.k === 'insegna' ? .4 : 1) - hypot(b.x - c[0], b.y - c[1]) * (b.k === 'insegna' ? .4 : 1)); const e = R.splice(r() < .6 ? 0 : floor(r() * min(4, R.length)), 1)[0]; if (dritta) { const a = atan2(e.y - c[1], e.x - c[0]), d = hypot(e.x - c[0], e.y - c[1]) + 30 + r() * 170; W = [[max(12, min(LA - 12, c[0] + cos(a) * d)), max(12, min(LU - 12, c[1] + sin(a) * d))]]; break; } for (const w of attraversa(e, c, r)) { w[0] = max(12, min(LA - 12, w[0])); w[1] = max(12, min(LU - 12, w[1])); const S = strada(M, c, w); for (const s of S) { res -= hypot(s[0] - c[0], s[1] - c[1]); W.push(s); c = s; } } } if (W.length) prova(W); }
+  const qui = pericolo(M, p.x, p.y); if (qui > .4) for (let i = 0; i < 10; i++) { const a = r() * TAU, d = 50 + r() * 90; prova([[max(12, min(LA - 12, p.x + cos(a) * d)), max(12, min(LU - 12, p.y + sin(a) * d))]]); } return { W: best, v: bv, qui };
+}
+const ragiona = ({ n, v, attesa, attento, mano, soglia = .55 }) => seme => { const r = semina(seme), D = new Dito(v); let t = attesa * .6; return (M, dt) => { if (!D.libero) return D.muovi(M, dt); if ((t -= dt) > 0 || !M.puo) return; const k = pianifica(M, r, n, attento); if (k.W && (k.v > soglia || (k.qui > .4 && k.v > -k.qui))) { D.via(M, k.W.map(([a, b]) => [a + (r() - .5) * mano, b + (r() - .5) * mano])); t = attesa * (.7 + r() * .6); } else t = .09; }; };
+export const PILOTI = {
+  fermo: () => () => { },
+  tieni: s => { const r = semina(s); let a = 0; return M => { if (M.puo) M.giu(); if (M.p.st === 'traccia') { a += (r() - .5) * .5; const T = M.punto; M.punta(T[0] + cos(a) * 3, T[1] + sin(a) * 3); } }; }, // dito sempre giù
+  caso: s => { const r = semina(s), D = new Dito(700); let t = .3; return (M, dt) => { if (!D.libero) return D.muovi(M, dt); if ((t -= dt) > 0 || !M.puo) return; D.via(M, Array.from({ length: 1 + floor(r() * 3) }, () => [r() * LA, r() * LU])); t = .2 + r() * .7; }; },
+  scarabocchio: s => { const r = semina(s), D = new Dito(1100); return (M, dt) => { if (!D.libero) return D.muovi(M, dt); if (!M.puo || M.p.filo < 120) return; const W = [], cx = M.p.x, cy = M.p.y; for (let i = 0; i < 14; i++) W.push([max(12, min(LA - 12, cx + (r() - .5) * 230)), max(12, min(LU - 12, cy + (r() - .5) * 230))]); D.via(M, W); }; },
+  dritto: s => { const r = semina(s), D = new Dito(700); let t = .3; return (M, dt) => { if (!D.libero) return D.muovi(M, dt); if ((t -= dt) > 0 || !M.puo) return; let b, m = 1e9; const p = M.p; for (const e of M.E) { const d = hypot(e.x - p.x, e.y - p.y); if (d < m && e.st !== 'entra') { m = d; b = e; } } if (!b || M.p.filo < min(m + 30, 200)) return; const a = atan2(b.y - p.y, b.x - p.x); D.via(M, [[p.x + cos(a) * (m + 34), p.y + sin(a) * (m + 34)]]); t = .3 + r() * .15; }; },
+  discreto: ragiona({ n: 6, v: 420, attesa: .7, attento: .5, mano: 14 }),
+  bravo: ragiona({ n: 26, v: 900, attesa: .24, attento: 1.1, mano: 3 }),
+  maestro: ragiona({ n: 60, v: 1200, attesa: .12, attento: 1.4, mano: 0 }),
+};

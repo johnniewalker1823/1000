@@ -7,10 +7,10 @@ export const ARMI = {
   spina: { n: 'Dardi', v: 1700, d: 6, g: 1700, en: 0, ric: .26, c: 3 }, brace: { n: 'Lampi', v: 1500, d: 10, g: 1500, en: 0, ric: .36, c: 4 }, torre: { n: 'Torretta', v: 1500, d: 8, g: 2000, en: 0, ric: .5, c: 4 }, nostra: { n: 'Torretta', v: 1700, d: 9, g: 2000, en: 0, ric: .5, c: 0 },
 };
 export const MISSILI = {
-  dardo: { n: 'Dardo', b: 'DRD', v: 950, d: 130, vita: 4, gir: 0, agg: 0, t: 'Razzo senza guida: va dritto dove punta il muso. Buono contro navi grandi o da vicino.' },
-  brace: { n: 'Brace', b: 'BRC', v: 780, d: 95, vita: 7, gir: 1.5, agg: 1.1, coda: 1, t: 'Cerca il calore dei motori: si aggancia solo a chi mostra la coda.' },
-  vista: { n: 'Vista', b: 'VST', v: 820, d: 105, vita: 8, gir: 1.7, agg: 2.2, t: 'Riconosce la sagoma: tieni il bersaglio nel mirino finché il quadro si chiude, poi insegue da ogni lato.' },
-  segugio: { n: 'Segugio', b: 'SEG', v: 720, d: 80, vita: 7, gir: 1.35, agg: 0, solo: 1, t: 'Lascialo andare e sceglie da sé il nemico più vicino. Nessun aggancio, meno danno.' },
+  dardo: { n: 'Dardo', b: 'DRD', v: 1500, d: 190, dn: 130, vita: 4, gir: 0, agg: 0, t: 'Razzo senza guida: va dritto dove punta il muso. Buono contro navi grandi o da vicino.' },
+  brace: { n: 'Brace', b: 'BRC', v: 780, d: 150, dn: 95, vita: 7, gir: 1.5, agg: 1.1, coda: 1, t: 'Cerca il calore dei motori: si aggancia solo a chi mostra la coda.' },
+  vista: { n: 'Vista', b: 'VST', v: 820, d: 160, dn: 105, vita: 8, gir: 1.7, agg: 2.2, t: 'Riconosce la sagoma: tieni il bersaglio nel mirino finché il quadro si chiude, poi insegue da ogni lato.' },
+  segugio: { n: 'Segugio', b: 'SEG', v: 720, d: 100, dn: 80, vita: 7, gir: 1.35, agg: 0, solo: 1, t: 'Lascialo andare e sceglie da sé il nemico più vicino. Nessun aggancio, meno danno.' },
   siluro: { n: 'Siluro Maglio', b: 'MGL', v: 560, d: 620, vita: 11, gir: .5, agg: 2.6, grosse: 1, t: 'Lento, enorme, solo contro le navi grandi. Va sganciato da vicino.' },
 };
 const el = (x, y, z, a, b, c) => [x, y, z, a, b, c];
