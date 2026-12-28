@@ -1,0 +1,29 @@
+// Chi gioca da solo, per le prove: vede quello che si vede in cabina e muove gli stessi comandi, con i riflessi e il pollice che gli si danno.
+import { NAVI, ARMI } from './navi.js'; import { V, lim, locale, dist, anticipo } from './volo.js';
+export const TIPI = { fermo: null, tieni: { tieni: 1 }, caso: { caso: 1 }, discreto: { rit: .32, tr: .17, err: .05, guarda: .75, pb: .3, mis: .6, sch: .35 }, bravo: { rit: .19, tr: .07, err: .02, guarda: .3, pb: .35, mis: 1, sch: .5 } };
+export function pilota(tipo, d, schema = 'fissa') {
+  const T = TIPI[tipo], S = { x: 0, y: 0, man: 1, fuoco: false, pb: false }, coda = []; let pros = 0, nm = 0, sch = 0, sx = 0, sy = 0, dz = [0, 0], man = 1, bl = 0;
+  const f = (v, dt) => {
+    const s = v.mio; if (!s) return S; if (v.puoCasa && v.attracca()) return S; if (tipo === 'fermo') { if (v.puoRotta) v.salta(); return S; }
+    if (v.puoRotta) { v.salta(); if (v.puoCasa) { v.attracca(); } } if (T.tieni) { S.fuoco = true; return S; }
+    if (T.caso) { if ((pros -= dt) < 0) { pros = .3 + d() * .9; S.x = d() * 2 - 1; S.y = d() * 2 - 1; S.fuoco = d() < .5; S.pb = d() < .1; S.man = .4 + d() * .6; if (d() < .05) v.lancia(); if (d() < .1) v.bersaglio(); } return S; }
+    if ((nm -= dt) < 0) { nm = 2 + d() * 3; const b = v.nave(s.tg); const mio = v.N.filter(q => q.lato && !q.intoc && !NAVI[q.k].gr).sort((a, b) => dist(a, s) - dist(b, s))[0]; if (!b || mio && NAVI[b.k].gr && dist(mio, s) < 2200) { if (mio) v.bersaglia(mio.id); } const g = v.N.find(q => q.gre); if (g && g.ord === 'forma' && v.pericolo) v.ordina('libero'); }
+    const b = v.nave(s.tg), q = v.qui, st = v.st; let meta = null, tiro = 0, vic = 0; S.pb = false; man = 1;
+    if (q?.fa === 'recupera' && st?.arr && !v.caccia.length) { const c = v.nave(st.ami[0]); if (c) { meta = V.s(c.p, s.p); man = lim(V.l(meta) / 1200, .5, 1); } } else if (q?.fa === 'esplora' && st?.arr && !v.caccia.length) { const c = v.nave(st.ids[0]); if (c) { meta = V.s(c.p, s.p); const D = V.l(meta); man = D < 700 ? .3 : 1; if (D < 420) meta = V.k(meta, -1); } }
+    else if (b) { const A = ARMI[NAVI[s.k].armi[0][0]], D = dist(b, s), B = NAVI[b.k]; meta = anticipo(s, b, v.velColpo(s)); if (B.gr) { const lato = locale(b, V.s(s.p, b.p)); meta = V.s(V.a(b.p, V.k(b.f, lim(lato[2], -B.forma[0][5] * .5, B.forma[0][5] * .5))), s.p); if (bl > 0) { bl -= dt; meta = V.a(V.k(V.n(meta), -.8), V.a(V.k(s.u, dz[0]), V.k(V.x(s.u, s.f), dz[1]))); } else if (D < B.r * .7 + 230) { bl = 2.6; dz = [d() - .5, d() < .5 ? 1 : -1]; } } tiro = D < A.g * .85 && bl <= 0; vic = D; if (!B.gr) { const via = V.p(b.f, V.n(V.s(b.p, s.p))); if (D < 520 && via > .2) man = lim((V.l(b.w) + (D - 330) * .6) / NAVI[s.k].vel, .3, 1); else if (D < 260) man = .4; if (D > 1700 && s.ca > 45 && d() < T.pb) S.pb = true; } else if (D > 2600 && s.ca > 40) S.pb = true; else if (D < 1500 && bl <= 0) man = .5; }
+    else if (q) { meta = V.s(q.p, s.p); } else if (v.nave(v.lev)) meta = V.s(v.nave(v.lev).p, s.p);
+    if (!meta) return S; let l = locale(s, V.n(meta));
+    // scansa sassi e fiancate come farebbe chi guarda davanti a sé
+    for (const a of [...v.S, ...v.N.filter(n => n !== s && NAVI[n.k].gr && (n !== b || bl > 0 && dist(n, s) < 260))]) { const r = V.s(a.p, s.p), R = a.r || NAVI[a.k].forma[0][3] + 60, z = V.p(r, s.f); if (z < 0 || z > 900 + R) continue; const o = V.ak(r, s.f, -z), m = V.l(o); if (m < R + 55 && z < 800 + R) { const L = locale(s, m > 1 ? V.k(o, -1 / m) : s.u), k = lim(1.4 - z / 900, .2, 1); l = [l[0] + L[0] * k, l[1] + L[1] * k, l[2]]; } }
+    // sotto tiro da dietro: scarta
+    const addosso = v.C.some(c => c.l && V.l(V.s(c.p, s.p)) < 500 && V.p(V.n(c.w), s.f) > .3) || s.col > 1.6 && s.sc[1] < s.sc[0] * .6; if (addosso && sch <= 0 && d() < T.sch * dt * 2.5) { sch = 1.3 + d(); dz = [d() < .5 ? -1 : 1, d() * 1.6 - .8]; } if (sch > 0) { sch -= dt; l = [dz[0], dz[1], .2]; if (d() < T.pb * dt * 2) S.pb = s.ca > 25; } if (v.scudi !== undefined && tipo === 'bravo') v.scudi = s.sc[1] < NAVI[s.k].sc * .35 && s.sc[0] > NAVI[s.k].sc * .5 ? 2 : 0;
+    { const o = f.pl; f.pl = l; if (o && sch <= 0) l = [l[0] + (l[0] - o[0]) * T.rit * .7 / dt, l[1] + (l[1] - o[1]) * T.rit * .7 / dt, l[2]]; } // chi guarda prevede dove va il bersaglio
+    const an = Math.atan2(Math.hypot(l[0], l[1]), l[2]), h = Math.hypot(l[0], l[1]) || 1, k = lim(an * 2.9, 0, 1); let x = l[0] / h * k, y = l[1] / h * k; coda.push([v.t, x, y, an]); while (coda.length > 1 && coda[1][0] <= v.t - T.rit) coda.shift(); [, x, y] = coda[0]; const a0 = coda[0][3];
+    // il pollice: errore lento che cambia ogni tanto, più il tremore; la leva mobile perde il centro, il punto toccato va a gradini
+    if ((pros -= dt) < 0) { pros = schema === 'tocca' ? .33 : .12; sx = (d() * 2 - 1) * T.tr * (schema === 'mobile' ? 1.35 : 1); sy = (d() * 2 - 1) * T.tr * (schema === 'mobile' ? 1.35 : 1); if (schema === 'tocca') { S.x = lim(x + sx, -1, 1); S.y = lim(y + sy, -1, 1); } }
+    if (schema !== 'tocca') { const c = 1 - Math.exp(-dt * (schema === 'mobile' ? 14 : 11)); S.x += (lim(x + sx, -1, 1) - S.x) * c; S.y += (lim(y + sy, -1, 1) - S.y) * c; if (Math.hypot(S.x, S.y) < .07) S.x = S.y = 0; } S.man = man; S.fuoco = !!tiro && sch <= 0 && a0 < .075 + 40 / (vic || 1e4) * (b && NAVI[b.k].gr ? 5 : 1) && s.en > 14;
+    if (b && T.mis) { const k = v.missile(s), gr = NAVI[b.k].gr; if (gr && s.mis.siluro > 0) s.sm = 'siluro'; else if (s.sm === 'siluro') { v.cambiaMissile(); } if (k && v.agg >= 1 && d() < dt * 2 * T.mis && (k !== 'siluro' || vic < 1500)) v.lancia(); else if (k === 'segugio' && !gr && vic < 1500 && d() < dt * .1 * T.mis) v.lancia(); else if (k === 'dardo' && a0 < .03 && vic < (gr ? 1200 : 500) && d() < dt * T.mis) v.lancia(); }
+    return S;
+  }; return f;
+}
+export const dado = s => () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
