@@ -17,7 +17,7 @@ export const Comune = Sup => class extends Sup {
   get chiave() { return 'partita:' + this.str; }
   nuova() { return { v: 2, pagina: 'casa', cur: 0, sc: 0, scheda: 'veste', i: 0 }; }
   // una partita salvata con il formato di prima riparte dalla prima schermata: il livello resta
-  avvia() { const v = !this.api.nuova && this.api.load(this.chiave), s = this.s = v && v.pagina && v.v === 2 ? { ...this.nuova(), ...v } : this.vecchia?.(v) || this.nuova(); if (s.tm) s.tm.fatto = s.tm.da === 'prova' && s.E?.votata ? s.tm.fatto : null; const banco = s.pagina === 'banco' || s.pagina === 'tempo' && s.tm?.da === 'banco'; if (!this.PAG[s.pagina] || banco && !this.P || ['prova', 'tempo'].includes(s.pagina) && !banco && !s.E) s.pagina = 'casa'; this.disegna(); }
+  avvia() { const v = !this.api.nuova && this.api.load(this.chiave), s = this.s = v && v.pagina && v.v === 2 ? { ...this.nuova(), ...v } : this.vecchia?.(v) || this.nuova(); if (s.E && s.E.rg !== 2) { delete s.E; delete s.es; } if (s.tm) s.tm.fatto = s.tm.da === 'prova' && s.E?.votata ? s.tm.fatto : null; const banco = s.pagina === 'banco' || s.pagina === 'tempo' && s.tm?.da === 'banco'; if (!this.PAG[s.pagina] || banco && !this.P || ['prova', 'tempo'].includes(s.pagina) && !banco && !s.E) s.pagina = 'casa'; this.disegna(); }
   get str() { return this.api.opt.strum === 'tasti' ? 'tasti' : 'chitarra'; } get kp() { return this.str === 'chitarra' ? 'g' : 'k'; } get si() { return this.api.opt.sigle; }
   sg(a, ton) { return sigla(a, ton, this.si); }
   get vista() { const v = this.api.load('vista:' + this.str); return v === 'spartito' || v === 'tab' && this.str === 'chitarra' ? v : 'strada'; }

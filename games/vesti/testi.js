@@ -36,5 +36,5 @@ export const PAROLE = {
   tab: ['Tablatura', 'Sei linee, una per corda: in alto il mi acuto. Il numero dice quale tasto premere, 0 è la corda a vuoto. I numeri rossi sono la melodia.'],
   strada: ['Disegno', 'Più in alto è più acuto, più lungo è più tenuto. Rosso la melodia, verde l’accordo. Sulla tastiera il blu è la mano sinistra.'],
 };
-export const ESITI = { bene: ['Regge', 'Funziona', 'Suona bene', 'Sta in piedi'], perfetto: 'Il minimo possibile', quasi: ['Ci sei quasi', 'Manca poco'], male: ['Non ancora', 'Qualcosa non torna'] };
+export const ESITI = { bene: ['Giusto', 'Esatto', 'Giusto', 'Suona bene'], perfetto: 'Il minimo possibile', quasi: ['Ci sei quasi', 'Manca poco'], male: ['Non è questo', 'Sbagliato'] };
 export const FONTI = 'Le melodie antiche sono di pubblico dominio. Accordi di base scritti per questo gioco.';

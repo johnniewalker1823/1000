@@ -6,7 +6,7 @@ const { max, min, abs } = Math; export { sigla, ruolo, diCasa, GRADI, TIPI, elen
 const mod = x => ((x % 12) + 12) % 12;
 export const nome = (m, k) => nameOf(m, k.pc, !!k.min);
 // una nota chiamata per quello che fa dentro l'accordo
-const nota = (a, i, k) => notaDi(a, i, k) ?? nome(mod(a.r + i), k);
+export const nota = (a, i, k) => notaDi(a, i, k) ?? nome(mod(a.r + i), k);
 // ---- quali accordi si possono scegliere, dal più semplice al più ricco
 const GR = { 3: [[[0, ''], [5, ''], [7, '']], [[0, 'm'], [5, 'm'], [7, '']]], 6: [[[0, ''], [2, 'm'], [4, 'm'], [5, ''], [7, ''], [9, 'm']], [[0, 'm'], [3, ''], [5, 'm'], [7, ''], [8, ''], [10, '']]], 7: [[[0, 'maj7'], [2, 'm7'], [4, 'm7'], [5, 'maj7'], [7, '7'], [9, 'm7'], [11, 'm7b5']], [[0, 'm7'], [2, 'm7b5'], [3, 'maj7'], [5, 'm7'], [7, '7'], [8, 'maj7'], [10, '7']]] };
 export const tavolozza = (k, n) => GR[n][k.min ? 1 : 0].map(([d, q]) => ({ r: mod(k.pc + d), q }));
