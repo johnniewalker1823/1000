@@ -261,7 +261,8 @@ const pt = s => { const m = s.match(/^([+-])(\d+|X)\/([+-])(\d+|X)$/); if (!m) r
 const QUELLA = /\b(?:that (?:creature|card|permanent|artifact|land|spell|token)|those (?:creatures|cards|permanents|tokens|lands)|they|them)\b/, ESSA = /~|\b(?:it|its|itself)\b/;
 const conQuel = f => (s, x) => { if (!x || typeof s !== 'string' || x.it && x.it.r !== 'self' || !QUELLA.test(s) || ESSA.test(s)) return f(s, x); const v = x.it, q = quel(x); x.it = q; const r = f(s, x); if (x.it === q) x.it = v; return r; };
 export const una = (s, x) => conQuel(una1)(s, x), quanto = (s, x) => conQuel(quanto1)(s, x), cond = (s, x) => conQuel(cond1)(s, x);
-function una1(s, x) {
+let passi = 0; // una frase lunghissima si può dividere in troppi modi: dopo un po' si rinuncia
+function una1(s, x) { if (++passi > 1500) return null;
   s = s.trim().replace(/\.$/, ''); if (!s) return []; const salva = () => [x.tg.length, x.it, x.pp, x.altra], torna = z => { x.tg.length = z[0]; x.it = z[1]; x.pp = z[2]; x.altra = z[3]; }; let m, o, q, e;
   const prova = fn => { const z = salva(), r = fn(); if (!r) torna(z); return r; };
   s = s[0].match(/[A-Z]/) && !/^(X|~)/.test(s) ? s : s; const basso = s[0].toLowerCase() + s.slice(1);
@@ -381,17 +382,33 @@ function statica0(s, x, C) {
 /* ---------- la carta ---------- */
 const PULISCI = (t, C) => { const nomi = [C.name, C.name.split(' // ')[0]], c = C.name.split(',')[0]; if (/Legendary/.test(C.type_line || '') && c !== C.name) nomi.push(c); if (/Legendary/.test(C.type_line || '') && / (of|the) /.test(C.name)) nomi.push(C.name.split(/ (?:of|the) /)[0]); t = t.replace(/ ?\([^()]*\)/g, ''); for (const n of nomi) if (n && n !== '~') t = t.replace(new RegExp(`(?<![A-Za-z])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z])`, 'g'), '~'); return t.replace(/\b[Tt]his (?:creature|artifact|enchantment|land|permanent|Aura|Equipment|Vehicle|card|spell|token|Saga|Class|Spacecraft|planeswalker|Case)\b/g, '~').replace(/−/g, '-').replace(/’/g, "'").replace(/ {2,}/g, ' '); };
 const ABW = /^(?:[A-Z][A-Za-z'’!-]*(?: (?:[a-zA-Z'’!-]+))*) — (?=(?:When|Whenever|At the|As long as|If|~|You|\{|This|Target|Destroy|Creatures|Draw|During|Each|Sacrifice|Exile|Tap|Discard|Pay|Choose|Return|Put|Create|Enchanted|Equipped))/;
-export function leggi(C) {
+export function leggi(C) { passi = 0;
   if (C.faces?.length === 2) return facce(C);
   const [sx, dx = ''] = (C.type_line || '').split(' — '), T = sx.split(' '), R = { n: C.name, c: C.mana_cost || '', su: T.filter(t => SUPER.has(t)), ty: T.filter(t => TIPI.includes(t)), st: dx.split(' ').filter(Boolean), p: C.power == null ? null : /^\d+$/.test(C.power) ? +C.power : C.power, t: C.toughness == null ? null : /^\d+$/.test(C.toughness) ? +C.toughness : C.toughness, l: C.loyalty == null ? null : +C.loyalty, ...(C.preparata ? { preparata: 1 } : {}), kw: {}, ab: [], no: [] };
   R.co = C.colors || [...new Set((R.c.match(/[WUBRG]/g) || []))]; const mag = R.ty.includes('Instant') || R.ty.includes('Sorcery'); const MAG0 = MAG; MAG = mag; let t = PULISCI(C.oracle_text || '', C); if (R.p === '*' || R.t === '*') { if (!/~'s power (?:and toughness are|is)/.test(t)) R.no.push('*'); R.p = R.p === '*' ? 0 : R.p; R.t = R.t === '*' ? 0 : R.t; } if (typeof R.p === 'string' || typeof R.t === 'string' || Number.isNaN(R.l)) R.no.push('p/t');
   // unisce le righe con i punti elenco a quella che le introduce
   const L = []; for (const r of t.split('\n')) { if (/^•/.test(r) && L.length) L[L.length - 1] += '\n' + r; else if (r.trim()) L.push(r.trim()); }
-  const V = blocchi(L, R, C); if (!V) R.no.push(...L); else for (const r of V) { const n0 = R.ab.length; if (!riga(r, R, mag, C)) R.no.push(r); else if (/(?:return|put|exile) ~ from your graveyard/i.test(r)) for (const a of R.ab.slice(n0)) if ((a.k === 'trig' && !a.ev.some(e => e.self) || a.k === 'act') && !a.z) a.z = 'gy'; } if (/\{(?:S|H[WUBRG]|½|∞|[YZ]|CHAOS|TK|D|L|P)\}/.test(R.c + JSON.stringify(R.ab.map(a => a.c?.mana || '')))) R.no.push('mana particolare');
+  const V = blocchi(L, R, C); if (!V) R.no.push(...L); else for (const r of V) { const n0 = R.ab.length; const oks = riga(r, R, mag, C); for (const a of R.ab.slice(n0)) if (a.k === 'act') a.q = r; if (!oks) R.no.push(r); else if (/(?:return|put|exile) ~ from your graveyard/i.test(r)) for (const a of R.ab.slice(n0)) if ((a.k === 'trig' && !a.ev.some(e => e.self) || a.k === 'act') && !a.z) a.z = 'gy'; } if (/\{(?:S|H[WUBRG]|½|∞|[YZ]|CHAOS|TK|D|L|P)\}/.test(R.c + JSON.stringify(R.ab.map(a => a.c?.mana || '')))) R.no.push('mana particolare');
   for (const a of R.ab) if (a.e?.some(e => e.op === 'mana' && e.m?.solo) && !(a.mana && !a.c.mana && !a.c.sac && !a.c.scarta && !a.c.togli && !a.c.tappa && !a.c.esilia && !a.c.en && !a.c.metti && !a.c.manoself)) R.no.push('mana vincolato');
   // magie: tutte le righe d'effetto diventano una sola abilità
   const sp = R.ab.filter(a => a.k === 'spell'); if (sp.length > 1) { if (sp.some(a => a.modi)) R.no.push('più scelte'); else { const u = { k: 'spell', tg: [], e: [] }; for (const a of sp) { const d = u.tg.length; u.e.push(...sposta(a.e, d)); u.tg.push(...a.tg); } R.ab = [...R.ab.filter(a => a.k !== 'spell'), u]; } }
-  R.ab = JSON.parse(JSON.stringify(R.ab).replace(/"(c|ctr)":"loyalty"/g, '"$1":"lealta"')); if (JSON.stringify(R).includes('{"r":"no"}')) R.no.push('riferimento incerto'); if (/"da":\{"r":"gruppo"/.test(JSON.stringify(R.ab))) R.no.push('danni di un gruppo'); for (const c of ['Battle']) if (R.ty.includes(c)) R.no.push(c); MAG = MAG0; return R;
+  R.ab = JSON.parse(JSON.stringify(R.ab).replace(/"(c|ctr)":"loyalty"/g, '"$1":"lealta"')); if (JSON.stringify(R).includes('{"r":"no"}')) R.no.push('riferimento incerto'); if (/"da":\{"r":"gruppo"/.test(JSON.stringify(R.ab))) R.no.push('danni di un gruppo'); for (const c of ['Battle']) if (R.ty.includes(c)) R.no.push(c); if (C.faces?.length > 2) R.no.push('più facce'); coerenza(R, mag); MAG = MAG0; return R;
+}
+// riferimenti che non possono stare in piedi: «la carta sacrificata» senza un sacrificio nel costo, «quella creatura» in un effetto continuo di una carta che non è una creatura
+const PAGA = ['sac', 'scarta', 'esilia', 'rimanda', 'tappa', 'esiliamano', 'scartaself', 'sacself', 'togli', 'ninja'];
+const DICREA = ['kw', 'pw', 'tgh', 'ct', 'senzakw'], haCrea = f => f.ty?.includes('Creature') || f.or?.some(haCrea);
+const aggiusta = (v, tg) => {
+  if (Array.isArray(v)) return v.forEach(x => aggiusta(x, tg)); if (!v || typeof v !== 'object') return; if (Array.isArray(v.tg)) tg = v.tg;
+  // «artefatto, incantesimo o creatura con volare»: volare e la forza riguardano solo la creatura
+  if (v.or && v.or.some(haCrea) && v.or.some(o => (o.ty || o.st) && !haCrea(o))) for (const k of DICREA) if (v[k] !== undefined) { for (const o of v.or) if (haCrea(o)) o[k] = v[k]; delete v[k]; }
+  // «quel giocatore sacrifica una creatura: la forza di quella creatura» è della creatura, non del giocatore
+  if (Array.isArray(v.e)) { let dopo = 0; for (const [i, o] of v.e.entries()) { if (dopo) v.e[i] = JSON.parse(JSON.stringify(o), (k, w) => w && w.val && w.di?.r === 't' && tg?.[w.di.i]?.f?.p ? { ...w, di: { r: 'ult' } } : w); if (o.op === 'sacrificio') dopo = 1; } }
+  Object.values(v).forEach(x => aggiusta(x, tg));
+};
+function coerenza(R, mag) {
+  aggiusta(R.ab, null);
+  const altri = R.kickx || /"(?:sac|scarta|esilia|esiliamano)"/.test(JSON.stringify([R.extra, R.extraO, R.alt]) || ''); for (const [i, a] of R.ab.entries()) { const j = JSON.stringify(a); if (j.includes('"r":"costo"') && !PAGA.some(k => a.k === 'act' && a.c[k]) && !altri) { if (a.k === 'spell' && a.tg?.length === 1 && a.tg[0].f.z === 'gy') R.ab[i] = JSON.parse(j.replaceAll('{"r":"costo"}', '{"r":"t","i":0}')); else R.no.push('riferimento incerto'); }
+    if (a.k === 'stat' && a.self && !mag && !R.ty.includes('Creature') && !R.st.some(t => ['Vehicle', 'Spacecraft'].includes(t)) && a.se?.n?.ty?.includes('Creature') && (a.p || a.t || a.kw) && !/diventa|typiu/.test(JSON.stringify(R.ab))) { delete a.self; a.f = a.se.n; } }
 }
 const sposta = (e, d) => d ? JSON.parse(JSON.stringify(e), (k, v) => v && (v.r === 't' || v.p === 't') && typeof v.i === 'number' ? { ...v, i: v.i + d } : v) : e;
 // carte con due facce: la prima è la carta, la seconda sta in `retro`; `gioca2` se si può giocare direttamente anche la seconda
@@ -402,7 +419,7 @@ function facce(C) {
   if (tipo === 'modal_dfc') A.gioca2 = 1; if (tipo === 'adventure') { A.gioca2 = 1; B.avventura = 1; if (/Omen/.test(b.type_line)) B.presagio = 1; } if (tipo === 'split') { if (/^Aftermath/m.test(b.oracle_text || '')) { A.dopo = 1; B.dopo2 = 1; } else A.gioca2 = 1; A.vmsomma = A.c + B.c; B.vmsomma = A.vmsomma; } if (tipo === 'prepare') A.prep = 1; A.retro = B; return A;
 }
 const corpo = (t, x) => { // un corpo d'effetto, anche con scelta fra modi
-  t = t.replace(/^(?:If [^\n]*)$/m, z => z); let m; if (m = t.match(/^(?:(You may )?[Cc]hoose (one|two|one or both|one or more|up to one|up to two|three|any number)(?: that hasn't been chosen)?(?:\. (?:You may choose the same mode more than once\.)?)?(?: —)?\.?)\n([\s\S]+)$/)) { if (/hasn't been chosen|same mode/.test(t)) return null; const modi = []; for (const r of m[3].split('\n')) { const y = { ...x, tg: [], it: x.it, pp: x.pp }; const z = r.replace(/^• ?/, '').replace(/^(?:\{[^}]+\})+ — /, '§').replace(/^[A-Z][\w' !-]+ — /, ''); if (z[0] === '§') return null; const e = frasi(z, y); if (!e || !e.length) return null; modi.push({ e, tg: y.tg }); } const k = m[2]; return { modi, min: /up to|any/.test(k) || m[1] ? 0 : /^(two)$/.test(k) ? 2 : k === 'three' ? 3 : 1, max: { one: 1, two: 2, 'one or both': 2, 'one or more': modi.length, 'up to one': 1, 'up to two': 2, three: 3, 'any number': modi.length }[k], e: [], tg: [] }; }
+  t = t.replace(/^(?:If [^\n]*)$/m, z => z); let m; if (m = t.match(/^(?:(You may )?[Cc]hoose (one|two|one or both|one or more|up to one|up to two|three|any number)(?: that hasn't been chosen)?(?:\. (?:You may choose the same mode more than once\.)?)?(?: —)?\.?)\n([\s\S]+)$/)) { if (/hasn't been chosen|same mode/.test(t)) return null; const modi = []; for (const r of m[3].split('\n')) { const y = { ...x, tg: [], it: x.it, pp: x.pp }; const z = r.replace(/^• ?/, '').replace(/^(?:\{[^}]+\})+ — /, '§').replace(/^[A-Z][\w' !-]+ — /, ''); if (z[0] === '§') return null; const e = frasi(z, y); if (!e || !e.length) return null; modi.push({ e, tg: y.tg, tx: r.replace(/^• ?/, '') }); } const k = m[2]; return { modi, min: /up to|any/.test(k) || m[1] ? 0 : /^(two)$/.test(k) ? 2 : k === 'three' ? 3 : 1, max: { one: 1, two: 2, 'one or both': 2, 'one or more': modi.length, 'up to one': 1, 'up to two': 2, three: 3, 'any number': modi.length }[k], e: [], tg: [] }; }
   if (/\n/.test(t)) return null; const e = frasi(t, x); return e && e.length ? { e, tg: x.tg } : null; };
 function riga(r, R, mag, C) {
   let m, x, e; if (!/^(?:Boast|Exhaust|Power-up|Forecast|Channel|Max speed|Kicker|Flashback|Ward|Equip|Escape|Cumulative upkeep|Solved|To solve|Companion|I|II|III|IV|V|VI|VII)(?:,| —)/.test(r)) r = r.replace(ABW, ''); const u = r.replace(/\.$/, ''), nuovo = o => ({ tg: [], it: null, pp: null, ...o });
