@@ -1,7 +1,7 @@
 {
  "order": 2,
  "title": "Eclissi",
- "family": "fabio",
+ "family": "strategia", "fabio": true,
  "tags": ["Archon", "Commodore 64", "C64", "strategia", "scacchiera", "arena", "duello", "luce e buio", "fantasy", "due giocatori", "pixel", "retro"],
  "blurb": "Una scacchiera che si schiara e si scurisce, due eserciti di creature, e ogni casella contesa si combatte dal vivo.",
  "how": [
