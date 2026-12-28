@@ -446,10 +446,10 @@
   "blurb": "Una portastormi, otto compagni di volo e un nemico che avanza. Si combatte dalla cabina, e la guerra cambia strada secondo come va.",
   "how": [
    "Pollice sinistro sulla cloche, pollice destro su Fuoco. La manetta accanto alla cloche regola la velocità, «Spinta» accende il postbruciatore finché la tieni premuta.",
-   "Il cerchio giallo dice dove sarà il nemico quando arriva il colpo: portalo nel mirino e spara a raffiche brevi. L’energia dei cannoni finisce, e serve anche agli scudi.",
+   "Il cerchio giallo dice dove sarà il nemico quando arriva il colpo: portalo nel mirino e spara a raffiche brevi. L’energia dei cannoni finisce, e gli scudi tornano più in fretta se ne lasci un po’.",
    "Quando la strada è libera «Rotta» si accende: il pilota automatico porta al punto dopo, e alla fine a casa.",
    "Con «Radio» dai ordini a chi vola con te. Ognuno ha il suo carattere, può disubbidire, ricorda come l’hai trattato e può non tornare.",
-   "I missili si agganciano tenendo il bersaglio davanti. Il Brace vuole la coda, il siluro solo navi grandi, il Segugio fa da sé.",
+   "I missili si agganciano tenendo il bersaglio davanti. Il Brace vuole la coda, il siluro solo navi grandi, il Segugio fa da sé, il Dardo va dritto e colpisce forte da vicino. Chi vola dritto viene colpito: vira e usa «Spinta».",
    "Perdere una missione non chiude la partita: la Levante ripiega e la guerra continua altrove. Dodici sistemi, sei finali.",
    "Tocca uno strumento della cabina per sapere che cosa dice. La partita si salva anche a metà di un combattimento."
   ],
@@ -20451,6 +20451,85 @@
   ],
   "muto": true,
   "nato": 1798461114
+ },
+ {
+  "id": "filo",
+  "order": 1515,
+  "title": "Il filo della spada",
+  "family": "proiettili",
+  "tags": [
+   "Katana ZERO",
+   "One Finger Death Punch",
+   "Superhot",
+   "Ronin",
+   "Severed",
+   "Fruit Ninja",
+   "samurai",
+   "spada",
+   "tempo rallentato",
+   "Giappone",
+   "un dito",
+   "azione"
+  ],
+  "blurb": "Il tempo rallenta, tracci una linea fra i nemici, alzi il dito: un lampo, e cadono.",
+  "how": [
+   "Appoggia il dito dove vuoi: il tempo rallenta e il filo, partendo da chi ha la spada, segue il dito.",
+   "Alza il dito: chi ha la spada percorre il filo in un lampo e taglia tutto quello che tocca.",
+   "Il filo ha una lunghezza e ricresce. Anche il respiro finisce: allora il tempo torna normale mentre tracci.",
+   "Arco azzurro: di lì la lama viene fermata, girale attorno. Alla lancia non andare mai contro di punta.",
+   "Una freccia incrociata dal filo torna a chi l’ha tirata.",
+   "Le lame non sono una più forte dell’altra: cambiano il modo di giocare."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "strada",
+      "La strada per il castello"
+     ],
+     [
+      "infinita",
+      "Senza fine"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "dito",
+    "label": "Il dito",
+    "values": [
+     [
+      "lontano",
+      "Dove vuoi: il filo lo segue"
+     ],
+     [
+      "sotto",
+      "Sul filo: la punta sta sotto il dito"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "nato": 1798471157
  },
  {
   "id": "dite",
