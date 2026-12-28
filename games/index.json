@@ -32186,6 +32186,130 @@
   "nato": 1798481370
  },
  {
+  "id": "vessilli",
+  "order": 2624,
+  "title": "Vessilli",
+  "family": "strategia",
+  "tags": [
+   "generals.io",
+   "generals",
+   ".io",
+   "strategia",
+   "tempo reale",
+   "conquista",
+   "nebbia",
+   "castelli",
+   "squadre"
+  ],
+  "blurb": "Una rocca, una valle coperta di nebbia: allarga la tua terra e trova la rocca degli altri prima che trovino la tua.",
+  "how": [
+   "Trascina il dito da una tua casella: i soldati seguono il percorso, una casella per passo. In ogni casella ne resta uno di guardia.",
+   "La rocca e i borghi danno un soldato ogni due passi. All’adunata, ogni 50 passi, ne arriva uno in ogni tua casella: più terra, più soldati.",
+   "Vince lo scontro chi ha più soldati, e ne restano quanti ne avanzano. A parità tiene chi difende.",
+   "Vedi solo le caselle vicine alle tue. Dalle torri si vede lontano. Nella nebbia monti, borghi e torri hanno la stessa sagoma.",
+   "Chi prende una rocca prende tutto il regno, con metà dei soldati. Se cade la tua, è finita.",
+   "La palude si mangia un soldato ogni due passi.",
+   "Per guardare altrove trascina sulla piantina, oppure usa due dita sulla valle. Un dito solo muove sempre e solo i soldati.",
+   "Le casate vedono quello che vedresti tu al loro posto, e muovono una colonna per passo come te. Ottilia si allarga in fretta, Tebaldo attacca presto, Milena vuole i borghi, Corrado difende e risponde, Isotta morde i confini, Gerlando raduna una colonna sola."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa giocare",
+    "values": [
+     [
+      "duello",
+      "Uno contro uno"
+     ],
+     [
+      "tutti",
+      "Tutti contro tutti"
+     ],
+     [
+      "squadre",
+      "Due contro due"
+     ],
+     [
+      "sfide",
+      "Dodici sfide"
+     ],
+     [
+      "impara",
+      "Partita guidata"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "mappa",
+    "label": "Valle",
+    "values": [
+     [
+      "caso",
+      "Sempre nuova"
+     ],
+     [
+      "fiume",
+      "Tre ponti"
+     ],
+     [
+      "lago",
+      "Attorno al lago"
+     ],
+     [
+      "croce",
+      "Le quattro valli"
+     ],
+     [
+      "passi",
+      "I passi alti"
+     ],
+     [
+      "palude",
+      "La grande palude"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Ritmo",
+    "values": [
+     [
+      "calmo",
+      "Calmo"
+     ],
+     [
+      "normale",
+      "Normale"
+     ],
+     [
+      "svelto",
+      "Svelto"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "nato": 1798483657
+ },
+ {
   "id": "tombola",
   "order": 2701,
   "title": "Tombola",
