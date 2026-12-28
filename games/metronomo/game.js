@@ -41,7 +41,7 @@ export default class {
       text(g, 'in ritardo', x0, y - H * .17, 15, ink, 'left', 400); text(g, 'in anticipo', x0, y + H * .17, 15, ink, 'left', 400);
       g.beginPath(); let pen = false; r.errs.forEach((e, i) => { if (e === null) { pen = false; return; } const x = x0 + w * (i + .5) / r.errs.length, yy = y - clamp(e, -.15, .15) * sc; pen ? g.lineTo(x, yy) : g.moveTo(x, yy); pen = true; }); g.lineWidth = 3; g.stroke();
       r.errs.forEach((e, i) => { const x = x0 + w * (i + .5) / r.errs.length; if (e === null) text(g, '×', x, y, 24, '#c22c12'); else { g.fillStyle = Math.abs(e) < .03 ? ink : '#c22c12'; g.beginPath(); g.arc(x, y - clamp(e, -.15, .15) * sc, 6, 0, 7); g.fill(); } });
-      if (now > r.at + .5) text(g, this.r === 4 ? 'Tocca per il risultato' : 'Tocca per continuare', cx, H * .85, 28, ink);
+      const q = clamp((now - r.at) / 5, 0, 1), bw = Math.min(200, W - 60); g.fillStyle = '#0d252640'; g.fillRect(cx - bw / 2, H * .87, bw, 5); g.fillStyle = ink; g.fillRect(cx - bw / 2, H * .87, bw * q, 5); if (q >= 1 && !this.via_) { this.r === 4 ? (this.via_ = 1, this.end()) : this.next(); } // si va avanti da soli, un tocco anticipa
       return;
     }
     // pendolo visibile solo finché c'è il suono

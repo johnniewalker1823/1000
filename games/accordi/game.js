@@ -40,7 +40,7 @@ export default class extends Base {
     this.tent++; this.api.buzz(60); const v = new Set(); this.rosse = ok ? [] : s.filter(m => { const x = !giuste.has(m % 12) || v.has(m % 12); v.add(m % 12); return x; }); this.st = 'errore'; this.fx.say(ok ? `IN BASSO CI VA IL ${NOTE[B.m[0] % 12].toUpperCase()}` : cam ? 'NON È QUESTO' : this.rosse.length === 1 ? 'UNA NOTA NON VA' : `${this.rosse.length} NOTE NON VANNO`, this.W / 2, this.H * .3, C.red, 28);
     this.after(1.2, () => { if (this.tent >= 3) { this.sel = new Set(B.m); this.rosse = []; this.st = 'esito'; this.suona(B.m); this.sgrana(B.m, 1); return this.dopo(B, 3.4); } if (cam) this.sel = new Set(this.c.m); else if (ok) this.sel.clear(); else this.rosse.forEach(m => this.sel.delete(m)); this.rosse = []; this.st = 'tocca'; });
   }
-  dopo(B, s) { this.ver++; this.after(s, () => { if (this.modo === 'cambia') this.c = B; this.avanti(); }); }
+  dopo(B, s) { this.ver++; this.fra = [s, () => { this.fra = null; if (this.modo === 'cambia') this.c = B; this.avanti(); }]; }
   passi(c) { const iv = T[c.t][1]; return iv.slice(1).map((x, i) => x - iv[i]).join(' + '); }
   // ---- Il giro: accordi a tempo
   giro() {
@@ -66,7 +66,7 @@ export default class extends Base {
   frame(now) {
     this.begin(now); const { g, W, H } = this; if (this.modo === 'giro') { this.suonaGiro(now); return this.fx.draw(g, now); }
     const h = clamp(H * .34, 130, 260), c = this.c, es = this.st === 'esito', cam = this.modo === 'cambia', B = cam ? this.z : c; this.hud(C.ink, this.round ? `${Math.min(this.round, this.n)} di ${this.n}` : ''); const ore = this.modo === 'orecchio', guida = ore && this.lv < 2 && !es ? B?.m[0] : -1;
-    this.K.draw(4, H - h - 8, W - 8, h, { nomi: this.nomi, on: m => this.tasto(m), fill: m => this.rosse?.includes(m) ? C.red : this.sel.has(m) ? es ? C.mint : C.yel : m === guida || this.mostra === m ? '#8fd0c0' : null }); if (!B || !c) return this.fx.draw(g, now);
+    if (this.fra) this.attendi(this.fra[0], this.fra[1], { k: this.round, t: '', y: H - h - 46 }); this.K.draw(4, H - h - 8, W - 8, h, { nomi: this.nomi, on: m => this.tasto(m), fill: m => this.rosse?.includes(m) ? C.red : this.sel.has(m) ? es ? C.mint : C.yel : m === guida || this.mostra === m ? '#8fd0c0' : null }); if (!B || !c) return this.fx.draw(g, now);
     const y = H * .17; if (ore && !es) { this.say('Che accordo è?', y, 36); this.say(this.lv < 2 ? `${B.m.length} note. La più bassa è quella colorata.` : `${B.m.length} note`, y + 36, 18, C.dim, 400); }
     else if (cam && !es) { this.say(`Da ${nome(c)}`, y - 22, 22, C.dim, 700); this.say(`a ${nome(B)}`, y + 16, 38, C.ink); this.say(this.lv < 2 ? `${B.come[0].toUpperCase()}${B.come.slice(1)}. Per toglierla, toccala.` : '', y + 50, 17, C.dim, 400); }
     else { this.say(nome(B), y, 42, es ? C.mint : C.ink); if (B.v) this.say(['', 'primo', 'secondo'][B.v] + ' rivolto', y + 36, 22, es ? C.mint : C.yel, 700); }

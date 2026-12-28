@@ -9,8 +9,8 @@ export default class extends Base {
   }
   spawn() { this.wave++; const n = 2 + this.wave + this.lv; for (let i = 0; i < n; i++) { let x, y; do { x = this.r.int(1, N - 2) + .5; y = this.r.int(1, N - 2) + .5; } while (this.v.solid(x, y) || Math.hypot(x - this.v.x, y - this.v.y) < 5); const k = this.wave > 1 && i % 3 === 1 ? 'occhio' : this.wave > 3 && i % 5 === 4 ? 'bruto' : 'diavolo'; this.en.push({ x, y, k, hp: { occhio: 2, bruto: 6, diavolo: 2 }[k], hit: 0, c: this.r.int(0, 3) }); } this.fx.say(`ONDATA ${this.wave} DI 6`, this.W / 2, this.H * .3, C.yel, 40); }
   get fire() { return { x: this.W - 74, y: this.H - 110, r: 58 }; }
-  touch(p) { const f = this.fire; if (Math.hypot(p.x - f.x, p.y - f.y) < f.r + 14) { this.shoot(p.t); this.pt[p.id] = { k: 'look', x: p.x, y: p.y }; } else this.pt[p.id] = p.x < this.W * .45 ? { k: 'move', x0: p.x, y0: p.y, x: p.x, y: p.y } : { k: 'look', x: p.x, y: p.y }; }
-  move(p) { const o = this.pt[p.id]; if (!o) return; if (o.k === 'look') { this.v.a += (p.x - o.x) / this.W * 3.2; } o.x = p.x; o.y = p.y; }
+  touch(p) { const f = this.fire; if (Math.hypot(p.x - f.x, p.y - f.y) < f.r + 14) { this.shoot(p.t); this.pt[p.id] = { k: 'look', x: p.x, y: p.y, x0: p.x, y0: p.y, fu: 1 }; } else this.pt[p.id] = p.x < this.W * .45 ? { k: 'move', x0: p.x, y0: p.y, x: p.x, y: p.y } : { k: 'look', x: p.x, y: p.y }; }
+  move(p) { const o = this.pt[p.id]; if (!o) return; if (o.fu && Math.hypot(p.x - o.x0, p.y - o.y0) < 16) { o.x = p.x; o.y = p.y; return; } o.fu = 0; /* il pollice che si assesta sul Fuoco non gira la vista */ if (o.k === 'look') { this.v.a += (p.x - o.x) / this.W * 3.2; } o.x = p.x; o.y = p.y; }
   lift(p) { delete this.pt[p.id]; } cancel() { super.cancel(); this.pt = {}; }
   key(k, t, r) { if (k === ' ' && !r) this.shoot(t); }
   shoot(now) { // a tempo il colpo fa il triplo

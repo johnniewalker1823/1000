@@ -92,7 +92,10 @@ export class Quiz extends Base {
   constructor(api, n = 10) { super(api); this.n = n; this.round = 0; this.right = 0; this.state = 'attesa'; this.after(.5, () => this.advance()); }
   advance() { if (this.round >= this.n) return this.end(this.score >= this.n * 85 ? 3 : this.score >= this.n * 65 ? 2 : this.score >= this.n * 35 ? 1 : 0, [['Risposte giuste', `${this.right} su ${this.n}`], ...(this.stats?.() || [])]); this.round++; this.used = 0; this.next(); }
   answer(pts, msg, wait = 1.6) { // pts 0..100
-    pts = Math.round(clamp(pts / (1 + this.used * .25), 0, 100)); this.score += pts; const ok = pts > 0; if (pts >= 50) this.right++; this.state = 'esito'; this.play('pluck', pts >= 50 ? 84 : 55, 0, .3, .6); this.fx.say(msg || (ok ? '+' + pts : 'SBAGLIATO'), this.W / 2, this.H * .2, C.bg, 40); if (ok) this.fx.burst(this.W / 2, this.H * .2, C.bg, 14); this.after(wait, () => this.advance());
+    pts = Math.round(clamp(pts / (1 + this.used * .25), 0, 100)); this.score += pts; const ok = pts > 0; if (pts >= 50) this.right++; this.state = 'esito'; this.play('pluck', pts >= 50 ? 84 : 55, 0, .3, .6); this.fx.say(msg || (ok ? '+' + pts : 'SBAGLIATO'), this.W / 2, this.H * .2, C.bg, 40); if (ok) this.fx.burst(this.W / 2, this.H * .2, C.bg, 14); this.fra = wait;
   }
+  // dopo l'esito si passa oltre da soli, con la barra sottile in fondo; un tocco dovunque anticipa (vedi attendi)
+  begin(now, color) { super.begin(now, color); if (this.fra && !this.over) this.attendi(this.fra, () => { this.fra = 0; this.zitto?.(); this.advance(); }, { t: '', k: this.round, y: this.H - 23, w: this.W - 40, fg: C.bg }); }
+  down(p) { if (this.fra && p.id !== undefined) { if (this._att) this.ui[0]?.fn(p); return; } super.down(p); }
   head(title, sub = '') { this.hud(C.bg, `${this.round} di ${this.n}`); if (this.state === 'esito') return; this.say(title, this.H * .135 + 14, 40, C.bg); if (sub) this.say(sub, this.H * .135 + 46, 16, C.bg, 400); }
 }

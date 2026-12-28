@@ -40,11 +40,11 @@ export default class extends InLingue(Tavolo, lingue) {
   a_lezione() { const s = this.s, S = s.S; s.M = C.lezione(S); s.tl = 0; s.int = 3; s.fuoco = null; s.esce = null; s.pagina = 'lezione'; s.lay = 'aula'; rumore('campanella', .3); }
   // ---- si guarda. s.lay: aula, isole (gruppo), pullman, stanze (gita)
   p_lezione() {
-    const s = this.s; if (s.persona) return this.scena_(214, `<p><b>${esc(this.nome(s.persona))}.</b> ${this.di(s.persona + '.c')}</p><p>${this.di('t.' + this.stato(s.persona), s.persona)}</p>`, this.tb('u.capito', 'chiudi', '', { c: 'p' }), { t: this.settT(), lente: 0 });
+    const s = this.s; if (s.persona) return this.scena_(214, `<p><b>${esc(this.nome(s.persona))}.</b> ${this.di(s.persona + '.c')}</p><p>${this.di('t.' + this.stato(s.persona), s.persona)}</p>`, this.tb('u.capito', 'chiudi', '', { c: 'p', seg: 0 }), { t: this.settT(), lente: 0 });
     if (s.fuoco === null || s.fuoco === undefined) return this.scena_(214, `<p>${this.di({ pullman: 'g.bus', stanze: 'g.stanze' }[s.lay] || 'h.2')}</p>`, this.tb(s.lay === 'aula' || s.lay === 'isole' ? 'u.finelez' : 'u.avanti', 'finelez', '', { c: this.finita ? 'p' : '' }), { t: this.settT() });
     const m = s.M[s.fuoco], e = s.esce, R = (chi, d) => `<span>${esc(this.nome(chi))} ${d.map((v, i) => abs(v) >= .3 ? `<i class="${v < 0 ? 'no' : ''}" aria-label="${esc(this.dl(STATI[i][1]) + ' ' + this.dl(v < 0 ? 'u.scende' : 'u.sale'))}">${segno(STATI[i][0], 20)}${segno(v < 0 ? 'giu' : 'su', 16, 'currentColor', 3)}</i>` : '').join('')}</span>`;
     const im = (s.imp || []).map(([id, t]) => `<div class="cl-im">${segno(TRA[t], 26)}<span><b>${esc(this.nome(id))}.</b> ${this.di('v.' + t, id)}</span></div>`).join(''), eff = `<div class="cl-e">${R(m.a, m.da)}${m.b ? R(m.b, m.db) : ''}</div>`;
-    if (e) return this.scena_(214, `<p>${this.di(...e)}</p>${im}`, this.tb('u.avanti', 'chiudi', '', { c: 'p' }), { t: this.settT(), lente: 0 });
+    if (e) return this.scena_(214, `<p>${this.di(...e)}</p>${im}`, this.tb('u.avanti', 'chiudi', '', { c: 'p', seg: 0 }), { t: this.settT(), lente: 0 });
     return this.scena_(214, `<p>${this.di(m.t === 'scintilla' ? 's.' + C.scin(m.a, m.b).join('.') : 'm.' + m.t, m.a, m.b)}</p>${eff}${im}`, `${this.tb('u.lascia', 'interviene', 'lascia', { i: 'lascia' })}${this.tb('u.sguardo', 'interviene', 'sguardo', { i: 'occhio', off: !s.int })}${this.tb('u.domanda', 'interviene', 'domanda', { i: 'chiede', off: !s.int })}`, { t: `<span class="pip">${[0, 1, 2].map(i => `<i class="${i < s.int ? 'on' : ''}"></i>`).join('')}</span>`, lente: 0, tre: 1 });
   }
   get finita() { const s = this.s; return s.M && (s.tl || 0) > 1.2 + (s.M.length - 1) * OGNI + DURA; }
@@ -57,7 +57,7 @@ export default class extends InLingue(Tavolo, lingue) {
     const t = S.cal[S.sett], e = t && C.nasce(S, t); if (e) { s.e = e; if (t === 'nuovo') { S.K[e.a].nuovo = 1; S.K[e.a].sc = this.r() < .5 ? 'so' : 'ca'; } s.pagina = 'fatto'; } else this.alleOre();
   }
   // ---- un fatto
-  p_fatto() { const s = this.s, e = s.e; if (e.n) return this.scena_(200, `<p>${this.di(`e.${e.t}.r${e.n}`, e.a, e.b)}</p>`, this.tb('u.avanti', 'dopofatto', '', { c: 'p' }), { t: this.settT(), lente: 0 }); return this.scena_(0, `<p>${this.di('e.' + e.t, e.a, e.b)}</p>${[1, 2, 3].map(n => this.scelta(this.frase(`e.${e.t}.${n}`, e.a, e.b), 'decido', n)).join('')}`, '', { t: this.settT(), lente: 0 }); }
+  p_fatto() { const s = this.s, e = s.e; if (e.n) return this.scena_(200, `<p>${this.di(`e.${e.t}.r${e.n}`, e.a, e.b)}</p>`, this.tb('u.avanti', 'dopofatto', '', { c: 'p', seg: 0 }), { t: this.settT(), lente: 0 }); return this.scena_(0, `<p>${this.di('e.' + e.t, e.a, e.b)}</p>${[1, 2, 3].map(n => this.scelta(this.frase(`e.${e.t}.${n}`, e.a, e.b), 'decido', n)).join('')}`, '', { t: this.settT(), lente: 0 }); }
   a_decido(n) { C.decide(this.s.S, this.s.e, +n); this.suono('carta'); } a_dopofatto() { this.alleOre(); }
   // ---- le due ore
   alleOre() { const s = this.s; s.pagina = 'ore'; s.ore = 0; s.sel = null; s.az = null; s.ris = null; }
@@ -67,7 +67,7 @@ export default class extends InLingue(Tavolo, lingue) {
   tratti(id, n = 18) { return this.s.S.K[id].noti.map(t => segno(TRA[t], n, '#8a5a1c')).join(''); }
   p_ore() {
     const s = this.s, S = s.S, id = s.sel, k = id && S.K[id], t = `<span class="pip">${[0, 1].map(i => `<i class="${i >= s.ore ? 'on' : ''}"></i>`).join('')}</span>`, o = { t, lente: id ? 0 : 1 };
-    if (s.ris) return this.scena_(292, s.ris.map(([q, a, b]) => `<p>${this.di(q, a, b)}</p>`).join(''), this.tb('u.avanti', 'dopora', '', { c: 'p' }), o);
+    if (s.ris) return this.scena_(292, s.ris.map(([q, a, b]) => `<p>${this.di(q, a, b)}</p>`).join(''), this.tb('u.avanti', 'dopora', '', { c: 'p', seg: 0 }), o);
     if (!id) return this.scena_(292, `<p>${this.di('u.ora')} ${this.di('u.chi')}</p>${this.facce('scelgo')}`, s.ore === 0 && S.sett - (s.ug || -9) > 2 ? this.tb('u.gruppo', 'gruppo', '', { i: 'gruppo' }) : this.tb('u.taccuino', 'tac', '', { i: 'taccuino' }), o);
     if (s.az) return this.scena_(292, (s.az === 'parla' ? ['come', 'chi', 'ama'] : ['bella', 'preoc', 'casa']).map(q => this.scelta(TESTI['d.' + q], 'chiedo', q)).join(''), `<button class="tb" style="flex:0 0 64px" data-a="indietro" data-no aria-label="${esc(this.dl('u.annulla'))}">${segno('via', 22)}</button>`, o);
     return this.scena_(292, `<p><b>${esc(this.nome(id))}.</b> ${this.di(id + '.c')}</p>${k.noti.map(q => `<div class="cl-im">${segno(TRA[q], 24)}<span>${this.di('v.' + q, id)}</span></div>`).join('')}`, `${this.tb('u.parla', 'az', 'parla', { i: 'parla' })}${this.tb('u.famiglia', 'az', 'famiglia', { i: 'famiglia' })}</div><div class="cl-b">${this.tb('u.interroga', 'fa', 'interroga', { i: 'interroga' })}${this.tb('u.ripasso', 'fa', 'ripasso', { i: 'ripasso' })}<button class="tb" style="flex:0 0 48px" data-a="indietro" data-no aria-label="${esc(this.dl('u.annulla'))}">${segno('via', 22)}</button>`, o);
@@ -86,7 +86,7 @@ export default class extends InLingue(Tavolo, lingue) {
   a_lunedi() { const s = this.s, S = s.S; C.segnaMossi(S, s.prima); S.sett++; this.zo = 0; this.settimana(); }
   p_gruppo() { return this.scena_(166, this.info(), `${this.tb('u.annulla', 'annulla', '', { i: 'via' })}${this.tb('u.avanti', 'viagruppo', '', { c: 'p' })}`, { t: segno('gruppo', 24) }); }
   a_viagruppo() { const s = this.s; s.M0 = s.M; s.M = C.lezione(s.S, s.gp, 'isole', 6); s.tl = 0; s.int = 3; s.lay = 'isole'; s.pagina = 'lezione'; this.zo = 0; s.sel = null; }
-  p_gita() { const s = this.s; if (s.gi === 'fine') return this.scena_(170, `<p>${this.di('g.fine')}</p>`, this.tb('u.avanti', 'finegita', '', { c: 'p' }), { t: segno('sereno', 24), lente: 0 }); return this.scena_(166, this.info(), `${this.tb('u.annulla', 'annulla', '', { i: 'via' })}${this.tb('u.avanti', 'viagita', '', { c: 'p' })}`, { t: segno('natura', 24) }); }
+  p_gita() { const s = this.s; if (s.gi === 'fine') return this.scena_(170, `<p>${this.di('g.fine')}</p>`, this.tb('u.avanti', 'finegita', '', { c: 'p', seg: 0 }), { t: segno('sereno', 24), lente: 0 }); return this.scena_(166, this.info(), `${this.tb('u.annulla', 'annulla', '', { i: 'via' })}${this.tb('u.avanti', 'viagita', '', { c: 'p' })}`, { t: segno('natura', 24) }); }
   a_viagita() { const s = this.s; s.M = C.lezione(s.S, s.gp, s.gi, 6); s.tl = 0; s.int = 3; s.lay = s.gi; s.pagina = 'lezione'; this.zo = 0; s.sel = null; } a_finegita() { const s = this.s; s.gitato = 1; s.gp = null; this.settimana(); }
   // ---- la scelta della scuola
   p_scelta() { const s = this.s, S = s.S, id = s.coda[s.i], C_ = PER[id]; return this.scena_(0, `${s.i ? '' : `<p>${this.di('g.scelta.i')}</p>`}<p><b>${esc(this.nome(id))}.</b> ${this.di('g.scelta', TESTI['l.' + C_.ca], TESTI['l.' + C_.so])}</p><p>${this.di('u.bravo', TESTI['u.' + C_.su], TESTI['u.' + C_.giu])} ${this.di('t.st.' + this.liv3(S.K[id].st, 58, 44))}</p><p>${this.di('u.consiglia')}</p>${[['ca', C_.ca], ['so', C_.so]].map(([q, k]) => this.scelta(TESTI['l.' + k], 'consiglio', q)).join('')}`, '', { t: `${s.i + 1}/${s.coda.length}`, lente: 0 }); }
@@ -98,8 +98,8 @@ export default class extends InLingue(Tavolo, lingue) {
   a_esame() { this.s.pagina = 'esame'; this.s.i = 0; this.s.q = null; }
   p_esame() {
     const s = this.s, S = s.S, id = s.coda[s.i], q = s.q, o = { t: `${s.i + 1}/${s.coda.length}`, lente: 0, tac: 0 }; if (!q) { const e = C.eco(S, id); return this.scena_(300, `<p><b>${esc(this.nome(id))}.</b> ${this.di(...e)}</p>${[['ama', PER[id].ama], ['forte', 'su'], ['debole', 'ripasso']].map(([k]) => this.scelta(TESTI['u.' + k], 'comincio', k)).join('')}`, '', o); }
-    if (!q.g) return this.scena_(300, `${q.q ? `<p>${this.di(q.q)}</p>` : `<p>${this.di(id + '.q')}</p>`}<p><b>${this.di(q.t, id)}</b></p>`, this.tb('u.avanti', 'giudizio', '', { c: 'p' }), o);
-    return this.scena_(300, `<div class="cl-voto">${this.num_('u.voto', q.voto)}${q.lode ? ' · ' + this.di('u.lode') : ''}</div><p><b>${this.di('u.dieci')}.</b> ${this.di(id + '.' + q.esito)}</p><p>${this.di(...q.ric)}</p>`, this.tb('u.avanti', 'prossimo', '', { c: 'p' }), o);
+    if (!q.g) return this.scena_(300, `${q.q ? `<p>${this.di(q.q)}</p>` : `<p>${this.di(id + '.q')}</p>`}<p><b>${this.di(q.t, id)}</b></p>`, this.tb('u.avanti', 'giudizio', '', { c: 'p', seg: 0 }), o);
+    return this.scena_(300, `<div class="cl-voto">${this.num_('u.voto', q.voto)}${q.lode ? ' · ' + this.di('u.lode') : ''}</div><p><b>${this.di('u.dieci')}.</b> ${this.di(id + '.' + q.esito)}</p><p>${this.di(...q.ric)}</p>`, this.tb('u.avanti', 'prossimo', '', { c: 'p', seg: 0 }), o);
   }
   a_comincio(k) { const s = this.s; s.q = C.colloquio(s.S, s.coda[s.i], k); this.suono(s.q.n === 3 ? 'oro' : s.q.n === 2 ? 'si' : 'no'); } a_giudizio() { this.s.q.g = 1; this.suono('vinci'); } a_prossimo() { const s = this.s; s.q = null; if (++s.i >= s.coda.length) { s.pagina = 'album'; s.ri = C.risultato(s.S); } }
   // ---- la fine

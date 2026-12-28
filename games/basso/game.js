@@ -11,6 +11,7 @@ export default class extends Quiz {
   volumi() { for (const k of ['kick', 'snare', 'hat', 'chords', 'lead', 'bass']) this.pl?.level(k, k === 'bass' ? 1 : this.solo ? 0 : k === 'chords' && !this.lv ? .5 : 1); }
   tonalita() { if (this.rif) return; this.ferma(); this.rif = 1; this.after(this.cadence(this.brano.tonic, this.brano.min) + .1, () => { this.rif = 0; }); }
   note(m) { if (this.state !== 'scrivi') return; this.ferma(); this.play('bass', m - 24, 0, .7, 1); this.mine[this.sel] = m % 12; const e = this.mine.indexOf(null); this.sel = e >= 0 ? e : this.sel; }
+  zitto() { this.bus.disconnect(); this.bus = this.A.bus(1); } // chi passa oltre non si porta dietro le note della soluzione
   check() { const ok = this.sol.filter((x, i) => x === this.mine[i]).length; this.ferma(); this.answer(ok === 4 ? 100 : ok * 20, `${ok} su 4`, 3.4); this.sol.forEach((n, i) => this.play('bass', 36 + n, .5 + i * .6, .5, 1)); }
   frame(now) {
     this.begin(now, C.yel); const H = this.H, W = this.W, N = Array.from({ length: 12 }, (_, i) => nameOf(i, this.song?.tonic, this.song?.min)); this.head('Cosa fa il basso?', this.sol ? `${keyName(this.song.tonic, this.song.min)}. Trova la prima nota di ogni battuta` : ''); if (!this.sol) return; const on = this.state === 'scrivi', bt = this.va ? this.pl.beat(now) : -1; if (this.va && this.fino && bt >= this.fino) this.ferma();
