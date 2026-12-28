@@ -2810,24 +2810,17 @@
    "accordi",
    "melodia",
    "armonia",
-   "riarmonizzare",
-   "sostituzione di tritono",
-   "due cinque uno",
    "posizioni",
-   "diteggiatura",
    "voicing",
    "jazz",
    "tablatura",
    "spartito"
   ],
-  "blurb": "Una melodia nuda: mettile addosso gli accordi giusti, e suonala tutta con le tue mani.",
+  "blurb": "Una melodia nuda: trova gli accordi che la fanno cantare.",
   "how": [
-   "C’è una melodia già scritta. Tu scegli gli accordi e le posizioni che la tengono in cima, e senti subito come suona vestita.",
-   "Poi le cambi gli accordi: stessa melodia, altro colore. Il gioco dice perché una scelta regge o stride, e spesso le strade giuste sono più di una.",
-   "Cerchi il giro di posizioni con meno fatica per le dita: il minimo è calcolato davvero.",
-   "Alla fine lo suoni a tempo, posizione dopo posizione, con basso e tamburi.",
-   "Il percorso parte da tre corde e tre note e arriva a un arrangiamento a quattro voci. Il livello sale e scende da solo. Chi sa già qualcosa salta avanti da «Le quindici idee».",
-   "Con «Una melodia intera» lavori con calma su un brano antico o su una melodia inventata per te. Tutto si salva, si riascolta e si esporta."
+   "C’è una melodia. Tu scegli l’accordo o la posizione delle dita che la regge, e senti subito come suona.",
+   "Si comincia con due scelte e tre note. Poi arrivano il basso, le settime e, alla fine, un arrangiamento tutto tuo.",
+   "Con «Una melodia intera» lavori con calma su un brano antico o inventato adesso. Si salva, si riascolta e si esporta."
   ],
   "options": [
    {
@@ -2863,6 +2856,192 @@
    "sempre": "melodie e prove inventate al momento, più nove melodie antiche"
   },
   "nato": 1798473851
+ },
+ {
+  "id": "riarmonizza",
+  "order": 44.1,
+  "title": "Riarmonizza",
+  "family": "musica",
+  "sotto": "Suonare",
+  "tags": [
+   "chord melody",
+   "riarmonizzare",
+   "sostituzione di tritono",
+   "due cinque uno",
+   "dominante secondaria",
+   "prestito modale",
+   "accordi",
+   "armonia",
+   "jazz",
+   "chitarra",
+   "tastiera",
+   "pianoforte",
+   "a orecchio"
+  ],
+  "blurb": "La stessa melodia, con altri accordi sotto: cambia tutto.",
+  "how": [
+   "Senti la frase com’era, poi cambi un accordo e senti che cosa succede. La melodia non si tocca.",
+   "Si parte dagli accordi parenti, che hanno due note in comune. Poi le frecce, i due passi, il basso che scivola, le ombre.",
+   "Ogni idea si spiega quando arriva, con un esempio da ascoltare. Più avanti, qualche prova è solo a orecchio."
+  ],
+  "options": [
+   {
+    "id": "strum",
+    "label": "Strumento",
+    "values": [
+     [
+      "chitarra",
+      "Chitarra"
+     ],
+     [
+      "tasti",
+      "Tastiera"
+     ]
+    ]
+   },
+   {
+    "id": "sigle",
+    "label": "Nomi degli accordi",
+    "values": [
+     [
+      "ita",
+      "Do, Re, Mi"
+     ],
+     [
+      "abc",
+      "C, D, E"
+     ]
+    ]
+   }
+  ],
+  "scorta": {
+   "sempre": "frasi e prove inventate al momento"
+  },
+  "nato": 1798477409
+ },
+ {
+  "id": "menodita",
+  "order": 44.2,
+  "title": "Meno dita possibili",
+  "family": "musica",
+  "sotto": "Suonare",
+  "tags": [
+   "chord melody",
+   "diteggiatura",
+   "posizioni",
+   "chitarra",
+   "tastiera",
+   "pianoforte",
+   "rompicapo",
+   "accordi",
+   "manico",
+   "voicing",
+   "tablatura",
+   "mano"
+  ],
+  "blurb": "Stessi accordi, meno movimenti: trova la strada più comoda per la mano.",
+  "how": [
+   "Ogni accordo si può suonare in più posti. Scegli dove, e guarda quanta fatica costa arrivarci.",
+   "Conta un punto ogni dito che si sposta e un punto ogni tasto di cui si muove la mano.",
+   "Il minimo è calcolato davvero, provando tutte le combinazioni. All’inizio basta guardare il passo dopo, poi bisogna pensare alla frase intera."
+  ],
+  "options": [
+   {
+    "id": "strum",
+    "label": "Strumento",
+    "values": [
+     [
+      "chitarra",
+      "Chitarra"
+     ],
+     [
+      "tasti",
+      "Tastiera"
+     ]
+    ]
+   },
+   {
+    "id": "sigle",
+    "label": "Nomi degli accordi",
+    "values": [
+     [
+      "ita",
+      "Do, Re, Mi"
+     ],
+     [
+      "abc",
+      "C, D, E"
+     ]
+    ]
+   }
+  ],
+  "scorta": {
+   "sempre": "giri di accordi inventati al momento"
+  },
+  "nato": 1798477409
+ },
+ {
+  "id": "atempo",
+  "order": 44.3,
+  "title": "Chord melody a tempo",
+  "family": "musica",
+  "sotto": "Suonare",
+  "tags": [
+   "chord melody",
+   "ritmo",
+   "a tempo",
+   "chitarra",
+   "tastiera",
+   "pianoforte",
+   "accordi",
+   "posizioni",
+   "basso e batteria",
+   "accompagnamento",
+   "leggere",
+   "tablatura",
+   "spartito",
+   "metronomo"
+  ],
+  "blurb": "Gli accordi arrivano sulla linea: toccali al momento giusto, con basso e tamburi.",
+  "how": [
+   "Le posizioni scorrono verso una linea. Quando arrivano, tocchi quella giusta fra i tasti in basso.",
+   "Si parte lentamente con due posizioni. Poi diventano di più, più svelte, e si leggono dal nome, dalle note o dalla tablatura.",
+   "I giri sistemati in «Meno dita possibili» si ritrovano qui, da suonare."
+  ],
+  "options": [
+   {
+    "id": "strum",
+    "label": "Strumento",
+    "values": [
+     [
+      "chitarra",
+      "Chitarra"
+     ],
+     [
+      "tasti",
+      "Tastiera"
+     ]
+    ]
+   },
+   {
+    "id": "sigle",
+    "label": "Nomi degli accordi",
+    "values": [
+     [
+      "ita",
+      "Do, Re, Mi"
+     ],
+     [
+      "abc",
+      "C, D, E"
+     ]
+    ]
+   }
+  ],
+  "scorta": {
+   "sempre": "frasi inventate al momento"
+  },
+  "nato": 1798477409
  },
  {
   "id": "irregolare",
