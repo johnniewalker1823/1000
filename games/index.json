@@ -29541,6 +29541,111 @@
   "nato": 1798208664
  },
  {
+  "id": "dispetti",
+  "order": 2410,
+  "title": "Affari e dispetti",
+  "family": "tavolo",
+  "tags": [
+   "richman",
+   "richman 4",
+   "rich man",
+   "dafuweng",
+   "monopoli",
+   "borsa",
+   "economia",
+   "fortune street"
+  ],
+  "blurb": "Una città da comprare a passi di dado, fra carte dispettose, spiriti al seguito e titoli in borsa.",
+  "how": [
+   "Tira i dadi e, ai bivi, scegli dove arrivare. Compra i lotti liberi; fermandoti di nuovo sui tuoi, costruisci. Chi si ferma da te paga la somma dei tuoi lotti in quella via.",
+   "Una carta al giorno, prima di tirare: transenne, tombini, dadi scelti, ruspe. Si comprano con i punti passando dall’emporio, come i veicoli.",
+   "Gli spiriti fermi per strada seguono per cinque turni chi li incontra: alcuni aiutano, altri no. Passando dalla banca sposti i soldi fra tasca e conto o chiedi un prestito.",
+   "In borsa ogni prezzo dice perché si muove: notizie, clienti, chi compra e chi vende. Se i soldi non bastano si vendono da sole prima le azioni, poi i lotti.",
+   "Tocca una casella per leggerla e un nome per vedere che cosa possiede. Mentre giocano gli altri, un tocco sul tavolo li fa correre."
+  ],
+  "options": [
+   {
+    "id": "durata",
+    "label": "Durata",
+    "values": [
+     [
+      "30",
+      "30 giorni, 15-20 minuti"
+     ],
+     [
+      "60",
+      "60 giorni"
+     ],
+     [
+      "0",
+      "Finché ne resta uno, un’ora"
+     ]
+    ]
+   },
+   {
+    "id": "citta",
+    "label": "Città",
+    "values": [
+     [
+      "caso",
+      "A sorte"
+     ],
+     [
+      "porto",
+      "Portosale"
+     ],
+     [
+      "valle",
+      "Valcervina"
+     ],
+     [
+      "fiume",
+      "Rivalta"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "altri",
+    "label": "Avversari",
+    "values": [
+     [
+      "3",
+      "Tre"
+     ],
+     [
+      "2",
+      "Due"
+     ],
+     [
+      "1",
+      "Uno"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "nato": 1798476430
+ },
+ {
   "id": "grida",
   "order": 2452,
   "title": "Alle grida",
