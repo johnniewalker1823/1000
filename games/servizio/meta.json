@@ -17,9 +17,10 @@
  ],
  "blurb": "Un albergo, tre piani, diciotto porte e grafica a sedici colori. Invece di lavorare, dietro ogni porta c’è un gioco da provare.",
  "how": [
-  "Cammina, prendi l’ascensore ed entra nelle stanze con la porta piena. Che cosa c’è dietro ogni porta cambia a ogni giro.",
+  "Cammina, entra nelle stanze con la porta piena e gioca. Che cosa c’è dietro ogni porta cambia a ogni giro.",
+  "Davanti all’ascensore il tasto diventa «Cabina». Appena dentro tocca «Su» per salire: senza comando si scende.",
   "Il direttore, il carrello delle pulizie e il fantasma del vecchio direttore vanno avanti e indietro. Non inseguono, ma non vanno toccati: saltali, oppure infilati in una stanza o nell’ascensore. La pianta sotto il corridoio mostra dove sono.",
-  "In ogni stanza l’orologio scende da 9999 a zero. Gli errori lo fanno correre, e in alcune stanze chiudono la partita. I colpi in fila valgono fino a cinque volte tanto.",
+  "In ogni stanza l’orologio scende da 9999 a zero, e il totale è la somma dei punti di tutte le stanze. In quattro stanze un errore chiude la partita; in altre due chi si fa colpire perde tempo.",
   "La porta con scritto ESCI chiude la stanza prima del tempo, con i punti già fatti. Viste tutte le stanze, l’albergo ricomincia più svelto. Camera, bagno e ripostiglio non hanno giochi, ma restano aperti: sono buoni nascondigli.",
   "Con l’allenamento rigiochi le stanze già trovate, una per una, ognuna con il suo record."
  ],
@@ -29,7 +30,7 @@
    "label": "Che cosa giocare",
    "values": [
     [
-     "albergo",
+     "turno",
      "L’albergo"
     ],
     [
