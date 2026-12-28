@@ -31863,6 +31863,60 @@
   "nato": 1798479300
  },
  {
+  "id": "alrialzo",
+  "order": 2623,
+  "title": "Anni al rialzo",
+  "family": "strategia",
+  "tags": [
+   "STONKS-9800",
+   "borsa",
+   "azioni",
+   "anni Ottanta",
+   "Milano",
+   "vita",
+   "carriera",
+   "gestione",
+   "economia",
+   "notizie",
+   "lavoro",
+   "simulazione"
+  ],
+  "blurb": "Milano, 1985: un posto allo studio in Borsa e dieci milioni di lire. Di giorno si compra e si vende, la sera si sceglie come vivere.",
+  "how": [
+   "Al mattino leggi il giornale: ogni prezzo si muove per un motivo. Compra ciò che ha una buona ragione per salire, vendi il resto.",
+   "Comprare, vendere e dare consigli costa forze. Con poca energia ne hai meno, e leggi meno notizie.",
+   "La sera scegli una cosa sola: riposo, famiglia, sport o lavoro. Il giorno dopo si sente.",
+   "Sei settimane fra il 1985 e il 1987. Conta come finisci, non solo quanto hai.",
+   "Aziende, persone e notizie sono inventate; i pochi fatti veri vengono da fonti citate. È un gioco: non insegna a investire."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "sempre": "notizie, conti, voci e telefonate cambiano a ogni partita"
+  },
+  "nato": 1798481370
+ },
+ {
   "id": "tombola",
   "order": 2701,
   "title": "Tombola",
