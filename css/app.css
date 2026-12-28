@@ -227,3 +227,4 @@ dialog.esperto{margin:auto;width:min(92vw,460px);max-height:86vh;overflow:auto;p
 /* fine partita: «Ancora» sempre in vista, scorrono i numeri; in orizzontale su due colonne */
 .esi>.stack{position:sticky;bottom:-24px;background:linear-gradient(#0000,#091a1b 14px);padding:16px 0 24px;margin:4px 0 -24px}
 @media (orientation:landscape) and (max-height:560px){.esi{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto 1fr auto;column-gap:32px;width:min(92vw,760px)!important;max-width:none!important}.esi>*{grid-column:1}.esi>dl{grid-column:2;grid-row:1/6;margin:0;padding-right:56px;align-self:start}.esi>.stack{grid-column:2;grid-row:6;grid-template-columns:1fr 1fr;align-self:end}#over .esi h2{font-size:34px}.esi .score{font-size:72px}.esi .score.lung,.esi .score.lung2{font-size:54px}.esi .starrow{font-size:32px}}
+@media(max-height:700px){.sp-z{min-height:180px}}
