@@ -40,7 +40,8 @@ export default class extends Base {
   dentro(x, y) { return [(x - this.C.x - this.C.w / 2) / this.cam.z + this.cam.cx, (y - this.C.y - this.C.h / 2) / this.cam.z + this.cam.cy]; }
   casella(x, y) { const [a, b] = this.dentro(x, y), M = this.M; return a < 0 || b < 0 || a >= M.w || b >= M.h ? -1 : floor(a) + floor(b) * M.w; }
   inCampo(x, y) { const C = this.C; return x >= C.x && x < C.x + C.w && y >= C.y && y < C.y + C.h; } inPianta(x, y) { const p = this.pia; return x >= p.x - 5 && x < p.x + p.w + 5 && y >= p.y - 5 && y < p.y + p.h + 5; }
-  ferma_() { const M = this.M, C = this.C, k = this.cam, a = C.w / k.z / 2, b = C.h / k.z / 2, m = .35; k.cx = M.w + 2 * m <= a * 2 ? M.w / 2 : clamp(k.cx, a - m, M.w - a + m); k.cy = M.h + 2 * m <= b * 2 ? M.h / 2 : clamp(k.cy, b - m, M.h - b + m); }
+  // con la guida la valle può scendere sotto il cartello che spiega: la rocca da prendere sta nella prima riga
+  ferma_() { const M = this.M, C = this.C, k = this.cam, a = C.w / k.z / 2, b = C.h / k.z / 2, m = .35, su = this.guida >= 0 ? 100 / k.z : 0; k.cx = M.w + 2 * m <= a * 2 ? M.w / 2 : clamp(k.cx, a - m, M.w - a + m); k.cy = M.h + 2 * m + su <= b * 2 ? (M.h - su) / 2 : clamp(k.cy, b - m - su, M.h - b + m); }
   sposta(dx, dy, s, x, y) { const k = this.cam, [a, b] = this.dentro(x, y); k.z = clamp(k.z * s, this.zmin, 64); k.cx = a - (x - this.C.x - this.C.w / 2) / k.z - dx / k.z; k.cy = b - (y - this.C.y - this.C.h / 2) / k.z - dy / k.z; this.guardato += (abs(dx) + abs(dy)) / 90 + abs(s - 1); this.ferma_(); this.verso = null; }
   scalaPianta() { const p = this.pia, M = this.M, z = min(p.w / M.w, p.h / M.h); return [p.x + (p.w - M.w * z) / 2, p.y + (p.h - M.h * z) / 2, z]; }
   vaiPianta(x, y) { const [a, b, z] = this.scalaPianta(), k = this.cam, ox = k.cx, oy = k.cy; k.cx = (x - a) / z; k.cy = (y - b) / z; this.ferma_(); this.guardato += (abs(k.cx - ox) + abs(k.cy - oy)) / 5 + .02; this.verso = null; }

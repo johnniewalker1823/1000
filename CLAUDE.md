@@ -69,3 +69,4 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 - **Musica fuori dai giochi musicali** solo in avventure, giochi di servizio e sezione Fabio, sempre con l'interruttore.
 - **Dopo aver pubblicato** si controlla che la pubblicazione riguardi l'ultimo commit, non solo che sia verde.
 - **Categorie:** un gioco nuovo va nella categoria che gli somiglia davvero (`FAM` in `js/app.js`). Se non ce n'è una, lo si dice e si propone una categoria nuova, mai infilarlo in una qualunque. I nomi delle categorie sono di una o due parole; quelle grandi si dividono con `sotto`.
+- **Inizi guidati:** ogni passo si deve poter chiudere col dito, anche con il tempo fermo, premendo prima altri tasti o uscendo e rientrando. Prova: `ONLY=id CAOS=8 node tests/guida.mjs`.
