@@ -30274,6 +30274,102 @@
   "nato": 1798479752
  },
  {
+  "id": "soffiata",
+  "order": 2454,
+  "title": "La soffiata",
+  "family": "tavolo",
+  "tags": [
+   "borsa",
+   "stockpile",
+   "azioni",
+   "asta",
+   "deduzione",
+   "economia",
+   "insider"
+  ],
+  "blurb": "In Borsa ognuno sa una cosa sola: il resto si capisce da come gli altri offrono e vendono.",
+  "how": [
+   "A ogni giro una busta ti dice come si muoverà un titolo. Ognuno ne ha una diversa, e ogni movimento esce una volta sola.",
+   "Metti due carte nei mucchi, una scoperta e una coperta. Poi fai la tua offerta: ognuno prende un mucchio solo.",
+   "Dopo l’asta vendi, tieni o compra fino a due azioni. Chi ha offerto di più decide per ultimo, dopo aver visto gli altri.",
+   "Chi compra, chi vende e chi insiste racconta ciò che sa. Tocca un volto per sapere come gioca, e il taccuino per rivedere le sue mosse.",
+   "Vince chi alla fine ha più monete, contando le azioni."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "altri",
+    "label": "Avversari",
+    "values": [
+     [
+      "3",
+      "Tre"
+     ],
+     [
+      "2",
+      "Due"
+     ],
+     [
+      "4",
+      "Quattro"
+     ]
+    ]
+   },
+   {
+    "id": "giri",
+    "label": "Durata",
+    "values": [
+     [
+      "5",
+      "5 giri"
+     ],
+     [
+      "4",
+      "4 giri"
+     ],
+     [
+      "7",
+      "7 giri"
+     ]
+    ]
+   },
+   {
+    "id": "poteri",
+    "label": "Vantaggi",
+    "values": [
+     [
+      "si",
+      "Dopo due partite"
+     ],
+     [
+      "no",
+      "Mai"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "nato": 1798479758
+ },
+ {
   "id": "fionda",
   "order": 2500,
   "title": "La fionda",
