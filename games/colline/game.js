@@ -33,6 +33,9 @@ export default class extends Schermi(Base) {
   close() { if (this.G && this.G.fase !== 'fine' && this.voglio) this.tieni(); this.over = true; }
   cancel() { super.cancel(); this.dita.clear(); this.tenuti.clear(); this.lente = null; if (this.G && this.G.fase !== 'fine' && this.voglio && this.ultimoSalvo) this.tieni(); }
   resize() { this.mis_ = null; this.piani = null; this.icone.clear(); this.fermi = {}; this.sfondoT = null; if (this.cam && this.G) { this.cam.s = this.ingr ? this.mis.largo : this.mis.vicino; this.argini(); } }
+  // di chi è il turno, scritto in cima: contro il telefono «tu», in due la squadra; le sfide sono da soli
+  static turni = o => o.modo !== 'sfide';
+  chiTocca() { const G = this.G; if (!G || this.vista !== 'gioco' || this.sf !== undefined) return null; if (G.fase === 'fine') return ''; const S = G.sq[G.toc]; return S.chi === 'io' && this.modo !== 'due' ? 'tu' : { n: '', c: S.chiaro, t: /^(Blu|Rossi)$/.test(S.breve) ? `Tocca ai ${S.breve}` : 'Tocca a loro' }; }
   get umano() { const G = this.G; return !this.auto && (!G.mente); } get mioTurno() { return this.umano && this.G.fase === 'mossa' && this.vista === 'gioco' && !this.attesa; }
   // ---------- misure: i comandi non cambiano mai posto
   get mis() {
