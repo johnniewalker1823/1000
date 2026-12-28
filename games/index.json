@@ -20682,6 +20682,92 @@
   "nato": 1798471157
  },
  {
+  "id": "giostra",
+  "order": 1516,
+  "title": "Giostra in volo",
+  "family": "proiettili",
+  "tags": [
+   "Joust",
+   "Balloon Fight",
+   "cavalieri",
+   "grifoni",
+   "lancia",
+   "torneo",
+   "due giocatori",
+   "inerzia",
+   "arena"
+  ],
+  "blurb": "Duelli a mezz’aria in sella a un grifone. Vince la lancia più alta.",
+  "how": [
+   "Tocca a destra o a sinistra: un colpo d’ala da quella parte. Tieni il dito e plani, alzalo e cadi.",
+   "Quando due cavalieri si scontrano vince chi ha la lancia più in alto. Alla pari si rimbalza.",
+   "Il segno sopra ogni rivale lo dice prima: verde in giù, puoi colpire; rosso in su, ti sta sopra.",
+   "Chi cade va raccolto prima che richiami la cavalcatura: se rimonta torna più forte.",
+   "I lati si toccano: chi esce a destra rientra a sinistra. In basso non si vola.",
+   "Chi se la prende comoda riceve una visita: la viverna si batte solo con la lancia nella bocca aperta.",
+   "Tre stelle: vinci il torneo, cadi al massimo una volta, non far rimontare nessuno.",
+   "In due si gioca sullo stesso telefono, girato in orizzontale: metà schermo a testa."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "torneo",
+      "Torneo"
+     ],
+     [
+      "infinito",
+      "Senza fine"
+     ],
+     [
+      "insieme",
+      "In due, insieme"
+     ],
+     [
+      "contro",
+      "In due, contro"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "comandi",
+    "label": "Comandi (da soli)",
+    "values": [
+     [
+      "lati",
+      "Due lati"
+     ],
+     [
+      "leva",
+      "Leva e tasto ala"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "nato": 1798476260
+ },
+ {
   "id": "dite",
   "order": 1600,
   "title": "Dite",
