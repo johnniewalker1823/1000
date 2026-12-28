@@ -1,0 +1,25 @@
+{
+ "order": 1518,
+ "title": "Nona flotta",
+ "family": "proiettili",
+ "tags": ["FreeSpace 2", "Descent", "spazio", "caccia stellari", "simulatore", "campagna", "gregari", "nebulosa", "navi enormi", "bombardieri", "scorta", "combattimento"],
+ "blurb": "Un caccia, tre compagni e navi lunghe chilometri. Scudi, energia, missili e raggi che attraversano il cielo, in una campagna di 23 missioni.",
+ "how": [
+  "Pollice sinistro nel cerchio per guidare, pollice destro su Fuoco. La levetta accanto al cerchio regola la velocità, «Pari» la eguaglia a quella del bersaglio, «Spinta» accelera finché la tieni premuta.",
+  "Tocca «Bersaglio», oppure tocca una nave nella vista. Il rombo giallo è il punto dove mirare: portalo nel mirino e spara a raffiche.",
+  "Gli scudi hanno quattro lati e si ricaricano da soli. Lo scafo non si ripara: quando finisce, è finita la missione.",
+  "Un cannone va bene contro gli scudi, un altro contro lo scafo, un altro contro i sistemi. Cambialo quando serve.",
+  "Alcuni missili vanno agganciati: tieni il bersaglio davanti finché il quadrato si chiude. Quando ne arriva uno verso di te, lancia le esche e gira.",
+  "Le navi grandi si smontano un pezzo alla volta: tocca il riquadro del bersaglio per scegliere torretta, motori o sala armi.",
+  "«Plancia» ferma il tempo: lì si spostano energia e scudi, si danno ordini ai compagni e si chiamano officina e rinforzi.",
+  "La missione si può lasciare a metà e riprendere. Dopo cinque tentativi falliti di fila si può saltare."
+ ],
+ "options": [
+  { "id": "livello", "label": "Livello di partenza", "values": [["facile", "Facile"], ["medio", "Medio"], ["difficile", "Difficile"]] },
+  { "id": "cloche", "label": "Dito in alto", "values": [["su", "Il muso sale"], ["aereo", "Il muso scende"]] },
+  { "id": "mira", "label": "Aiuto alla mira", "values": [["leggera", "Leggero"], ["forte", "Forte"], ["spenta", "Spento"]] },
+  { "id": "musica", "label": "Musica", "values": [["no", "Spenta"], ["si", "Accesa"]] }
+ ],
+ "muto": true,
+ "scorta": { "sempre": "la campagna ha 23 missioni, con due finali, più 3 missioni segrete e 4 lezioni; quelle fatte si rigiocano a ogni livello" }
+}
