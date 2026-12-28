@@ -69,9 +69,13 @@ const ab0 = (a, C) => { switch (a.k) {
   } return boh('abilità ' + a.k, a); };
 export const ab = a => ab0(a.k ? a : { ...a, k: 'spell' });
 // tutta la carta: una riga per ogni cosa capita
-export function rilegge(R) {
+function rilegge0(R) {
   nonDetto = []; const O = [], K = kws(R.kw); if (K.length) O.push('Parole: ' + K.join(', ')); if (R.incanta) O.push(`Si attacca a ${f(R.incanta, 1)}`); if (R.kicker) O.push(`Potenziamento ${R.kicker}${R.multik ? ' (quante volte vuoi)' : ''}`); for (const k of ['evoke', 'dash', 'flashback', 'foret']) if (R[k]) O.push(`${{ evoke: 'Evocare', dash: 'Scatto', flashback: 'Dal cimitero (flashback)', foret: 'Dopo averla messa da parte' }[k]}: ${typeof R[k] === 'string' ? R[k] : JSON.stringify(R[k])}`); if (R.fuga) O.push(`Fuga dal cimitero: ${R.fuga.c}, esiliando altre ${R.fuga.n}`); for (const [k, v] of Object.entries(R.alt || {})) O.push(`Altro modo di lanciarla (${{ altro: 'costo alternativo', mad: 'quando la scarti', over: 'su tutti', best: 'come Aura', blitz: 'blitz', warp: 'solo per un turno', mira: 'appena pescata', risv: 'risvegliando una terra', proto: 'prototipo', sneak: 'al posto di un attaccante' }[k] || k}): ${v.c || '{0}'}${v.x ? ', ' + costo(v.x) : ''}${v.se ? ` se ${cond(v.se)}` : ''}`); if (R.extra) O.push(`In più per lanciarla: ${costo(R.extra)}`); if (R.extraO) O.push('In più per lanciarla, a scelta: ' + R.extraO.map(x => x.tx || costo(x)).join(' oppure ')); if (R.giu) O.push(`Si può giocare coperta per {3}${R.giu.c ? ', girandola con ' + (typeof R.giu.c === 'string' ? R.giu.c : costo(R.giu.c)) : ''}`);
   for (const a of R.ab) O.push(ab(a)); if (R.retro) { O.push(`— ${R.retro.nome || 'Altra faccia'} —`, ...rilegge2(R.retro)); } return O.map(t => t.replace(/ +/g, ' ').replace(/^[a-zà-ù]/, z => z.toUpperCase()));
 }
 const rilegge2 = R => { const n = nonDetto, o = rilegge({ ...R, retro: null }); nonDetto = [...n, ...nonDetto]; return o; };
 export const taciuto = () => nonDetto;
+
+// «a il» → «al», «di la» → «della»: le frasi sono montate a pezzi, le preposizioni si uniscono alla fine
+const ART = { il: 'l', lo: 'llo', la: 'lla', i: 'i', gli: 'gli', le: 'lle', 'l’': 'll’' }, PRE = { a: 'a', di: 'de', da: 'da', su: 'su', in: 'ne' };
+export const rilegge = R => rilegge0(R).map(t => t.replace(/(^|[ (])(a|di|da|su|in) (il|lo|la|i|gli|le) (?=\S)/g, (_, k, p, a) => `${k}${PRE[p]}${ART[a]} `).replace(/(^|[ (])(a|di|da|su) l’/g, (_, k, p) => `${k}${PRE[p]}ll’`).replace(/ (a|di|da|su|per) tu\b/g, ' $1 te').replace(/1 punti vita/g, '1 punto vita').replace(/\b1 danni\b/g, '1 danno').replace(/\b1 segnalini\b/g, '1 segnalino').replace(/\b1 carte\b/g, '1 carta').replace(/^ ?: /, ''));

@@ -382,6 +382,8 @@ function statica0(s, x, C) {
 /* ---------- la carta ---------- */
 const PULISCI = (t, C) => { const nomi = [C.name, C.name.split(' // ')[0]], c = C.name.split(',')[0]; if (/Legendary/.test(C.type_line || '') && c !== C.name) nomi.push(c); if (/Legendary/.test(C.type_line || '') && / (of|the) /.test(C.name)) nomi.push(C.name.split(/ (?:of|the) /)[0]); t = t.replace(/ ?\([^()]*\)/g, ''); for (const n of nomi) if (n && n !== '~') t = t.replace(new RegExp(`(?<![A-Za-z])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z])`, 'g'), '~'); return t.replace(/\b[Tt]his (?:creature|artifact|enchantment|land|permanent|Aura|Equipment|Vehicle|card|spell|token|Saga|Class|Spacecraft|planeswalker|Case)\b/g, '~').replace(/−/g, '-').replace(/’/g, "'").replace(/ {2,}/g, ' '); };
 const ABW = /^(?:[A-Z][A-Za-z'’!-]*(?: (?:[a-zA-Z'’!-]+))*) — (?=(?:When|Whenever|At the|As long as|If|~|You|\{|This|Target|Destroy|Creatures|Draw|During|Each|Sacrifice|Exile|Tap|Discard|Pay|Choose|Return|Put|Create|Enchanted|Equipped))/;
+// da alzare a ogni modifica di questo file o delle formule: le carte già scaricate si rileggono da sole
+export const VERSIONE = 1;
 export function leggi(C) { passi = 0;
   if (C.faces?.length === 2) return facce(C);
   const [sx, dx = ''] = (C.type_line || '').split(' — '), T = sx.split(' '), R = { n: C.name, c: C.mana_cost || '', su: T.filter(t => SUPER.has(t)), ty: T.filter(t => TIPI.includes(t)), st: dx.split(' ').filter(Boolean), p: C.power == null ? null : /^\d+$/.test(C.power) ? +C.power : C.power, t: C.toughness == null ? null : /^\d+$/.test(C.toughness) ? +C.toughness : C.toughness, l: C.loyalty == null ? null : +C.loyalty, ...(C.preparata ? { preparata: 1 } : {}), kw: {}, ab: [], no: [] };
@@ -398,7 +400,7 @@ export function leggi(C) { passi = 0;
 const PAGA = ['sac', 'scarta', 'esilia', 'rimanda', 'tappa', 'esiliamano', 'scartaself', 'sacself', 'togli', 'ninja'];
 const DICREA = ['kw', 'pw', 'tgh', 'ct', 'senzakw'], haCrea = f => f.ty?.includes('Creature') || f.or?.some(haCrea);
 const aggiusta = (v, tg) => {
-  if (Array.isArray(v)) return v.forEach(x => aggiusta(x, tg)); if (!v || typeof v !== 'object') return; if (Array.isArray(v.tg)) tg = v.tg;
+  if (Array.isArray(v)) return v.forEach(x => aggiusta(x, tg)); if (!v || typeof v !== 'object') return; if (Array.isArray(v.tg)) tg = v.tg; if (v.op && v.da?.r === 't') { const f = tg?.[v.da.i]?.f; if (f?.p && !f.ty && !f.or) delete v.da; }
   // «artefatto, incantesimo o creatura con volare»: volare e la forza riguardano solo la creatura
   if (v.or && v.or.some(haCrea) && v.or.some(o => (o.ty || o.st) && !haCrea(o))) for (const k of DICREA) if (v[k] !== undefined) { for (const o of v.or) if (haCrea(o)) o[k] = v[k]; delete v[k]; }
   // «quel giocatore sacrifica una creatura: la forza di quella creatura» è della creatura, non del giocatore

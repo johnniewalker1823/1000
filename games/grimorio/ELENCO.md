@@ -1,11 +1,14 @@
 # Grimorio: che cosa c'è dentro
 
-Gioco di carte a due con mana, creature, magie e pila. Nome, carte, testi e personaggi sono nostri: nessuna carta esistente è copiata, e nessun testo, nome o immagine di altri giochi sta in questa cartella.
+Gioco di carte a due con mana, creature, magie e pila. Nome, carte, testi e personaggi sono nostri: nessuna carta esistente è copiata, e nessun testo, nome o immagine di altri giochi sta in questa cartella. Chi vuole può scaricare sul proprio telefono carte esistenti: restano solo lì, e qui non ce n’è traccia.
 
 ## I pezzi
 - `lettore.js`: legge il testo di una carta (inglese formulare) e lo trasforma in istruzioni. Se resta anche una sola frase non capita, la carta non è giocabile.
 - `motore.js`: le regole. Turno a fasi, pila e priorità, combattimento con primo colpo e travolgere, strati degli effetti, azioni di stato.
-- `regole.mjs`: 59 situazioni con il risultato atteso. `node games/grimorio/regole.mjs`
+- `formule.js`, `formule2.js`, `opere.js`: le frasi che il lettore sa capire e gli effetti corrispondenti.
+- `rilegge.js`: ripete in italiano ciò che il lettore ha capito, per poterlo confrontare con il testo della carta.
+- `regole.mjs`, `regole2.mjs`, `regole3.mjs`: situazioni con il risultato atteso (`banco.mjs` è il tavolo di prova). `node games/grimorio/regole.mjs`
+- `vere.js`: il deposito privato sul telefono (richieste a Scryfall rispettandone i limiti, pacchetti senza doppioni, immagini, mazzi fatti dall’app). `vetrina.js`: le pagine delle carte vere.
 - `ia.js`: l'avversario. Facile sceglie spesso a caso, medio valuta ogni mossa, difficile prova le mosse in avanti senza guardare le carte coperte.
 - `nostre.js`: le 245 carte (cinque terre base comprese), una per riga. `dire.js` ne ricava il testo italiano, così testo ed effetto non possono dire cose diverse.
 - `carte.js`: raccolta e dieci mazzi pronti. `scuola.js`: dodici lezioni.
