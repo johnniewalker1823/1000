@@ -1,0 +1,17 @@
+// Una classe in funzione, in un campo piccolo tutto suo: lo stesso motore della partita, con un pilota che fa vedere come si usa.
+import { Mondo, SOGLIE, DT, CRISTALLI, giroA } from './mondo.js';
+import { Camera } from '../lembi/camera.js';
+import { Quadro } from './quadro.js';
+const { sin, cos, min, hypot, atan2, PI } = Math;
+export class Anteprima {
+  constructor(id, tinta) {
+    const M = this.M = new Mondo({ modo: 'tutti', lv: 1, campo: 'aperto', seme: 11, vuoto: 1 }), p = M.io; p.punti = SOGLIE[45]; p.liv = 34; p.classe(id); while (p.liberi > 0 && M.metti(p, M.consigliata(p))); p.hp = p.mhp; p.x = p.ox = M.S / 2; p.y = p.oy = M.S / 2; p.scudo = 0; p.bott = 0; this.o = [p.x, p.y]; this.C = new Camera(); this.Q = new Quadro(M, { tinta: () => tinta, nudo: 1 }); this.acc = 0; this.n = 0; for (let i = 0; i < 7; i++) this.metti(); for (let i = 0; i < 45; i++) this.passo(); M.ev.length = 0;
+  }
+  // i cristalli arrivano sempre nei posti giusti per quella classe: davanti a chi spara, tutto attorno a chi urta
+  metti() { const M = this.M, p = M.io, i = this.n++, u = p.cls.tipo === 'urto' || p.cls.canne.length > 6 || p.cls.torri.length > 1, a = u ? i * 2.4 : (i % 5 - 2) * .42 + (i % 2 ? .1 : 0), l = u ? 280 + i % 3 * 90 : 400 + i % 3 * 80, k = i % 4 === 3 ? 1 : 0, C = CRISTALLI[k]; M.X.push({ k, x: this.o[0] + cos(a) * l, y: this.o[1] + sin(a) * l * .62, ox: this.o[0] + cos(a) * l, oy: this.o[1] + sin(a) * l * .62, vx: 0, vy: 0, a: i, va: .4, g: i, r: C.r, hp: C.hp * 1.6, mhp: C.hp * 1.6, d: 1, xp: 0, colpitoA: -9, nata: M.t }); }
+  passo() {
+    const M = this.M, p = M.io, T = p.cls.tipo, [X, Y] = this.o; let b = null, bd = 1e9; for (const f of M.X) { const d = hypot(f.x - p.x, f.y - p.y); if (d < bd) { bd = d; b = f; } } if (b) { const e = giroA(atan2(b.y - p.y, b.x - p.x) - p.ang); p.ang = giroA(p.ang + Math.max(-.14, min(.14, e))); p.dist = bd; } p.fuoco = p.cls.invis && T !== 'urto' ? M.t % 5 < 2.6 : true;
+    if (T === 'urto' && b && M.t % 6 < 4) { p.mx = (b.x - p.x) / bd; p.my = (b.y - p.y) / bd; } else if (T === 'scia' && b) { p.mx = (b.x - p.x) / bd * .4; p.my = (b.y - p.y) / bd * .4; if (hypot(p.x - X, p.y - Y) > 330) { p.mx = (X - p.x) / 300; p.my = (Y - p.y) / 300; } } else if (p.cls.invis && M.t % 5 > 2.6) { p.mx = p.my = 0; } else { p.mx = (X + sin(M.t * .9) * 130 - (T === 'urto' || p.cls.canne.length > 6 || p.cls.torri.length > 1 ? 0 : 190) - p.x) / 160; p.my = (Y + cos(M.t * 1.3) * 70 - p.y) / 160; } p.hp = p.mhp; p.colpitoA = -99; M.passo(); if (M.X.length < 7 && M.tic % 12 === 0) this.metti();
+  }
+  disegna(g, x, y, w, h, dt) { this.acc = min(.1, this.acc + dt); while (this.acc >= DT) { this.passo(); this.acc -= DT; } const C = this.C; C.misura(w, h, w * h); C.base = C.z = min(w / 980, h / 470); { const p = this.M.io, k = ['urto', 'scia'].includes(p.cls.tipo) ? .7 : .2; this.cx = (this.cx ?? this.o[0]) + (this.o[0] + (p.x - this.o[0]) * k - (this.cx ?? this.o[0])) * .1; this.cy = (this.cy ?? this.o[1]) + (this.o[1] + (p.y - this.o[1]) * k - (this.cy ?? this.o[1])) * .1; C.salta(this.cx, this.cy); }; for (const e of this.M.ev) this.Q.evento(e, C); this.M.ev.length = 0; g.save(); g.beginPath(); g.roundRect(x, y, w, h, 9); g.clip(); g.fillStyle = '#1b2a34'; g.fillRect(x, y, w, h); g.translate(x, y); g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 1; g.beginPath(); for (let i = 1; i < 8; i++) { g.moveTo(i * w / 8, 0); g.lineTo(i * w / 8, h); if (i * w / 8 < h) { g.moveTo(0, i * w / 8); g.lineTo(w, i * w / 8); } } g.stroke(); this.Q.disegna(g, C, this.acc / DT, dt); g.restore(); }
+}
