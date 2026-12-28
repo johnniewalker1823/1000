@@ -20023,6 +20023,97 @@
   "nato": 1798306970
  },
  {
+  "id": "primapagina",
+  "order": 1452,
+  "title": "Prima pagina",
+  "family": "testa",
+  "tags": [
+   "economia",
+   "notizie",
+   "giornale",
+   "borsa",
+   "cause ed effetti",
+   "ragionamento",
+   "catena",
+   "domanda e offerta",
+   "prezzi",
+   "livelli"
+  ],
+  "blurb": "Esce una notizia: chi sale e chi scende? Poi guardi la catena delle conseguenze, un passo alla volta.",
+  "how": [
+   "Trascina ogni figura in su o in giù, o tocca il punto dove metterla. Delle merci si guarda il prezzo, delle aziende quanto guadagnano.",
+   "Due gettoni se ci credi, uno se è un dubbio. Più si sale di livello, meno i dubbi sbagliati si perdonano.",
+   "Tocca il nome di un’azienda per sapere che cosa fa.",
+   "Il livello sale e scende da solo. Più avanti: catene più lunghe, più notizie insieme, cose che tutti si aspettavano, oggi o fra sei mesi, la catena da costruire e la notizia da ritrovare.",
+   "Aziende, giornale e notizie sono inventati. È un gioco di ragionamento: non insegna a investire."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa giocare",
+    "values": [
+     [
+      "misto",
+      "Tutte le prove"
+     ],
+     [
+      "pagine",
+      "Solo chi sale e chi scende"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "auto",
+      "Sale e scende da solo"
+     ],
+     [
+      "1",
+      "Fermo a 1"
+     ],
+     [
+      "10",
+      "Fermo a 10"
+     ],
+     [
+      "20",
+      "Fermo a 20"
+     ],
+     [
+      "30",
+      "Fermo a 30"
+     ],
+     [
+      "40",
+      "Fermo a 40"
+     ],
+     [
+      "50",
+      "Fermo a 50"
+     ],
+     [
+      "60",
+      "Fermo a 60"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "n": 196,
+   "uno": "prima pagina",
+   "tanti": "prime pagine",
+   "f": 1,
+   "mai": "viste",
+   "ai": 8
+  },
+  "nato": 1798479678
+ },
+ {
   "id": "petali",
   "order": 1500,
   "title": "Cento petali",
