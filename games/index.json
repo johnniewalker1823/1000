@@ -4949,12 +4949,13 @@
    "The Knowledge",
    "vie"
   ],
-  "blurb": "Le strade vere di Roma, da imparare a memoria. Guardi la mappa prima, poi guidi senza.",
+  "blurb": "Le strade vere di Roma, da imparare a memoria. Guardi la mappa prima, poi guidi senza, con volante e pedali.",
   "how": [
    "Sale un cliente e dice dove va. Guarda la mappa quanto vuoi, o fatti spiegare la strada una volta: poi sparisce tutto.",
-   "In viaggio vedi solo quello che hai attorno. Tocca una strada per prenderla; se non tocchi niente il taxi tira dritto finché può.",
-   "Nessuno ti dice se sbagli. Torna indietro, fai il giro, vai piano per leggere civici e insegne, cerca la targa della via.",
-   "Quando pensi di essere davanti alla porta giusta, premi «È qui». Solo dopo vedi dove sei passato e dove hai sbagliato.",
+   "Si guida davvero: volante a sinistra, che torna dritto da solo, freno e gas a destra. Da fermi il freno diventa la retromarcia.",
+   "In viaggio vedi solo quello che hai attorno, e nessuno ti dice se sbagli. Vai piano per leggere civici, insegne e nomi delle vie.",
+   "Sensi vietati, inversioni agli incroci, rossi: si possono fare, ma ogni volta un cartello lo segnala. Se un vigile ti vede paghi la multa.",
+   "Quando pensi di essere davanti alla porta giusta, premi «È qui». Solo dopo vedi la strada fatta, il punto dell’errore e il conto.",
    "Le vie percorse restano nella tua mappa. La zona si allarga da sola quando la conosci, oppure la allarghi dove vuoi."
   ],
   "options": [
@@ -4991,16 +4992,66 @@
     ]
    },
    {
-    "id": "incroci",
-    "label": "Agli incroci",
+    "id": "traffico",
+    "label": "Traffico",
     "values": [
      [
-      "dritto",
-      "Tira dritto"
+      "poco",
+      "Poco"
      ],
      [
-      "fermo",
-      "Si ferma"
+      "normale",
+      "Normale"
+     ],
+     [
+      "niente",
+      "Niente"
+     ]
+    ]
+   },
+   {
+    "id": "sterzo",
+    "label": "Sterzo",
+    "values": [
+     [
+      "volante",
+      "Volante"
+     ],
+     [
+      "tasti",
+      "Due tasti"
+     ]
+    ]
+   },
+   {
+    "id": "gas",
+    "label": "Gas",
+    "values": [
+     [
+      "mano",
+      "A mano"
+     ],
+     [
+      "solo",
+      "Da sé"
+     ]
+    ]
+   },
+   {
+    "id": "corsia",
+    "label": "Aiuto a stare in corsia",
+    "values": [
+     [
+      "corte",
+      "Nelle corse corte"
+     ],
+     [
+      "sempre",
+      "Sempre"
+     ],
+     [
+      "mai",
+      "Mai"
      ]
     ]
    }
@@ -14318,7 +14369,8 @@
   "how": [
    "Metti il dito sullo schermo e trascinalo: l’auto va da quella parte, più lontano più veloce. Togli il dito per frenare.",
    "Non stargli attaccato e non svoltare sempre dietro di lui: datti il cambio con le altre auto.",
-   "Quando si ferma, fermati lontano. Avvicinati piano se vuoi leggere una targa."
+   "Quando si ferma, fermati lontano. Avvicinati piano se vuoi leggere una targa.",
+   "Contromano, inversioni vicino agli incroci e rossi si possono fare, ma un cartello li segnala. Danno nell’occhio e tolgono punti."
   ],
   "options": [
    {
