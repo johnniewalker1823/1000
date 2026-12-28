@@ -62,7 +62,7 @@ export default class extends Base {
   palla(x, y, c, vuota) { const g = this.g, [X, Y, s, dp] = this.P(x, y, R); if (this.tre && dp < 6) return; const r = R * s; if (vuota) { g.strokeStyle = c; g.lineWidth = 2.5; g.fillStyle = c + '30'; g.beginPath(); g.arc(X, Y, r, 0, 7); g.fill(); g.stroke(); return; } if (this.tre) { const a = this.P(x + 1, y + 1, 0); g.fillStyle = '#0005'; g.beginPath(); g.ellipse(a[0], a[1], r * 1.1, r * .5, 0, 0, 7); g.fill(); } else { g.fillStyle = '#0004'; g.beginPath(); g.arc(X + 1.5, Y + 2.5, r, 0, 7); g.fill(); } const gr = g.createRadialGradient(X - r * .35, Y - r * .4, r * .1, X, Y, r * 1.05); gr.addColorStop(0, '#fff'); gr.addColorStop(.25, c); gr.addColorStop(1, this.scuro(c)); g.fillStyle = gr; g.beginPath(); g.arc(X, Y, r, 0, 7); g.fill(); }
   scuro(c) { const n = parseInt(c.slice(1), 16); return `rgb(${(n >> 16) * .55 | 0},${((n >> 8) & 255) * .55 | 0},${(n & 255) * .55 | 0})`; }
   // --- dita ---
-  // Un gesto, una cosa sola. Sul tavolo si guarda: un dito gira, due dita girano e avvicinano. La stecca si muove solo dalla striscia in basso e l'occhio resta fermo («Stecca» lo rimette dietro).
+  // Un gesto, una cosa sola. Sul tavolo si guarda: un dito gira, due dita avvicinano e basta. La stecca si muove solo dalla striscia in basso e l'occhio resta fermo («Stecca» lo rimette dietro).
   // Si trascina sul tavolo solo ciò che si afferra (segno o sagoma). Dall'alto non c'è niente da girare: lì il dito mira.
   touch(p) {
     if (p.y < 112) return;
@@ -77,7 +77,7 @@ export default class extends Base {
   prendi(p) { if (this.fase !== 'pensa') return; const t = this.tipo, q = this.Q; if (t === 'imbuca') { if (p.y > this.yb) return; let m = 45, b = null; q.O.forEach(o => { const s = this.P(...o, R), d = hyp(s[0] - p.x, s[1] - p.y); if (d < m) { m = d; b = o; } }); if (b) this.a = b; return; } this.d = { id: p.id, x: p.x, y: p.y, a0: this.a, w: this.inv(p.x, p.y), fine: p.y > this.yb }; if (t === 'fantasma') { const s = this.P(...this.a, R); this.d.ox = s[0] - p.x; this.d.oy = s[1] - p.y; } else if (t === 'contatto' && !this.tre && !this.d.fine) this.move(p); else if (['bianca', 'sponda'].includes(t) && !this.d.fine) this.sposta(p); }
   move(p) {
     const e = this.dd.get(p.id); if (e) {
-      const dx = p.x - e[0], dy = p.y - e[1]; if (this.dd.size === 2) { const c = [...this.dd].find(x => x[0] !== p.id)[1], z0 = hyp(e[0] - c[0], e[1] - c[1]), z1 = hyp(p.x - c[0], p.y - c[1]); this.ruota(dx / 2, dy / 2, z1 > 20 && z0 > 20 ? z0 / z1 : 1); this.dd.set(p.id, [p.x, p.y]); return; }
+      const dx = p.x - e[0], dy = p.y - e[1]; if (this.dd.size === 2) { const c = [...this.dd].find(x => x[0] !== p.id)[1], z0 = hyp(e[0] - c[0], e[1] - c[1]), z1 = hyp(p.x - c[0], p.y - c[1]); this.ruota(0, 0, z1 > 20 && z0 > 20 ? z0 / z1 : 1); this.dd.set(p.id, [p.x, p.y]); return; }
       this.dd.set(p.id, [p.x, p.y]); const c = this.tocco; if (c) { c.n += hyp(dx, dy); if (c.n > 9) { this.ruota(dx, dy); this.guarda = this.now; } return; } }
     this.sposta(p);
   }
