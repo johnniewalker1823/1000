@@ -21238,6 +21238,69 @@
   "nato": 1798479454
  },
  {
+  "id": "valanga",
+  "order": 1519,
+  "title": "Palla di neve",
+  "family": "proiettili",
+  "tags": [
+   "Katamari Damacy",
+   "Katamari",
+   "palla di neve",
+   "valanga",
+   "montagna",
+   "inverno",
+   "crescere",
+   "rotolare",
+   "discesa",
+   "un dito"
+  ],
+  "blurb": "Una palla di neve rotola a valle e prende tutto ciò che è più piccolo. Prima i sassi, poi gli abeti, poi le baite.",
+  "how": [
+   "Un dito solo: spostalo a destra o a sinistra, la palla va da quella parte. Più lontano, più stretta è la svolta.",
+   "Rotola sopra le cose più piccole: restano attaccate e la palla cresce.",
+   "Cerchio rosso: è troppo grande, ci si sbriciola. Cerchio giallo: manca poco, oppure serve lo slancio.",
+   "Pendii ripidi, conche e salti danno slancio: per qualche secondo si prendono anche cose un po’ più grandi della palla.",
+   "Sole, erba, roccia e ruscelli consumano la neve. La neve fresca la fa crescere.",
+   "In fondo serve una palla abbastanza grande: la misura è scritta in alto, accanto al traguardo."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Modo",
+    "values": [
+     [
+      "monti",
+      "Cinque montagne"
+     ],
+     [
+      "infinita",
+      "Senza fine"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "nato": 1798482147
+ },
+ {
   "id": "dite",
   "order": 1600,
   "title": "Dite",
