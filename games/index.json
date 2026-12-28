@@ -220,6 +220,106 @@
   "nato": 1798120973
  },
  {
+  "id": "stormo",
+  "order": 4,
+  "title": "Stormo Levante",
+  "family": "fabio",
+  "tags": [
+   "Wing Commander",
+   "spazio",
+   "caccia stellari",
+   "portaerei",
+   "simulatore",
+   "campagna",
+   "gregari",
+   "combattimento",
+   "anni novanta",
+   "pixel",
+   "VGA"
+  ],
+  "blurb": "Una portastormi, otto compagni di volo e un nemico che avanza. Si combatte dalla cabina, e la guerra cambia strada secondo come va.",
+  "how": [
+   "Pollice sinistro sulla cloche, pollice destro su Fuoco. La manetta accanto alla cloche regola la velocità, «Spinta» accende il postbruciatore finché la tieni premuta.",
+   "Il cerchio giallo dice dove sarà il nemico quando arriva il colpo: portalo nel mirino e spara a raffiche brevi. L’energia dei cannoni finisce, e serve anche agli scudi.",
+   "Quando la strada è libera «Rotta» si accende: il pilota automatico porta al punto dopo, e alla fine a casa.",
+   "Con «Radio» dai ordini a chi vola con te. Ognuno ha il suo carattere, può disubbidire, ricorda come l’hai trattato e può non tornare.",
+   "I missili si agganciano tenendo il bersaglio davanti. Il Brace vuole la coda, il siluro solo navi grandi, il Segugio fa da sé.",
+   "Perdere una missione non chiude la partita: la Levante ripiega e la guerra continua altrove. Dodici sistemi, sei finali.",
+   "Tocca uno strumento della cabina per sapere che cosa dice. La partita si salva anche a metà di un combattimento."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa giocare",
+    "values": [
+     [
+      "campagna",
+      "Campagna"
+     ],
+     [
+      "singola",
+      "Missione singola"
+     ],
+     [
+      "simula",
+      "Simulatore"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "cloche",
+    "label": "Cloche in alto",
+    "values": [
+     [
+      "su",
+      "Il muso sale"
+     ],
+     [
+      "aereo",
+      "Il muso scende"
+     ]
+    ]
+   },
+   {
+    "id": "vista",
+    "label": "Musica",
+    "values": [
+     [
+      "si",
+      "Accesa"
+     ],
+     [
+      "no",
+      "Spenta"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "la campagna ha 39 missioni e 6 finali, e in una partita se ne vedono 16 secondo come va; il simulatore ha 4 prove e un addestramento"
+  },
+  "nato": 1798465917
+ },
+ {
   "id": "sparano",
   "order": 5,
   "title": "Sparano a tempo",
