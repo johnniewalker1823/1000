@@ -1,0 +1,24 @@
+{
+ "order": 3,
+ "title": "Reparto notte",
+ "family": "fabio",
+ "tags": ["Weird Dreams", "sogni", "ospedale", "surreale", "piattaforme", "Amiga", "Atari ST", "16 bit", "pixel", "atmosfera", "riflessi"],
+ "blurb": "Una notte in reparto, venti sogni da attraversare. Fra l’uno e l’altro, una distesa vuota con porte in piedi da sole.",
+ "how": [
+  "Nora dorme in un letto d’ospedale. Attraversa un sogno dopo l’altro finché alla finestra si fa giorno.",
+  "Le frecce per camminare, «Salta», «Giù» per abbassarsi e un tasto che prende il nome di ciò che si può fare: «Tira», «Accendi», «Reggiti». Stanno sempre negli stessi posti.",
+  "Ogni sogno ha una regola sola e un segnale prima di ogni pericolo. Si scopre guardando, e anche sbagliando: chi viene preso si risveglia un attimo in sala operatoria e riparte dallo stesso sogno.",
+  "Sotto l’immagine c’è scritto che cosa è andato storto. «Aiuto» dice prima che cosa guardare, poi la regola, e infine fa vedere come si passa.",
+  "Fra i sogni si cammina in una distesa vuota: davanti a una porta aperta si tocca «Entra». Se sulla porta c’è una sagoma, serve quella cosa, e si trova in un altro sogno.",
+  "Il battito sopra le frecce accelera quando il pericolo è vicino.",
+  "La notte si salva a ogni sogno. Contano i risvegli: meno sono, più stelle.",
+  "I sogni già incontrati si possono rivedere uno per uno."
+ ],
+ "options": [
+  { "id": "modo", "label": "Che cosa giocare", "values": [["notte", "La notte intera"], ["uno", "Rivedi un sogno"]] },
+  { "id": "livello", "label": "Livello", "values": [["facile", "Facile"], ["medio", "Medio"], ["difficile", "Difficile"]] },
+  { "id": "vista", "label": "Musica", "values": [["si", "Accesa"], ["no", "Spenta"]] }
+ ],
+ "muto": true,
+ "scorta": { "sempre": "i sogni sono 20; in quasi tutti, a ogni prova cambiano ordine e tempi dei pericoli" }
+}

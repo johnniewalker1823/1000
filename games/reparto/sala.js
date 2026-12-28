@@ -1,0 +1,19 @@
+// Il risveglio: per un attimo la sala operatoria, vista da chi è sul lettino. Dura poco più di un secondo. Niente sangue, niente strumenti.
+import { tavolozza, ret, raggio, palla, vert, vela, luce, ombra, grana } from './tela.js';
+const { sin, cos, min, max, abs, floor, PI } = Math; let P = null;
+export const DURA = 1.35;
+// i colpi del cuore, che inciampa: silenzio, uno, due troppo vicini
+export const COLPI = [.42, .92, 1.08];
+export function sala(T, t, v) {
+  P ||= tavolozza({ m: ['#011', '#022', '#134', '#256', '#479'], g: ['#143', '#275', '#4a8', '#8dc'], l: ['#676', '#aba', '#dec', '#ffe'], f: ['#466', '#8bb', '#cee'] }); const { m, g, l, f } = P, r = v % 5, q = min(1, t / .25), z = 1 + t * .1 + (v % 3) * .05; T.ox = 0;
+  T.rect(0, 0, 320, 200, raggio([m[0], m[1], m[2], m[3]], 160, 74, 210)); for (let i = -7; i < 8; i++) T.linea(160 + i * 22, 0, 160 + i * 60, 200, m[1]); for (let i = 0; i < 6; i++) T.rect(0, 6 + i * i * 6, 320, 1, m[1]);
+  // la lampada: sei luci che non sbattono mai le palpebre
+  const X = 160 + sin(t * 2) * 3, Y = 70, R = 54 * z; T.caps(X, Y - R, 5, X + 20, -20, 6, 1); T.oval(X, Y, R + 2, R * .8 + 2, 1); T.oval(X, Y, R, R * .8, palla([m[2], m[3], m[4], l[0]], X, Y, R)); for (let i = 0; i < 7; i++) { const a = i * PI / 3 + .2, d = i === 6 ? 0 : R * .62, x = X + cos(a) * d, y = Y + sin(a) * d * .8, on = r === 2 ? i > floor(t * 7) - 2 : 1; T.oval(x, y, 13 * z, 11 * z, 1); T.oval(x, y, 12 * z, 10 * z, on ? raggio([l[1], l[2], 12, 12], x, y, 15 * z) : m[1]); } if (t < .3) T.area(0, 0, 320, 200, null, vela(12, .9 - t * 3)); else T.area(60, 0, 260, 170, null, (x, y, c) => (x - X) ** 2 + (y - Y) ** 2 < 8200 ? luce(P, .25)(x, y, c) : c);
+  // chi sta attorno: sagome chine, senza volto. Una volta su cinque sotto la cuffia non c'è nessuno
+  const te = (x, y, s, vuoto) => { T.poli([[x - 40 * s, 210], [x - 34 * s, y + 40], [x - 12, y + 24], [x + 12, y + 24], [x + 34 * s, y + 40], [x + 40 * s, 210]], 1); T.poli([[x - 38 * s, 210], [x - 32 * s, y + 41], [x - 11, y + 26], [x + 11, y + 26], [x + 32 * s, y + 41], [x + 38 * s, 210]], (u, w) => ret([m[0], ...g.slice(0, 3)], .58 - abs(u - 160) / 300 - (w - y) / 260 + sin(u * .3) * .06, u, w)); if (!vuoto) { T.oval(x, y, 21, 26, 1); T.oval(x, y, 19, 24, m[0]); } T.area(x - 23, y - 28, x + 23, y - 6, (u, w) => ((u - x) / 22) ** 2 + ((w - y) / 27) ** 2 < 1, (u, w) => ret([m[0], ...g], .7 - (w - y + 26) / 44 - (u - x) * Math.sign(x - 160) / 60, u, w)); T.poli([[x - 18, y + 4], [x + 18, y + 4], [x + 14, y + 20], [x, y + 26], [x - 14, y + 20]], (u, w) => ret([m[2], ...f], .66 - (w - y) / 40 - (u - x) * Math.sign(x - 160) / 42, u, w)); if (vuoto) T.area(x - 18, y - 6, x + 18, y + 4, null, m[0]); };
+  const av = 12 * q; te(26 + av, 92, 1.2, r === 1); te(296 - av, 80, 1.25, false); if (v % 4 === 3) te(214, 128 - av, .8, true);
+  // le mani: guanti chiari che arrivano dal basso e coprono la luce
+  const mano = (x, y, d, a) => { const c = [m[2], f[0], f[1], f[2]]; for (const [e, k] of [[1.3, 1], [0, c]]) { T.caps(x, y + 60, 13 + e, x, y + 16, 11 + e, k); T.caps(x, y + 12, 13 + e, x, y, 12 + e, k); for (let i = 0; i < 4; i++) { const u = (i - 1.5) * 7; T.caps(x + u, y - 6, 4 + e, x + u * (1.15 + a) + d * 2, y - 26 - (i === 1 || i === 2 ? 6 : 0), 3.2 + e, k); } T.caps(x - d * 11, y + 6, 4.6 + e, x - d * 23, y - 9, 3.6 + e, k); } }; const su = 60 * (1 - q) + (t > .8 ? (t - .8) * -70 : 0); mano(112, 158 + su, 1, .2); mano(226, 168 + su, -1, .1 + t * .2); if (r === 3) T.filo([...Array(12)].map((_, i) => [112 + i * 10.4, 134 + su + sin(i * PI / 11) * 26 + sin(i * 2 + t * 6)]), 1.3, P.rosso[1]);
+  // le palpebre
+  const o = t < .22 ? t / .22 : t > DURA - .25 ? max(0, (DURA - t) / .25) : t > .6 && t < .72 ? .45 : 1, H = 122 * o; T.area(0, 0, 320, 200, (x, y) => { const u = (x - 160) / 214; return abs(y - 100) > H * (1 - u * u) + (o === 1 ? 6 : 0); }, P.pelle && 0); return P;
+}
