@@ -1,4 +1,4 @@
-// Il duello: chi compila i moduli e chi indaga. Solo ragionamento, niente disegno: si prova a migliaia con node (tests in fondo a idee/due-menti.md).
+// Il duello: chi compila i moduli e chi indaga. Solo ragionamento, niente disegno: si prova a migliaia con node.
 export const CITTA = [['Rovara', '#6fb3d9'], ['Briga', '#e8a24a'], ['Albe', '#5fc29a']], ORE = ['mattina', 'pomeriggio', 'sera', 'notte'];
 export const CANALI = [['Il Corriere di zona', 'giornale'], ['Il telegiornale', 'tele'], ['Il sito di cronaca', 'telefono'], ['Il settimanale', 'rivista']];
 const NF = 'Adele Bianca Cecilia Delia Emma Flavia Gaia Ilaria Lea Mirta Noemi Olga Paola Rita Silvia Teresa Viola Wanda Zoe Anita'.split(' '), NM = 'Aldo Bruno Carlo Davide Ettore Fabio Guido Ivano Leone Mauro Nicola Oscar Pietro Renzo Sandro Tito Ugo Vito Zeno Achille'.split(' ');

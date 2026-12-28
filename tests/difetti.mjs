@@ -1,6 +1,6 @@
 // Registro dei difetti segnalati: ogni difetto vale per tutti i giochi della stessa specie, anche quelli che arriveranno.
 // La pubblicazione (tools/build.mjs) si ferma finché un gioco della specie non ha il suo esito in tests/difetti.json, o se un controllo automatico ritrova il difetto.
-// Voci: id, segnalato (parole di chi gioca), regola, quali {famiglie, usa: espressione cercata nei file, giochi, tranne}, vietato (espressione che non deve comparire), esiti {gioco: "corretto…" | "a posto…"}.
+// Voci: id, segnalato (in breve, con parole nostre), regola, quali {famiglie, usa: espressione cercata nei file, giochi, tranne}, vietato (espressione che non deve comparire), esiti {gioco: "corretto…" | "a posto…"}.
 // Uso: node tests/difetti.mjs  → che cosa manca
 import { readFileSync, readdirSync, existsSync } from 'node:fs'; import { join } from 'node:path'; import { pathToFileURL } from 'node:url';
 const root = join(import.meta.dirname, '..');
