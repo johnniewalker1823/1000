@@ -12,7 +12,7 @@ const terraBase = (k, n) => ({ oid: 'base-' + k, name: n, mana_cost: '', type_li
 const lette = new Map(); export const scorda = () => lette.clear();
 // una carta scaricata, letta la prima volta che serve
 export function vera(n) { const r = V.C.get(n); if (!r) return null; let c = lette.get(n); if (!c) { c = registra(leggi(r)); c.vera = r; if (c.retro) c.retro.vera = { ...r, im: r.im2 || r.im, lato: 1 }; if (c.protot) c.protot.vera = r; lette.set(n, c); } return c; }
-collega(vera);
+collega(vera, n => V.fuori.has(n));
 const dentro = r => { const p = V.C.get(r.name); if (!p || p.finta || p.oid === r.oid) { V.C.set(r.name, r); lette.delete(r.name); } V.O.set(r.oid, r); };
 export const capita = r => { let c; try { c = leggi(r); } catch { return 0; } return c.no.length || !c.ty.length || r.layout === 'meld' && !r.mana_cost && !/Land/.test(r.type_line) ? 0 : 1; };
 export const buona = r => r.ok && !V.fuori.has(r.name);

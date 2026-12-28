@@ -2,7 +2,7 @@
 import { raccolta, TERRE } from './nostre.js'; import { registra, vm } from './motore.js';
 export const CARTE = raccolta().map(registra), PER = new Map(CARTE.map(c => [c.n, c])); export { TERRE };
 // le carte scaricate sul telefono stanno a parte (vere.js) e si collegano qui: trova() cerca prima fra le nostre
-let altre = () => null; export const collega = f => { altre = f; }, trova = n => PER.get(n) || altre(n);
+let altre = () => null, scartata = () => false; export const collega = (f, g) => { altre = f; scartata = g; }, trova = n => PER.get(n) || altre(n);
 const M = (nome, chi, colori, testo, righe) => { const c = {}; for (const r of righe.split(';')) { const m = r.trim().match(/^(\d+) (.+)$/); c[m[2]] = +m[1]; } return { id: nome, nome, chi, colori, testo, c, fatto: 1 }; };
 export const MAZZI = [
   M('Stendardi bianchi', 'Ser Baldo', 'W', 'Tanti soldati piccoli che si rinforzano a vicenda. Il più semplice per cominciare.', '23 Pianura;4 Scudiero del Vado;4 Guardia del Ponte;4 Lanciere Reale;4 Fabbro del Presidio;3 Capitano della Guardia;3 Falconiere del Re;1 Regina Isolda;1 Angelo Custode;3 Guaritrice Errante;4 Colpo di Luce;2 Leva dei Contadini;2 Alzate gli Stendardi;1 Prigione di Vetro;1 Marcia Trionfale'),
@@ -18,7 +18,7 @@ export const MAZZI = [
 ];
 export const quante = c => Object.values(c).reduce((a, b) => a + b, 0), elenco = m => Object.entries(m.c).flatMap(([n, k]) => Array(k).fill(n)), base = n => trova(n)?.su.includes('Basic');
 // che cosa manca a un mazzo perché si possa giocare: '' se va bene
-export function difetto(m, min = 60, copie = 4) { const n = quante(m.c); for (const [k, q] of Object.entries(m.c)) { const c = trova(k); if (!c) return `«${k}» non c’è fra le tue carte`; if (c.no.length || c.vera && !c.vera.ok) return `«${k}» non è ancora giocabile`; if (q > copie && !base(k)) return `Troppe copie di «${k}»: al massimo ${copie}`; } return n < min ? `Mancano ${min - n} carte per arrivare a ${min}` : ''; }
+export function difetto(m, min = 60, copie = 4) { const n = quante(m.c); for (const [k, q] of Object.entries(m.c)) { const c = trova(k); if (!c) return `«${k}» non c’è fra le tue carte`; if (c.no.length || c.vera && !c.vera.ok) return `«${k}» non è ancora giocabile`; if (c.vera && scartata(k)) return `Hai messo da parte «${k}»: toglila dal mazzo`; if (q > copie && !base(k)) return `Troppe copie di «${k}»: al massimo ${copie}`; } return n < min ? `Mancano ${min - n} carte per arrivare a ${min}` : ''; }
 export const ordine = (a, b) => (a.ty.includes('Land') ? 1 : 0) - (b.ty.includes('Land') ? 1 : 0) || vm(a) - vm(b) || a.n.localeCompare(b.n);
 // completa un mazzo con le terre giuste per i suoi colori
 export function terre(c, tot = 60, NOMI = TERRE) { const n = {}, d = { ...c }; for (const k of Object.keys(d)) if (base(k)) delete d[k]; for (const [k, q] of Object.entries(d)) { const x = trova(k); if (!x.ty.includes('Land')) for (const m of x.c.match(/[WUBRG]/g) || []) n[m] = (n[m] || 0) + q; } const manca = tot - quante(d), s = Object.values(n).reduce((a, b) => a + b, 0); if (manca <= 0 || !s) return d; const L = Object.entries(n).sort((a, b) => b[1] - a[1]); let r = manca; L.forEach(([k, v], i) => { const q = i === L.length - 1 ? r : Math.min(r, Math.max(1, Math.round(manca * v / s))); if (q > 0) d[[].concat(NOMI[k])[0]] = q; r -= q; }); return d; }
