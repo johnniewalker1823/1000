@@ -17400,6 +17400,78 @@
   "nato": 1798399957
  },
  {
+  "id": "seiteste",
+  "order": 1346,
+  "title": "Sei teste, un minuto",
+  "family": "tv",
+  "tags": [
+   "che cosa dove quando",
+   "cosa dove quando",
+   "chto gde kogda",
+   "что где когда",
+   "what where when",
+   "quiz",
+   "televisione",
+   "ragionamento",
+   "logica",
+   "enigmi",
+   "squadra",
+   "indizi",
+   "domande",
+   "scatola nera",
+   "freccia"
+  ],
+  "blurb": "Sei a un tavolo, una freccia sceglie la busta e c’è un minuto per ragionarci. Decidi tu a chi credere.",
+  "how": [
+   "Giri la freccia, si apre una busta del pubblico. La risposta non si deve sapere: si trova ragionando sul testo, su una foto, su un suono, su quello che c’è nella scatola nera. Vince chi arriva prima a sei punti.",
+   "I cinque compagni di tavolo mettono ognuno una pista. Tocca una persona per sentire il suo perché, tocca le parole evidenziate per approfondire. Se una parola smentisce una pista, tocca «Non regge».",
+   "Alla fine scegli una pista e la risposta è una sola. Le obiezioni a vuoto costano tempo e sono contate. Se rispondi subito, prima del minuto, e indovini, metti da parte un minuto per dopo.",
+   "Ognuno è bravo in cose diverse, e non lo dice: il taccuino ricorda chi ha avuto ragione. Nel blitz tre domande brevi, da prendere tutte. Nelle opzioni si può togliere l’orologio."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "tempo",
+    "label": "Orologio",
+    "values": [
+     [
+      "con",
+      "Con l’orologio"
+     ],
+     [
+      "senza",
+      "Senza orologio"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 198,
+   "tanti": "domande",
+   "mai": "viste",
+   "ai": 6
+  },
+  "nato": 1798456234
+ },
+ {
   "id": "cruciverba",
   "order": 1350,
   "title": "Cruciverba",
