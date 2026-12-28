@@ -20114,6 +20114,85 @@
   "nato": 1798479678
  },
  {
+  "id": "cheanno",
+  "order": 1453,
+  "title": "Che anno era?",
+  "family": "testa",
+  "tags": [
+   "storia",
+   "economia",
+   "date",
+   "anni",
+   "linea del tempo",
+   "grafici",
+   "prezzi",
+   "novecento",
+   "Italia",
+   "borsa",
+   "indizi",
+   "livelli"
+  ],
+  "blurb": "Un pezzo di grafico vero, senza anni. Guardi gli indizi e ragioni: quando è successo?",
+  "how": [
+   "Il grafico è vero: il prezzo di un giornalino, i bambini nati, il petrolio, la Borsa. Trascina la linea del tempo fino all’anno del punto rosso.",
+   "Dietro le finestre ci sono gli indizi: una strada di quegli anni e due avvenimenti vicini. Ognuno costa un gettone.",
+   "Dopo la risposta il grafico si completa, con la causa e gli avvenimenti al loro posto.",
+   "Il livello sale e scende da solo. Più avanti: avvenimenti da mettere in ordine, il grafico giusto fra tanti, il punto in cui è successo, e che cosa è successo dopo.",
+   "Tocca il nome del grafico per sapere che cosa misura.",
+   "Numeri e avvenimenti vengono da fonti lette una per una. Per questo qui l’AI non ne crea altri: potrebbe sbagliare una data."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "auto",
+      "Sale e scende da solo"
+     ],
+     [
+      "1",
+      "Fermo a 1"
+     ],
+     [
+      "10",
+      "Fermo a 10"
+     ],
+     [
+      "20",
+      "Fermo a 20"
+     ],
+     [
+      "30",
+      "Fermo a 30"
+     ],
+     [
+      "40",
+      "Fermo a 40"
+     ],
+     [
+      "50",
+      "Fermo a 50"
+     ],
+     [
+      "60",
+      "Fermo a 60"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "n": 113,
+   "uno": "pezzo di storia",
+   "tanti": "pezzi di storia",
+   "f": 0,
+   "mai": "visti"
+  },
+  "nato": 1798483582
+ },
+ {
   "id": "petali",
   "order": 1500,
   "title": "Cento petali",
