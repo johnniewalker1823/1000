@@ -46,7 +46,7 @@ const STILE = `<style>
 .sor .cap{display:grid;grid-template-columns:1fr 1fr;gap:7px}.sor .cap button{background:#35303f;border-radius:11px;min-height:48px;padding:6px 10px;font-size:15px;line-height:1.15}
 .sor .im{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center;background:#2f2a3b;border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.32;animation:so-su .5s both}.sor .im b{color:#ffc233}
 .sor.lar .scn{flex-basis:60%}
-@media (max-height:680px){.sor .scn{flex-basis:32%}.sor.rac .scn{flex-basis:44%}.sor .bat{min-height:84px}.sor .bat p{font-size:17px}.sor .op{min-height:44px}.sor .pan{gap:5px;padding-top:6px}}
+@media (max-height:728px){.sor .scn{flex-basis:32%}.sor.rac .scn{flex-basis:44%}.sor .bat{min-height:84px}.sor .bat p{font-size:17px}.sor .op{min-height:44px}.sor .pan{gap:5px;padding-top:6px}}
 </style>`;
 const spunta = v => v === 1 ? '<svg class="sg" viewBox="0 0 20 20"><path d="M4 11l4 4 8-10" fill="none" stroke="#2f7a3a" stroke-width="3.500" stroke-linecap="round"/></svg>' : v === -1 ? '<svg class="sg" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="#b8402a" stroke-width="3.500" stroke-linecap="round"/></svg>' : v === 0 ? '<svg class="sg" viewBox="0 0 20 20"><path d="M4 10h12" stroke="#6a5f56" stroke-width="3.500" stroke-linecap="round"/></svg>' : '<svg class="sg" viewBox="0 0 20 20"><text x="10" y="16" text-anchor="middle" font-size="17" font-weight="700" fill="#6a5f56">?</text></svg>';
 const faccia = (p, es = 'calmo') => p.cieco ? `<svg viewBox="40 0 220 240">${D.cornetta().replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>` : attore(p.p, es).replace(/viewBox="[^"]*"/, 'viewBox="134 54 132 143"');

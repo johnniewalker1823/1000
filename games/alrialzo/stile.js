@@ -34,6 +34,6 @@ export const CSS = `<style>
 .alr-vo2{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:10px 10px 0}.alr-vo2 span{background:#22303f;border-radius:8px;padding:7px 10px;font-size:15px}.alr-vo2 .r{background:#5a2c26}
 .alr-of{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:8px;padding:0 10px}.alr-o{display:grid;grid-template-columns:44% 1fr;background:#22303f;border-radius:12px;overflow:hidden;color:#f4ead2;text-align:left;padding:0;max-height:190px}.alr-o:disabled{opacity:.5}.alr-o .alr-sc{min-height:0;height:100%}.alr-o>span{padding:8px 10px;display:flex;flex-direction:column;justify-content:center;gap:4px}.alr-o b{font:700 18px/1.15 Body,sans-serif}.alr-o small{font-size:15px;line-height:1.25;color:#c3ccd4}.alr-o em{font:800 18px/1 Display,sans-serif;color:#ffd75e}
 .alr-spesa .alr-tx{padding-right:62px}.alr-fg{width:100%;max-height:110px}.alr-fg text{fill:#a9b6c2;font:600 14px Body,sans-serif}.alr-ff .alr-g{height:26px}
-@media (max-height:700px){.alr h2{font-size:24px!important}.alr-tel{grid-template-columns:92px 1fr;padding-top:10px}.alr-pa{height:222px;padding-top:7px;gap:6px}.alr-t{padding-block:4px}.alr-gv{padding-top:14px}.alr-gv .alr-vo{width:130px}}
+@media (max-height:748px){.alr h2{font-size:24px!important}.alr-tel{grid-template-columns:92px 1fr;padding-top:10px}.alr-pa{height:222px;padding-top:7px;gap:6px}.alr-t{padding-block:4px}.alr-gv{padding-top:14px}.alr-gv .alr-vo{width:130px}}
 @media (prefers-reduced-motion:reduce){.alr *{animation:none!important}}
 </style>`;

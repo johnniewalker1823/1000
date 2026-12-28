@@ -28,7 +28,7 @@ const CSS = `
 .rag-ta{--t:min(30px,calc((100vw - 56px)/13));align-self:center;display:grid;grid-template-columns:repeat(13,var(--t));gap:2px;padding:5px;border-radius:10px;background:linear-gradient(180deg,#0a2f52,#061c36);box-shadow:inset 0 0 0 2px #d9a02c,0 4px 14px #0008}
 .rag-ta span{height:calc(var(--t)*1.14);border-radius:3px;background:linear-gradient(160deg,#12507e,#0d3b61);display:grid;place-items:center;font:800 calc(var(--t)*.82)/1 Display,sans-serif;color:#12141f;padding-top:2px}.rag-ta .p{background:linear-gradient(180deg,#fffdf4,#dcd6c6);box-shadow:0 1px 2px #0009}.rag-ta .acc{background:#63d2ff;box-shadow:0 0 12px #63d2ff;animation:raga .45s ease-in-out infinite alternate}.rag-ta .nu{animation:ragg .35s}.rag-ta .io{color:#b4381e;background:linear-gradient(180deg,#fff2bd,#f1cf6a)}.rag-ta .cu{box-shadow:0 0 0 2px #ff5a3c}@keyframes raga{to{background:#c9f1ff}}@keyframes ragg{from{transform:scaleX(.1)}}
 .rag-vai{flex:1 1 0!important;min-height:170px;position:relative;overflow:hidden;touch-action:none;margin:0 -10px;-webkit-mask:linear-gradient(#000 86%,#0000);mask:linear-gradient(#000 86%,#0000)}.rag-ru{position:absolute;left:50%;top:16px;width:min(388px,98vw);aspect-ratio:1;translate:-50%;cursor:grab;will-change:transform;filter:drop-shadow(0 6px 10px #000a)}.rag-ru svg{width:100%;height:100%;display:block}
-@media (max-height:700px){.rag-vai{min-height:150px}}.rag-fr{position:absolute;left:50%;top:0;width:34px;height:40px;margin-left:-17px;z-index:3;transform-origin:50% 6px;filter:drop-shadow(0 3px 3px #0009)}
+@media (max-height:748px){.rag-vai{min-height:150px}}.rag-fr{position:absolute;left:50%;top:0;width:34px;height:40px;margin-left:-17px;z-index:3;transform-origin:50% 6px;filter:drop-shadow(0 3px 3px #0009)}
 .rag-av{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:#0b1024e8;border:2px solid #ffd257;border-radius:14px;padding:7px 16px;font:800 23px/1.1 Display,sans-serif;color:#fff;text-align:center;z-index:4;pointer-events:none;white-space:nowrap}
 .rag-be{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.rag-be .tb{min-height:52px;padding:4px 6px;text-align:center;font-size:17px}.rag-be .tb small{font-size:14px;margin-top:0}
 .rag-val{text-align:center;font:800 30px/36px Display,sans-serif;color:#ffd257;min-height:36px}.rag-val small{font:600 16px/1 Body,sans-serif;color:#dfe5f2}
@@ -38,7 +38,7 @@ const CSS = `
 .rag-te{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.rag-te .tb{min-height:58px;padding:4px 0 0;text-align:center;font:800 27px/1 Display,sans-serif}.rag-te .la{font:700 15px/1 Body,sans-serif;padding:0}.rag-te .la.ca{font-size:24px}@media (orientation:landscape) and (max-height:560px){.rag-te{gap:5px}.rag-te .tb{min-height:42px}}
 .rag-k .v:not(:disabled){background:#ffc233;color:#1b1420}
 @media (orientation:landscape) and (max-height:560px){.rag-ta{--t:min(29px,calc((58vw - 40px)/13))}.rag-ta span{height:calc(var(--t)*.98)}.rag-vai{min-height:110px}.rag-ru{width:300px;top:12px}.rag-pul{width:112px;height:112px;font-size:25px}.rag-be .tb{min-height:46px}.rag-val{font-size:24px;line-height:28px;min-height:28px}.rag-bu{width:86%;margin:auto}.rag-cl{grid-template-columns:repeat(3,1fr)}.rag-cl div{flex-direction:column;align-items:center}}
-@media (max-height:700px) and (orientation:portrait){.rag-pul{width:132px;height:132px;font-size:29px}}
+@media (max-height:748px) and (orientation:portrait){.rag-pul{width:132px;height:132px;font-size:29px}}
 `;
 export default class extends Studio {
   static css = CSS;

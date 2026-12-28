@@ -27,7 +27,7 @@ const CSS = `<style>
 .be-r{display:grid;grid-template-columns:1fr;gap:3px;padding:8px 0;border-top:1px solid #2a211830;font-size:16px;line-height:1.32}.be-r>span:first-child{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.be-w{background:#fffaf0;border:1px solid #2a211844;border-radius:5px;padding:3px 8px;font:800 18px/1.1 Display,sans-serif;text-transform:uppercase}
 .be-es{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.be-es .be-c{height:52px;font-size:20px;display:grid;place-items:center}
 .be-fi{position:relative;display:grid;place-items:center;min-height:200px}.be-fi>b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ffc845;color:#17292b;border-radius:8px;padding:9px 18px;font:800 30px/1 Display,sans-serif;text-transform:uppercase;box-shadow:0 3px 0 #a87a10,0 6px 14px #0008;white-space:nowrap}
-@media (max-height:680px) and (orientation:portrait){.foglio.be-el>.be-g{gap:4px;padding-bottom:5px;grid-template-rows:44px 88px minmax(0,1fr) auto}.be-m p{font-size:15px}.be-z .tb{min-height:46px}.be-t{gap:5px}}
+@media (max-height:728px) and (orientation:portrait){.foglio.be-el>.be-g{gap:4px;padding-bottom:5px;grid-template-rows:44px 88px minmax(0,1fr) auto}.be-m p{font-size:15px}.be-z .tb{min-height:46px}.be-t{gap:5px}}
 @media (orientation:landscape) and (max-height:560px){.foglio.be-el{padding:6px 10px 0}.foglio.be-el>.be-g{grid-template:44px minmax(0,1fr) auto/minmax(0,1.9fr) minmax(0,1fr);grid-template-areas:"t h" "t m" "t z";gap:6px 14px;padding-bottom:8px}.be-t{grid-template-columns:repeat(4,minmax(0,1fr))}.be-t .be-c:nth-child(3n+1):nth-last-child(2){grid-column:auto}.be-m{grid-template-columns:1fr;justify-items:center;text-align:center;align-content:center}.be-m svg{height:88px}.be-z{grid-template-columns:repeat(3,1fr)}.be-z .tb{font-size:15px}.be-h b{font-size:18px}.be-h .tb{font-size:14px;padding:4px 7px}}
 </style>`;
 // esempio della spiegazione
@@ -75,7 +75,7 @@ export default class extends Tavolo {
   tempo(now) { const s = this.s; if (s.pagina === 'gioco') s.t += Math.min(.2, Math.max(0, now - (this.pr ?? now))); this.pr = now; }
   // ---- pagine
   html() { return CSS + this['p_' + this.s.pagina](); }
-  lettera(w) { const n = w.length; return `font-size:${Math.max(14, Math.min(22, Math.floor((Math.min(innerWidth, 590) / (innerWidth > innerHeight && innerHeight < 560 ? 5.2 : 3) - 14) / (n * .46))))}px`; }
+  lettera(w) { const n = w.length; return `font-size:${Math.max(14, Math.min(22, Math.floor((Math.min(innerWidth, 590) / (innerWidth > (innerHeight - (self.BASSO || 0)) && (innerHeight - (self.BASSO || 0)) < 560 ? 5.2 : 3) - 14) / (n * .46))))}px`; }
   p_gioco() {
     const s = this.s, R = this.libere(), n = this.q_.x.c.length, vis = s.sel >= 0 ? this.coppia(s.sel) : null, ult = s.nu ? s.P.at(-1) : null, mostra = vis || ult; let m = s.m;
     if (mostra && !s.h && (!m || ult && !m)) { const l = this.lega(...mostra); m = `<span class="be-ti" style="background:${COL[l.t]}">${l.T.n}</span><br>${l.tx}${vis ? ' «Annulla» la scioglie.' : ''}`; }

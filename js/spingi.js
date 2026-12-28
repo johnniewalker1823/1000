@@ -14,7 +14,7 @@ export class Spingi extends Tavolo {
   // carta alta sempre uguale, le due scelte sempre nello stesso punto
   carta(h, sx, dx, o = {}) { return `<div class="sp-z"><article class="sp-c" ${o.s ? `style="${o.s}"` : ''} tabindex="0">${h}</article></div><div class="g2 sp-due"><button class="tb sp-sx" data-a="lsx">${sx}</button><button class="tb sp-dx" data-a="ldx">${dx}</button></div>`; }
   // ogni carta senza una figura ne riceve una che viene dal suo testo; ris = figura di riserva del gioco
-  abbellisci() { const c = this.el.querySelector('.sp-c'); if (!c || c.querySelector('svg,img,.ill') || c.querySelector('button') && innerHeight < 700 || c.textContent.length > 460) return; const p = [...c.querySelectorAll('p')].filter(p => !p.classList.contains('dim')).map(p => p.textContent).join(' '), due = this.el.querySelector('.sp-due')?.textContent || ''; c.insertAdjacentHTML('afterbegin', illustra(trova(p) ? p : due && trova(due) ? due : c.textContent, { ris: this.ris })); }
+  abbellisci() { const c = this.el.querySelector('.sp-c'); if (!c || c.querySelector('svg,img,.ill') || c.querySelector('button') && (innerHeight - (self.BASSO || 0)) < 700 || c.textContent.length > 460) return; const p = [...c.querySelectorAll('p')].filter(p => !p.classList.contains('dim')).map(p => p.textContent).join(' '), due = this.el.querySelector('.sp-due')?.textContent || ''; c.insertAdjacentHTML('afterbegin', illustra(trova(p) ? p : due && trova(due) ? due : c.textContent, { ris: this.ris })); }
   a_lsx() { this.lancia(-1); } a_ldx() { this.lancia(1); }
   fai(a, v = '', b) { if (a === 'lsx' || a === 'ldx') return this.lancia(a === 'ldx' ? 1 : -1); super.fai(a, v, b); }
 }

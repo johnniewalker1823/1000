@@ -57,6 +57,6 @@ export const STILE = `<style>
 .bri-le{display:flex;gap:10px;align-items:center;width:100%}.bri-le>i{flex:none;width:44px;height:50px;border-radius:8px;background:#f8f1df;display:grid;place-items:center;font:800 20px/1 Display,sans-serif;color:#17201f;font-style:normal}.bri-le>span{flex:1;min-width:0}.bri-le em{font-style:normal;color:var(--yel);letter-spacing:1px;white-space:nowrap}.bri h3{margin-top:8px}
 .bri-im{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}.bri-im li{display:grid;grid-template-columns:22px 1fr;gap:9px;font-size:17px;line-height:1.35}.bri-im svg{margin-top:3px}.bri-gr{font:800 34px/1.05 Display,sans-serif;text-align:center}.bri-sc{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;align-items:center}.bri-sc .kc{width:52px}.bri-ba{display:block;height:12px;border-radius:6px;background:#0a1c1d;overflow:hidden}.bri-ba i{display:block;height:100%;background:var(--mint)}
 .bri-er{background:var(--up);border-radius:10px;padding:9px 11px;font-size:16px;line-height:1.36;display:grid;gap:7px}.bri-er.gr{outline:2px solid var(--red)}.bri-er .tb{min-height:44px;text-align:center}.bri-er .tb:not(.y){background:var(--mid)}
-@media (min-height:700px){.bri-ma{height:134px}.bri-ma .kc,.bri-ma .bri-vu{height:64px}}
+@media (min-height:748px){.bri-ma{height:134px}.bri-ma .kc,.bri-ma .bri-vu{height:64px}}
 </style>`;
 void den;

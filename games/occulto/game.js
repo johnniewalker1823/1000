@@ -195,7 +195,7 @@ export default class Occulto extends Tavolo {
   tempo(now) {
     if (this.coda?.length) { const [c, n] = this.coda.shift(); if (!piccole.has(n)) { const t = document.createElement('canvas'); t.width = t.height = 200; t.getContext('2d').drawImage(scena(n, { t: 720 }), 0, 0, 200, 200); piccole.set(n, t); } c.getContext('2d').drawImage(piccole.get(n), 0, 0); }
     if (this.s.pagina === 'viaggio' && this.s.viaggio) { this.via0 ||= now; const k = Math.min(1, (now - this.via0) / 1.6), e = k * k * (3 - 2 * k), P = this.spille(), v = this.s.viaggio, q = this.el.querySelector('[data-viaggio]'); if (q) { q.style.left = (P[v.da][0] + (P[v.a][0] - P[v.da][0]) * e) / 10 + '%'; q.style.top = (P[v.da][1] + (P[v.a][1] - P[v.da][1]) * e) / 8.93 + '%'; } if (k >= 1 && now - this.via0 > 1.9) this.fai('arriva'); }
-    const W = innerWidth + 'x' + innerHeight; if (this.dim && this.dim !== W) { this.posti(); this.fili(); } this.dim = W;
+    const W = innerWidth + 'x' + (innerHeight - (self.BASSO || 0)); if (this.dim && this.dim !== W) { this.posti(); this.fili(); } this.dim = W;
   }
   stop() { this.amb?.via(); this.amb = null; super.stop(); this.css.remove(); }
   // ---- chi gioca da solo nelle prove: raccoglie, lega le coppie che reggono, prepara e va

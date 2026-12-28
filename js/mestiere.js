@@ -9,7 +9,7 @@ export const num1 = x => String(Math.round(x * 10) / 10).replace('.', ',');
 export class Mestiere extends Tavolo {
   constructor(api) { super(api); this.modo = api.opt.modo || 'scuola'; this.avvia(); if (this.s.att) this.conAI(); }
   // schede e domande: una scena in cima, una figura accanto a ogni risposta (quella che la risposta nomina)
-  abbellisci() { const c = this.c; if (this.s.att || !c || !['quiz', 'scheda'].includes(c.k) || innerHeight < 640) return; pagina(this.el, { ris: this.ris, pratico: 1, testo: c.k === 'quiz' ? c.q.t : c.t + ' ' + c.p.join(' ') }); }
+  abbellisci() { const c = this.c; if (this.s.att || !c || !['quiz', 'scheda'].includes(c.k) || (innerHeight - (self.BASSO || 0)) < 640) return; pagina(this.el, { ris: this.ris, pratico: 1, testo: c.k === 'quiz' ? c.q.t : c.t + ' ' + c.p.join(' ') }); }
   // fila() → prove: { k: 'quiz', q }, { k: 'scheda', t, p: [paragrafi], b }, oppure k propri disegnati da pag_k(c, e)
   nuova() { const C = this.fila().filter(Boolean); return { C, i: 0, punti: [], err: [] }; }
   get c() { return this.s.C[this.s.i]; }

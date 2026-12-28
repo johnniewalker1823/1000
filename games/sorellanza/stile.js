@@ -34,7 +34,7 @@ export function stile() {
 .so-me>*,.so-co>*{flex:none}.so-me.alta{max-height:74%}.so-pro .so-b{min-height:92px!important}.so-fi.so-giu{margin-top:auto!important}.so-fi{position:sticky;bottom:-14px;margin:0 -12px -14px!important;padding:8px 12px 14px;background:#1e1c1b;border-top:1px solid #57493a;display:grid;gap:8px;z-index:2}
 .so-co>.so-fi{bottom:-20px;margin:auto -14px -20px!important;padding:8px 14px 16px;background:#1b1a1c}
 /* scene */
-@media (max-height:700px) and (orientation:portrait){.so-ud .so-sf{flex-basis:39%!important}.so-me{max-height:64%}.so-f .so-ud p{line-height:1.33}}
+@media (max-height:748px) and (orientation:portrait){.so-ud .so-sf{flex-basis:39%!important}.so-me{max-height:64%}.so-f .so-ud p{line-height:1.33}}
 .so-ud .so-sf{flex:0 0 47%}.so-ud .so-me{flex:1;max-height:none;min-height:0}.so-ud .so-sf::after{height:14px}
 .so-sf{position:relative;flex:1;min-height:0;overflow:hidden;background:#3a342d}.so-sf>svg{position:absolute;inset:0;width:100%;height:100%}.so-sf::after{content:"";position:absolute;inset:auto 0 0;height:60px;background:linear-gradient(transparent,#1e1c1b);pointer-events:none}
 .so-fg{position:absolute;left:50%;bottom:-4px;height:104%;aspect-ratio:330/404;transform:translateX(-54%)}.so-fig{width:100%;height:100%;display:block;overflow:visible}

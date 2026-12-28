@@ -54,7 +54,7 @@ let bordi = [0, 0]; const margine = () => {
   // se non la dà ma la pagina arriva fino in fondo allo schermo, con la sola barra di stato sopra, si lascia lo spazio di una barra di tasti.
   if (bordi[1] && b.s !== bordi[1]) { b.s = bordi[1]; store.set('barre:' + schermo, barre); }
   const su = Math.max(screen.height, screen.width) - innerHeight, coperto = schermo === 'app' && o === 'p' && /Android/.test(navigator.userAgent) && !bordi[0] && su >= 20 && su <= 44;
-  const basso = b.s || (coperto ? 48 : 0); if (basso !== (margine.b || 0)) { margine.b = basso; document.documentElement.style.setProperty('--basso', basso + 'px'); requestAnimationFrame(() => run?.fit?.()); }
+  const basso = b.s || (coperto ? 48 : 0); if (basso !== (margine.b || 0)) { margine.b = self.BASSO = basso; document.documentElement.style.setProperty('--basso', basso + 'px'); requestAnimationFrame(() => run?.fit?.()); }
   const giu = m - bordi[0], alto = giu > 0 && h - innerHeight >= giu - 2 ? bordi[0] : m; for (const p of [casa, view]) p.style.setProperty('--alto', alto + 'px');
 }; margine(); addEventListener('resize', margine); new ResizeObserver(margine).observe(sonda, { box: 'border-box' });
 // lo scatto al ritorno sul menu si vede solo su certi telefoni: per un secondo e mezzo si segna che cosa cambia attorno alla pagina. Si legge in Opzioni, resta sul telefono.

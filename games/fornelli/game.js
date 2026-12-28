@@ -160,7 +160,7 @@ ${p.errori.length ? `<h2 style="font-size:20px">Se va storto</h2>${p.errori.map(
   }
   tempo(now) {
     now *= 1000; this.ora = now; const s = this.s, a = s?.pag === 'gioca' && s.att, v = this.vivo; if (a?.k === 'cuoci' && this.p) { const k = .09, x = a.x; v.fu += (x.fu - v.fu) * k; v.de += (x.de - v.de) * k; v.at = (v.at || 0) + (x.at - (v.at || 0)) * k; if (this.giro0 && now - this.giro0 > 700) { v.ang += 1.4; this.giro0 = 0; } this.voci(this.cott, x, !s.e); } else { if (a?.k === 'occhio') v.g = (v.g || 0) + (a.x.g - (v.g || 0)) * .16; this.voci(null); }
-    if (now - (this.ult || 0) < 40) return; this.ult = now; for (const t of this.tele) if (t.viva && t.e.isConnected) { const r = t.e.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) this.dipingi(t, now); }
+    if (now - (this.ult || 0) < 40) return; this.ult = now; for (const t of this.tele) if (t.viva && t.e.isConnected) { const r = t.e.getBoundingClientRect(); if (r.bottom > 0 && r.top < (innerHeight - (self.BASSO || 0))) this.dipingi(t, now); }
   }
   // sfrigolio e bollore: cambiano col fuoco e con l'acqua che resta
   voci(c, x, vivo) { if (!c || !vivo || x.f <= 0) { if (this.fri) { this.fri.set(0); this.bol.set(0); } return; } if (!this.fri) { this.fri = continuo('rumore', 1, 7000); this.bol = continuo('rumore', 1, 420); } const f = x.f / 3, d = this.vivo.de; let s = SF[c.k] || 0, b = SB[c.k] || 0; if (c.k === 'sfuma') { s = Math.max(.15, 1.1 - d); b = Math.max(0, .5 - d * .5); } if (c.k === 'carne') { s = d > .7 ? .9 : .15; b = d > .7 ? .05 : .7; } if (c.k === 'sugo') b = d > .8 ? .45 : .8; if (c.k === 'frigge') s = 1.1 - Math.min(.8, d * .6); const j = Math.random(); this.fri.set(s * f * (.03 + j * j * .09)); this.bol.set(b * f * (.12 + Math.random() * .3)); }

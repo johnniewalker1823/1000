@@ -32,7 +32,7 @@ const CSS = `<style>
 .cr-lv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.cr-lv button{min-height:52px;border-radius:7px;background:#fffaf0;border:1.5px solid #2a211840;color:#2a2118;font:800 24px/1 Display,sans-serif}.cr-lv button.on{background:var(--yel);border-color:#2a2118}
 .cr-so{display:grid;gap:7px}.cr-so>div{display:grid;grid-template-columns:60px 1fr;gap:6px;align-items:center;background:#fffaf0;border-radius:8px;padding:7px}.cr-so .chi{display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:15px}.cr-so .co{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 6px}.cr-so .co>span{display:grid;grid-template-columns:30px 1fr;gap:5px;align-items:center;font-size:15px;line-height:1.15}
 .cr-due{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cr-due .tb{text-align:center}
-@media (min-height:720px) and (orientation:portrait){.cr>.cr-g{gap:10px}.cr-ce{height:50px}.cr-c{height:60px}}
+@media (min-height:768px) and (orientation:portrait){.cr>.cr-g{gap:10px}.cr-ce{height:50px}.cr-c{height:60px}}
 @media (orientation:landscape) and (max-height:560px){.foglio.cr{padding:6px 12px 8px}.cr>.cr-g{max-width:none;height:calc(100% - 8px);grid-template:44px auto minmax(0,1fr) 46px/minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"h m" "t m" "t p" "t a";gap:5px 12px}.cr-h{grid-area:h;padding-right:0}.cr-mi{grid-area:m;padding-right:52px;align-self:start}.cr-t{grid-area:t;align-self:start}.cr-p{grid-area:p}.cr-az{grid-area:a}.cr-ce{height:43px}.cr-c{height:48px}.cr-so{grid-template-columns:1fr 1fr}.cr-lv{grid-template-columns:repeat(10,1fr)}}
 </style>`;
 export default class extends Tavolo {

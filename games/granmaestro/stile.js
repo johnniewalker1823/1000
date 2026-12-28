@@ -58,10 +58,10 @@ export const CSS = `
 .gm-let8{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.gm-let8 .gm-b{justify-content:center;padding:0;font-size:20px;min-height:46px}
 .gm-s6{grid-template-columns:repeat(6,1fr)!important}.gm-s6 .gm-b{height:64px}
 .gm-rot{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.gm-rot .gm-b{flex-direction:column;gap:0;justify-content:center;font-size:27px;min-height:64px}
-@media (max-height:700px){.gm-cif2{max-width:204px;gap:2px}}
+@media (max-height:748px){.gm-cif2{max-width:204px;gap:2px}}
 @media (min-width:680px) and (max-height:520px){.gm-let8{grid-template-columns:repeat(8,1fr)}.gm-s6 .gm-b{height:46px;flex-direction:row}
-.gm-desk{grid-template:44px minmax(0,1fr) 56px/calc((100vh - 44px)*1.2) minmax(0,1fr)}.gm-su{grid-area:1/1;padding-right:8px}.gm-map{grid-area:2/1/4/2;height:calc(100vh - 44px);max-height:none;aspect-ratio:auto;border-right:1.5px solid #2e221a55}.gm-pir{grid-area:1/2/3/3}.gm-pir .apice{padding-right:62px}.gm-bar{grid-area:3/2}
-.gm-corso{grid-template:44px minmax(0,1fr) 62px/calc((100vh - 44px)*1.2) minmax(0,1fr)!important}.gm-corso .gm-dice{grid-area:1/2/3/3!important;padding-top:52px}.gm-corso .gm-sotto{grid-area:3/2!important}
+.gm-desk{grid-template:44px minmax(0,1fr) 56px/calc((100vh - var(--basso,0px) - 44px)*1.2) minmax(0,1fr)}.gm-su{grid-area:1/1;padding-right:8px}.gm-map{grid-area:2/1/4/2;height:calc(100vh - var(--basso,0px) - 44px);max-height:none;aspect-ratio:auto;border-right:1.5px solid #2e221a55}.gm-pir{grid-area:1/2/3/3}.gm-pir .apice{padding-right:62px}.gm-bar{grid-area:3/2}
+.gm-corso{grid-template:44px minmax(0,1fr) 62px/calc((100vh - var(--basso,0px) - 44px)*1.2) minmax(0,1fr)!important}.gm-corso .gm-dice{grid-area:1/2/3/3!important;padding-top:52px}.gm-corso .gm-sotto{grid-area:3/2!important}
 .gm-pag{max-width:none!important}.gm-pag:has(>.gm-ved){padding-left:300px}.gm-pag>.gm-ved{position:absolute;left:14px;top:66px;width:270px}.gm-pag:has(>.gm-ved)>.gm-sotto{margin-left:0;padding-left:0}
 .gm-pag:has(>.gm-cif2){padding-left:240px}.gm-pag>.gm-cif2{position:absolute;left:14px;top:70px;width:210px;max-width:none;margin:0}.gm-pag:has(>.gm-cif2)>.gm-sotto{margin-left:0;padding-left:0}.gm-sotto:not(:has(>:nth-child(3))){grid-auto-flow:column;grid-auto-columns:1fr}
 }

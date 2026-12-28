@@ -6,7 +6,7 @@ const { max, min, floor, round, abs, ceil } = Math, U = pr.U, DUR = [[48, '4'], 
 const TI = ['', 'm', '7', 'maj7', 'm7', '6', 'm6', 'sus4', '7sus4', 'sus2', 'add9', '9', 'maj9', 'm9', 'm7b5', 'dim7', 'dim', 'aug', '7b9', 'mmaj7'];
 export const Banco = Sup => class extends Sup {
   get vista() { const v = this.s.vista[this.str]; return v && (v !== 'due' || this.largo) ? v : (this.str === 'chitarra' ? 'spartito' : 'strada'); }
-  get largo() { return innerWidth > innerHeight && innerHeight <= 520; }
+  get largo() { return innerWidth > (innerHeight - (self.BASSO || 0)) && (innerHeight - (self.BASSO || 0)) <= 520; }
   get tratto() { const { sel, cur } = this.s, b = this.bar; if (sel) return sel; const c = floor(cur / U / b) * b; return [c, c + b]; }
   get acc() { const a = pr.accA(this.d, this.s.cur); return a && a.b >= this.sezione.da * U ? a : a && a.r >= 0 ? a : null; }
   nomeP(b) { const q = this.bar, x = floor(b / U), r = b % U, f = { 3: '¼', 6: '½', 9: '¾', 4: '⅓', 8: '⅔' }[r]; return `batt. ${floor(x / q) + 1}, ${x % q + 1}${f ? ' e ' + f : ''}`; }
