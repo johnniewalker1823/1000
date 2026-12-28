@@ -1,0 +1,31 @@
+// Parole del gioco. Le note sui porti vengono dalle fonti citate in ELENCO.md.
+export const N = { venezia: 'Venezia', ragusa: 'Ragusa', messina: 'Messina', modone: 'Modone', candia: 'Candia', costantinopoli: 'Costantinopoli', famagosta: 'Famagosta', beirut: 'Beirut', alessandria: 'Alessandria' };
+export const a = p => (p === 'alessandria' ? 'ad ' : 'a ') + N[p], di = p => 'di ' + N[p], da = p => 'da ' + N[p];
+export const G = { grano: 'grano', sale: 'sale', legname: 'legname', formaggio: 'formaggio', vino: 'vino', cera: 'cera', cotone: 'cotone', vetro: 'vetro', zucchero: 'zucchero', panni: 'panni', pepe: 'pepe', argento: 'argento', seta: 'seta' };
+const il = g => ({ zucchero: 'lo zucchero', argento: 'l’argento', cera: 'la cera', seta: 'la seta', panni: 'i panni' })[g] || 'il ' + G[g], ilG = il; export { ilG as il };
+export const Mai = t => t[0].toUpperCase() + t.slice(1), giorni = n => n === 1 ? '1 giorno' : n + ' giorni', fa = n => n <= 0 ? 'oggi' : n === 1 ? 'ieri' : `${n} giorni fa`;
+export const elenco = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l.at(-1);
+export const NOTE = {
+  venezia: 'Lana, seta e vetro delle sue botteghe. Compra sale in tutto il Mediterraneo, e raffina lo zucchero per mezza Europa.', ragusa: 'Dalle montagne alle sue spalle scendono argento, altri metalli, pelli e cera.', messina: 'Porto del grano siciliano, la prima ricchezza dell’isola.', modone: 'Tappa sulla strada fra Venezia e l’Oriente: qui si fermano tutti, e le notizie arrivano prima.', candia: 'Capitale veneziana di Creta. Vino dolce, grano e formaggio.', costantinopoli: 'Grano e cera del mar Nero passano di qui e da Pera, di fronte.', famagosta: 'Porto di Cipro, l’isola dello zucchero e delle saline.', beirut: 'Cotone di Siria, e spezie arrivate da più lontano.', alessandria: 'La grande porta delle spezie. In cambio vuole legname e metalli.' };
+export const ROTTURA = { grano: 'Si guasta un poco ogni giorno.', formaggio: 'Si guasta un poco ogni giorno.', vino: 'Si guasta un poco ogni giorno.', vetro: 'Nella tempesta si rompe facilmente.' };
+// una notizia detta da chi la porta: sempre con la causa
+export function voce(e, g) { const P = N[e.p], A = a(e.p), v = e.id % 2, tra = e.in - g; const M = Object.keys(e.f).filter(x => e.f[x] < 1).map(x => G[x]), cerca = elenco(M); switch (e.t) {
+  case 'carestia': return v ? `${Mai(A)} il raccolto è andato perduto. La gente fa la fila per il pane.` : `Grandine sui campi ${di(e.p)}. Il grano è finito e lo pagano qualunque prezzo.`;
+  case 'guerra': return v ? `${P} è in guerra. Servono ${cerca}. Attorno girano navi armate.` : `Hanno chiuso le porte ${di(e.p)} e armano le galee. Cercano ${cerca}.`;
+  case 'naufragio': return v ? `La nave che portava ${il(e.g)} ${A} è andata a fondo. Là non ne arriva altro.` : `${Mai(A)} aspettano una nave carica: ${G[e.g]} ${da(e.da)}. Non arriverà più.`;
+  case 'fiera': return tra > 0 ? `Fra ${giorni(tra)} si apre la fiera ${di(e.p)}. Vorranno ${cerca}.` : `La fiera ${di(e.p)} è aperta. Vogliono ${cerca}.`;
+  case 'raccolto': return v ? `Mai visto tanto ${G[e.g]}${''} ${A}. Non sanno più dove metterlo.` : `Annata d’oro ${A}: ${il(e.g)} costa pochissimo.`;
+  case 'carovana': return v ? `È arrivata una carovana enorme ${A}. Pepe a mucchi, sulla banchina.` : `Trecento cammelli carichi di pepe sono entrati ${A}.`;
+  case 'nozze': return tra > 0 ? `Nozze a corte, ${A}, fra ${giorni(tra)}. Il palazzo cercherà ${cerca}.` : `Si festeggiano le nozze a corte, ${A}. Il palazzo cerca ${cerca}.`;
+  case 'corsari': return v ? `Corsari nelle acque ${di(e.p)}. Due navi non sono tornate.` : `Chi viene ${da(e.p)} racconta di vele nere. Meglio non andarci senza scorta.`;
+  case 'incendio': return v ? `È bruciato il quartiere del porto, ${A}. Ora cercano ${cerca}.` : `Un incendio ${A}. Ricostruiscono, e serve ${cerca}.`; } }
+export const TITOLO = { carestia: 'Carestia', guerra: 'Guerra', naufragio: 'Nave perduta', fiera: 'Fiera', raccolto: 'Gran raccolto', carovana: 'Carovana', nozze: 'Nozze a corte', corsari: 'Corsari', incendio: 'Incendio' };
+export const DURATA = { carestia: 'Dura due o tre mesi, o finché arriva abbastanza grano.', guerra: 'Dura circa due mesi.', naufragio: 'Per un mese e mezzo ne mancherà.', fiera: 'Resta aperta tre settimane.', raccolto: 'Per un mese e mezzo costerà poco.', carovana: 'Per un mese e mezzo costerà poco.', nozze: 'Le feste durano venti giorni.', corsari: 'Restano in zona circa due mesi.', incendio: 'I lavori durano un mese e mezzo.' };
+export const RUOLO = {
+  debito: { chi: 'zio', t: 'Il debito di famiglia', nome: 'Lo zio Marco', r: s => [`La barca è tua, e anche il debito: ${Math.round(s.deb)} ducati al banco. Cresce ogni giorno.`, `Pagalo entro ${s.scad} giorni, a Venezia, a Ragusa o a Candia.`], m: s => `Alla fine: debito pagato e ${s.meta.toLocaleString('it-IT')} ducati di patrimonio.` },
+  societa: { chi: 'socia', t: 'La nave in società', nome: 'Orsa Falier, che ha messo il capitale', r: () => ['La cocca è grande, e tre parti del denaro sono mie: 900 ducati.', 'Alla fine me li rendi, e il guadagno si divide a metà.'], m: s => `Alla fine: ${s.meta.toLocaleString('it-IT')} ducati tuoi, tolta la mia parte.` },
+  sfida: { chi: 'resti', t: 'Primi fra quattro', nome: 'Marin Resti, mercante di Ragusa', r: () => ['Siamo in quattro a girare questo mare: Alvise Nani, Bianca Spinola, io e te.', 'Dove passa uno, per gli altri resta poco.'], m: () => 'Alla fine: più ricchezza di tutti e tre.' },
+  provviste: { chi: 'proto', t: 'Le provviste della città', nome: 'Un ufficiale alle biade', r: s => ['Venezia deve riempire i magazzini prima della fine del viaggio.', `Servono ${s.lista.grano} botti di grano, ${s.lista.sale} di sale e ${s.lista.cotone} di cotone.`], m: s => `Tutto a Venezia in tempo. Con ${s.meta.toLocaleString('it-IT')} ducati di patrimonio, tre stelle.` },
+};
+export const NAVE = { barca: ['Barca', 'Piccola e svelta. 40 botti.'], cocca: ['Cocca', 'Tonda e capiente: 100 botti. Lenta, regge bene il mare.'], galea: ['Galea da mercato', 'A remi e a vela: 75 botti, la più veloce. L’equipaggio costa molto.'] };
+export const SERVI = { banco: 'Banco', cantiere: 'Cantiere', mag: 'Magazzino', socio: 'Un socio qui', due: 'Seconda nave', ripara: 'Riparare', aspetta: 'Aspettare' };
