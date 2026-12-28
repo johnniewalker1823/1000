@@ -13,7 +13,7 @@ export const PAROLE = {
   prop: ['Proposte', 'In viola c’è quello che propone l’app o l’AI. Non cambia niente finché non la usi, e si può annullare.'],
 };
 export const GUIDA = [
-  ['Qui le prime quattro battute sono già fatte. Tocca il triangolo e ascolta la traccia con sopra la chitarra.', G => G.mo.suona],
+  ['Qui le prime quattro battute sono già fatte. Tocca il triangolo e ascolta la traccia con sopra l’arrangiamento.', G => G.mo.suona],
   ['Tocca «Mia»: senti solo la parte da suonare, senza la traccia.', G => G.s.chi === 'mia'],
   ['Più avanti è vuoto: scorri il foglio. Poi trascina il dito sui numeri in alto, da 8 a 9.', G => G.s.sel && G.s.sel[1] - G.s.sel[0] >= 4 && G.s.sel[1] > 28],
   ['Apri «Aiuti» e tocca «Accordi»: l’app ascolta quel tratto.', G => G.prop?.acc?.length && !G.prop.solo],

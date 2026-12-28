@@ -119,11 +119,11 @@ export function chiudiProva(s) { const p = provaOra(s); p.fatta = 1; if (++s.pi 
 // ——— la sera ———
 export const sospetto = (s, i) => { const Q = quote(s.L[i], s.vivi, i), o = Object.entries(Q).sort((a, b) => b[1] - a[1]); return o; };
 const sincero = (s, i, r) => s.patti.includes(i) ? i !== s.T : i !== s.T && r() < .45 + s.fid[i] * .6 - (GENTE[i].dif === 'egoismo' || GENTE[i].dif === 'furbo' ? .25 : 0);
-const BUG = [.8, .55, .35]; // quanto la bugia si vede in faccia
 export const chiacchiere = s => { // chi parla con chi, prima di sedersi
   const r = dado(s), C = s.coppie.filter(c => c.every(x => vivo(s, x))), V = mesc(r, altri(s)), o = [...C]; while (o.length < 2 && V.length > 1) { const a = V.pop(), b = V.pop(); if (!o.some(c => c.includes(a) || c.includes(b))) o.push([a, b]); } s.voci = o.slice(0, 3).map(([a, b]) => ({ a, b })); for (const { a, b } of s.voci) { s.insieme.push({ t: s.tappa, a, b }); for (const j of s.vivi) if (j !== a && j !== b) { const m = (s.L[a][j] + s.L[b][j]) / 2; if (b !== s.T) s.L[a][j] += (m - s.L[a][j]) * .35; if (a !== s.T) s.L[b][j] += (m - s.L[b][j]) * .35; } } return s.voci; };
-const faccia = (s, i, bugia, r) => bugia ? r() < BUG[s.lv] ? 'imbarazzo' : 'calmo' : r() < (GENTE[i].dif === 'ansia' ? .5 : .1) ? 'imbarazzo' : 'calmo';
-function detto(s, i, o, r) { const d = { t: s.tappa, i, es: faccia(s, i, o.bugia, r), ...o }; s.detti.push(d); return d; }
+// la faccia accompagna l'argomento e basta: se una frase è vera lo dicono le immagini, non un'espressione
+const faccia = o => o.k === 'conto' ? 'duro' : o.k === 'patto' && o.ok ? 'sorride' : 'calmo';
+function detto(s, i, o, r) { const d = { t: s.tappa, i, es: faccia(o), ...o }; s.detti.push(d); return d; }
 export function chiediSospetto(s, i) { const r = dado(s), o = sospetto(s, i).filter(x => x[0] !== 'tu'), ver = o[0][0]; let x = ver, b = 0; if (!sincero(s, i, r) && o.length > 1) { b = 1; x = i === s.T ? piu(s, i) || o[0][0] : pesca(r, o.slice(1, 4))[0]; } s.fid[i] = min(1, s.fid[i] + .06); const tu = sospetto(s, i)[0][0] === 'tu' && !b; return detto(s, i, { k: 'sosp', x: tu ? 'tu' : x, bugia: b }, r); }
 // chi è più sospettato in giro, per nascondersi dietro
 export const piu = (s, tranne) => { const c = {}; for (const i of altri(s)) { if (i === tranne || i === s.T) continue; const x = sospetto(s, i).find(q => q[0] !== 'tu' && q[0] !== tranne)?.[0]; if (x) c[x] = (c[x] || 0) + 1; } return Object.entries(c).sort((a, b) => b[1] - a[1])[0]?.[0]; };
