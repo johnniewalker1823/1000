@@ -29621,6 +29621,67 @@
   "nato": 1798492648
  },
  {
+  "id": "grimorio",
+  "order": 2219,
+  "title": "Grimorio",
+  "family": "mazzi",
+  "tags": [
+   "magic",
+   "magic the gathering",
+   "mtg",
+   "carte",
+   "mazzo",
+   "duello",
+   "fantasy",
+   "carte collezionabili"
+  ],
+  "blurb": "Duelli di magie e creature: scegli un mazzo o costruiscine uno tuo con 245 carte.",
+  "how": [
+   "Le terre danno mana, il mana paga le carte. Le creature attaccano e bloccano. Vince chi porta l’altro a zero punti vita.",
+   "Tocca una carta in mano per leggerla e lanciarla. Le carte che adesso puoi giocare hanno il bordo giallo.",
+   "Tieni premuta qualunque carta per leggerla, anche mentre stai scegliendo.",
+   "Quando l’avversario fa qualcosa e hai una risposta, il gioco si ferma e te lo chiede.",
+   "Il punteggio premia chi vince in pochi turni e con tanti punti vita.",
+   "Se è la prima volta, comincia dalla Scuola."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Avversario",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "fermate",
+    "label": "Quando fermarsi",
+    "values": [
+     [
+      "giuste",
+      "Solo quando serve"
+     ],
+     [
+      "sempre",
+      "Ogni volta che puoi agire"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "nato": 1798494236
+ },
+ {
   "id": "millenni",
   "order": 2300,
   "title": "Mille anni",
