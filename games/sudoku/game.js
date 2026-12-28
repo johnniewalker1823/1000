@@ -4,7 +4,7 @@ import { risolvi, prossimi, applica } from './tecniche.js';
 import { spiega, NOMI, combinazioni } from './parole.js';
 const VAR = { c: 'Classico', d: 'Con le diagonali', g: 'Con le gabbie', i: 'Zone storte' }, LIV = ['', 'Molto facile', 'Facile', 'Media', 'Difficile', 'Durissima']; let SCH = null;
 const CSS = `<style>
-.foglio.su-el{padding:6px max(8px,calc(50% - 270px)) env(safe-area-inset-bottom)}.foglio.su-el>*{max-width:none}
+.foglio.su-el{padding:6px max(8px,calc(50% - 270px)) var(--sotto,0px)}.foglio.su-el>*{max-width:none}
 .foglio.su-el>.su-g{flex:1 1 0;min-height:0;margin:0;display:grid;gap:6px;padding-bottom:8px;grid-template:44px auto minmax(34px,1fr) auto/100%;grid-template-areas:"h" "s" "m" "k"}
 .su-h{grid-area:h;display:flex;align-items:center;gap:10px;padding-right:58px}.su-h b{flex:1;font:800 20px/1.05 Display,sans-serif}.su-h span{font-size:16px;color:var(--dim)}
 .su-s{grid-area:s;position:relative;width:min(100%,calc(100dvh - 306px));max-width:540px;justify-self:center;display:grid;grid-template-columns:repeat(9,1fr);background:#f7efdc;border-radius:3px;box-shadow:0 3px 12px #0007;container-type:inline-size}

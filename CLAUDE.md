@@ -63,6 +63,7 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 - Un indirizzo nuovo in rete va aggiunto anche alla Content-Security-Policy di `index.html`, altrimenti il telefono lo rifiuta.
 - **Pezzi comuni da conoscere prima di scrivere:** `js/turno.js` (striscia «Tocca a te», e `segue()` per andare avanti da soli), `js/lingue.js` (testi in cinque lingue per i giochi che non sono romanzi), `js/avventura.js` con `js/avvlingue.js` (avventure punta e tocca), `js/assedio.js` (difese viste di profilo).
 - **Tasti d'azione sempre in vista:** `ONLY=id node tests/fuori.mjs`, anche con `VP=800x360`: nessun tasto che serve a giocare sotto il bordo, coperto o più piccolo di 40 px.
+- **I tasti del telefono possono stare sopra la pagina:** il riquadro dei giochi si ferma prima (`--basso`, misurato in `js/app.js`). Nei giochi `var(--sotto,0px)`, mai `env(safe-area-inset-bottom)`; per ciò che è `position:fixed` `var(--basso,0px)`. Prova: `BASSO=48 VP=393x780 node tests/fuori.mjs`.
 - **Nelle viste 3D** un dito gira, due dita avvicinano, e agire ha un posto suo.
 - **Musica fuori dai giochi musicali** solo in avventure, giochi di servizio e sezione Fabio, sempre con l'interruttore.
 - **Dopo aver pubblicato** si controlla che la pubblicazione riguardi l'ultimo commit, non solo che sia verde.

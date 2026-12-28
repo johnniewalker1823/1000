@@ -18,7 +18,7 @@ const gente = t => !NONGENTE.test(t) && /^(IL|LO|LA|L’|UN|UNA|TIP|AMIC|VECCHI|
 const figura = g => g.k === 'def' ? `<div class="df-pic df-sch">${mini(g.t, TIPI[g.t].e)}</div>` : `<div class="df-pic">${gente(g.ti) ? viso(g.ti.toLowerCase(), 104, { ruolo: g.ti.toLowerCase() }) : illustra(g.ti, { h: 116 })}</div>`;
 const FASCE = { facile: 2, medio: 5, difficile: 9 }, TASTI = ['qertuiop', 'asdfghl', 'zcvbnm'];
 const STILE = `<style>
-.foglio.df-el{padding:10px max(12px,calc(50% - 290px)) env(safe-area-inset-bottom)}.foglio.df-el>*{max-width:none}
+.foglio.df-el{padding:10px max(12px,calc(50% - 290px)) var(--sotto,0px)}.foglio.df-el>*{max-width:none}
 .foglio.df-el>.df-g{flex:1 1 0;min-height:0;display:grid;grid-template:44px minmax(60px,1fr) auto 44px 48px auto/100%;gap:6px;padding-bottom:10px;margin:0}
 .df-h{display:flex;align-items:center;gap:8px;padding-right:58px;min-width:0}.df-h>b{font:800 19px/1.05 Display,sans-serif;flex:1;min-width:0}.df-h .tb{min-height:44px;padding:4px 11px;font-size:15px}
 .df-ca{position:relative;background:#f4e9cf radial-gradient(circle at 18% 12%,#fff8e6 0,transparent 55%);color:#2a2118;border-radius:4px;box-shadow:0 1px 0 #fff8 inset,0 3px 12px #0007;font-family:"Noto Serif",Georgia,"Times New Roman",serif;overflow-y:auto;overscroll-behavior:contain}

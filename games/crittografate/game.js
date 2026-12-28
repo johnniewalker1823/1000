@@ -14,7 +14,7 @@ const ES = { n: 5, c: [...'nonno.t.o..t.t..o.a.'].map(x => x === '.' ? null : x)
   [['n', 'o', 't', 'a'], [6, 11, 13], 'Resta il <b>3</b>. In verticale <b>O 3 3 O</b> può essere OTTO o OSSO; <b>N O 3 A</b> può essere NOTA, NOIA o NOVA. Una sola lettera va bene a tutte e due: la <b>T</b>.'],
 ] };
 const CSS = `<style>
-.foglio.cc-el{padding:6px max(8px,calc(50% - 280px)) env(safe-area-inset-bottom)}.foglio.cc-el>*{max-width:none}
+.foglio.cc-el{padding:6px max(8px,calc(50% - 280px)) var(--sotto,0px)}.foglio.cc-el>*{max-width:none}
 .foglio.cc-el>.cc-g{flex:1 1 0;min-height:0;margin:0;display:grid;gap:6px;padding-bottom:8px;grid-template:44px auto minmax(40px,1fr) auto/100%;grid-template-areas:"h" "s" "m" "k"}
 .cc-h{grid-area:h;display:flex;align-items:center;gap:8px;padding-right:58px}.cc-h b{flex:1;font:800 20px/1.05 Display,sans-serif}.cc-h .tb{min-height:44px;padding:4px 12px;font-size:15px}
 .cc-s{grid-area:s;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:1.5px;background:#1b2f31;padding:1.5px;border-radius:4px;width:min(100%,calc(100dvh - 322px));max-width:520px;justify-self:center;box-shadow:0 3px 12px #0007}

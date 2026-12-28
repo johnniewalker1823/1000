@@ -28,7 +28,7 @@ const CSS = `<style>
 .alr-pn p{line-height:1.42;font-size:17px}
 .alr-pn h2{font-size:29px;line-height:1.02}.alr-pn h3{font:800 21px/1.05 Display,sans-serif}
 .alr-dim{color:#b9c4cc;font-size:16px!important}
-.alr-ft{flex:none;padding:8px 14px calc(10px + env(safe-area-inset-bottom));background:#141c24;border-top:1px solid #2b3843;display:flex;gap:9px;align-items:center;justify-content:center}
+.alr-ft{flex:none;padding:8px 14px calc(10px + var(--sotto,0px));background:#141c24;border-top:1px solid #2b3843;display:flex;gap:9px;align-items:center;justify-content:center}
 .alr-ft .tb{flex:1;max-width:460px;text-align:center}.alr-ft .alr-ind{flex:0 0 52px;padding:9px 0;font-size:22px}
 .alr-sg{flex:none;min-width:86px;font-size:14px;line-height:1.15;color:#d3dbe0;text-align:center}
 .alr-sg i{display:block;font-style:normal;height:15px;margin-bottom:3px;white-space:nowrap}
@@ -49,7 +49,7 @@ const CSS = `<style>
 .alr-voce{background:#fbf5e6;border-radius:16px;border:3px solid var(--k)}.alr-voce::before{content:"";position:absolute;top:-15px;left:var(--x,50%);margin-left:-12px;border:12px solid transparent;border-top:0;border-bottom:13px solid var(--k)}
 .alr-map{display:block;width:100%;max-width:470px;margin:0 auto 6px;border-radius:4px}
 .alr-gl{display:flex;flex-wrap:wrap;gap:8px}.alr-gl button{min-height:44px;padding:6px 14px;border-radius:22px;background:#23303a;color:#d9e2e7;font-size:16px;border:1.5px dotted #8ba0ad}
-.alr-sp{position:absolute;inset:auto 0 0;z-index:5;background:#22303b;border-top:3px solid #f0b93a;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;box-shadow:0 -12px 40px #000a}.alr-sp p{font-size:17px;line-height:1.42;max-width:620px}.alr-sp .tb{text-align:center}
+.alr-sp{position:absolute;inset:auto 0 0;z-index:5;background:#22303b;border-top:3px solid #f0b93a;padding:16px 16px calc(16px + var(--sotto,0px));display:flex;flex-direction:column;gap:12px;box-shadow:0 -12px 40px #000a}.alr-sp p{font-size:17px;line-height:1.42;max-width:620px}.alr-sp .tb{text-align:center}
 .alr-gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-width:760px!important}
 .alr-c{position:relative;height:158px;border-radius:10px;overflow:hidden;text-align:left;background:#22303b;touch-action:manipulation;content-visibility:auto}
 .alr-c .luo{position:absolute;inset:0;width:100%;height:100%}.alr-c::after{content:"";position:absolute;inset:26% 0 0;background:linear-gradient(transparent,#0c1319f5 62%)}
@@ -65,7 +65,7 @@ const CSS = `<style>
 .alr-tl{background:#ecdfc0;color:#2a2219;border-radius:4px;padding:13px 14px}.alr-tl h3{margin-bottom:6px;color:#7a2a20}.alr-tl p{font-size:17px}
 .alr-fo b{display:block;font-size:16px;line-height:1.3}.alr-fo small{display:block;font-size:14px;color:#9fc6de;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;margin:2px 0 12px;line-height:1.3}
 .alr.ap .alr-sc{flex-basis:43%}.alr.ap .alr-p svg{top:50%;height:112%}
-@media (orientation:landscape){.alr.alr-due{flex-direction:row;flex-wrap:wrap}.alr.alr-due .alr-sc{flex:0 0 38%;height:100%}.alr.alr-due .alr-cp{flex:1;min-width:0;height:100%}.alr.alr-due .alr-pn{padding-right:74px}.alr-p svg,.alr.ap .alr-p svg{top:50%;height:96%}.alr-p.on svg{top:36%;height:116%}.alr-ft{padding-block:6px calc(6px + env(safe-area-inset-bottom))}.alr-voce::before{top:18px;left:-15px!important;margin:0;border:12px solid transparent;border-left:0;border-right:13px solid var(--k)}.alr-sp{left:38%}}
+@media (orientation:landscape){.alr.alr-due{flex-direction:row;flex-wrap:wrap}.alr.alr-due .alr-sc{flex:0 0 38%;height:100%}.alr.alr-due .alr-cp{flex:1;min-width:0;height:100%}.alr.alr-due .alr-pn{padding-right:74px}.alr-p svg,.alr.ap .alr-p svg{top:50%;height:96%}.alr-p.on svg{top:36%;height:116%}.alr-ft{padding-block:6px calc(6px + var(--sotto,0px))}.alr-voce::before{top:18px;left:-15px!important;margin:0;border:12px solid transparent;border-left:0;border-right:13px solid var(--k)}.alr-sp{left:38%}}
 .alr-cp{flex:1;min-height:0;display:flex;flex-direction:column}
 .alr:not(.alr-due) .alr-pn>:first-child{padding-right:60px}
 </style>`;
