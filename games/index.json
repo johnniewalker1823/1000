@@ -20056,7 +20056,7 @@
   "id": "primapagina",
   "order": 1452,
   "title": "Prima pagina",
-  "family": "testa",
+  "family": "soldi",
   "tags": [
    "economia",
    "notizie",
@@ -20147,7 +20147,7 @@
   "id": "cheanno",
   "order": 1453,
   "title": "Che anno era?",
-  "family": "testa",
+  "family": "soldi",
   "tags": [
    "storia",
    "economia",
@@ -32340,7 +32340,7 @@
   "id": "quarantanni",
   "order": 2615,
   "title": "Quarant’anni",
-  "family": "vita",
+  "family": "soldi",
   "tags": [
    "risparmio",
    "vita",
