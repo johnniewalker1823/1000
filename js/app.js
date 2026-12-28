@@ -316,7 +316,7 @@ function start(meta, opt, Game, nuova) {
 function results(me, r) {
   me.game.stop?.(); const score = Math.round(r.score), stars = clamp(r.stars | 0, 0, 3);
   const isBest = store.record(me.meta.id, keyOf(me.opt), { score, stars });
-  over.innerHTML = `<div><h2>${esc(r.title || me.meta.title)}</h2><div class="num score${num(score).length > 6 ? num(score).length > 8 ? " lung2" : " lung" : ""}">${num(score)}</div><div class="starrow" aria-label="${stars} stelle su 3">${starStr(stars)}</div>${isBest && score > 0 ? '<p class="new">Nuovo record</p>' : ''}
+  over.innerHTML = `<div class="esi"><h2>${esc(r.title || me.meta.title)}</h2><div class="num score${num(score).length > 6 ? num(score).length > 8 ? " lung2" : " lung" : ""}">${num(score)}</div><div class="starrow" aria-label="${stars} stelle su 3">${starStr(stars)}</div>${isBest && score > 0 ? '<p class="new">Nuovo record</p>' : ''}
   <dl>${(r.stats || []).map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
   <div class="stack"><button class="big" data-a="again">Ancora</button><button class="big alt" data-a="quit">Esci</button></div></div>`;
   over.classList.add('on'); over.onclick = act;
