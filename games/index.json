@@ -25478,6 +25478,7 @@
  {
   "id": "nomicose",
   "order": 1890,
+  "dritto": true,
   "title": "Nomi, cose, città",
   "family": "parole",
   "tags": [
