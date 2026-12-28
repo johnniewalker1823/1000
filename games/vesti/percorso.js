@@ -44,7 +44,7 @@ export const Prova = Sup => class extends Sup {
       pedale: () => `Cambia ${sg(a)} ${ch('tenendo fermo il basso', t)}: la nota più bassa resta quella di ${prima}.`,
       gradini: () => `Cambia ${sg(a)} in modo che il basso ${ch('cammini', t)}: un gradino solo da ${prima}, e un gradino solo fino a ${dopo}.`,
     }[t]?.() || `Al posto di ${sg(a)}: ${ch(H.TEC[t][0].toLowerCase(), t)}.`) + or; }
-    return `Suona gli stessi accordi muovendo meno la mano. ${w('Fatica', 'fatica')}: adesso <b>${M.fatica(E.buchi.map(b => E.opz[b][E.scelte[b]] || null))}</b>, si può arrivare a <b>${E.best}</b>.`;
+    const tot = M.fatica(E.buchi.map(b => E.opz[b][E.scelte[b]] || null)), k = E.tap === 'rompicapo' && E.l > 48 ? 3 : 2; let lim = E.best; while (1 - (lim + 1 - E.best) / max(E.best, 5) * k > .7) lim++; return `Muovi poco la mano da un accordo all’altro. ${w('Fatica', 'fatica')} finora <b${tot > lim ? ' class="vst-ro"' : ''}>${tot}</b>: per passare, <b>${lim}</b> o meno.`;
   }
   nota(m, ton) { return this.si === 'abc' ? H.sigla({ r: ((m % 12) + 12) % 12, q: '' }, ton) && this.sg({ r: ((m % 12) + 12) % 12, q: '' }, ton) : H.nome(m, ton); }
   notaIn(a, m, ton) { return this.si === 'abc' ? this.nota(m, ton) : H.nota(a, (((m - a.r) % 12) + 12) % 12, ton); }
