@@ -147,7 +147,8 @@
   "id": "eclissi",
   "order": 2,
   "title": "Eclissi",
-  "family": "fabio",
+  "family": "strategia",
+  "fabio": true,
   "tags": [
    "Archon",
    "Commodore 64",
@@ -308,7 +309,8 @@
   "id": "reparto",
   "order": 3,
   "title": "Reparto notte",
-  "family": "fabio",
+  "family": "azione",
+  "fabio": true,
   "tags": [
    "Weird Dreams",
    "sogni",
@@ -429,7 +431,8 @@
   "id": "stormo",
   "order": 4,
   "title": "Stormo Levante",
-  "family": "fabio",
+  "family": "azione",
+  "fabio": true,
   "tags": [
    "Wing Commander",
    "spazio",
@@ -2656,8 +2659,7 @@
   "id": "incima",
   "order": 43,
   "title": "Arrangia la tua canzone",
-  "family": "musica",
-  "sotto": "Suonare",
+  "family": "chord",
   "tags": [
    "chord melody",
    "arrangiare",
@@ -2803,8 +2805,7 @@
   "id": "vesti",
   "order": 44,
   "title": "Vesti la melodia",
-  "family": "musica",
-  "sotto": "Suonare",
+  "family": "chord",
   "tags": [
    "chord melody",
    "arrangiare",
@@ -2866,8 +2867,7 @@
   "id": "riarmonizza",
   "order": 44.1,
   "title": "Riarmonizza",
-  "family": "musica",
-  "sotto": "Suonare",
+  "family": "chord",
   "tags": [
    "chord melody",
    "riarmonizzare",
@@ -2928,8 +2928,7 @@
   "id": "menodita",
   "order": 44.2,
   "title": "Meno dita possibili",
-  "family": "musica",
-  "sotto": "Suonare",
+  "family": "chord",
   "tags": [
    "chord melody",
    "diteggiatura",
@@ -2989,8 +2988,7 @@
   "id": "atempo",
   "order": 44.3,
   "title": "Chord melody a tempo",
-  "family": "musica",
-  "sotto": "Suonare",
+  "family": "chord",
   "tags": [
    "chord melody",
    "ritmo",
@@ -3091,8 +3089,7 @@
   "id": "disotto",
   "order": 45,
   "title": "Che cosa c’è sotto?",
-  "family": "musica",
-  "sotto": "Allenare l’orecchio",
+  "family": "chord",
   "tags": [
    "chord melody",
    "a orecchio",
@@ -13087,7 +13084,7 @@
   "id": "cinquesecondi",
   "order": 1182,
   "title": "Il quinto secondo",
-  "family": "strategia",
+  "family": "guerra",
   "tags": [
    "tattica",
    "turni insieme",
@@ -13171,7 +13168,7 @@
   "id": "squadra5",
   "order": 1183,
   "title": "Cinque al valico",
-  "family": "strategia",
+  "family": "guerra",
   "tags": [
    "xcom",
    "squadra",
@@ -13449,7 +13446,7 @@
   "id": "setteponti",
   "order": 1186,
   "title": "Sette ponti",
-  "family": "strategia",
+  "family": "guerra",
   "tags": [
    "fire emblem",
    "cavalieri",
@@ -13589,7 +13586,7 @@
   "id": "ordine",
   "order": 1188,
   "title": "Il tempo di un ordine",
-  "family": "strategia",
+  "family": "guerra",
   "tags": [
    "total war",
    "sid meier's gettysburg",
@@ -13667,7 +13664,7 @@
   "id": "capisaldi",
   "order": 1189,
   "title": "Capisaldi",
-  "family": "strategia",
+  "family": "guerra",
   "tags": [
    "esagoni",
    "battaglie storiche",
@@ -13762,7 +13759,7 @@
   "id": "sorellanza",
   "order": 1190,
   "title": "Dodici madri",
-  "family": "strategia",
+  "family": "occulto",
   "tags": [
    "Dune",
    "Bene Gesserit",
@@ -13859,7 +13856,7 @@
   "id": "avanzata",
   "order": 1190,
   "title": "Prima linea",
-  "family": "strategia",
+  "family": "guerra",
   "tags": [
    "tempo reale",
    "guerra",
@@ -14211,7 +14208,7 @@
   "id": "almiovia",
   "order": 1198,
   "title": "Al mio via",
-  "family": "strategia",
+  "family": "guerra",
   "tags": [
    "Door Kickers",
    "irruzione",
@@ -15334,6 +15331,7 @@
   "order": 1300,
   "title": "Piega e taglia",
   "family": "immaginazione",
+  "sotto": "Vedere con la mente",
   "tags": [
    "carta",
    "spazio"
@@ -15394,6 +15392,7 @@
   "order": 1301,
   "title": "L’occhio della mente",
   "family": "immaginazione",
+  "sotto": "Vedere con la mente",
   "tags": [
    "forme",
    "a mente",
@@ -15557,6 +15556,7 @@
   "order": 1302,
   "title": "L’orecchio della mente",
   "family": "immaginazione",
+  "sotto": "Sentire con la mente",
   "tags": [
    "suoni",
    "a mente",
@@ -15712,6 +15712,7 @@
   "order": 1302,
   "title": "Sezioni",
   "family": "immaginazione",
+  "sotto": "Vedere con la mente",
   "tags": [
    "solidi",
    "spazio"
@@ -15772,6 +15773,7 @@
   "order": 1303,
   "title": "Ombre",
   "family": "immaginazione",
+  "sotto": "Vedere con la mente",
   "tags": [
    "cubi",
    "spazio"
@@ -15833,6 +15835,7 @@
   "order": 1304,
   "title": "Labirinto dettato",
   "family": "immaginazione",
+  "sotto": "Vedere con la mente",
   "tags": [
    "orientamento",
    "a voce"
@@ -15915,6 +15918,7 @@
   "order": 1305,
   "title": "Scacchi alla cieca",
   "family": "immaginazione",
+  "sotto": "Vedere con la mente",
   "tags": [
    "scacchi",
    "a mente"
@@ -15998,6 +16002,7 @@
   "order": 1306,
   "title": "Melodia muta",
   "family": "immaginazione",
+  "sotto": "Sentire con la mente",
   "tags": [
    "musica",
    "a mente"
@@ -16061,6 +16066,7 @@
   "order": 1307,
   "title": "Orchestra interiore",
   "family": "immaginazione",
+  "sotto": "Sentire con la mente",
   "tags": [
    "musica",
    "a mente"
@@ -16166,6 +16172,7 @@
   "order": 1308,
   "title": "Mezza telefonata",
   "family": "immaginazione",
+  "sotto": "Sentire con la mente",
   "tags": [
    "dialoghi",
    "persone"
@@ -16222,6 +16229,7 @@
   "order": 1309,
   "title": "Al contrario",
   "family": "immaginazione",
+  "sotto": "Vedere con la mente",
   "tags": [
    "a mente",
    "ordine"
@@ -16311,6 +16319,7 @@
   "order": 1310,
   "title": "In bocca",
   "family": "immaginazione",
+  "sotto": "Sentire con la mente",
   "tags": [
    "cucina",
    "sapori"
@@ -16371,6 +16380,7 @@
   "order": 1311,
   "title": "Il missaggio",
   "family": "immaginazione",
+  "sotto": "Sentire con la mente",
   "tags": [
    "musica",
    "suono"
@@ -16427,6 +16437,7 @@
   "order": 1312,
   "title": "A tavola con loro",
   "family": "immaginazione",
+  "sotto": "Ragionare a mente",
   "tags": [
    "persone",
    "posti"
@@ -16483,6 +16494,7 @@
   "order": 1313,
   "title": "La scena",
   "family": "immaginazione",
+  "sotto": "Inventare",
   "tags": [
    "teatro",
    "spazio"
@@ -16538,6 +16550,7 @@
   "order": 1314,
   "title": "Le regole del villaggio",
   "family": "immaginazione",
+  "sotto": "Ragionare a mente",
   "tags": [
    "regole",
    "logica"
@@ -16594,6 +16607,7 @@
   "order": 1315,
   "title": "Il ragionamento",
   "family": "immaginazione",
+  "sotto": "Ragionare a mente",
   "tags": [
    "logica",
    "indagini"
@@ -16667,6 +16681,7 @@
   "order": 1316,
   "title": "La promessa",
   "family": "immaginazione",
+  "sotto": "Ragionare a mente",
   "tags": [
    "persone",
    "memoria"
@@ -16723,6 +16738,7 @@
   "order": 1317,
   "title": "Nuvole",
   "family": "immaginazione",
+  "sotto": "Inventare",
   "tags": [
    "disegno",
    "calma"
@@ -16776,6 +16792,7 @@
   "order": 1318,
   "title": "Il viaggio guidato",
   "family": "immaginazione",
+  "sotto": "A occhi chiusi",
   "tags": [
    "calma",
    "voce"
@@ -16831,6 +16848,7 @@
   "order": 1319,
   "title": "Ricostruisci dal racconto",
   "family": "immaginazione",
+  "sotto": "Vedere con la mente",
   "tags": [
    "quadri",
    "spazio"
@@ -16884,6 +16902,7 @@
   "order": 1320,
   "title": "Tre oggetti",
   "family": "immaginazione",
+  "sotto": "Inventare",
   "tags": [
    "ingegno",
    "problemi"
@@ -16944,6 +16963,7 @@
   "order": 1321,
   "title": "Racconta tu",
   "family": "immaginazione",
+  "sotto": "Inventare",
   "tags": [
    "voce",
    "storie"
@@ -17014,6 +17034,7 @@
   "order": 1322,
   "title": "Oltre la cornice",
   "family": "immaginazione",
+  "sotto": "Vedere con la mente",
   "tags": [
    "quadri celebri",
    "calma"
@@ -17059,6 +17080,7 @@
   "order": 1323,
   "title": "Dentro",
   "family": "immaginazione",
+  "sotto": "A occhi chiusi",
   "tags": [
    "storie",
    "sensi",
@@ -17143,6 +17165,7 @@
   "order": 1324,
   "title": "L’intensità",
   "family": "immaginazione",
+  "sotto": "A occhi chiusi",
   "tags": [
    "sensi",
    "allenamento",
@@ -17203,6 +17226,7 @@
   "order": 1326,
   "title": "L’attore",
   "family": "immaginazione",
+  "sotto": "Nei panni di un altro",
   "tags": [
    "recitazione",
    "voce",
@@ -17264,6 +17288,7 @@
   "order": 1327,
   "title": "Dal concreto all’astratto",
   "family": "immaginazione",
+  "sotto": "A occhi chiusi",
   "tags": [
    "idee",
    "oggetti",
@@ -17344,6 +17369,7 @@
   "order": 1328,
   "title": "La trasformazione",
   "family": "immaginazione",
+  "sotto": "A occhi chiusi",
   "tags": [
    "suoni",
    "passaggi",
@@ -17409,6 +17435,7 @@
   "order": 1329,
   "title": "La stanza che cresce",
   "family": "immaginazione",
+  "sotto": "A occhi chiusi",
   "tags": [
    "memoria",
    "luoghi",
@@ -17490,6 +17517,7 @@
   "order": 1331,
   "title": "Il sogno guidato",
   "family": "immaginazione",
+  "sotto": "A occhi chiusi",
   "tags": [
    "sogni",
    "regole",
@@ -17574,6 +17602,7 @@
   "order": 1332,
   "title": "L’istante prima",
   "family": "immaginazione",
+  "sotto": "Nei panni di un altro",
   "tags": [
    "empatia",
    "persone",
@@ -17658,6 +17687,7 @@
   "order": 1333,
   "title": "Al suo posto",
   "family": "immaginazione",
+  "sotto": "Nei panni di un altro",
   "tags": [
    "empatia",
    "emozioni",
@@ -20578,7 +20608,7 @@
   "id": "colposecco",
   "order": 1509,
   "title": "Colpo secco",
-  "family": "proiettili",
+  "family": "azione",
   "tags": [
    "hotline miami",
    "dall'alto",
@@ -20653,7 +20683,7 @@
   "id": "raffica",
   "order": 1510,
   "title": "Raffica",
-  "family": "proiettili",
+  "family": "azione",
   "tags": [
    "Luftrausers",
    "aerei",
@@ -20774,7 +20804,7 @@
   "id": "ferro",
   "order": 1512,
   "title": "Ferro e catena",
-  "family": "proiettili",
+  "family": "azione",
   "tags": [
    "palla incatenata",
    "mazzafrusto",
@@ -20834,7 +20864,7 @@
   "id": "pinna",
   "order": 1513,
   "title": "Pinna",
-  "family": "proiettili",
+  "family": "azione",
   "tags": [
    "Hungry Shark",
    "Maneater",
@@ -20897,7 +20927,7 @@
   "id": "bordate",
   "order": 1514,
   "title": "Bordate",
-  "family": "proiettili",
+  "family": "azione",
   "tags": [
    "Sid Meier's Pirates!",
    "Black Flag",
@@ -20960,7 +20990,7 @@
   "id": "filo",
   "order": 1515,
   "title": "Il filo della spada",
-  "family": "proiettili",
+  "family": "azione",
   "tags": [
    "Katana ZERO",
    "One Finger Death Punch",
@@ -21039,7 +21069,7 @@
   "id": "giostra",
   "order": 1516,
   "title": "Giostra in volo",
-  "family": "proiettili",
+  "family": "azione",
   "tags": [
    "Joust",
    "Balloon Fight",
@@ -21125,7 +21155,7 @@
   "id": "rondone",
   "order": 1517,
   "title": "Rondone",
-  "family": "proiettili",
+  "family": "azione",
   "tags": [
    "Galaxy Force II",
    "Galaxy Force",
@@ -21218,7 +21248,7 @@
   "id": "flotta",
   "order": 1518,
   "title": "Nona flotta",
-  "family": "proiettili",
+  "family": "azione",
   "tags": [
    "FreeSpace 2",
    "Descent",
@@ -21320,7 +21350,7 @@
   "id": "valanga",
   "order": 1519,
   "title": "Palla di neve",
-  "family": "proiettili",
+  "family": "azione",
   "tags": [
    "Katamari Damacy",
    "Katamari",
@@ -22495,7 +22525,7 @@
   "id": "diga",
   "order": 1703,
   "title": "L’ultima diga",
-  "family": "strategia",
+  "family": "guerra",
   "tags": [
    "strategia",
    "a turni"
@@ -25382,7 +25412,7 @@
   "id": "culla",
   "order": 1810,
   "title": "Fino alla maturità",
-  "family": "scelte",
+  "family": "vita",
   "tags": [
    "chinese parents",
    "vita",
@@ -25467,7 +25497,7 @@
   "id": "gaokao",
   "order": 1811,
   "title": "Gaokao",
-  "family": "scelte",
+  "family": "vita",
   "tags": [
    "gaokao",
    "chinese parents",
@@ -25549,7 +25579,7 @@
   "id": "altraparte",
   "order": 1812,
   "title": "Dall’altra parte",
-  "family": "scelte",
+  "family": "vita",
   "tags": [
    "chinese parents",
    "genitori",
@@ -25634,7 +25664,7 @@
   "id": "principessa",
   "order": 1813,
   "title": "Prima della corona",
-  "family": "scelte",
+  "family": "vita",
   "tags": [
    "princess maker",
    "long live the queen",
@@ -25718,7 +25748,7 @@
   "id": "banchi",
   "order": 1814,
   "title": "La mia classe",
-  "family": "scelte",
+  "family": "vita",
   "tags": [
    "chinese parents",
    "scuola",
@@ -25813,7 +25843,7 @@
   "id": "rune",
   "order": 1815,
   "title": "Sette anni di magia",
-  "family": "scelte",
+  "family": "vita",
   "tags": [
    "chinese parents",
    "magia",
@@ -25919,7 +25949,7 @@
   "id": "testalta",
   "order": 1816,
   "title": "Testa alta",
-  "family": "scelte",
+  "family": "vita",
   "tags": [
    "chinese parents",
    "calcio",
@@ -26018,7 +26048,7 @@
   "id": "collegio",
   "order": 1817,
   "title": "Il collegio di musica",
-  "family": "scelte",
+  "family": "vita",
   "dritto": true,
   "tags": [
    "chinese parents",
@@ -26829,7 +26859,7 @@
   "id": "occulto",
   "order": 1875,
   "title": "Le cose chiuse",
-  "family": "paura",
+  "family": "occulto",
   "tags": [
    "indagine",
    "occulto",
@@ -28435,7 +28465,7 @@
   "id": "assalto",
   "order": 2205,
   "title": "Assalto",
-  "family": "sala",
+  "family": "azione",
   "tags": [
    "azione",
    "corri e spara"
@@ -28473,7 +28503,7 @@
   "id": "copertura",
   "order": 2206,
   "title": "Sotto copertura",
-  "family": "sala",
+  "family": "azione",
   "tags": [
    "azione",
    "spie"
@@ -28511,7 +28541,7 @@
   "id": "spirito",
   "order": 2207,
   "title": "Spirito",
-  "family": "sala",
+  "family": "azione",
   "tags": [
    "azione",
    "possessione"
@@ -28995,7 +29025,8 @@
   "id": "servizio",
   "order": 2213,
   "title": "Fuori servizio",
-  "family": "fabio",
+  "family": "sala",
+  "fabio": true,
   "tags": [
    "Lazy Jones",
    "albergo",
@@ -29076,7 +29107,7 @@
   "id": "lembi",
   "order": 2214,
   "title": "Lembi",
-  "family": "sala",
+  "family": "arene",
   "tags": [
    "Paper.io",
    "paper io",
@@ -29191,7 +29222,7 @@
   "id": "vetrino",
   "order": 2215,
   "title": "Vetrino",
-  "family": "sala",
+  "family": "arene",
   "tags": [
    "Agar.io",
    "agar io",
@@ -29318,7 +29349,7 @@
   "id": "dentrofuori",
   "order": 2216,
   "title": "Dentro o fuori",
-  "family": "sala",
+  "family": "soldi",
   "tags": [
    "Space Warlord Organ Trading Simulator",
    "borsa",
@@ -29395,7 +29426,7 @@
   "id": "miralunga",
   "order": 2217,
   "title": "Mira lunga",
-  "family": "sala",
+  "family": "soldi",
   "tags": [
    "analisi tecnica",
    "trading",
@@ -30120,7 +30151,7 @@
   "id": "rioni",
   "order": 2406,
   "title": "Rioni",
-  "family": "tavolo",
+  "family": "soldi",
   "tags": [
    "monopoli",
    "monopoly",
@@ -30491,7 +30522,7 @@
   "id": "dispetti",
   "order": 2410,
   "title": "Affari e dispetti",
-  "family": "tavolo",
+  "family": "soldi",
   "tags": [
    "richman",
    "richman 4",
@@ -30596,7 +30627,7 @@
   "id": "grida",
   "order": 2452,
   "title": "Alle grida",
-  "family": "tavolo",
+  "family": "soldi",
   "tags": [
    "borsa",
    "commercio",
@@ -30674,7 +30705,7 @@
   "id": "bolla",
   "order": 2453,
   "title": "La bolla",
-  "family": "tavolo",
+  "family": "soldi",
   "tags": [
    "borsa",
    "bolla",
@@ -30754,7 +30785,7 @@
   "id": "soffiata",
   "order": 2454,
   "title": "La soffiata",
-  "family": "tavolo",
+  "family": "soldi",
   "tags": [
    "borsa",
    "stockpile",
@@ -31597,7 +31628,7 @@
   "id": "unavita",
   "order": 2604,
   "title": "Da zero a cento",
-  "family": "scelte",
+  "family": "vita",
   "tags": [
    "vita",
    "storia",
@@ -32057,7 +32088,7 @@
   "id": "consiglio",
   "order": 2613,
   "title": "Consiglio di guerra",
-  "family": "strategia",
+  "family": "guerra",
   "tags": [
    "battaglia",
    "strategia",
@@ -32101,7 +32132,7 @@
   "id": "loggia",
   "order": 2614,
   "title": "La loggia",
-  "family": "strategia",
+  "family": "occulto",
   "tags": [
    "cultist simulator",
    "esoterismo",
@@ -32151,7 +32182,7 @@
   "id": "quarantanni",
   "order": 2615,
   "title": "Quarant’anni",
-  "family": "scelte",
+  "family": "vita",
   "tags": [
    "risparmio",
    "vita",
@@ -32201,7 +32232,7 @@
   "id": "granmaestro",
   "order": 2620,
   "title": "Il gran maestro",
-  "family": "strategia",
+  "family": "occulto",
   "tags": [
    "società segrete",
    "gestione",
@@ -32252,7 +32283,7 @@
   "id": "rotte",
   "order": 2621,
   "title": "Rotte",
-  "family": "strategia",
+  "family": "soldi",
   "tags": [
    "drug wars",
    "patrician",
@@ -32343,7 +32374,7 @@
   "id": "alrialzo",
   "order": 2623,
   "title": "Anni al rialzo",
-  "family": "strategia",
+  "family": "soldi",
   "tags": [
    "STONKS-9800",
    "borsa",
@@ -32397,7 +32428,7 @@
   "id": "vessilli",
   "order": 2624,
   "title": "Vessilli",
-  "family": "strategia",
+  "family": "arene",
   "tags": [
    "generals.io",
    "generals",
@@ -32521,7 +32552,7 @@
   "id": "corazze",
   "order": 2655,
   "title": "Corazze",
-  "family": "sala",
+  "family": "arene",
   "tags": [
    "Diep.io",
    "diep io",
