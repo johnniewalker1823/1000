@@ -12,11 +12,13 @@ import { ai, SERVIZI, LAVORI } from './ai.js';
 import { riquadro, crea } from './scorta.js';
 
 const $ = s => document.querySelector(s), casa = $('#casa'), view = $('#view'), stage = $('#stage'), cv = $('#cv'), over = $('#over');
-const FAM = { ritmici: ['Giochi a ritmo', '--red'], musica: ['Suonare e orecchio', '--yel'], chord: ['Chord melody', '--ora'], azione: ['Azione', '--ora'], proiettili: ['Bullet hell', '--pink'], roguelike: ['Roguelike', '--sky'], fps: ['Sparatutto', '--ink'], sala: ['Sala giochi', '--red'], arene: ['Arene', '--mint'], corse: ['Corse', '--sky'], sport: ['Sport', '--mint'], difesa: ['Difesa', '--ora'], mazzi: ['Costruire il mazzo', '--yel'], carte: ['Carte', '--red'], tavolo: ['Giochi da tavolo', '--mint'], soldi: ['Soldi', '--yel'], scacchi: ['Scacchi', '--sky'], go: ['Go', '--ora'], telefonino: ['Classici del telefonino', '--red'], feste: ['Feste in casa', '--yel'], vita: ['Una vita', '--mint'], scelte: ['Destra o sinistra', '--viola'], gdr: ['Giochi di ruolo', '--viola'], storie: ['Storie', '--pink'], guerra: ['Guerra', '--red'], strategia: ['Strategia', '--mint'], gdr: ['Avventure e ruolo', '--yel'], avventura: ['Punta e tocca', '--ora'], paura: ['Paura', '--red'], occulto: ['Occulto', '--viola'], testa: ['Numeri e ragionamento', '--sky'], politica: ['Politica', '--ora'], disegno: ['Disegni e gesti', '--mint'], memoria: ['Memoria', '--sky'], parole: ['Parole', '--ink'], enigmistica: ['Enigmistica', '--sky'], tv: ['Giochi tv', '--ora'], duelli: ['Duelli di parole', '--pink'], picchiaduro: ['Picchiaduro', '--red'], omini: ['Omini stilizzati', '--yel'], mestieri: ['Mestieri', '--mint'], immaginazione: ['Immaginazione', '--viola'], concentrazione: ['Concentrazione', '--ora'] };
+const FAM = { ritmici: ['Giochi a ritmo', '--red'], musica: ['Musica', '--yel'], chord: ['Chord melody', '--ora'], azione: ['Azione', '--ora'], proiettili: ['Bullet hell', '--pink'], roguelike: ['Roguelike', '--sky'], fps: ['Sparatutto', '--ink'], sala: ['Sala giochi', '--red'], arene: ['Arene', '--mint'], corse: ['Corse', '--sky'], sport: ['Sport', '--mint'], difesa: ['Difesa', '--ora'], mazzi: ['Mazzi', '--yel'], carte: ['Carte', '--red'], tavolo: ['Giochi da tavolo', '--mint'], soldi: ['Soldi', '--yel'], scacchi: ['Scacchi', '--sky'], go: ['Go', '--ora'], telefonino: ['Telefonino', '--red'], feste: ['Feste in casa', '--yel'], vita: ['Una vita', '--mint'], scelte: ['Destra o sinistra', '--viola'], gdr: ['Avventure e ruolo', '--yel'], storie: ['Storie', '--pink'], guerra: ['Guerra', '--red'], strategia: ['Strategia', '--mint'], avventura: ['Punta e tocca', '--ora'], paura: ['Paura', '--red'], occulto: ['Occulto', '--viola'], testa: ['Numeri', '--sky'], politica: ['Politica', '--ora'], disegno: ['Disegni e gesti', '--mint'], memoria: ['Memoria', '--sky'], parole: ['Parole', '--ink'], enigmistica: ['Enigmistica', '--sky'], tv: ['Giochi tv', '--ora'], duelli: ['Duelli di parole', '--pink'], picchiaduro: ['Picchiaduro', '--red'], omini: ['Omini stilizzati', '--yel'], mestieri: ['Mestieri', '--mint'], immaginazione: ['Immaginazione', '--viola'], concentrazione: ['Concentrazione', '--ora'] };
 // il menu ricorda categoria, ricerca e punto anche dopo la chiusura
 const menu = store.get('menu', {});
-let games = [], filter = menu.f || 'tutti', query = menu.q || '', run = null;
+let games = [], filter = menu.f || 'tutti', aperte = menu.a || [], query = menu.q || '', run = null;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// la pagina delle categorie: gruppi, e per ognuna il gioco che le fa da disegno
+const CAT = [['Azione', 'azione:colposecco proiettili:petali fps:dite sala:flipper arene:lembi picchiaduro:karate omini:arcieri corse:kart sport:calcio telefonino:fionda'], ['Strategia', 'strategia:tribu guerra:squadra5 difesa:corona roguelike:pozzo soldi:miralunga politica:mandato'], ['Storie', 'storie:lettere avventura:fiaba gdr:terre vita:culla scelte:sala paura:hallam occulto:loggia'], ['Carte e tavolo', 'carte:briscola tavolo:mahjong mazzi:scalata scacchi:circolo go:goscuola feste:tombola'], ['Testa e parole', 'parole:scarabeo enigmistica:cruciverba testa:stime memoria:coppie concentrazione:occhio immaginazione:piega duelli:lama tv:raggiera'], ['Musica', 'ritmici:autostrada musica:pianista chord:vesti'], ['Mani', 'mestieri:barman disegno:pastelli']].map(([t, l]) => [t, l.split(' ').map(x => x.split(':'))]);
 // dentro le categorie grandi i giochi sono divisi in gruppi (campo «sotto»)
 const SOTTO = { 'Tieni il tempo': '--red', 'Ritmo puro': '--mint', 'Proiettili a tempo': '--pink', 'Mira e duelli a tempo': '--ink', 'Dungeon e strategia a tempo': '--sky', Suonare: '--ora', 'Allenare l’orecchio': '--yel', 'Vedere con la mente': '--viola', 'Sentire con la mente': '--sky', 'Ragionare a mente': '--mint', Inventare: '--yel', 'A occhi chiusi': '--pink', 'Nei panni di un altro': '--ora' };
 const col = g => SOTTO[g.sotto] || fam(g)[1];
@@ -62,22 +64,23 @@ let animato = '?'; addEventListener('popstate', e => { animato = e.hasUAVisualTr
 const misura = () => { const t0 = performance.now(), L = [], c = casa.querySelector('.menubar'); const g = () => { if (!inCasa || run) return; const x = [innerWidth, innerHeight, outerHeight, screenY, Math.round(visualViewport?.height ?? 0), Math.round(visualViewport?.offsetTop ?? 0), ...bordi.map(Math.round), Math.round(c?.getBoundingClientRect().top ?? 0)].join(' '); if (L.at(-1)?.[1] !== x) L.push([Math.round(performance.now() - t0), x]);
   if (performance.now() - t0 < 1500) requestAnimationFrame(g); else store.set('ritorni', [{ q: Date.now(), a: animato, L: L.slice(0, 8) }, ...store.get('ritorni', [])].slice(0, 4)); }; g(); };
 let homeY = menu.y || 0, lascia = null, inCasa = false, fatta = ''; const visti = new Set();
-const ricorda = () => { store.set('menu', { f: filter, q: query, y: homeY }); }, firma = () => [filter, query, store.get('fav', []).join(), games.length].join('|');
+const ricorda = () => { store.set('menu', { f: filter, q: query, y: homeY, a: aperte }); }, firma = () => [filter, query, store.get('fav', []).join(), games.length].join('|');
 casa.addEventListener('scroll', () => { if (!inCasa || run) return; homeY = casa.scrollTop; clearTimeout(ricorda.t); ricorda.t = setTimeout(ricorda, 400); }, { passive: true });
 addEventListener('pagehide', ricorda); document.addEventListener('visibilitychange', () => document.hidden && ricorda());
 function route() {
-  const stava = !!fatta && !inCasa;
+  const stava = !!fatta && !inCasa, stava0 = inCasa;
   const [, page, id] = nav.at.split('/'); lascia?.(); lascia = null; if (page === 'g') visti.add(id);
   if (run && page !== 'gioca') endRun();
   const g = games.find(x => x.id === id);
   if (page === 'g' && g) detail(g);
   else if (page === 'gioca' && g) { if (!run) nav.replace('#/g/' + id); return; }
   else if (page === 'opzioni') settings();
+  else if (page === 'categorie') categorie(stava0);
   else if (page === 'calibra') calibrate();
   else if (page === 'musica') lascia = paginaMusica({ view, nav, toast, esc, id, games: games.filter(conBrano) });
   else if (page === 'miamusica') lascia = paginaMiei({ view, toast, esc });
   else { home(); view.hidden = true; view.replaceChildren(); }
-  inCasa = !['g', 'gioca', 'opzioni', 'calibra', 'musica', 'miamusica'].includes(page); casa.inert = !inCasa; if (!inCasa) { view.hidden = false; view.scrollTop = 0; } else if (stava) misura();
+  inCasa = !['g', 'gioca', 'categorie', 'opzioni', 'calibra', 'musica', 'miamusica'].includes(page); casa.inert = !inCasa; if (!inCasa) { view.hidden = false; view.scrollTop = 0; } else if (stava) misura();
 }
 // cambiata categoria o ricerca, l'elenco riparte dall'inizio: la barra resta dov'è
 const daCapo = () => { const t = casa.querySelector('.top'), y = t.offsetTop + t.offsetHeight; if (casa.scrollTop > y) casa.scrollTop = y; };
@@ -88,15 +91,23 @@ function home() {
   }
   casa.innerHTML = `<div class="top"><h1>Mille</h1><div><button class="link" id="rnd">A caso</button> <button class="link" data-go="#/opzioni">Opzioni</button></div></div>
   <div class="menubar"><input class="search" type="search" placeholder="Cerca fra ${games.length} giochi" aria-label="Cerca un gioco" value="${esc(query)}">
-  <div class="chips"></div></div><button class="fai" data-go="#/musica" hidden><b>Fai musica</b><span>Scegli un genere, l’app compone il brano e tu lo cambi. Poi lo giochi.</span></button><div id="list"></div>`;
+  <div class="cats"><button class="chip tutte" data-go="#/categorie"><svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="2"/><rect x="11" y="1" width="8" height="8" rx="2"/><rect x="1" y="11" width="8" height="8" rx="2"/><rect x="11" y="11" width="8" height="8" rx="2"/></svg>Categorie</button><div class="chips"></div></div></div><button class="fai" data-go="#/musica" hidden><b>Fai musica</b><span>Scegli un genere, l’app compone il brano e tu lo cambi. Poi lo giochi.</span></button><div id="list"></div>`;
   $('.search').oninput = e => { query = e.target.value; list(); daCapo(); ricorda(); }; $('.search').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
   $('#rnd').onclick = () => nav.go('#/g/' + games[Math.floor(Math.random() * games.length)].id);
-  const has = new Set(games.map(g => g.family)), fams = [...Object.keys(FAM).filter(f => has.has(f)), ...[...has].filter(f => !FAM[f])];
-  $('.chips').innerHTML = [['tutti', 'Tutti'], ['novita', 'Novità'], ['pref', 'Preferiti'], ['fabio', 'Fabio'], ...fams.map(f => [f, fam({ family: f })[0]])]
-    .map(([v, l]) => `<button class="chip" data-f="${v}" aria-pressed="${v === filter}">${l}</button>`).join('');
-  $('.chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); daCapo(); ricorda(); };
-  const sc = $('.chips [aria-pressed=true]'); if (sc) $('.chips').scrollLeft = sc.offsetLeft - innerWidth / 2 + sc.offsetWidth / 2;
+  righe();
   list(); casa.scrollTop = homeY;
+}
+// la riga sotto la ricerca: i filtri e le ultime categorie aperte. Toccarne una non cambia l'ordine: cambia solo aprendone una nuova dalla pagina delle categorie
+function righe() {
+  if (FAM[filter] && !aperte.includes(filter)) aperte = [filter, ...aperte].slice(0, 5); const c = $('.chips');
+  c.innerHTML = [['tutti', 'Tutti'], ['novita', 'Novità'], ['pref', 'Preferiti'], ['fabio', 'Fabio'], ...aperte.filter(f => FAM[f] && games.some(g => g.family === f)).map(f => [f, FAM[f][0]])].map(([v, l]) => `<button class="chip" data-f="${v}" aria-pressed="${v === filter}">${l}</button>`).join('');
+  c.onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; c.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); daCapo(); ricorda(); };
+  const sc = c.querySelector('[aria-pressed=true]'); if (sc) c.scrollLeft = sc.offsetLeft - c.offsetLeft - c.clientWidth / 2 + sc.offsetWidth / 2;
+}
+function categorie(daCasa) {
+  const n = {}; for (const g of games) n[g.family] = (n[g.family] || 0) + 1; const messe = new Set(CAT.flatMap(x => x[1].map(y => y[0]))), altre = Object.keys(n).filter(f => !messe.has(f)).map(f => [f, games.find(g => g.family === f).id]);
+  view.innerHTML = `<button class="link" data-go="#/">Tutti i giochi</button><h1 class="cat-h">Categorie</h1>` + [...CAT, ...(altre.length ? [['Altre', altre]] : [])].map(([t, l]) => `<h2 class="fh">${t}</h2><div class="cat-g">${l.filter(([f]) => n[f]).map(([f, id]) => `<button class="cat" data-cat="${f}" style="--c:var(${fam({ family: f })[1]})"${f === filter ? ' aria-current="true"' : ''}><img src="games/${id}/icon.svg" alt=""><span><b${/\S{12}/.test(fam({ family: f })[0]) ? ' style="font-size:17px"' : ''}>${esc(fam({ family: f })[0])}</b><small>${n[f]} giochi</small></span></button>`).join('')}</div>`).join('');
+  view.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { filter = b.dataset.cat; query = ''; if (!fatta) home(); $('.search').value = ''; righe(); list(); daCapo(); ricorda(); if (daCasa) nav.back(); else nav.go('#/'); });
 }
 // ricerca: accenti, apostrofi e articoli non contano, le parole possono stare in qualsiasi ordine. 2 = titolo, descrizione, etichette o ispirazione; 1 = solo nominato in «Com'è nato»
 const piatto = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), VUOTE = new Set('il lo la i gli le l un uno una di del dello della dei degli delle d da dal in nel nella a al alla e ed o the of and'.split(' '));
