@@ -28119,6 +28119,121 @@
   "nato": 1798457648
  },
  {
+  "id": "lembi",
+  "order": 2214,
+  "title": "Lembi",
+  "family": "sala",
+  "tags": [
+   "Paper.io",
+   "paper io",
+   ".io",
+   "territorio",
+   "conquista",
+   "scia",
+   "carta",
+   "un dito",
+   "squadre"
+  ],
+  "blurb": "Esci, traccia un giro, torna a casa: tutto quello che hai chiuso diventa tuo.",
+  "how": [
+   "Trascina il dito per guidare la pedina. Fuori dal tuo colore lasci una scia: quando rientri, la scia e tutto quello che ha chiuso diventano tuoi, anche se erano di qualcun altro.",
+   "Finché sei fuori la scia è scoperta: chi la attraversa ti fa cadere. Vale per tutti, e vale anche se la attraversi da te.",
+   "Scontro di testa: chi sta sul proprio colore si salva, gli altri cadono. Chi cade perde tutto il suo foglio, e chi resta senza foglio cade.",
+   "Tre minuti: vince chi ha più foglio alla fine, e chi cade rientra. Tutto il foglio: chi tagli non rientra più, ma le tue pedine sono contate; quando non resta nessuno e hai metà foglio, il resto è tuo.",
+   "Senza fine: una pedina sola, e avversari sempre più svegli. Tre contro tre: chi cade perde solo il pezzo che ha preso di persona e rientra sul foglio della squadra. Le tue pedine sono contate anche qui, e per vincere almeno il 10% del foglio lo devi prendere tu.",
+   "Ognuno gioca a modo suo. Nives fa piccoli morsi, Bruno si allarga troppo, Vera cerca le scie, Ettore aspetta sul confine, Mei ti copia, Rocco si vendica, Aisha segue i bordi, Dario punta al territorio degli altri.",
+   "Colori, motivi, scie e pedine si aprono giocando. Cambiano solo l’aspetto."
+  ],
+  "options": [
+   {
+    "id": "modo",
+    "label": "Che cosa giocare",
+    "values": [
+     [
+      "tempo",
+      "Tre minuti"
+     ],
+     [
+      "tutto",
+      "Tutto il foglio"
+     ],
+     [
+      "sempre",
+      "Senza fine"
+     ],
+     [
+      "squadre",
+      "Tre contro tre"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "mappa",
+    "label": "Foglio",
+    "values": [
+     [
+      "caso",
+      "A sorpresa"
+     ],
+     [
+      "tondo",
+      "Tondo"
+     ],
+     [
+      "piazza",
+      "Piazza"
+     ],
+     [
+      "ciambella",
+      "Ciambella"
+     ],
+     [
+      "laghi",
+      "Laghi"
+     ],
+     [
+      "clessidra",
+      "Clessidra"
+     ]
+    ]
+   },
+   {
+    "id": "vista",
+    "label": "Comando",
+    "values": [
+     [
+      "trascina",
+      "Trascini da dove vuoi"
+     ],
+     [
+      "indica",
+      "La pedina va verso il dito"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "nato": 1798473080
+ },
+ {
   "id": "millenni",
   "order": 2300,
   "title": "Mille anni",
