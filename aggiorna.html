@@ -4,24 +4,23 @@
 <body><h1>Aggiorna Mille</h1><div id="n">0%</div><div id="b"><i></i></div><p id="t" aria-live="polite">Cerco l’ultima versione…</p><p>Record, preferiti e chiavi restano. Tieni questa pagina aperta fino al 100%.</p><button id="r" hidden>Riprova</button>
 <script type="module">
 // Aggiornamento a mano, col progresso: fuori dalla copia offline, quindi questa pagina arriva sempre dalla rete. Non tocca i salvataggi.
-const $ = s => document.querySelector(s), sw = navigator.serviceWorker, di = (t, p) => { $('#t').textContent = t; if (p !== undefined) { const v = Math.floor(p * 100) + '%'; $('#n').textContent = v; $('#b i').style.width = v; } }, attesa = ms => new Promise(f => setTimeout(f, ms));
-const impronta = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].slice(0, 6).map(x => x.toString(16).padStart(2, '0')).join('');
+// Scaricare e controllare i file lo fa il service worker, lo stesso dell'app: qui si mostra soltanto a che punto è. Così le due strade non possono più andare per conto loro. Prova: node tests/aggiorna.mjs
+const $ = s => document.querySelector(s), sw = navigator.serviceWorker, attesa = ms => new Promise(f => setTimeout(f, ms)); let ultimo = Date.now(), visto = 0, guasto = 0;
+const di = (t, p) => { $('#t').textContent = t; if (p !== undefined) { const v = Math.floor(p * 100) + '%'; $('#n').textContent = v; $('#b i').style.width = v; } };
 $('#r').onclick = () => location.reload();
 try {
   if (!sw || !window.caches) throw new Error('Questo browser non può tenere la copia offline.');
-  const r0 = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).catch(() => null); if (!r0?.ok) throw new Error('Non riesco a collegarmi. Controlla la connessione.');
-  const src = await r0.text(), nome = /CACHE = '([^']+)'/.exec(src)[1], F = JSON.parse(/FILES = (\[.*?\]\]);/s.exec(src)[1]);
-  // la copia vecchia risponderebbe al posto della rete: si mette da parte e si riapre la pagina
-  if (sw.controller) { for (const r of await sw.getRegistrations()) if (r.scope === new URL('./', location.href).href) await r.unregister(); if (sessionStorage.agg !== '1') { sessionStorage.agg = '1'; location.reload(); await attesa(1e5); } throw new Error('Mille è aperto altrove: chiudilo, anche dalle app recenti, e riprova.'); }
-  sessionStorage.removeItem('agg');
-  const c = await caches.open(nome), vecchie = await Promise.all((await caches.keys()).filter(k => k.startsWith('mille-') && k !== nome).map(k => caches.open(k))), coda = [...F]; let fatti = 0, byte = 0, err = null;
-  const uno = async ([f, h]) => {
-    for (const v of [c, ...vecchie]) { const r = await v.match(f); if (!r) continue; if (r.headers.get('x-h') === h) { if (v !== c) await c.put(f, r); return; } if (!r.headers.has('x-h')) { const b = await r.arrayBuffer(); if (await impronta(b) === h) { await c.put(f, new Response(b, { headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream', 'x-h': h } })); return; } } }
-    for (let k = 0; ; k++) try { const r = await fetch(`${f}?v=${h}`, { cache: 'reload', signal: AbortSignal.timeout(60000) }); if (!r.ok) throw 0; const b = await r.arrayBuffer(); if (await impronta(b) !== h) throw 0; byte += b.byteLength; await c.put(f, new Response(b, { headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream', 'x-h': h } })); return; } catch (e) { if (e?.name === 'QuotaExceededError') throw new Error('Il telefono non ha abbastanza spazio libero.'); if (k > 3) throw new Error('La connessione si è interrotta. Quello che hai già scaricato resta: tocca Riprova.'); await attesa(900 * (k + 1)); }
-  };
-  await Promise.all(Array.from({ length: 6 }, async () => { while (coda.length && !err) { try { await uno(coda.shift()); fatti++; di(`${fatti} file su ${F.length}, ${(byte / 1e6).toFixed(1).replace('.', ',')} MB scaricati`, fatti / F.length * .99); } catch (e) { err = e; } } })); if (err) throw err;
-  di('Installo…'); const reg = await sw.register('sw.js', { updateViaCache: 'none' }); for (let i = 0; i < 300; i++) { reg.waiting?.postMessage('aggiorna'); if (reg.active?.state === 'activated' && !reg.installing && !reg.waiting) break; await attesa(200); }
-  if (reg.active?.state !== 'activated') throw new Error('L’installazione non si è conclusa. Tocca Riprova.');
+  sw.addEventListener('message', ({ data: d }) => { ultimo = Date.now(); if (d.scarico) { visto = Math.max(visto, d.scarico); di('Scarico i file nuovi…', d.scarico * .97); } if (d.guasto) guasto++; }); sw.startMessages();
+  const rete = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).catch(() => null); if (!rete?.ok) throw new Error('Non riesco a collegarmi. Controlla la connessione.');
+  let reg, pronta = false;
+  for (let prova = 0; !pronta && prova < 4; prova++) {
+    if (prova) { di('La connessione si è interrotta: riprovo da dove ero arrivato…'); await attesa(1500 * prova); }
+    try { reg = await sw.register('sw.js', { updateViaCache: 'none' }); await reg.update(); } catch (e) { if (prova < 3) continue; throw new Error('Non riesco a scaricare la nuova versione. Tocca Riprova.'); }
+    const w = reg.installing; if (w) { ultimo = Date.now(); if (!visto) di('Preparo i file nuovi…', 0); while (w.state === 'installing') { w.postMessage('corsa'); if (Date.now() - ultimo > 120000) throw new Error('È fermo da troppo tempo. Quello che ho già scaricato resta: tocca Riprova.'); await attesa(300); } if (w.state === 'redundant' && !reg.waiting && reg.active !== w) continue; }
+    di('Installo…', .98); for (let i = 0; i < 150 && (reg.waiting || reg.active?.state !== 'activated'); i++) { reg.waiting?.postMessage('aggiorna'); await attesa(200); }
+    pronta = !reg.waiting && reg.active?.state === 'activated';
+  }
+  if (!pronta) throw new Error(guasto ? 'La connessione si è interrotta. Quello che ho già scaricato resta: tocca Riprova.' : 'L’installazione non si è conclusa. Chiudi Mille dalle app recenti, riaprilo e riprova.');
   di('Fatto: hai l’ultima versione.', 1); $('#r').textContent = 'Apri Mille'; $('#r').onclick = () => location.replace('./'); $('#r').hidden = false;
 } catch (e) { di(e.message || 'Qualcosa non ha funzionato.'); $('#r').hidden = false; }
 </script></body></html>

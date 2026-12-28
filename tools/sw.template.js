@@ -16,7 +16,7 @@ async function installa() {
     for (const v of prima) { const r = await v.match(f); if (r && r.headers.get('x-h') === h) return c.put(chiave(f), r); } // solo la prima volta: dal vecchio archivio
     for (let k = 0; ; k++) try { const r = await fetch(chiave(f), { cache: 'reload' }); if (!r.ok) throw new Error('rete'); const b = await r.arrayBuffer(); if (await impronta(b) !== h) throw new Error('vecchio'); return await c.put(chiave(f), new Response(b, { headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream', 'x-h': h } })); } catch (e) { if (k > 1) throw e; await new Promise(q => setTimeout(q, 800 * (k + 1))); }
   };
-  const inizio = Date.now(); await Promise.all(Array.from({ length: 6 }, async (_, n) => { while (coda.length && !err) { if (n && !corsa) { await dormi(400); continue; } await calma(inizio); if (!coda.length) break; try { await uno(coda.shift()); } catch (e) { err = e; } if (++fatti % 20 === 0) avvisa({ scarico: fatti / tot }); } }));
+  const inizio = Date.now(), passo = Math.max(1, Math.min(20, Math.ceil(tot / 50))); await Promise.all(Array.from({ length: 6 }, async (_, n) => { while (coda.length && !err) { if (n && !corsa) { await dormi(400); continue; } await calma(inizio); if (!coda.length) break; try { await uno(coda.shift()); } catch (e) { err = e; } if (++fatti % passo === 0) avvisa({ scarico: fatti / tot }); } }));
   if (err) { avvisa({ guasto: 1 }); throw err; }
 }
 self.addEventListener('install', e => e.waitUntil(installa()));
