@@ -26015,6 +26015,112 @@
   "nato": 1798400467
  },
  {
+  "id": "collegio",
+  "order": 1817,
+  "title": "Il collegio di musica",
+  "family": "scelte",
+  "dritto": true,
+  "tags": [
+   "chinese parents",
+   "musica",
+   "pianoforte",
+   "violino",
+   "tromba",
+   "scuola",
+   "conservatorio",
+   "suonare",
+   "ritmo",
+   "orecchio",
+   "spartito",
+   "saggio",
+   "concorso",
+   "crescere",
+   "storia",
+   "beethoven",
+   "mozart",
+   "vivaldi",
+   "brahms",
+   "russo",
+   "cinese",
+   "tedesco",
+   "inglese",
+   "lingue"
+  ],
+  "blurb": "Dai sei ai vent’anni con uno strumento. Lezioni, saggi e concorsi si suonano davvero, con il dito.",
+  "how": [
+   "Si sceglie uno strumento. Pianoforte: tocca il tasto. Violino: il dito è l’arco e va di lato, un verso per ogni nota. Tromba: tieni il dito sulla posizione e respira fra le note.",
+   "Ogni settimana riempi sei giorni: scale, brano, solfeggio, scuola, amici, casa. Le attività nuove arrivano con gli anni.",
+   "La lezione è una prova vera. Se hai studiato, lo strumento si illumina e ti guida. Se non hai studiato, leggi e basta.",
+   "Ogni anno c’è un brano da portare al saggio. Le frasi studiate si accendono, le altre no.",
+   "La difficoltà sale e scende da sola: chi inizia suona solo le note principali, e chi accompagna fa il resto.",
+   "Troppo studio stanca, troppo poco si sente. Voglia, fatica, soldi e scuola si tengono insieme.",
+   "A vent’anni scegli fra le strade che hai aperto. Sono undici, e nessuna è una sconfitta.",
+   "Si legge in cinque lingue: tocca una parola per il suo significato in quella frase."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "modo",
+    "label": "Che cosa giocare",
+    "values": [
+     [
+      "storia",
+      "Dai 6 ai 20 anni"
+     ],
+     [
+      "sala",
+      "Solo sala prove"
+     ]
+    ]
+   },
+   {
+    "id": "testo",
+    "label": "Lingua",
+    "comune": "testo",
+    "values": [
+     [
+      "it",
+      "Italiano"
+     ],
+     [
+      "en",
+      "English"
+     ],
+     [
+      "de",
+      "Deutsch"
+     ],
+     [
+      "ru",
+      "Русский · B1"
+     ],
+     [
+      "zh",
+      "中文 · HSK 3.0, livello 4"
+     ]
+    ]
+   }
+  ],
+  "nato": 1798488799
+ },
+ {
   "id": "ladri",
   "order": 1850,
   "title": "L’esame dei ladri",
