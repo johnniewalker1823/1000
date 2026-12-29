@@ -30423,6 +30423,87 @@
   "nato": 1798552792
  },
  {
+  "id": "caselle",
+  "order": 2226,
+  "title": "La domanda giusta",
+  "family": "tv",
+  "tags": [
+   "jeopardy",
+   "rischiatutto",
+   "tabellone",
+   "quiz",
+   "indizi",
+   "puntata",
+   "televisione",
+   "cultura generale",
+   "caselle"
+  ],
+  "blurb": "La risposta c’è già: manca la domanda. Sei argomenti, trenta caselle, e chi sbaglia perde i soldi.",
+  "how": [
+   "Scegli una casella: argomento e valore. Compare la risposta, tu cerchi la domanda.",
+   "Quando si accendono le luci in alto puoi prenotare. Solo dopo vedi le quattro domande: prenota se la sai, perché un errore toglie il valore della casella.",
+   "Se qualcuno sbaglia, gli altri possono provarci. Sceglie la casella successiva chi ha risposto bene per ultimo.",
+   "Una casella nasconde la puntata: la gioca solo chi la trova, e decide quanto rischiare.",
+   "Alla fine c’è la puntata finale: vedi l’argomento, punti di nascosto, poi arriva l’indizio."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "durata",
+    "label": "Durata",
+    "values": [
+     [
+      "uno",
+      "Un tabellone"
+     ],
+     [
+      "due",
+      "Due, come in tv"
+     ]
+    ]
+   },
+   {
+    "id": "tempo",
+    "label": "Tempo",
+    "values": [
+     [
+      "tv",
+      "Come in trasmissione"
+     ],
+     [
+      "calma",
+      "Più calmo"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 41,
+   "uno": "argomento",
+   "tanti": "argomenti",
+   "f": 0
+  },
+  "nato": 1798553337
+ },
+ {
   "id": "millenni",
   "order": 2300,
   "title": "Mille anni",
