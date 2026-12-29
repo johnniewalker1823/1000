@@ -4323,7 +4323,8 @@
   "how": [
    "Ogni carta costa energia. Sopra ogni nemico leggi cosa farà al prossimo turno.",
    "Dopo ogni scontro aggiungi una carta, o nessuna: un mazzo piccolo è più affidabile.",
-   "Tre piani, tre signori. La partita si salva da sola."
+   "Tre piani, tre signori. La partita si salva da sola.",
+   "Le carte si possono anche trascinare dove servono. Tieni premuto chi hai davanti per leggerlo in ogni momento."
   ],
   "options": [
    {
@@ -4362,7 +4363,8 @@
   "how": [
    "A turno: giochi un’azione, poi compri una carta. Quello che compri finirà nella tua mano più avanti.",
    "Le carte verdi danno i punti, ma nel mazzo occupano posto.",
-   "Finisce quando terminano le Contee o tre pile. Ogni partita ha dieci carte diverse."
+   "Finisce quando terminano le Contee o tre pile. Ogni partita ha dieci carte diverse.",
+   "Le carte si possono anche trascinare dove servono."
   ],
   "options": [
    {
@@ -4403,7 +4405,8 @@
   "how": [
    "Metti le creature nelle tre corsie: ognuna colpisce chi ha davanti. Se la corsia è vuota, il colpo arriva a te.",
    "Evocare costa anime. Le ottieni a ogni turno, uccidendo, o sacrificando una tua creatura.",
-   "Vedi sempre chi sta per arrivare. Tra gli assalti rinforzi e fondi le creature."
+   "Vedi sempre chi sta per arrivare. Tra gli assalti rinforzi e fondi le creature.",
+   "Le carte si possono anche trascinare dove servono. Tieni premuto chi hai davanti per leggerlo in ogni momento."
   ],
   "options": [
    {
@@ -4483,7 +4486,8 @@
   "how": [
    "Tira i dadi, tieni quelli buoni e rilancia gli altri due volte.",
    "Vedi già cosa faranno i nemici e chi colpiranno: scudi, cure e colpi vanno decisi su quello.",
-   "Dopo ogni scontro cambi una faccia di un dado. Quattordici scontri, poi il drago."
+   "Dopo ogni scontro cambi una faccia di un dado. Quattordici scontri, poi il drago.",
+   "I dadi si possono anche trascinare sul bersaglio."
   ],
   "options": [
    {
@@ -4523,7 +4527,8 @@
   "how": [
    "Ogni giurato pesa in modo diverso prove, testimoni, emozioni e procedura. Osserva come reagisce.",
    "Leggi cosa prepara l’accusa: puoi anticiparla o bloccarla con un’obiezione.",
-   "Alla fine servono quattro giurati sopra lo zero. Tra una causa e l’altra migliori il repertorio."
+   "Alla fine servono quattro giurati sopra lo zero. Tra una causa e l’altra migliori il repertorio.",
+   "Le carte si possono anche trascinare dove servono. Tieni premuto chi hai davanti per leggerlo in ogni momento."
   ],
   "options": [
    {
@@ -4570,7 +4575,8 @@
   "how": [
    "Ogni stagione giochi due carte: edifici da mettere sulla mappa. Contano le quattro caselle vicine.",
    "Quando scegli una carta, sulla mappa leggi quanto renderebbe in ogni punto.",
-   "Dopo l’autunno arriva l’inverno: sotto ogni risorsa c’è scritto quanto ne serve."
+   "Dopo l’autunno arriva l’inverno: sotto ogni risorsa c’è scritto quanto ne serve.",
+   "Le carte si possono anche trascinare dove servono."
   ],
   "options": [
    {
@@ -9187,7 +9193,8 @@
   "how": [
    "Pesca, cala tris e scale, poi scarta. Per la prima calata servono almeno 40 punti.",
    "Dopo l’apertura puoi attaccare carte alle combinazioni di tutti, e prendere un jolly sostituendolo con la carta vera.",
-   "Vince la mano chi scarta l’ultima carta. Gli altri sommano quello che hanno in mano."
+   "Vince la mano chi scarta l’ultima carta. Gli altri sommano quello che hanno in mano.",
+   "Le carte si possono anche trascinare dove servono."
   ],
   "options": [
    {
@@ -9263,7 +9270,8 @@
   "how": [
    "A ogni turno metti giù almeno una carta, oppure pesca. Vince chi finisce le carte.",
    "Puoi spostare qualunque carta del tavolo: scegli le carte, poi «Nuovo gruppo» o «Qui».",
-   "Quando premi «Fatto» ogni gruppo deve essere un tris o una scala. Se ti perdi c’è «Annulla»."
+   "Quando premi «Fatto» ogni gruppo deve essere un tris o una scala. Se ti perdi c’è «Annulla».",
+   "Le carte si possono anche trascinare dove servono."
   ],
   "options": [
    {
@@ -9326,7 +9334,8 @@
   "how": [
    "Se non lo conosci scegli «Impara»: sette lezioni brevi, una regola alla volta.",
    "Pesca dal mazzo o prendi tutti gli scarti, cala e attacca, poi scarta.",
-   "Per chiudere servono il pozzetto e il burraco giusto: dipende dalla federazione, e il tavolo te lo dice prima di cominciare."
+   "Per chiudere servono il pozzetto e il burraco giusto: dipende dalla federazione, e il tavolo te lo dice prima di cominciare.",
+   "Le carte si possono anche trascinare dove servono."
   ],
   "options": [
    {
@@ -11942,7 +11951,8 @@
   "how": [
    "Tocca una lettera, poi la casella dove metterla. Il pulsante ti dice i punti prima di giocare.",
    "Ogni parola nuova deve toccare quelle già scritte, e tutte devono esistere. Le caselle 2L, 3L, 2P e 3P valgono solo la prima volta.",
-   "Sette lettere in un colpo danno 50 punti. Vince chi ne ha di più quando il sacchetto è vuoto. In cinese si gioca con il pinyin."
+   "Sette lettere in un colpo danno 50 punti. Vince chi ne ha di più quando il sacchetto è vuoto. In cinese si gioca con il pinyin.",
+   "Le lettere si possono anche trascinare sul tabellone."
   ],
   "options": [
    {
@@ -29672,8 +29682,9 @@
   "blurb": "Duelli di magie e creature: con le nostre 245 carte, o con quelle vere scaricate sul telefono.",
   "how": [
    "Le terre danno mana, il mana paga le carte. Le creature attaccano e bloccano. Vince chi porta l’altro a zero punti vita.",
-   "Tocca una carta in mano per leggerla e lanciarla. Le carte che adesso puoi giocare hanno il bordo giallo.",
-   "Tieni premuta qualunque carta per leggerla, anche mentre stai scegliendo.",
+   "Trascina una carta dalla mano al tavolo per giocarla, oppure toccala due volte. Se serve un bersaglio, trascinala sopra a chi vuoi colpire. Quelle che puoi giocare adesso hanno il bordo giallo.",
+   "Tieni premuta qualunque carta per guardarla da vicino, in ogni momento, anche nel turno dell’altro. Le tue le puoi spostare e riordinare quando vuoi.",
+   "Tocca una creatura per mandarla avanti e toccala ancora per richiamarla. Intanto puoi continuare a giocare carte. «Attacca» le fa partire. Per bloccare, trascina la tua creatura su chi attacca.",
    "Quando l’avversario fa qualcosa e hai una risposta, il gioco si ferma e te lo chiede.",
    "Il punteggio premia chi vince in pochi turni e con tanti punti vita.",
    "In «Carte vere» scegli che cosa scaricare: un’edizione, le più usate, un mazzo. L’app dice quante sa già giocare.",
