@@ -29852,6 +29852,69 @@
   "nato": 1798528606
  },
  {
+  "id": "cabina",
+  "order": 2221,
+  "title": "La cabina",
+  "family": "tv",
+  "tags": [
+   "lascia o raddoppia",
+   "quiz",
+   "anni cinquanta",
+   "televisione",
+   "domande",
+   "cultura generale",
+   "materia",
+   "lire",
+   "rischio"
+  ],
+  "blurb": "Una materia, la tua. Ogni settimana la stessa domanda: tenere i soldi o rimetterli tutti in gioco.",
+  "how": [
+   "Scegli una materia. La prima sera ci sono otto domande: ogni risposta giusta raddoppia la somma, un errore elimina.",
+   "Ogni settimana ricevi un quaderno con dieci voci. La domanda in cabina uscirà da lì, ma puoi studiarne solo alcune: apri quelle che non sai.",
+   "Poi scegli: lasci e tieni la somma, oppure raddoppi con una domanda sola. Se sbagli la perdi tutta.",
+   "L’ultima vale 5.120.000 lire: tre parti, con una persona di fiducia in cabina."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "tempo",
+    "label": "Tempo",
+    "values": [
+     [
+      "si",
+      "Come in trasmissione"
+     ],
+     [
+      "no",
+      "Senza limite"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "le domande sono 1888 in quattordici materie; escono prima quelle mai viste"
+  },
+  "nato": 1798529030
+ },
+ {
   "id": "millenni",
   "order": 2300,
   "title": "Mille anni",
