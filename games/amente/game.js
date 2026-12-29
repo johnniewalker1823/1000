@@ -12,7 +12,7 @@ export default class extends Sali {
   }
   abbellisci() { }
   mostra(c) { const f0 = c.fmt; return f0 === 'giorno' ? GIORNI[c.ok] : f0 === 'ora' ? ora(c.ok) : f0 === 'euro' ? euro(Math.round(c.ok * 100)) : f(c.ok); }
-  dis(c, p, st = '') { return `<div style="width:min(100%,62vh);margin:0 auto">${this.G((g, w, h, now) => disegna(c.d, g, w, h, p(now)), 1.72, st, 1)}</div>`; }
+  dis(c, p, st = '') { return `<div style="width:min(100%,calc(var(--pieno,100dvh)*.62));margin:0 auto">${this.G((g, w, h, now) => disegna(c.d, g, w, h, p(now)), 1.72, st, 1)}</div>`; }
   // la lezione: un esempio, un passo alla volta
   pag_lez(c) { const i = this.s.pp || 0, n = c.P.length, t = TEC[c.tec], v = this.ani, z = i / n; if (!v || v.b !== z || v.c !== c.tec) this.ani = { a: v?.c === c.tec ? v.b : 0, b: z, c: c.tec, t: this.now || 0 }; return `<h2 style="margin:0">${esc(t.n)}</h2>${i && t.come.length > 210 ? '' : `<p style="margin:0">${esc(t.come)}</p>`}<p style="font-size:${c.L ? 20 : c.t.length > 22 ? 20 : 30}px;font-weight:800;text-align:center;margin:4px 0">${esc(c.L ? c.L.join(', ') : c.t)}</p>${this.dis(c, now => { const a = this.ani, k = Math.min(1, (now - a.t) / .8); return a.a + (a.b - a.a) * k; })}<div style="min-height:${Math.min(5, n) * 27}px">${c.P.slice(0, i).slice(-5).map((p, j, L) => `<p style="margin:0;font-size:18px;line-height:27px;${j < L.length - 1 ? 'color:var(--dim)' : 'font-weight:700'}">${esc(p)}</p>`).join('')}</div><div class="fondo giu">${bt(i < n ? i ? 'Poi' : 'Primo passo' : 'Ora provo io', 'lez', '', { c: 'p c' })}</div>`; }
   a_lez() { const s = this.s; s.pp = (s.pp || 0) + 1; if (s.pp > this.c.P.length) { s.pp = 0; s.voto = null; this.a_ok(); } }

@@ -9,7 +9,7 @@ export const num1 = x => String(Math.round(x * 10) / 10).replace('.', ',');
 export class Mestiere extends Tavolo {
   constructor(api) { super(api); this.modo = api.opt.modo || 'scuola'; this.avvia(); if (this.s.att) this.conAI(); }
   // schede e domande: una scena in cima, una figura accanto a ogni risposta (quella che la risposta nomina)
-  abbellisci() { const c = this.c; if (this.s.att || !c || !['quiz', 'scheda'].includes(c.k) || (innerHeight - (self.BASSO || 0)) < 640) return; pagina(this.el, { ris: this.ris, pratico: 1, testo: c.k === 'quiz' ? c.q.t : c.t + ' ' + c.p.join(' ') }); }
+  abbellisci() { const c = this.c; if (this.s.att || !c || !['quiz', 'scheda'].includes(c.k) || (self.UTILE || innerHeight) < 640) return; pagina(this.el, { ris: this.ris, pratico: 1, testo: c.k === 'quiz' ? c.q.t : c.t + ' ' + c.p.join(' ') }); }
   // fila() → prove: { k: 'quiz', q }, { k: 'scheda', t, p: [paragrafi], b }, oppure k propri disegnati da pag_k(c, e)
   nuova() { const C = this.fila().filter(Boolean); return { C, i: 0, punti: [], err: [] }; }
   get c() { return this.s.C[this.s.i]; }
@@ -31,7 +31,7 @@ export class Mestiere extends Tavolo {
   get avanti() { const c = this.c, e = this.s.esito, x = e ? this.sosta(c, e) : null, q = x === null ? 0 : quanto(this.s.voto === null || this.s.voto === undefined ? e.ok : this.s.voto > .7, this.daLeggere(c, e)); return `<div class="fondo giu">${segue('ok', q && q + x)}</div>`; }
   testa() { return `<div class="dim" style="padding-right:56px;min-height:26px">${this.s.i + 1} di ${this.s.C.length}</div>${this.s.nota ? `<p class="dim" style="margin:0">${esc(this.s.nota)}</p>` : ''}`; }
   html() {
-    const s = this.s, c = this.c, e = s.esito; if (s.att) return `<h2 style="margin-top:30vh">${s.att}</h2><p class="dim">L’AI ci sta lavorando. Può volerci un minuto.</p>`; if (!c) return '';
+    const s = this.s, c = this.c, e = s.esito; if (s.att) return `<h2 style="margin-top:calc(var(--pieno,100dvh)*.3)">${s.att}</h2><p class="dim">L’AI ci sta lavorando. Può volerci un minuto.</p>`; if (!c) return '';
     if (c.k === 'scheda') return `${this.testa()}<h2>${esc(c.t)}</h2>${c.p.map(x => `<p style="margin:0">${x}</p>`).join('')}<div class="fondo giu">${segue('ok', 0, { t: c.b })}</div>`;
     if (c.k === 'quiz') { const q = c.q; return `${this.testa()}<p style="font-size:20px;margin:6px 0 4px">${esc(q.t)}</p><div class="col">${q.o.map((o, j) => `<button class="tb ${e ? o === q.ok ? 'm' : e.j === j ? 'r' : '' : ''}" data-a="risp" data-v="${j}"${e ? ' disabled style="opacity:1"' : ''}>${esc(o)}</button>`).join('')}</div>${e ? `<p>${esc(q.p || '')}</p>${tastoDomanda(`${q.t} Risposta giusta: ${q.ok}. ${q.p || ''}`, this.maestro || 'a chi se ne intende')}${this.avanti}` : ''}`; }
     return this.testa() + this['pag_' + c.k](c, e);

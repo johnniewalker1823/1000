@@ -1,0 +1,23 @@
+// La guida comoda (arcade.js) provata da sola: chi gioca tocca solo le frecce prima degli incroci.  node games/tassista/prova.mjs [seme] [corse]
+import { readFileSync } from 'node:fs';
+const q = new URL('.', import.meta.url).pathname, { Citta } = await import(q + 'mappa.js'), { Terreno } = await import(q + 'terreno.js'), { Guida } = await import(q + 'guida.js'), { Regole } = await import(q + 'regole.js'), { Arcade } = await import(q + 'arcade.js');
+let seme = +process.argv[2] || 1; const N = +process.argv[3] || 30, rnd = () => (seme = (seme * 16807) % 2147483647) / 2147483647;
+const B = await base(), C = B.C, T = new Terreno(C); let arr = 0, urti = 0, tocchi = 0, km = 0, n = 0, tt = 0, lente = 0; const inf = {}, casi = [], t0 = Date.now();
+function base() { return (async () => { const f = readFileSync, R = new URL('../../citta/roma/', import.meta.url).pathname, b = n => { const x = f(R + n); return x.buffer.slice(x.byteOffset, x.byteOffset + x.length); }, C = new Citta(JSON.parse(f(R + 'citta.json')), b('strade.bin'), b('dettagli.bin')); C.regole(b('regole.bin')); return { C }; })(); }
+for (let i = 0; n < N && i < N * 6 && Date.now() - t0 < 50000; i++) {
+  const x = 9000 + rnd() * 7000, y = 8000 + rnd() * 6500, a = C.accanto(x, y, 60, e => C.ver[e] && C.cl[e] < 7 && !(C.fl[e] & 1) && C.len[e] > 40), b = C.accanto(x + rnd() * 1400 - 700, y + rnd() * 1400 - 700, 60, e => C.ver[e] && C.cl[e] < 7 && !(C.fl[e] & 1) && C.len[e] > 40); if (!a || !b || a.e === b.e) continue;
+  const meta = { e: b.e, s: b.s, x: b.x, y: b.y }, D = C.mancante(meta), z = C.puo(2 * a.e) ? 2 * a.e : 2 * a.e + 1, s = z & 1 ? C.len[a.e] - a.s : a.s; const p0 = C.percorso(z, s, meta, D); if (!p0 || p0.archi.some((q, j) => p0.archi[j + 1] === (q ^ 1))) continue; n++;
+  const G = new Guida(C, T, z, s), R = new Regole(C, T), A = new Arcade(C, T), dt = 1 / 30; let t = 0, k = 0, tk = 0, fermo = 0, zr = -1, rotta = p0.archi, ok = false, fatti = [], voglio = null, prima = -1, prossimi = new Map(rotta.map((q, j) => [q, rotta[j + 1]])); const L0 = rotta.reduce((u, q) => u + C.len[q >> 1], 0);
+  while (t < 60 + L0 / 2) {
+    t += dt; const qz = A.qui(G); if (zr !== qz.z) { prima = zr; zr = qz.z; let j = rotta.indexOf(qz.z); if (j < 0) { const p = C.percorso(qz.z, qz.s, meta, D); if (!p) break; rotta = p.archi; fatti.push('fuori rotta a t' + t.toFixed(0)); if (process.env.V && prima >= 0) { const u = prima, g = voglio; console.log(i, 't', t.toFixed(0), 'da', u, C.via(u >> 1), 'preso', qz.z, C.via(qz.z >> 1), 'giusto', prossimi.get(u), 'altri', JSON.stringify(A.bivi(u).map(b => [b.o, +b.c.toFixed(2), b.si, +C.len[b.o >> 1].toFixed(0)])), 'dritto', A.dritto(u)?.o, 'scelta', JSON.stringify(A.scelta), 'ultima', JSON.stringify(g), 'A', (A.A || []).join()); } } prossimi = new Map(rotta.map((q, j) => [q, rotta[j + 1]])); }
+    if (G.e === meta.e && Math.abs((G.z & 1 ? C.len[G.e] - G.s : G.s) - meta.s) < 9) { ok = true; break; }
+    // come una persona: guarda il prossimo incrocio dove l'auto da sola farebbe altro, e tocca la freccia da quella parte
+    if (tk > 0) { tk -= dt; if (tk <= 0) k = 0; } else if (tk > -.25) tk -= dt; else {
+      const w = A.qui(G), j0 = rotta.indexOf(w.z); let d = C.len[w.z >> 1] - w.s, giusta = null; for (let j = j0; j >= 0 && j < rotta.length - 1 && d < 24 && !giusta; j++) { const o = A.dritto(rotta[j]), g = rotta[j + 1]; if (o?.o !== g) giusta = { z: rotta[j], o: g, dir: Math.sign(C.curva(rotta[j], g) - (o?.c ?? 0)) }; d += C.len[g >> 1]; }
+      const c = A.scelta; if (giusta ? !(c && c.z === giusta.z && c.o === giusta.o) && A.svolte(giusta.dir, G).some(r => r.z === giusta.z && r.o === giusta.o) : c) { k = giusta ? c && c.dir !== giusta.dir ? -c.dir : giusta.dir : -c.dir; tk = .12; tocchi++; voglio = giusta; } }
+    const m = A.passo(dt, G, { k, va: true, freno: 0 }, 10), ev = G.passo(dt, m); if (ev) { urti++; fatti.push('urto ' + ev.botto.toFixed(1) + ' e' + G.e); } for (const o of R.passo(dt, G, { ora: 0, attraversa: [], ingombro: false })) if (!/rosso|stop|pedoni/.test(o.k)) { inf[o.k] = (inf[o.k] || 0) + 1; fatti.push(o.k + ' e' + G.e + ' z' + G.z); }
+    fermo = G.v < .1 ? fermo + dt : 0; if (fermo > 12) { fatti.push('fermo ' + A.chiede + ' e' + G.e + ' z' + G.z + ' rotta ' + rotta.slice(rotta.indexOf(G.z), rotta.indexOf(G.z) + 3)); break; }
+  }
+  km += G.km; tt += t; if (ok) arr++; if (fatti.length || !ok) casi.push(`#${i} ${L0 | 0} m ${ok ? '' : 'NON ARRIVATO '}${fatti.slice(0, 4).join(', ')}`);
+}
+console.log(`${n} corse, arrivate ${arr}, urti ${urti}, tocchi per km ${(tocchi / km * 1000).toFixed(1)}, media ${(km / tt * 3.6).toFixed(0)} km/h`, inf); console.log(casi.slice(0, 14).join('\n'));

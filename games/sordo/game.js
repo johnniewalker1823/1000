@@ -14,7 +14,7 @@ const ESITI = { capire: ['Hai capito', '#ffc233', 'dici'], piegare: ['Hai premut
 const STILE = `<style>
 .sor{position:absolute;inset:0;display:flex;flex-direction:column;background:#17151d;color:#f6ecd6;font-size:17px;line-height:1.36;overflow:hidden;user-select:none;-webkit-user-select:none}
 .sor button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;text-align:left}.sor button:disabled{cursor:default}
-.sor .scn{position:relative;flex:0 0 38%;overflow:hidden;background:#0d0c12}.sor.rac .scn{flex-basis:52%}.sor .luo{position:absolute;inset:0}.sor .luo svg{position:absolute;left:50%;bottom:0;width:max(100%,64vh);transform:translateX(-50%);height:auto}
+.sor .scn{position:relative;flex:0 0 38%;overflow:hidden;background:#0d0c12}.sor.rac .scn{flex-basis:52%}.sor .luo{position:absolute;inset:0}.sor .luo svg{position:absolute;left:50%;bottom:0;width:max(100%,calc(var(--pieno,100dvh)*.64));transform:translateX(-50%);height:auto}
 .sor .luo:after{content:"";position:absolute;inset:0;background:linear-gradient(#17151d99 0,#17151d00 26%,#17151d00 70%,#17151dcc)}
 .sor .fg{position:absolute;left:50%;top:7%;height:143%;aspect-ratio:400/760;transform-origin:50% 20%;transition:transform .7s cubic-bezier(.3,.7,.3,1);transform:translateX(-50%) scale(var(--z,1)) translateY(var(--y,0))}.sor .fg>div{position:absolute;inset:0;transition:opacity .3s}.sor .fg svg{width:100%;height:100%;filter:drop-shadow(0 6px 12px #000a)}
 .sor .fg.muo>div:last-child{animation:so-mu 2.6s ease-in-out infinite}@keyframes so-mu{0%,100%{transform:translateX(-7px) rotate(-1.4deg)}50%{transform:translateX(8px) rotate(1.6deg)}}

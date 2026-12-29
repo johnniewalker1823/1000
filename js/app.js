@@ -49,15 +49,20 @@ const nav = {
 // oppure spinge giù tutta la pagina (il margine cala e la finestra si accorcia di altrettanto: si segue il margine, altrimenti si scende due volte).
 const schermo = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches ? 'app' : 'web', barre = store.get('barre:' + schermo, {});
 const sonda = document.createElement('i'); sonda.style.cssText = 'position:fixed;left:-9px;top:0;width:1px;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)'; document.body.append(sonda);
+// Un gioco occupa sempre lo spazio che si vede in quel momento, né più né meno: si rimisura a ogni cambiamento (barre che compaiono o spariscono, rotazione, tastiera) e non si ricorda niente del momento prima.
+// --alto e --basso: le parti coperte dalla fotocamera e dalle barre; --pieno: la finestra; --utile (UTILE): quello che resta al gioco.
+const radice = document.documentElement, px = (k, v) => radice.style.setProperty(k, v + 'px');
 let bordi = [0, 0]; const margine = () => {
   const c = getComputedStyle(sonda); bordi = [parseFloat(c.paddingTop) || 0, parseFloat(c.paddingBottom) || 0]; const o = innerWidth > innerHeight ? 'l' : 'p', b = barre[o] ||= { m: 0, h: 0 }, m = Math.max(b.m, bordi[0]), h = Math.max(b.h, innerHeight);
   if (m !== b.m || h !== b.h) { b.m = m; b.h = h; store.set('barre:' + schermo, barre); }
-  // in basso: i tasti del telefono possono stare sopra la pagina. Vale la misura che dà il telefono, tenuta anche quando i tasti si nascondono (così niente si sposta);
-  // se non la dà ma la pagina arriva fino in fondo allo schermo, con la sola barra di stato sopra, si lascia lo spazio di una barra di tasti.
-  if (bordi[1] && b.s !== bordi[1]) { b.s = bordi[1]; store.set('barre:' + schermo, barre); }
-  const su = Math.max(screen.height, screen.width) - innerHeight, coperto = schermo === 'app' && o === 'p' && /Android/.test(navigator.userAgent) && !bordi[0] && su >= 20 && su <= 44;
-  const basso = b.s || (coperto ? 48 : 0); if (basso !== (margine.b || 0)) { margine.b = self.BASSO = basso; document.documentElement.style.setProperty('--basso', basso + 'px'); requestAnimationFrame(() => run?.fit?.()); }
-  const giu = m - bordi[0], alto = giu > 0 && h - innerHeight >= giu - 2 ? bordi[0] : m; for (const p of [casa, view]) p.style.setProperty('--alto', alto + 'px');
+  // la fotocamera è sempre lì: se il telefono smette di dichiararla quando mostra la barra, il margine resta, a meno che non sia la finestra intera a essere scesa sotto la barra
+  const giu = m - bordi[0], alto = giu > 0 && h - innerHeight >= giu - 2 ? bordi[0] : m;
+  // con le barre sempre presenti (non a schermo intero) certi telefoni disegnano i loro tasti sopra la pagina senza dirlo: si capisce dalla finestra che arriva in fondo allo schermo pur avendo sopra la barra di stato.
+  // A schermo intero no: lì la differenza è la fascia della fotocamera, e supporre una barra lasciava in basso una striscia vuota
+  const su = Math.max(screen.height, screen.width) - innerHeight, coperto = schermo === 'app' && !matchMedia('(display-mode: fullscreen)').matches && !document.fullscreenElement && o === 'p' && /Android/.test(navigator.userAgent) && !bordi[0] && su >= 20 && su <= 44;
+  const basso = bordi[1] || (coperto ? 48 : 0), utile = innerHeight - alto - basso, cambia = utile !== self.UTILE || innerWidth !== margine.w;
+  margine.w = innerWidth; self.BASSO = basso; self.UTILE = utile; px('--basso', basso); px('--pieno', innerHeight); px('--utile', utile);
+  for (const p of [casa, view, stage]) p.style.setProperty('--alto', alto + 'px'); if (cambia) run?.fit?.();
 }; margine(); addEventListener('resize', margine); new ResizeObserver(margine).observe(sonda, { box: 'border-box' });
 // lo scatto al ritorno sul menu si vede solo su certi telefoni: per un secondo e mezzo si segna che cosa cambia attorno alla pagina. Si legge in Opzioni, resta sul telefono.
 let animato = '?'; addEventListener('popstate', e => { animato = e.hasUAVisualTransition ? 'sì' : 'no'; });
@@ -353,7 +358,7 @@ function pause() {
   over.className = 'on'; over.onclick = act;
 }
 function endRun() {
-  const me = run; run = null; cancelAnimationFrame(me.raf); if (!me.done) me.game.stop?.(); audio.resume();
+  const me = run; run = null; cancelAnimationFrame(me.raf);  if (!me.done) me.game.stop?.(); audio.resume();
   stage.hidden = true; cv.width = cv.height = 1; view.hidden = false; $('#gira').hidden = true; sciogli(); lock?.release().catch(() => {}); lock = null;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
@@ -361,7 +366,7 @@ let lock = null;
 async function wake() { try { lock = await navigator.wakeLock?.request('screen'); } catch { /* non disponibile */ } }
 $('#pause').onclick = pause;
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (run) wake(); });
-addEventListener('resize', () => { run?.fit(); storto(); if (fatta && inCasa && quante() !== colonne) list(); });
+addEventListener('resize', () => { storto(); if (fatta && inCasa && quante() !== colonne) list(); });
 const pt = e => ({ id: e.pointerId, x: e.clientX, y: e.clientY - stage.offsetTop - cv.offsetTop, t: audio.heard(e.timeStamp) });
 const on = (ev, m) => cv.addEventListener(ev, e => { e.preventDefault(); if (run && !run.paused && !run.done) run.game[m]?.(pt(e)); });
 on('pointerdown', 'down'); on('pointermove', 'move'); on('pointerup', 'up'); on('pointercancel', 'up');

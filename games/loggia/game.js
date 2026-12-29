@@ -28,7 +28,7 @@ export default class Loggia extends Tavolo {
     this.gira = () => { this.misure(); this.over || this.disegna(); }; addEventListener('resize', this.gira); this.misure(); this.avvia();
   }
   stop() { removeEventListener('resize', this.gira); clearTimeout(this.tt); super.stop(); }
-  misure() { this.oriz = innerWidth > (innerHeight - (self.BASSO || 0)); this.np = this.oriz ? 12 : 8; }
+  misure() { this.oriz = innerWidth > (self.UTILE || innerHeight); this.np = this.oriz ? 12 : 8; }
   ferme() { } get vivo() { return this.s.fase === 'gioco'; }
   nuova() { return { fase: 'inizio', asp: 'a', mest: 'catasto', lasc: this.tac.lascito?.length ? 0 : -1 }; }
   /* ---------- tempo ---------- */

@@ -35,7 +35,7 @@ export class Carta {
   // torna il punto toccato, se era un tocco e non uno spostamento
   up(p) { const d = this.dita.get(p.id); this.dita.delete(p.id); return d && !d.mosso && !this.due && p.y > this.su && p.y < this.H - this.giu ? this.mondo(p.x, p.y) : null; }
   zoom(f) { this.k = clamp(this.k * f, .012, 4); }
-  // o: { nomi: true/Set, celle, tinta(e), muta }
+  // o: { nomi: true/Set, sensi: frecce sui sensi unici, celle, tinta(e), muta }
   disegna(g, o = {}) {
     if (!o.v || typeof document === 'undefined') return this.dipingi(g, o); // la carta ferma si ridisegna una volta sola
     const d = g.getTransform().a || 1, k = [o.v, this.x, this.y, this.k, this.su, this.giu, this.W, this.H, d].join(), t = this.foglio ||= document.createElement('canvas');
@@ -56,11 +56,19 @@ export class Carta {
     g.save(); g.beginPath(); g.rect(0, this.su, W, H - this.su - this.giu); g.clip();
     if (o.quartieri && k < .2) { const occ = []; for (const [n, p] of C.J.quartieri) { const [X, Y] = this.sch(...(p.c ||= centro(p))); if (Y < this.su || Y > H - this.giu) continue; g.font = '800 15px Body, sans-serif'; const w = g.measureText(n).width; if (occ.some(q => abs(q[0] - X) < (q[2] + w) / 2 + 6 && abs(q[1] - Y) < 19)) continue; occ.push([X, Y, w]); g.strokeStyle = '#f4ecd8'; g.lineWidth = 4; g.textAlign = 'center'; g.textBaseline = 'middle'; g.strokeText(n, X, Y); g.fillStyle = '#6a3419'; g.fillText(n, X, Y); } }
     if (o.luoghi && T.length) { const occ = []; for (const pr of ['metro', 'ospedale', 'monumento', 'museo', 'chiesa', 'teatro']) for (const t of T) for (const p of t.insegne) { if (p.k !== pr || occ.length > 15) continue; const [X, Y] = this.sch(p.x, p.y); if (X < 10 || X > W - 10 || Y < this.su + 10 || Y > H - this.giu - 10 || occ.some(q => hypot(q[0] - X, q[1] - Y) < 46)) continue; occ.push([X, Y]); simbolo(g, p.k, X, Y, 9); } this.occ = occ; } else this.occ = [];
-    if (o.nomi && k > .2) this.scritte(g, S, o); g.restore();
+    const N = o.nomi && k > .2 ? this.scritte(g, S, o) : this.occ.flatMap(q => [q]); if (o.sensi) this.sensi(g, S, lim, N); g.restore();
+  }
+  // una freccia nel verso di marcia su ogni senso unico, anche corto; dove c'è una scritta si sposta un po' più in là
+  sensi(g, S, lim, occ) {
+    const { C, k, W, H } = this, F = []; g.lineJoin = g.lineCap = 'round';
+    for (const e of [...S].sort((a, b) => C.cl[a] - C.cl[b] || C.len[b] - C.len[a])) { const v = C.ver[e], L = C.len[e], l = L * k; if (v !== 1 && v !== 2 || C.cl[e] >= lim || l < 11) continue; const z = 2 * e + (v === 2), n = max(1, round(l / 90)), r = clamp(LARGHE[C.cl[e]] * k * .62, 5.5, 9);
+      for (let i = 0; i < n; i++) for (const d of l > 34 ? [0, -.22, .22, -.36, .36] : [0]) { const q = C.punto(z, L * (i + .5 + d) / n), [X, Y] = this.sch(q.x, q.y); if (X < 6 || X > W - 6 || Y < this.su + 6 || Y > H - this.giu - 6 || occ.some(b => hypot(b[0] - X, b[1] - Y) < r + 7) || F.some(b => hypot(b[0] - X, b[1] - Y) < 17)) continue; F.push([X, Y, q.a, r]); break; } }
+    for (const pas of [0, 1]) for (const [X, Y, a, r] of F) { g.save(); g.translate(X, Y); g.rotate(a); g.beginPath(); g.moveTo(-r, 0); g.lineTo(r, 0); g.moveTo(r * .25, -r * .72); g.lineTo(r, 0); g.lineTo(r * .25, r * .72); g.strokeStyle = pas ? '#1d5fa8' : '#ffffffe0'; g.lineWidth = pas ? 2.3 : 5; g.stroke(); g.restore(); }
   }
   scritte(g, S, o) {
     const { C, k, W, H } = this, px = 14, occ = this.occ.flatMap(q => [q, [q[0], q[1]]]), fatte = new Map(), E = [...S].filter(e => C.nm[e] && C.len[e] * k > 26 && (!o.nomi.has || o.nomi.has(C.nm[e]))).sort((a, b) => C.cl[a] - C.cl[b] || C.len[b] - C.len[a]); g.font = `700 ${px}px Body, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; let n = 0;
     for (const e of E) { const p = C.punto(2 * e, C.len[e] / 2), [X, Y] = this.sch(p.x, p.y); if (X < 8 || X > W - 8 || Y < this.su + 8 || Y > H - this.giu - 8) continue; const nome = C.via(e), w = g.measureText(nome).width, F = fatte.get(nome) || []; if (F.some(q => hypot(q[0] - X, q[1] - Y) < 230)) continue; if (w > C.len[e] * k * 1.9 + 20) continue; let a = p.a; if (cos(a) < 0) a += PI; const B = [], m = max(1, round(w / 14)); for (let i = 0; i <= m; i++) { const f = (i / m - .5) * w; B.push([X + cos(a) * f, Y + sin(a) * f]); } if (occ.some(q => B.some(b => abs(b[0] - q[0]) < 13 && abs(b[1] - q[1]) < 13))) continue; occ.push(...B); F.push([X, Y]); fatte.set(nome, F); g.save(); g.translate(X, Y); g.rotate(a); g.strokeStyle = '#fffaf0'; g.lineWidth = 3.6; g.lineJoin = 'round'; g.strokeText(nome, 0, 0); g.fillStyle = o.colNome?.(C.nm[e]) || '#33281a'; g.fillText(nome, 0, 0); g.restore(); if (++n > 90) break; }
+    return occ;
   }
   spillo(g, x, y, col, t = '', fg = '#fff') { const [X, Y] = this.sch(x, y); g.save(); g.shadowColor = '#0007'; g.shadowBlur = 6; g.fillStyle = col; g.beginPath(); g.moveTo(X, Y); g.bezierCurveTo(X - 4, Y - 12, X - 15, Y - 15, X - 15, Y - 28); g.arc(X, Y - 28, 15, PI, 0); g.bezierCurveTo(X + 15, Y - 15, X + 4, Y - 12, X, Y); g.fill(); g.restore(); if (t) text(g, t, X, Y - 27, 17, fg, 'center', 800); else { g.fillStyle = fg; g.beginPath(); g.arc(X, Y - 28, 5, 0, TAU); g.fill(); } }
   freccia(g, x, y, a, col) { const [X, Y] = this.sch(x, y); g.save(); g.translate(X, Y); g.rotate(a); g.shadowColor = '#0008'; g.shadowBlur = 6; g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, 15, 0, TAU); g.fill(); g.shadowBlur = 0; g.fillStyle = col; g.beginPath(); g.moveTo(11, 0); g.lineTo(-7, -8); g.lineTo(-3, 0); g.lineTo(-7, 8); g.fill(); g.restore(); }

@@ -37,5 +37,5 @@ export function tondo(P, centro, o = {}) {
   if (o.alto) return `<div class="tondo lungo" style="${o.bordo ? `--bo:${o.bordo};` : ''}">${L.map(sedia).join('')}<div class="piano">${centro}</div></div>`;
   // davanti a ognuno: un punto tra il posto e il centro
   const dav = ([p, [x, y]]) => p.sotto ? `<div class="dav" style="left:${x + (50 - x) * (o.kx ?? (y < 5 ? .64 : .42))}%;top:${n === 1 ? 33 : y + (54 - y) * (y < 5 ? .62 : .3) + 6}%">${p.sotto}</div>` : '';
-  return `<div class="tondo" style="height:${o.h || 'clamp(300px,47vh,400px)'};${o.bordo ? `--bo:${o.bordo};` : ''}"><div class="piano"></div>${L.map(dav).join('')}<div class="cen" style="top:${o.cy ?? 58}%">${centro}</div>${o.mio ? `<div class="dav" style="left:50%;top:86%">${o.mio}</div>` : ''}${L.map(sedia).join('')}</div>`;
+  return `<div class="tondo" style="height:${o.h || 'clamp(300px,calc(var(--pieno,100dvh)*.47),400px)'};${o.bordo ? `--bo:${o.bordo};` : ''}"><div class="piano"></div>${L.map(dav).join('')}<div class="cen" style="top:${o.cy ?? 58}%">${centro}</div>${o.mio ? `<div class="dav" style="left:50%;top:86%">${o.mio}</div>` : ''}${L.map(sedia).join('')}</div>`;
 }

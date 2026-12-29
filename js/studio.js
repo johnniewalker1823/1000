@@ -48,7 +48,7 @@ ${[128, 104].map((r, k) => `<g class="lam l${k}">${[...Array(25)].map((_, i) => 
 <g class="fas f1"><path d="M60-30L-40 210H70z" fill="url(#stC)"/></g><g class="fas f2"><path d="M200-30L150 215H262z" fill="url(#stC)"/></g><g class="fas f3"><path d="M340-30L320 210H440z" fill="url(#stC)"/></g></svg>`;
 export const STILE = `<style>
 .foglio.stu{padding:0;gap:0;overflow:hidden;display:grid;grid-template:auto auto minmax(0,1fr)/100%;background:#0b1024}.foglio.stu>*{max-width:none;margin:0!important;width:100%}
-.stu-p{position:relative;height:clamp(188px,30vh,262px);overflow:hidden;isolation:isolate;touch-action:manipulation}.stu-sf{position:absolute;inset:0;width:100%;height:100%;transition:filter .8s;z-index:-2}
+.stu-p{position:relative;height:clamp(188px,calc(var(--pieno,100dvh)*.3),262px);overflow:hidden;isolation:isolate;touch-action:manipulation}.stu-sf{position:absolute;inset:0;width:100%;height:100%;transition:filter .8s;z-index:-2}
 .stu-p.buio .stu-sf{filter:brightness(.42) saturate(.8)}.stu-p.festa .stu-sf{filter:brightness(1.25)}
 .fas{opacity:.17;transform-box:fill-box;transform-origin:50% 0;animation:stf 9s ease-in-out infinite alternate}.f2{animation-duration:12s;animation-delay:-4s}.f3{animation-duration:10s;animation-delay:-7s}.festa .fas{opacity:.42;animation-duration:1.6s}.buio .f1,.buio .f3{opacity:0}.buio .f2{opacity:.5;animation:none}@keyframes stf{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
 .lam circle:nth-child(odd){animation:stl 1.6s steps(2,jump-none) infinite}.festa .lam circle{animation:stl .4s steps(2,jump-none) infinite}@keyframes stl{50%{opacity:.35}}

@@ -75,7 +75,7 @@ export default class extends Tavolo {
   tempo(now) { const s = this.s; if (s.pagina === 'gioco') s.t += Math.min(.2, Math.max(0, now - (this.pr ?? now))); this.pr = now; }
   // ---- pagine
   html() { return CSS + this['p_' + this.s.pagina](); }
-  lettera(w) { const n = w.length; return `font-size:${Math.max(14, Math.min(22, Math.floor((Math.min(innerWidth, 590) / (innerWidth > (innerHeight - (self.BASSO || 0)) && (innerHeight - (self.BASSO || 0)) < 560 ? 5.2 : 3) - 14) / (n * .46))))}px`; }
+  lettera(w) { const n = w.length; return `font-size:${Math.max(14, Math.min(22, Math.floor((Math.min(innerWidth, 590) / (innerWidth > (self.UTILE || innerHeight) && (self.UTILE || innerHeight) < 560 ? 5.2 : 3) - 14) / (n * .46))))}px`; }
   p_gioco() {
     const s = this.s, R = this.libere(), n = this.q_.x.c.length, vis = s.sel >= 0 ? this.coppia(s.sel) : null, ult = s.nu ? s.P.at(-1) : null, mostra = vis || ult; let m = s.m;
     if (mostra && !s.h && (!m || ult && !m)) { const l = this.lega(...mostra); m = `<span class="be-ti" style="background:${COL[l.t]}">${l.T.n}</span><br>${l.tx}${vis ? ' «Annulla» la scioglie.' : ''}`; }

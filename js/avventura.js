@@ -183,7 +183,7 @@ export class Avventura extends Base {
   get lin() { return this.V.lingua; } t(x, b) { return this.lin ? this.lin.liscio(x, b) : x; } ht(x, b) { return this.lin ? this.lin.html(x, b) : esc(x); }
   tieni() { if (!this.s.finito && !this.over) this.api.save('partita', this.s); }
   // ---- misure e riquadri
-  resize() { if (this.el) { this.misure(); this.fondi.clear(); this.segui(true); this.inventario(); this.pannello(); } }
+  resize() { if (this.el) { this.misure(); this.fondi.clear(); this.segui(true); if (this.ik !== undefined) { this.ik = null; this.inventario(); } this.pannello(); } }
   misure() {
     const W = this.W, H = this.H, o = this.oriz = W > H && H < 560, st = (e, l, t, w, h) => Object.assign(e.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px' }); let sw, sh;
     if (o) { const pw = max(264, min(330, round(W * .34))); sw = W - pw; sh = H; const ih = 116; st(this.eS, 0, 0, sw, sh); st(this.eP, sw, 0, pw, H - ih); st(this.eI, sw, H - ih, pw, ih); this.eG.style.cssText = 'grid-template-columns:repeat(auto-fill,50px);grid-auto-rows:50px;touch-action:pan-y;align-content:start'; }

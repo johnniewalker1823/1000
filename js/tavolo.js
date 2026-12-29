@@ -21,7 +21,7 @@ export { quanto } from './base.js';
 export const barra = (v, max, col = 'var(--red)', t = '') => `<span class="barra"><i style="width:${Math.max(0, Math.min(100, v / max * 100))}%;background:${col}"></i><em>${t || `${Math.max(0, Math.round(v))}/${max}`}</em></span>`;
 export class Tavolo extends Base {
   constructor(api) {
-    super(api); this.el = document.createElement('div'); this.el.className = 'foglio'; document.querySelector('#pause').before(this.el); this.vola = [];
+    super(api); this.el = document.createElement('div'); this.el.className = 'foglio'; document.querySelector('#pause').before(this.el); this.vola = []; this._ten = []; if (self.ResizeObserver) { this._ro = new ResizeObserver(() => this.over || this.scorda()); this._ro.observe(this.el); } if (document.fonts?.status === 'loading') document.fonts.ready.then(() => { if (!this.over) { this._mis = 'x'; this.scorda(); } }); // misure prese con un altro carattere
     const D = this._dita = new Set(), via = e => D.delete(e.pointerId); this.el.addEventListener('pointerdown', e => D.add(e.pointerId)); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, via); this._via = () => { for (const n of ['pointerup', 'pointercancel']) removeEventListener(n, via); }; this.el.addEventListener('scroll', () => { if (this._sg) this._sg.t = 0; }, true);
     this.el.addEventListener('click', e => { const b = e.target.closest('[data-a]'), sg = this.el.querySelector('[data-segue]'); if (e.isTrusted && e.timeStamp < (this._sordo || 0)) return; // il secondo colpo di un doppio tocco non risponde alla prova seguente
       if (sg && !this.over) { if (b === sg || !b && !e.target.closest('button,input,textarea,select,summary,a,audio') && !this._studia(e.target)) { if (e.isTrusted && (!this._sg || e.timeStamp < this._sg.da + 350)) return; api.buzz(8); this._avanti(sg); return; } if (this._sg) this._sg.ferma = 1; }
@@ -29,13 +29,15 @@ export class Tavolo extends Base {
     const m = this.constructor.musica; if (m && store.get('sottofondo', false)) { const r = this.r; this.startSong(`gen:${m}:${[0, 0, 0, 0].map(() => r.int(1, 46000)).join(':')}`, { loop: true, delay: .6, count: 0 }); this.pl.out.gain.value *= this.constructor.vol ?? .4; }
   }
   get chiave() { return 'partita:' + Object.entries(this.api.opt).filter(x => x[0] !== 'testo').map(x => x[1]).join('/'); }
+  // se lo spazio cambia (barre del telefono, rotazione) le altezze ricordate per tenere fermi i tasti non valgono più
+  scorda() { const m = this.el.clientWidth + 'x' + this.el.clientHeight; if (m === this._mis) return; const v = this._mis; this._mis = m; if (!v || v[0] === '0') return; this.alti = {}; this.anc = null; for (const [e, k, v0] of (this._ten || []).reverse()) e.style[k] = v0; this._ten = []; }
   // da chiamare alla fine del costruttore del gioco
   avvia() { const v = !this.api.nuova && this.api.load(this.chiave); if (v) { this.s = v; this.ripresa = true; } else this.s = this.nuova(); this.disegna(); }
   salva() { if (!this.over && this.s) this.api.save(this.chiave, this.s); }
   fai(a, v = '', b) { this['a_' + a]?.(v, b); if (this.over) return; this.salva(); this.disegna(); }
-  disegna() { if (this.over) return; const top = this.el.scrollTop, p = this.pagina, era = prima(this.el); this.el.innerHTML = this.html(); this.el.lastElementChild?.classList.add('ult'); this.abbellisci?.(); if (this.chiTocca) segna(this, this.chiTocca()); this.el.scrollTop = p === this.s?.pagina ? top : 0; this.pagina = this.s?.pagina;
+  disegna() { if (this.over) return; this.scorda(); this._ten = []; const top = this.el.scrollTop, p = this.pagina, era = prima(this.el); this.el.innerHTML = this.html(); this.el.lastElementChild?.classList.add('ult'); this.abbellisci?.(); if (this.chiTocca) segna(this, this.chiTocca()); this.el.scrollTop = p === this.s?.pagina ? top : 0; this.pagina = this.s?.pagina;
     // spazi stabili: data-f="nome" non si restringe mai finché si resta nella stessa pagina, così ciò che si tocca non cambia posto
-    if (p !== this.pagina) this.alti = {}; for (const e of this.el.querySelectorAll('[data-f]')) { const k = e.dataset.f, h = Math.max(this.alti?.[k] || 0, e.offsetHeight); (this.alti ??= {})[k] = h; e.style.minHeight = h + 'px'; }
+    if (p !== this.pagina) this.alti = {}; for (const e of this.el.querySelectorAll('[data-f]')) { const k = e.dataset.f, h = Math.max(this.alti?.[k] || 0, e.offsetHeight); (this.alti ??= {})[k] = h; this._ten.push([e, 'minHeight', e.style.minHeight]); e.style.minHeight = h + 'px'; }
     this.ferme(); this.dopo?.(); if (p === this.pagina) dopo(this.el, era, { chi: this.chiMuove, verso: this.versoChi }); for (const [q, t, c] of this.vola.splice(0)) this.volo(q, t, c); if (this.chiTocca) segna(this, this.chiTocca()); }
   // ciò che si tocca non cambia posto: finché sullo schermo restano gli stessi tasti, ogni riga tiene l'altezza più grande avuta
   // e la griglia, se sopra sparisce qualcosa, resta dov'era
@@ -44,8 +46,8 @@ export class Tavolo extends Base {
     const per = {}, B = [...this.el.querySelectorAll('[data-a]')]; for (const b of B) (per[b.dataset.a] ??= []).push(b); const g = Object.values(per).filter(x => x.length > 2).sort((a, b) => b.length - a.length)[0] || (B.length ? B : null), v = this.anc; if (!g) { this.anc = null; return; }
     const F = [...this.el.children].filter(e => !e.classList.contains('volo') && !e.classList.contains('palco')), n = g.map(b => b.textContent), p = [this.pagina, this.s?.fase, this.s?.i].join(), a = g[0].dataset.a, c = {}, nomi = F.map(e => { const k = e.tagName + '.' + (e.getAttribute('class') || '').replace(/\bon\b/, ''); return k + (c[k] = (c[k] || 0) + 1); });
     const uguali = v && v.p === p && v.a === a && Math.abs(v.n.length - n.length) < 3 && n.filter(x => v.n.includes(x)).length >= Math.min(n.length, v.n.length) * .5, h = uguali ? v.h : {};
-    F.forEach((e, i) => { const k = nomi[i]; if (h[k] > e.offsetHeight + .5 && !/^H\d/.test(e.tagName) && h[k] - e.offsetHeight < 150) { e.style.minHeight = h[k] + 'px'; if (getComputedStyle(e).display === 'grid') e.style.alignContent = 'start'; } h[k] = Math.max(h[k] || 0, e.offsetHeight); });
-    let t = g[0]; while (t.parentElement && t.parentElement !== this.el) t = t.parentElement; const su = t.offsetTop; if (uguali && su < v.su - .5 && v.su - su < 170 && !t.classList.contains('giu')) { t.style.marginTop = v.su - su + 'px'; this.anc = { p, a, n, h, su: v.su }; } else this.anc = { p, a, n, h, su };
+    F.forEach((e, i) => { const k = nomi[i]; if (h[k] > e.offsetHeight + .5 && !/^H\d/.test(e.tagName) && h[k] - e.offsetHeight < 150) { (this._ten ??= []).push([e, 'minHeight', e.style.minHeight]); e.style.minHeight = h[k] + 'px'; if (getComputedStyle(e).display === 'grid') e.style.alignContent = 'start'; } h[k] = Math.max(h[k] || 0, e.offsetHeight); });
+    let t = g[0]; while (t.parentElement && t.parentElement !== this.el) t = t.parentElement; const su = t.offsetTop; if (uguali && su < v.su - .5 && v.su - su < 170 && !t.classList.contains('giu')) { (this._ten ??= []).push([t, 'marginTop', t.style.marginTop]); t.style.marginTop = v.su - su + 'px'; this.anc = { p, a, n, h, su: v.su }; } else this.anc = { p, a, n, h, su };
   }
   // un tocco sul tavolo, dove non c'è un tasto, fa arrivare subito la mossa seguente di chi gioca col telefono
   svelto() { if (this.prx) this.prx = 0; }
