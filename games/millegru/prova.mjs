@@ -1,0 +1,7 @@
+// node games/millegru/prova.mjs [difficoltà 0-2] [notte|tutte] [bravura] · gioca con una persona simulata: quante notti supera, quanto dura, quante vite perde
+import { rng } from '../../js/util.js'; import { Mondo, NOTTI } from './mondo.js'; import { Pilota } from './pilota.js'; import { mappa } from './notti.js';
+const lv = +(process.argv[2] ?? 1), q = process.argv[3] ?? 'tutte', br = +(process.argv[4] ?? 1), t0 = Date.now(), sec = +(process.env.SEC || 40), dt = 1 / 60, fermo = br < 0;
+for (let i = 0; i < 7; i++) { const m = mappa(i); if (!m.O.length) console.log('NO ondate', i); }
+const N = q === 'tutte' ? [0, 1, 2, 3, 4, 5, 6] : q.split(',').map(Number); for (const n of N) { let v = 0, g = 0, T = 0, cad = 0, bl = 0, gr = 0, pt = 0; while (Date.now() - t0 < sec * 1000 * (N.indexOf(n) + 1) / N.length && g < 40) { const r = rng(g * 31 + n * 7 + 1), M = new Mondo({ notte: n, lv, r, vite: 99 }), P = new Pilota({ r, bravo: abs(br) }); let t = 0; while (M.stato === 'gioca' && t < 420) { M.passo(dt, fermo ? { x: 0, y: -1, gru: true } : P.passo(M, dt)); M.ev = []; t += dt; if (M.grande && !gr) gr = 1; } g++; T += t; cad += 99 - M.vite; pt += M.punti; if (M.stato === 'presa') v++; else bl++; }
+  console.log(NOTTI[n].n.padEnd(28), 'partite', g, 'finite', v, 'bloccate', bl, 'durata', (T / g).toFixed(0) + 's', 'cadute', (cad / g).toFixed(1), 'punti', (pt / g).toFixed(0)); }
+function abs(x) { return Math.abs(x); }
