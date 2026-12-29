@@ -5721,10 +5721,10 @@
   "how": [
    "Sale un cliente e dice dove va. Guarda la mappa quanto vuoi, o fatti spiegare la strada una volta: poi sparisce tutto. Le frecce blu sono i sensi unici: per una sfida più dura si nascondono nelle opzioni.",
    "Il taxi tiene la strada da solo: tocca una freccia prima dell’incrocio per girare. Un tocco al gas parte, un colpo di freno rallenta, tenuto premuto ferma. Volante e pedali veri si scelgono nelle opzioni.",
-   "In viaggio vedi solo quello che hai attorno, e nessuno ti dice se sbagli. Le targhe si leggono passandoci accanto piano, i civici quasi da fermi.",
+   "In viaggio la mappa non dice né vie né numeri, e nessuno ti dice se sbagli. Fermati e premi «Guarda»: ti giri attorno con il dito e cerchi la targa all’angolo e il numero al portone. Per un aiuto, nelle opzioni si fanno comparire da soli.",
    "Sensi vietati, inversioni agli incroci, rossi: si possono fare, ma ogni volta un cartello lo segnala. Se un vigile ti vede paghi la multa.",
    "Quando pensi di essere davanti alla porta giusta, premi «È qui». Solo dopo vedi la strada fatta, il punto dell’errore e il conto.",
-   "Con una chiave di Google, che si mette nelle Opzioni dell’app, ci sono anche le foto vere: la foto dall’alto sotto il taxi, il tasto «Guarda» per vedere la strada dove sei fermo, e le corse «Di foto in foto», scegliendo a ogni incrocio da che parte andare.",
+   "Con una chiave di Google, che si mette nelle Opzioni dell’app, ci sono anche le foto vere: la foto dall’alto sotto il taxi, «Guarda» con la strada vera dove sei fermo, e le corse «Di foto in foto», scegliendo a ogni incrocio da che parte andare.",
    "Le vie percorse restano nella tua mappa. La zona si allarga da sola quando la conosci, oppure la allarghi dove vuoi."
   ],
   "options": [
@@ -5779,16 +5779,16 @@
     "label": "Nomi delle vie e civici",
     "values": [
      [
-      "vicino",
+      "cerca",
       "Da cercare"
+     ],
+     [
+      "facile",
+      "Compaiono da vicino"
      ],
      [
       "vista",
       "Da lontano"
-     ],
-     [
-      "targa",
-      "Solo da fermi"
      ]
     ]
    },
