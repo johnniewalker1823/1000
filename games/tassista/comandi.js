@@ -1,4 +1,4 @@
-// Nella guida comoda (modo «arcade») due frecce grandi a sinistra e freno e gas a destra: un colpo di freno fa andare a passo d'uomo, tenuto ferma, il gas riparte e tenuto premuto corre.
+// Nella guida con le frecce (modo «arcade») due frecce grandi a sinistra e freno e gas a destra: un colpo di freno fa andare a passo d'uomo, tenuto ferma, il gas riparte e tenuto premuto corre.
 // I comandi al volante: sterzo a sinistra (volante o due tasti), freno e gas a destra. Si appoggia il pollice dove capita; il volante torna dritto da solo.
 import { text, clamp } from '../../js/util.js';
 const { min, max, abs, sign, exp, PI, sin, cos, hypot } = Math, TAU = 2 * PI;

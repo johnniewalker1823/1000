@@ -1,6 +1,7 @@
 // Corse viste da dietro: strada a segmenti con curve, dossi, paesaggio, auto e sterzo (pollice o inclinazione).
 import { Base, C, text, clamp } from './base.js';
 import { store } from './store.js';
+import { Levetta } from './levetta.js';
 const SL = 200, VISTA = 150, CAM = 1400, CARRO = 1000, ZC = 1700; // lunghezza di un segmento, segmenti visibili, altezza camera, mezza strada, distanza dell'auto
 export { SL, CARRO, C, text, clamp };
 export const TEMI = {
@@ -65,14 +66,16 @@ export class Strada extends Base {
   arreda(da = 0, a = this.seg.length, fitto = 3) { const r = this.r; for (let i = da; i < a; i++) { const s = this.seg[i]; if (i % fitto === 0) for (const l of [-1, 1]) if (r() < .55) { const k = r.pick(this.tema.piante); s.og.push({ k, x: l * (s.w + (k === 'palazzo' ? 1.35 : .55) + r() * 2.2), deco: 1 }); } if (Math.abs(s.c) > 3.4 && i % 7 === 0) s.og.push({ k: s.c > 0 ? 'frecciad' : 'frecciag', x: s.c > 0 ? -s.w - .5 : s.w + .5, deco: 1 }); } }
   S(i) { const n = this.seg.length; if (this.anello) return this.seg[((i % n) + n) % n]; while (i >= this.seg.length - 2 && this.genera) this.genera(); return this.seg[clamp(i, 0, this.seg.length - 1)]; }
   get lung() { return this.seg.length * SL; }
-  // sterzo: il pollice in qualunque punto libero, il riferimento segue il dito
-  touch(p) { this.dito = p.id; this.dx0 = p.x; this.dx = 0; }
-  move(p) { if (p.id !== this.dito) return; const R = 62; let d = p.x - this.dx0; if (d > R) { this.dx0 = p.x - R; d = R; } if (d < -R) { this.dx0 = p.x + R; d = -R; } this.dx = d / R; }
-  lift(p) { if (p.id === this.dito) { this.dito = null; this.dx = 0; } this.tenuti?.delete(p.id); }
-  cancel() { this.dito = null; this.dx = 0; this.tenuti?.clear(); }
-  key(k) { if (k === 'ArrowLeft') { this.kx = -1; this.kt = this.now + .16; } if (k === 'ArrowRight') { this.kx = 1; this.kt = this.now + .16; } }
-  tieni(nome, x, y, w, h, o) { this.tenuti ||= new Map(); this.btn(nome, x, y, w, h, p => this.tenuti.set(p.id, nome), { ...o, bg: this.preme(nome) ? C.ink : o?.bg }); }
-  preme(n) { return !!this.tenuti && [...this.tenuti.values()].includes(n); }
+  // sterzo: la leva nasce sotto il pollice, in qualunque punto libero, e lo segue; tirata indietro frena, dove il gioco ha un freno
+  get lev() { return this.lev_ ||= new Levetta(62, 0); }
+  get dito() { return this.lev.d ? this.lev.d.id : null; } get dx() { return this.lev.x; }
+  touch(p) { this.lev.down(p); }
+  move(p) { this.lev.move(p); }
+  lift(p) { this.lev.up(p); this.tenuti?.delete(p.id); }
+  cancel() { this.lev.libera(); this.tenuti?.clear(); }
+  get tira() { const { x, y } = this.lev; return y < -.62 && -y > Math.abs(x) * .9; }
+  tieni(nome, x, y, w, h, o) { this.tenuti ||= new Map(); if (nome === 'Freno') this.haFreno = true; this.btn(nome, x, y, w, h, p => this.tenuti.set(p.id, nome), { ...o, bg: this.preme(nome) ? C.ink : o?.bg }); }
+  preme(n) { return !!this.tenuti && [...this.tenuti.values()].includes(n) || n === 'Freno' && this.bot === undefined && this.tira; }
   get volante() { if (this.bot !== undefined) return this.bot; if (this.now < this.kt) return this.kx; return clamp((this.dito != null ? this.dx : 0) * 1.15 + (this.tilt || 0), -1, 1); }
   // un passo di guida. o: freno, limite, presa
   guida(dt, o = {}) {
@@ -118,7 +121,7 @@ export class Strada extends Base {
       const as = per.get(i); if (as) for (const a of as.sort((m, n) => n.z - m.z)) { const e = clamp(a.z / SL - Math.floor(a.z / SL), 0, 1), k = p.k + (q.k - p.k) * e, Y = p.Y + (q.Y - p.Y) * e, x = p.X + (q.X - p.X) * e + a.x * CARRO * k, w = largo(a.t) * k; if (w < 2) continue; a.sx_ = x; a.sy_ = Y; a.sw_ = w; const im = vei(a.t, a.c, a.p || 0); if (a.gira) { g.save(); g.translate(x, Y); g.scale(Math.cos(a.gira * 9), 1); g.drawImage(im, -w * 1.1 / 2, -w * 1.4, w * 1.1, w * 1.4); g.restore(); } else { g.fillStyle = '#0004'; g.beginPath(); g.ellipse(x, Y, w * .52, w * .09, 0, 0, 7); g.fill(); this.sprite(im, x - w * .55, Y - w * 1.4 - (a.alto || 0) * k, w * 1.1, w * 1.4, p.clip); } a.sopra?.(g, x, Y, w); }
       if (i === mioI) mio();
     }
-    if (!fatto) mio(); for (const q of this.pp) { q.l -= this.dt * 2; q.x += q.vx * this.dt; q.y += q.vy * this.dt; q.r += this.dt * 12; if (q.l > 0) { g.globalAlpha = q.l * .6; cer(g, q.x, q.y, q.r, q.c); } } g.globalAlpha = 1; this.pp = this.pp.filter(q => q.l > 0);
+    if (!fatto) mio(); for (const q of this.pp) { q.l -= this.dt * 2; q.x += q.vx * this.dt; q.y += q.vy * this.dt; q.r += this.dt * 12; if (q.l > 0) { g.globalAlpha = q.l * .6; cer(g, q.x, q.y, q.r, q.c); } } g.globalAlpha = 1; this.pp = this.pp.filter(q => q.l > 0); this.lev.disegna(g, this.dt, this.haFreno && this.tira ? '#ff7a5c' : '#ffc233');
   }
   vela() { const { g, W, H } = this; g.fillStyle = this.neb; g.fillRect(0, 0, W, H); }
   sprite(im, x, y, w, h, clip) { const c = clip - y; if (c <= 0) return; if (c >= h) this.g.drawImage(im, x, y, w, h); else this.g.drawImage(im, 0, 0, im.width, im.height * c / h, x, y, w, c); }

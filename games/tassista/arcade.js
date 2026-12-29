@@ -1,4 +1,4 @@
-// La guida comoda: l'auto tiene la strada da sola, una freccia toccata prima di un incrocio decide dove svoltare, il freno ferma. Senza disegno, così si prova con node (tassista/prova.mjs).
+// La guida con le frecce: l'auto tiene la strada da sola, una freccia toccata prima di un incrocio decide dove svoltare, il freno ferma. Senza disegno, così si prova con node (tassista/prova.mjs).
 import { giro } from './mappa.js';
 import { TAXI } from './guida.js';
 const { min, max, abs, hypot, cos, sin, atan, atan2, sqrt, sign } = Math;
