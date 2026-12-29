@@ -32861,6 +32861,81 @@
   "nato": 1798536193
  },
  {
+  "id": "ritroso",
+  "order": 2618,
+  "title": "La stesa a ritroso",
+  "family": "occulto",
+  "tags": [
+   "tarocchi",
+   "deduzione",
+   "logica",
+   "carte",
+   "significati",
+   "cartomante",
+   "enigma"
+  ],
+  "blurb": "Le stese sono rimaste sul tavolo. Dalle parole di ognuno, capisci di chi è ciascuna.",
+  "how": [
+   "La cartomante ha letto le carte a tutti, poi le stese si sono mescolate. Ogni fila ha tre carte: passato, presente, avvenire.",
+   "Tocca una persona per sentire che cosa ricorda della sua lettura, poi trascinala sulla sua fila. Oppure tocca la fila.",
+   "Tocca una carta per vederla grande e per cercarla nel libro. Il libro si può aprire solo un certo numero di volte, e sempre meno salendo di livello.",
+   "C’è sempre una soluzione sola, e ci si arriva ragionando. Al primo colpo il livello sale; hai due tentativi.",
+   "Più avanti qualcuno ricorda male una cosa, oppure una carta è coperta e devi capire quale era."
+  ],
+  "options": [
+   {
+    "id": "scuola",
+    "label": "Scuola",
+    "values": [
+     [
+      "waite",
+      "Waite"
+     ],
+     [
+      "etteilla",
+      "Etteilla"
+     ],
+     [
+      "papus",
+      "Papus"
+     ],
+     [
+      "mathers",
+      "Golden Dawn"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "0",
+      "Sale da solo"
+     ],
+     [
+      "3",
+      "Facile"
+     ],
+     [
+      "20",
+      "Medio"
+     ],
+     [
+      "50",
+      "Difficile"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "sempre": "Casi sempre nuovi, sessanta livelli."
+  },
+  "nato": 1798536731
+ },
+ {
   "id": "granmaestro",
   "order": 2620,
   "title": "Il gran maestro",
