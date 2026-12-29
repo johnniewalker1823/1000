@@ -29676,7 +29676,7 @@
    "Quando l’avversario fa qualcosa e hai una risposta, il gioco si ferma e te lo chiede.",
    "Il punteggio premia chi vince in pochi turni e con tanti punti vita.",
    "In «Carte vere» scegli che cosa scaricare: un’edizione, le più usate, un mazzo. L’app dice quante sa già giocare.",
-   "Se è la prima volta, comincia dalla Scuola."
+   "Nella Scuola ci sono dodici lezioni, i rompicapi «vinci in questo turno» e la pratica della pila, con le magie in risposta una all’altra."
   ],
   "options": [
    {
@@ -29713,6 +29713,9 @@
    }
   ],
   "muto": true,
+  "scorta": {
+   "sempre": "le partite e le domande sulla pila non finiscono; i rompicapi sono contati nella loro pagina, e il telefono ne crea altri"
+  },
   "nato": 1798494236
  },
  {
