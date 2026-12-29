@@ -29953,7 +29953,11 @@
    "mazzo",
    "duello",
    "fantasy",
-   "carte collezionabili"
+   "carte collezionabili",
+   "campagna",
+   "torneo",
+   "draft",
+   "buste"
   ],
   "blurb": "Duelli di magie e creature: con le nostre 245 carte, o con quelle vere scaricate sul telefono.",
   "how": [
@@ -29964,6 +29968,7 @@
    "Quando l’avversario fa qualcosa e hai una risposta, il gioco si ferma e te lo chiede.",
    "Il punteggio premia chi vince in pochi turni e con tanti punti vita.",
    "In «Carte vere» scegli che cosa scaricare: un’edizione, le più usate, un mazzo. L’app dice quante sa già giocare.",
+   "Nelle Campagne parti con un mazzo povero: ogni settimana un torneo, buste da aprire, un negozio, mazzi da migliorare, fino al Gran Torneo. Oppure solo buste chiuse, una lega con la riserva, o regole decise da te. Valgono con le nostre carte e con quelle vere.",
    "Nella Scuola ci sono dodici lezioni, i rompicapi «vinci in questo turno» e la pratica della pila, con le magie in risposta una all’altra."
   ],
   "options": [
