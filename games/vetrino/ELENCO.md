@@ -12,6 +12,7 @@ Gioco originale nello stile di Agar.io. Dall'originale vengono le regole e il ge
 | Massa che cala | Poco alla volta, sempre; chi è grande perde di più | Wikipedia e guide (estratti) | 0,2% al secondo; mai sotto 20 |
 | Dividersi | In due parti uguali, una scatta avanti; al massimo 16 pezzi; servono 36 di massa. La metà lanciata fa 780 delle loro misure (78 delle nostre), qualunque sia la grandezza | Wikipedia; MultiOgar, `GameServer.js` | Uguale |
 | Quanto si vede | 1920 × 1080 delle loro misure, più largo per chi cresce | MultiOgar, `PlayerTracker.js` | Circa tre quarti: di più, su un telefono, sarebbe troppo piccolo |
+| Con chi si gioca | Si entra in una partita già cominciata: di continuo c'è chi arriva piccolo e chi se ne va, accanto a chi gioca da molto | Funzionamento dei server; Wikipedia | Chi è già lì parte fra 20 e 60, e in più otto vanno e vengono ogni 30-55 secondi. Tranne in «La goccia si asciuga», dove si parte tutti uguali |
 | Riunirsi | Circa 30 secondi più il 2,33% della massa; altre guide dicono 15 secondi o un minuto | Agar.io Wiki e guide (estratti) | 30 secondi più il 2,33% della massa del pezzo |
 | Espellere massa | Una piccola parte, anche per nutrire altri; non torna tutta | Wikipedia e guide (estratti) | Costa 18, la goccia vale 13, e vola lontano quanto la metà lanciata (in MultiOgar 18 e 14) |
 | Corpi spinosi (virus verdi) | Chi li mangia si spezza in tanti pezzi e prende 100 di massa; chi è piccolo ci si nasconde sotto | Wikipedia | Uguale |

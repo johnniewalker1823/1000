@@ -23,4 +23,13 @@ export const CARATTERI = [
   f('otto', 'Otto', '#c23a3a', 'Grosso e sicuro: tiene il centro e fa scappare tutti.', { caccia: 1.1, paura: .6, scatto: .4 }, t(false, 47, 52, 2, 'larga', 'calvo', '#3b2619', 'stretti', 'ghigno', 'folte', 'patata', { ba: 'piena' })),
   f('nadia', 'Nadia', '#2a9cc4', 'Aspetta un corpo spinoso fra sé e gli altri, poi scatta.', { caccia: .8, paura: 1, scatto: .6, riparo: .6 }, t(true, 41, 53, 3, 'lunga', 'onde', '#3b2619', 'stretti', 'piena', 'dritte', 'lungo')),
   f('elio', 'Elio', '#a06a00', 'Un po’ distratto, ma quando è grande è difficile fermarlo.', { fame: 1.3, caccia: .6, paura: .7, scatto: .3, fretta: .2 }, t(false, 26, 54, 5, 'tonda', 'corti', '#1d1714', 'tondi', 'denti', 'arco', 'largo')),
+  // chi va e viene: resta meno di un minuto, poi lascia il vetrino
+  f('remo', 'Remo', '#5b7fa6', 'Di passaggio: resta poco, poi lascia il vetrino.', { pas: 1, caccia: 0.7, scatto: 0.4 }, t(false, 38, 61, 2, 'tonda', 'riga', '#3b2619', 'tondi', 'sorriso', 'dritte', 'largo')),
+  f('vera', 'Vera', '#c4527a', 'Di passaggio: resta poco, poi lascia il vetrino.', { pas: 1, caccia: 0.3, paura: 1.4 }, t(true, 52, 62, 0, 'lunga', 'onde', '#8f8a84', 'giu', 'piena', 'arco', 'punta', { le: 'tondi' })),
+  f('ugo', 'Ugo', '#7a8a2a', 'Di passaggio: resta poco, poi lascia il vetrino.', { pas: 1, fame: 1.4, paura: 0.7 }, t(false, 66, 63, 1, 'larga', 'corona', '#c3c0ba', 'giu', 'sorriso', 'folte', 'patata', { ba: 'baffi' })),
+  f('dina', 'Dina', '#d9772f', 'Di passaggio: resta poco, poi lascia il vetrino.', { pas: 1, caccia: 1.1, paura: 0.8, scatto: 0.6 }, t(true, 23, 64, 3, 'punta', 'ricci', '#1d1714', 'grandi', 'denti', 'arco', 'piccolo', { ex: 'orecchini' })),
+  f('bruno', 'Bruno', '#4f6b5c', 'Di passaggio: resta poco, poi lascia il vetrino.', { pas: 1, caccia: 0.5 }, t(false, 44, 65, 4, 'quadra', 'spazzola', '#1d1714', 'stretti', 'dritta', 'folte', 'largo', { ba: 'pizzetto' })),
+  f('celia', 'Celia', '#8a63b8', 'Di passaggio: resta poco, poi lascia il vetrino.', { pas: 1, fame: 1.3, caccia: 0.4 }, t(true, 31, 66, 1, 'tonda', 'caschetto', '#b4481f', 'tondi', 'sorriso', 'sottili', 'piccolo', { len: true })),
+  f('ivan', 'Ivan', '#b5483c', 'Di passaggio: resta poco, poi lascia il vetrino.', { pas: 1, caccia: 0.9, paura: 0.75 }, t(false, 29, 67, 0, 'lunga', 'ciuffo', '#e0b45c', 'grandi', 'storta', 'dritte', 'lungo')),
+  f('mina', 'Mina', '#2f8f83', 'Di passaggio: resta poco, poi lascia il vetrino.', { pas: 1, caccia: 0.2, paura: 1.7, riparo: 0.6 }, t(true, 70, 68, 2, 'larga', 'chignon', '#c3c0ba', 'giu', 'sorriso', 'sottili', 'gobba', { le: 'mezzi' })),
 ];
