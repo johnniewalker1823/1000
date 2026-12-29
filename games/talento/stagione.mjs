@@ -1,0 +1,13 @@
+// node stagione.mjs · gioca molte stagioni a stima: chi capisce deve vincere molto più di chi sceglie a caso
+import { rng } from '../../js/util.js'; import * as R from './regole.js';
+const A = ['nina', 'samir', 'livia'], N = 400, liv = process.argv[2] || 'medio', B = { facile: -6, medio: 0, difficile: 6 }[liv];
+const MODI = {
+  caso: { sl: (v, r) => r.pick([...R.TEMI, 'riposo', 'compiti', 'amici']), d: (v, k, r) => r.pick(['facile', 'media', 'difficile']), p: (av, r) => r.pick(['aperta', 'chiusa', 'cambi']), f: (a, r) => r.pick(['guarda', 'cerca', 'calma']), mir: .25 },
+  solo: { sl: () => 'attacco', d: () => 'media', p: () => 'aperta', f: () => 'cerca', mir: 0 },
+  attento: { sl: (v, r) => v.sc < 48 ? 'compiti' : v.en < 40 || v.vo < 42 ? 'riposo' : [...R.TEMI].sort((a, b) => v.cap[a] - v.cap[b] + (v.mir[b] || 0) * 8 - (v.mir[a] || 0) * 8)[0], d: (v, k) => { const u = v.es[k]?.at(-1); if (!u) return 'media'; const i = ['facile', 'media', 'difficile'].indexOf(u[0]); return ['facile', 'media', 'difficile'][Math.max(0, Math.min(2, i + (u[1] >= 9 ? 1 : u[1] <= 4 ? -1 : 0)))]; }, p: av => ({ finali: 'cambi', difesa: 'aperta', attacco: 'aperta', aperture: 'chiusa' })[av.deb], f: a => a.n > 9 ? 'calma' : 'guarda', mir: .8 },
+};
+for (const [n, X] of Object.entries(MODI)) { const st = [0, 0, 0, 0, 0, 0], pt = [[], [], [], []], fin = []; let naz = 0, vin = 0; for (let i = 0; i < N; i++) { const r = rng(i * 7 + 1), v = R.nuova(A[i % 3], r); let posto = 9;
+  for (;;) { const bl = R.bloccati(v); for (let s = 0; s < 3; s++) { let c = s < bl ? 'compiti' : X.sl(v, r); if (c === 'riposo') R.riposo(v); else if (c === 'compiti') R.compiti(v); else if (c === 'amici') R.amichevole(v); else R.lezione(v, c, X.d(v, c, r), r); }
+    const L = R.TORNEI[v.w]; if (L) { let p = 0; const T = R.TURNI[L]; for (let t = 1; t <= T; t++) { const av = R.avversario(L, t, r, [], (L > 1 && t === T ? 4 : 0) + B); if (L > 1 && t === T) av.rivale = 1; const x = R.stima(v, av, L, X.p(av, r), X.f(R.ansia(v, av, L), r), r); p += x; R.dopoPartita(v, x); if (x < 1 && r() < X.mir) v.mir[r.pick(R.TEMI)] = 1; } v.tor.push(p); pt[L - 1].push(p); if (L === 4) posto = p >= 4 ? 1 : p >= 3 ? 3 : p >= 2.5 ? 5 : 8; if (L === 3 && p < R.SERVE || L === 4) { if (L === 4) { naz++; if (posto === 1) vin++; } break; } }
+    const e = R.evento(v, r); R.settimana(v); } st[R.stelle(v, posto)]++; fin.push(R.media(v.cap)); }
+  const m = a => (a.reduce((x, y) => x + y, 0) / a.length).toFixed(2); console.log(n.padEnd(8), 'media finale', m(fin), 'punti tornei', pt.map(m).join(' '), 'al nazionale', (naz / N * 100).toFixed(0) + '%', 'titolo', (vin / N * 100).toFixed(0) + '%', 'stelle', st.join(' ')); }
