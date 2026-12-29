@@ -1,0 +1,81 @@
+{
+ "order": 1799.5,
+ "title": "La notte registrata",
+ "family": "storie",
+ "tags": [
+  "type help",
+  "trascrizioni",
+  "registrazioni",
+  "bobine",
+  "giallo",
+  "deduzione",
+  "indagine",
+  "microfoni",
+  "diamanti",
+  "visual novel",
+  "russo",
+  "cinese",
+  "tedesco",
+  "inglese",
+  "lingue"
+ ],
+ "blurb": "Sette persone, una casa nella neve, un sacco di diamanti. La mattina dopo sono tutte morte. Restano le bobine dei microfoni.",
+ "how": [
+  "Ogni bobina si ottiene solo con l’etichetta giusta: l’ora, la stanza, e tutte le persone che si sentono parlare. Chi c’è ma sta zitto non conta.",
+  "Le etichette si ricavano da ciò che hai già sentito: chi dà appuntamento a chi, chi è rimasto dove, e quindi chi può essere altrove.",
+  "Tocca un’ora, una stanza della casa e i volti, poi «Chiedi la bobina». Il quaderno segna da solo chi era dove.",
+  "Nel frattempo, oggi, qualcuno telefona. Vale la pena di ascoltare bene anche loro.",
+  "Alla fine di’ di chi è la mano per ogni morte, di chi è la voce che nessuno conosce, e a chi porti tutto. Quattro finali."
+ ],
+ "options": [
+  {
+   "id": "aiuto",
+   "label": "Quando l’etichetta è sbagliata",
+   "values": [
+    [
+     "medio",
+     "Dice se la bobina c’è"
+    ],
+    [
+     "facile",
+     "Dice quante voci mancano"
+    ],
+    [
+     "difficile",
+     "Non dice niente"
+    ]
+   ]
+  },
+  {
+   "id": "testo",
+   "label": "Lingua",
+   "comune": "testo",
+   "values": [
+    [
+     "it",
+     "Italiano"
+    ],
+    [
+     "en",
+     "English"
+    ],
+    [
+     "de",
+     "Deutsch"
+    ],
+    [
+     "ru",
+     "Русский · B1"
+    ],
+    [
+     "zh",
+     "中文 · HSK 3.0, livello 4"
+    ]
+   ]
+  }
+ ],
+ "muto": true,
+ "scorta": {
+  "sempre": "storia completa, ventidue bobine e quattro finali"
+ }
+}
