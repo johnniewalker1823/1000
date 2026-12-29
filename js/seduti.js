@@ -24,6 +24,8 @@ export const UM = {
 export const faccia = (n, u) => cart({ es: UM[u], ...(GENTE[n] || { seme: [...n].reduce((a, c) => a * 31 + c.charCodeAt(0) & 65535, 7), f: /a$/.test(n), eta: 45 }) });
 // colore proprio di ognuno, schiarito quanto basta per scriverci il nome su fondo scuro
 const COLP = { Rosa: '#ff9a8c', Bruno: '#7fd6a3', Elsa: '#6fd3dd', Dino: '#c3b6f2', Carla: '#ffc766', Nando: '#b6a3ff', Ines: '#8dbcff', Tullio: '#e8a37f', Marta: '#a5e07a', Gino: '#ff9fc4' }, ALTRI = Object.values(COLP);
+// un gioco con persone sue dà a ognuna un colore: tinge({ Nome: '#…' })
+export const tinge = o => Object.assign(COLP, o);
 export const coloreDi = n => COLP[n] || ALTRI[[...String(n)].reduce((a, c) => a + c.charCodeAt(0), 0) % ALTRI.length];
 // punti sul bordo, in percentuale, dal primo alla sinistra di chi gioca e poi in senso orario
 export const POSTI = { 1: [[50, 0]], 2: [[17, 10], [83, 10]], 3: [[11, 31], [50, 0], [89, 31]], 4: [[11, 41], [28, 3], [72, 3], [89, 41]], 5: [[11, 50], [17, 14], [50, 0], [83, 14], [89, 50]] };
