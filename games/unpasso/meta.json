@@ -1,0 +1,16 @@
+{
+  "order": 1196,
+  "title": "Un passo prima",
+  "family": "gdr",
+  "tags": ["into the breach", "tactical breach wizards", "cappa e spada", "moschettieri", "tattica", "turni", "rompicapo", "compagni", "regina", "senza fortuna", "russo", "cinese", "tedesco", "inglese", "lingue"],
+  "blurb": "Una regina da portare al trono, dieci compagni di strada. Sai già dove colpiranno i nemici: sta a te farli sbagliare.",
+  "how": ["I nemici scelgono prima di te: le caselle rosse sono i loro prossimi colpi. Nessun dado, nessuna sorpresa.", "Tocca un compagno, fallo camminare, poi scegli una delle sue due azioni. Spingere, tirare e scambiare di posto vale più che colpire.", "«Ripensaci» annulla le mosse del turno. Dodici scontri con la storia, poi quelli nuovi.", "I dialoghi si leggono in cinque lingue: tocca una parola per il suo significato."],
+  "options": [
+    { "id": "modo", "label": "Che cosa", "values": [["storia", "La storia"], ["scontri", "Scontri nuovi"]] },
+    { "id": "livello", "label": "Livello", "values": [["medio", "Medio"], ["facile", "Facile"], ["difficile", "Difficile"]] },
+    { "id": "ritmo", "label": "Ritmo", "values": [["calmo", "Calmo"], ["svelto", "Svelto"]] },
+    { "id": "testo", "label": "Lingua", "comune": "testo", "values": [["it", "Italiano"], ["en", "English"], ["de", "Deutsch"], ["ru", "Русский · B1"], ["zh", "中文 · HSK 3.0, livello 4"]] }
+  ],
+  "dritto": true,
+  "muto": true
+}
