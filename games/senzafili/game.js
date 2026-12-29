@@ -26,7 +26,7 @@ export default class extends Tavolo {
   frase(F) { return `${F.quando} ${F.chi} ${F.fa} ${F.quanti} ${F.cosa} ${F.dove}${F.coda || ''}.`; }
   giro(s) {
     const r = this.r; s.sc = {}; s.dom = this.by(4, 3, 2); s.fatte = {}; if (s.cat) { const c = s.cat[s.gi]; s.via = c.passaggi.map(p => p.chi); s.P = c.passaggi.map(p => p.frase); s.O = c.originale; s.opz = r.shuffle([c.originale, ...c.false.slice(0, 3)]); return; }
-    const n = this.by(5, 6, 8), F = {}; for (const k of ORD) F[k] = r.pick(V[k].L); s.O = { ...F }; s.via = r.shuffle(ID).slice(0, n); s.P = []; let ora = { ...F }; for (const g of s.via) { ora = { ...ora }; const k = REG[g][0]; if (k && r() < .82) ora[k] = r.pick(V[k].suoi); else if (g === 'g') { const c = ORD.filter(k => SOSIA[ora[k]]); if (c.length) { const k = r.pick(c); ora[k] = SOSIA[ora[k]]; } } else if (g === 'p') ora.coda = r.pick(DIS); s.P.push(ora); }
+    const n = this.by(5, 6, 8), F = {}; for (const k of ORD) F[k] = r.pick(V[k].L); s.O = { ...F }; s.via = r.shuffle([...ID]).slice(0, n); s.P = []; let ora = { ...F }; for (const g of s.via) { ora = { ...ora }; const k = REG[g][0]; if (k && r() < .82) ora[k] = r.pick(V[k].suoi); else if (g === 'g') { const c = ORD.filter(k => SOSIA[ora[k]]); if (c.length) { const k = r.pick(c); ora[k] = SOSIA[ora[k]]; } } else if (g === 'p') ora.coda = r.pick(DIS); s.P.push(ora); }
     // le risposte possibili: quella giusta, quelle passate di bocca in bocca, e altre credibili
     s.opz = {}; for (const k of ORD) { const L = new Set([s.O[k], ora[k]]); for (const p of s.P) if (L.size < 4) L.add(p[k]); for (const x of r.shuffle(V[k].L)) if (L.size < 4) L.add(x); s.opz[k] = r.shuffle([...L]); }
   }

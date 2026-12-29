@@ -11,7 +11,7 @@ export default class extends T0 {
   static async prepara() { if (!DIZ) try { DIZ = await carica('it'); } catch { DIZ = null; } }
   constructor(api) { super(api); this.avvia(); this.att = null; }
   get giri() { return { 3: 3, 5: 5, 8: 8 }[this.api.opt.giri] || 5; }
-  nuova() { const r = this.r, n = +(this.api.opt.cat || 5), base = ['nomi', 'cose', 'citta'], alt = r.shuffle(['animali', 'piante', 'cibi', 'mestieri', 'nazioni']); return { pagina: 'intro', L: ['U', ...r.shuffle(ID).slice(0, 3)], K: [...base, ...alt].slice(0, n), lettere: r.shuffle([...LETT]), g: 0, tot: {}, uf: [], us: [] }; }
+  nuova() { const r = this.r, n = +(this.api.opt.cat || 5), base = ['nomi', 'cose', 'citta'], alt = r.shuffle(['animali', 'piante', 'cibi', 'mestieri', 'nazioni']); return { pagina: 'intro', L: ['U', ...r.shuffle([...ID]).slice(0, 3)], K: [...base, ...alt].slice(0, n), lettere: r.shuffle([...LETT]), g: 0, tot: {}, uf: [], us: [] }; }
   a_via() { this.giro(); }
   giro() {
     const s = this.s, r = this.r, l = s.lettera = s.lettere[s.g % 19]; s.g++; s.pagina = 'scrivi'; s.R = {}; s.sel = 0; s.tempo = this.by(110, 80, 55) * (s.K.length / 5); s.resta = s.tempo; s.basta = null; s.pt = {}; s.cr = 1; s.R.U = s.K.map(() => ''); s.es = {};

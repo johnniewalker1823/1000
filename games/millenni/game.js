@@ -10,7 +10,7 @@ export default class extends Tavolo {
   abbellisci() { pagina(this.el, { ris: ['vampire-dracula','bosco','#e6d0d8'] }); }
   constructor(api) { super(api); this.avvia(); if (api.opt.ai === 'si') this.nuoviAI(); }
   get posti() { return this.by(6, 5, 4); }
-  nuova() { const o = this.r.shuffle(ORIGINI).slice(0, 3); return { pagina: 'origine', or: o.map(x => ORIGINI.indexOf(x)), nm: o.map(x => this.r.int(0, 3)), n: 0 }; }
+  nuova() { const o = this.r.shuffle([...ORIGINI]).slice(0, 3); return { pagina: 'origine', or: o.map(x => ORIGINI.indexOf(x)), nm: o.map(x => this.r.int(0, 3)), n: 0 }; }
   a_origine(v) { const s = this.s, O = ORIGINI[s.or[v]], nm = O.n[s.nm[v]], f = s.nm[v] % 2; Object.assign(s, { f, nome: nm, orig: O.l, l: O.l, a0: O.a, a: O.a, me: [{ t: 'casa', e: [...O.c], prima: 1 }], di: null, ab: O.s.map(n => ({ n, u: 0 })), ri: O.r.map(n => ({ n })), pe: [], se: [], pos: 0, vis: {}, coda: [], n: 0, dim: 0, ai: s.ai || [] }); for (const r of O.m) this.persona(r); s.pe.push({ n: cap(O.i), r: 'ti ha trasformato', i: 1 }); s.chi = f ? O.chf : O.chi; s.pagina = 'nascita'; this.suono('forte'); }
   persona(ruolo, imm) { const s = this.s, usati = s.pe.map(p => p.n); const gen = n => RUOLI_F.test(ruolo) ? DONNE.test(n) : RUOLI_M.test(ruolo) ? !DONNE.test(n) : true; let l = era(NOMI, s.a).filter(n => !usati.includes(n) && gen(n)); if (!l.length) l = era(NOMI, s.a).filter(gen); const p = { n: this.r.pick(l), r: ruolo, i: imm ? 1 : 0, a: s.a }; s.pe.push(p); return p; }
   a_via() { this.prossimo(); }

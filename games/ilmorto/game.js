@@ -8,7 +8,7 @@ const ATT = { n: .5, p: .45, c: .6, g: .75, l: .5, s: .22, k: .7, f: .4 }, { max
 export default class extends Tavolata {
   static genera(ai) { return scrivi(ai, 'una partita al Morto in famiglia a Natale (una carta a testa, si tiene o si scambia col vicino, la più bassa perde una vita, con chi è morto non si può parlare)', { inizio: 'prima di cominciare', perde: 'PERSONA perde una vita', muore: 'PERSONA perde l’ultima vita', torna: 'PERSONA torna in gioco', generale: 'chiacchiere di famiglia', ripete: 'qualcuno risponde a chi ricicla una vecchia battuta' }, { X: 'PERSONA' }); }
   constructor(api) { super(api); this.tavolata('ilmorto', TUTTE); this.avvia(); this.att = null; }
-  nuova() { const r = this.r, G = ['U', ...r.shuffle(ID)], s = { pagina: 'intro', u: this.nomeU(), T: null, G, vite: {}, maz: r.int(0, 8), log: [], coda: [], us: [], mano: 0, fase: 'dai', carte: {}, sa: {}, ut: [], uv: [], ord: [], zitti: 0 }; for (const g of G) s.vite[g] = this.by(3, 3, 3); return s; }
+  nuova() { const r = this.r, G = ['U', ...r.shuffle([...ID])], s = { pagina: 'intro', u: this.nomeU(), T: null, G, vite: {}, maz: r.int(0, 8), log: [], coda: [], us: [], mano: 0, fase: 'dai', carte: {}, sa: {}, ut: [], uv: [], ord: [], zitti: 0 }; for (const g of G) s.vite[g] = this.by(3, 3, 3); return s; }
   vivo(g) { return this.s.vite[g] > 0; }
   vivi() { return this.s.G.filter(g => this.vivo(g)); }
   morti() { return this.s.G.filter(g => !this.vivo(g)); }
