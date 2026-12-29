@@ -1,5 +1,5 @@
 // node games/cartomante/prova.mjs: ogni carta ha un tema per ogni maestro, le frasi hanno una risposta sola, e chi non sa perde
-import { CLIENTI } from './clienti.js'; import * as S from './studio.js'; import { temi, TEMI, FRASI } from './temi.js'; import { lettura, ROVESCI } from '../../js/taro/letture.js'; import { TUTTE } from '../../js/taro/carte.js'; import { rng } from '../../js/util.js';
+import { CLIENTI } from './clienti.js'; import * as S from './sera.js'; import { temi, TEMI, FRASI } from './temi.js'; import { lettura, ROVESCI } from '../../js/taro/letture.js'; import { TUTTE } from '../../js/taro/carte.js'; import { rng } from '../../js/util.js';
 let e = 0; const no = (...a) => { e++; if (e < 15) console.log('NO', ...a); }, M = ['waite', 'etteilla', 'papus', 'mathers'];
 for (const k in TEMI) for (const g of ['a', 'l']) for (const f of FRASI[k]?.[g] || [0, 0]) if (!f || !new RegExp(g === 'a' ? '\\{p\\}' : '\\{c\\}', 'i').test(f)) no('frase', k, g);
 for (const m of M) for (const c of TUTTE) for (const r of ROVESCI.includes(m) ? [0, 1] : [0]) { const l = lettura(m, c, !!r); if (!l) continue; const T = temi(m, c, !!r); if (!T.length || T.some(t => !TEMI[t])) no('tema', m, c, r, T); }

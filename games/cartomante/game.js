@@ -1,4 +1,4 @@
-// Lo studio della cartomante: chi entra, che cosa chiede, le carte che si girano e che cosa si dice. Regole in studio.js, temi e frasi in temi.js.
+// Lo studio della cartomante: chi entra, che cosa chiede, le carte che si girano e che cosa si dice. Regole in sera.js, temi e frasi in temi.js.
 import { Tavolo, bt, esc, segue, quanto } from '../../js/tavolo.js';
 import { cartone } from '../../js/ritratti.js';
 import { UM } from '../../js/seduti.js';
@@ -6,7 +6,7 @@ import { cartaT, stile, nome, MAZZI } from '../../js/taro/carte.js';
 import { lettura, FONTI, ROVESCI } from '../../js/taro/letture.js';
 import { MAESTRI } from '../../js/taro/maestri.js';
 import { TEMI } from './temi.js';
-import * as S from './studio.js';
+import * as S from './sera.js';
 const CSS = `<style>.cm-t{display:flex;align-items:center;gap:10px;min-height:44px;padding-right:58px;flex:none;font:800 18px/1 Display,sans-serif}.cm-t .or{flex:1;height:12px;border-radius:9px;background:#0a1c1d;overflow:hidden}.cm-t .or i{display:block;height:100%;background:#ffc766;transition:width .5s}
 .cm-s{position:relative;flex:none;border-radius:16px;overflow:hidden;background:#3b1626}.cm-s>svg{position:absolute;inset:0;width:100%;height:100%}.cm-s .pe{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:118px;height:143px}.cm-s .pe svg{width:100%;height:100%;display:block}.cm-s .pe.en{animation:cm-en .6s ease-out}@keyframes cm-en{from{opacity:0;transform:translateX(30%)}}.cm-s .no{position:absolute;left:10px;top:8px;font:800 19px/1 Display,sans-serif;background:#0a1c1dcc;border-radius:8px;padding:5px 9px}.cm-s .tm{position:absolute;right:10px;top:8px;font:700 14px/1 Body,sans-serif;background:#0a1c1dcc;border-radius:8px;padding:6px 9px}
 .cm-b{background:#f6ecd2;color:#2a1a14;border-radius:14px;padding:10px 13px;margin:0;font-size:17px;line-height:1.32;position:relative}.cm-b:before{content:'';position:absolute;top:-9px;left:50%;border:10px solid transparent;border-top:0;border-bottom-color:#f6ecd2;margin-left:-10px}.cm-b b{font:800 19px/1.2 Display,sans-serif;display:block}.cm-b.pi{padding:9px 12px}.cm-b.pi:before{display:none}
