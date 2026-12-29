@@ -29754,7 +29754,6 @@
   "family": "scacchi",
   "tags": [
    "scacchi",
-   "star game",
    "alchimia",
    "occulto",
    "tavole",
@@ -29913,6 +29912,106 @@
    "sempre": "le domande sono 1888 in quattordici materie; escono prima quelle mai viste"
   },
   "nato": 1798529030
+ },
+ {
+  "id": "stargame",
+  "order": 2222,
+  "title": "Star Game",
+  "family": "scacchi",
+  "tags": [
+   "scacchi",
+   "the star game",
+   "alchimia",
+   "occulto",
+   "sette tavole",
+   "stelle",
+   "scuola",
+   "esercizi",
+   "due giocatori"
+  ],
+  "blurb": "Sette tavole, da Sirio a Naos, e ventisette pezzi per parte che a ogni mossa diventano altro.",
+  "how": [
+   "Ogni pezzo ha due segni. Il primo dice come muove: il Sale un passo in diagonale o una tavola su o giù, sempre sul suo colore; il Mercurio ovunque fino a due tavole; lo Zolfo ovunque. Dopo ogni mossa il pezzo diventa il seguente dei nove.",
+   "Vince chi compone per primo la figura di tre pezzi di Sale sui suoi posti segnati di Mira, la tavola di mezzo. Su Mira un pezzo resta al massimo tre mosse.",
+   "Cattura solo lo Zolfo di Zolfo che sta su Naos, la tavola più alta. Prende dappertutto, tranne che su Naos.",
+   "Tocca un pezzo e poi la casella, oppure trascinalo. Tenendo fermo il dito la tavola si ingrandisce. Toccando un pezzo dell’altro vedi dove può andare.",
+   "Nella scuola si impara muovendo: undici lezioni, poi esercizi presi da posizioni di partita."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Avversario",
+    "values": [
+     [
+      "adepto",
+      "Adepto"
+     ],
+     [
+      "neofita",
+      "Neofita (facile)"
+     ],
+     [
+      "maestro",
+      "Maestro"
+     ],
+     [
+      "magister",
+      "Gran Maestro"
+     ]
+    ]
+   },
+   {
+    "id": "contro",
+    "label": "Si gioca",
+    "values": [
+     [
+      "telefono",
+      "Contro il telefono"
+     ],
+     [
+      "persona",
+      "In due"
+     ]
+    ]
+   },
+   {
+    "id": "inizia",
+    "label": "Comincia",
+    "values": [
+     [
+      "alterna",
+      "Una volta per uno"
+     ],
+     [
+      "io",
+      "Chi gioca"
+     ],
+     [
+      "altro",
+      "L’avversario"
+     ]
+    ]
+   },
+   {
+    "id": "avvisi",
+    "label": "Avviso di pericolo",
+    "values": [
+     [
+      "si",
+      "Sì"
+     ],
+     [
+      "no",
+      "No"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "sempre": "le partite sono sempre diverse; gli esercizi pronti sono 124, poi se ne creano altri sul momento"
+  },
+  "nato": 1798531888
  },
  {
   "id": "millenni",
