@@ -8,20 +8,24 @@ export const seme = c => c[0], num = c => +c.slice(1), mag = c => c[0] === 'M', 
 export const nome = c => mag(c) ? MAG[num(c)] : `${NUM[num(c)]} di ${SEMI[c[0]]}`;
 export const MAGGIORI = MAG.map((_, i) => 'M' + i), MINORI = ['b', 'c', 's', 'd'].flatMap(s => Array.from({ length: 14 }, (_, i) => s + (i + 1))), TUTTE = [...MAGGIORI, ...MINORI];
 // il numero stampato cambia da un mazzo all'altro: nel mazzo di Londra Forza e Giustizia si scambiano il posto
-export const cifra = (c, mz) => !mag(c) ? '' : mz === 'waite' && c === 'M8' ? 'XI' : mz === 'waite' && c === 'M11' ? 'VIII' : ROM[num(c)];
+export const cifra = (c, mz) => !mag(c) ? '' : mz !== 'marsiglia' && c === 'M8' ? 'XI' : mz !== 'marsiglia' && c === 'M11' ? 'VIII' : ROM[num(c)];
 // il posto di ogni carta nel mazzo di Etteilla, che ha un ordine tutto suo (1…78, il Matto è l'ultimo)
 const EM = { 0: 78, 1: 15, 2: 8, 3: 6, 4: 7, 5: 1, 6: 13, 7: 21, 8: 9, 9: 18, 10: 20, 11: 11, 12: 12, 13: 17, 14: 10, 15: 14, 16: 19, 17: 4, 18: 3, 19: 2, 20: 16, 21: 5 };
 export const etteilla = c => mag(c) ? EM[num(c)] : { b: 22, c: 36, s: 50, d: 64 }[c[0]] + (14 - num(c));
 // i mazzi: immagini di pubblico dominio in tarocchi/<id>/<carta>.webp. rovescio = colore del dorso
 export const MAZZI = {
+  tavole: { n: 'Tavole di Londra', d: 'Le tavole a inchiostro di Pamela Colman Smith per il libro di Waite, 1911.', p: [58, 100], bg: '#f6ecd2' },
+};
+// disegnati ma non ancora completi: quando ci sono tutte le 78 carte passano in MAZZI
+export const ATTESI = {
   waite: { n: 'Waite-Smith', d: 'Londra, 1910. Disegni di Pamela Colman Smith.', p: [58, 100], bg: '#efe6cf' },
   marsiglia: { n: 'Marsiglia', d: 'Lione, primi del Settecento. Il mazzo di Jean Dodal.', p: [54, 100], bg: '#efe3c4' },
   etteilla: { n: 'Grande Etteilla', d: 'Parigi. Il primo mazzo pensato per leggere le carte.', p: [56, 100], bg: '#f1ead6' },
 };
 export const src = (c, mz) => new URL(`../../tarocchi/${mz}/${c}.webp`, import.meta.url).href;
 // la carta disegnata; r rovesciata, l larghezza in px, cop coperta
-export function cartaT(c, mz = 'waite', o = {}) {
-  const M = MAZZI[mz] || MAZZI.waite, w = o.l || 110, h = Math.round(w * M.p[1] / M.p[0]);
+export function cartaT(c, mz = 'tavole', o = {}) {
+  if (!MAZZI[mz]) mz = 'tavole'; const M = MAZZI[mz], w = o.l || 110, h = Math.round(w * M.p[1] / M.p[0]);
   if (o.cop) return `<span class="ta-c ta-cop ${o.k || ''}" style="width:${w}px;height:${h}px"></span>`;
   return `<span class="ta-c ${o.r ? 'rov' : ''} ${o.k || ''}" style="width:${w}px;height:${h}px;background:${M.bg}"><img src="${src(c, mz)}" alt="${nome(c)}${o.r ? ', rovesciata' : ''}" draggable="false" loading="eager"></span>`;
 }
