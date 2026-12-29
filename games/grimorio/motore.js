@@ -341,6 +341,7 @@ const F = {
     tok(s); via();
   },
   trig(s, f) { const nr = (a, src) => { const q = a.nr === 'turno' ? s.n : 0, v = s.o[ultimo(s, src)] || s.o[src]; return v?.scelti?.[0] === q ? v.scelti : [q]; };
+    if (!f.t0) { const k = s.o[f.t.src]?.k, N = s.t.inn ||= {}; if (k && (N[k] = (N[k] || 0) + 1) > 60) return; } /* una catena che non finirebbe mai si ferma qui */
     const { src, me, a, trig, ten } = f.t0 || (f.t0 = f.t); if (f.t === f.t0) f.t = null; const cx = { me, src, trig, ten, x: f.t0.x ?? s.o[src]?.x }; if (!f.mo && a.modi) { if (f.r === undefined) { const el = a.modi.map((m, i) => i).filter(i => tgOk(s, a.modi[i].tg, cx) && !(a.nr && nr(a, src).slice(1).includes(i))); if (!el.length) return; return chiedi(s, f, { t: 'modi', g: me, src, modi: a.modi, el, min: Math.min(a.min, el.length), max: a.max }); } f.mo = [...f.r].sort(); delete f.r; if (a.nr) { const v = s.o[ultimo(s, src)] || s.o[src]; if (v) v.scelti = [...nr(a, src), ...f.mo]; } }
     const u = unisci(a, f.mo); f.eff = u.e; const r = chiediBersagli(s, f, u.tg, cx, src); if (r) return; const voce = { k: 'ab', src, me, a, e: u.e, tg: u.tg, t: f.t, trig, ten, x: f.t0.x ?? s.o[src]?.x, kick: s.o[src]?.kick, q: s.nid++, ...((f.t0 || {}).cap ? { cap: 1 } : {}) }; s.pila.push(voce); log(s, ['innesca', me, s.o[src]?.k, f.t]); mira(s, me, f.t.flat(), voce.q);
   },

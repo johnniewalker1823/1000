@@ -56,7 +56,7 @@ Drago di Nuvola|4UU|C Dragon|Flying\\nWhen ~ enters, return up to two target cre
 Spirito del Lago|3U|C Spirit|Flying, hexproof|2/3|u|floating-ghost
 Mago delle Rune|3U|C Human Wizard|Whenever you cast an instant or sorcery spell, create a 1/1 blue Spirit creature token with flying.|2/3|r|rune-stone
 Astrologo Reale|1U|C Human Wizard|{T}: Scry 1.|1/2|c|spyglass
-Ladra di Volti|3U|C Shapeshifter|When ~ enters, create a token that's a copy of target creature you control.|1/1|r|duality-mask
+Ladra di Volti|3U|C Shapeshifter|When ~ enters, create a token that's a copy of another target non-Shapeshifter creature you control.|1/1|r|duality-mask
 Arcimaga Selene|2UU|LC Human Wizard|Flash\\nWhenever you draw your second card each turn, put a +1/+1 counter on ~ and scry 1.|3/3|r|witch-face
 Pesce Lanterna|U|C Fish|{1}: ~ gets +1/-1 until end of turn.|1/3|c|angler-fish
 Kraken del Baratro|6U|C Kraken|When ~ enters, tap all creatures your opponents control.|7/6|r|giant-squid
