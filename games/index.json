@@ -5713,7 +5713,9 @@
    "città",
    "guida",
    "The Knowledge",
-   "vie"
+   "vie",
+   "foto vere",
+   "Street View"
   ],
   "blurb": "Le strade vere di Roma, da imparare a memoria. Guardi la mappa prima, poi guidi senza, cercando targhe e civici.",
   "how": [
@@ -5722,6 +5724,7 @@
    "In viaggio vedi solo quello che hai attorno, e nessuno ti dice se sbagli. Le targhe si leggono passandoci accanto piano, i civici quasi da fermi.",
    "Sensi vietati, inversioni agli incroci, rossi: si possono fare, ma ogni volta un cartello lo segnala. Se un vigile ti vede paghi la multa.",
    "Quando pensi di essere davanti alla porta giusta, premi «È qui». Solo dopo vedi la strada fatta, il punto dell’errore e il conto.",
+   "Con una chiave di Google, che si mette nelle Opzioni dell’app, ci sono anche le foto vere: la foto dall’alto sotto il taxi, il tasto «Guarda» per vedere la strada dove sei fermo, e le corse «Di foto in foto», scegliendo a ogni incrocio da che parte andare.",
    "Le vie percorse restano nella tua mappa. La zona si allarga da sola quando la conosci, oppure la allarghi dove vuoi."
   ],
   "options": [
@@ -5754,6 +5757,20 @@
      [
       "vera",
       "Volante e pedali"
+     ]
+    ]
+   },
+   {
+    "id": "foto",
+    "label": "Sotto il taxi",
+    "values": [
+     [
+      "no",
+      "Disegno"
+     ],
+     [
+      "sotto",
+      "Foto vera dall’alto"
      ]
     ]
    },
