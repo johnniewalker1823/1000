@@ -5708,11 +5708,11 @@
    "The Knowledge",
    "vie"
   ],
-  "blurb": "Le strade vere di Roma, da imparare a memoria. Guardi la mappa prima, poi guidi senza, con volante e pedali.",
+  "blurb": "Le strade vere di Roma, da imparare a memoria. Guardi la mappa prima, poi guidi senza, cercando targhe e civici.",
   "how": [
-   "Sale un cliente e dice dove va. Guarda la mappa quanto vuoi, o fatti spiegare la strada una volta: poi sparisce tutto.",
-   "Si guida davvero: volante a sinistra, che torna dritto da solo, freno e gas a destra. Da fermi il freno diventa la retromarcia.",
-   "In viaggio vedi solo quello che hai attorno, e nessuno ti dice se sbagli. Vai piano per leggere civici, insegne e nomi delle vie.",
+   "Sale un cliente e dice dove va. Guarda la mappa quanto vuoi, o fatti spiegare la strada una volta: poi sparisce tutto. Le frecce blu sono i sensi unici: per una sfida più dura si nascondono nelle opzioni.",
+   "Il taxi tiene la strada da solo: tocca una freccia prima dell’incrocio per girare. Un tocco al gas parte, un colpo di freno rallenta, tenuto premuto ferma. Volante e pedali veri si scelgono nelle opzioni.",
+   "In viaggio vedi solo quello che hai attorno, e nessuno ti dice se sbagli. Le targhe si leggono passandoci accanto piano, i civici quasi da fermi.",
    "Sensi vietati, inversioni agli incroci, rossi: si possono fare, ma ogni volta un cartello lo segnala. Se un vigile ti vede paghi la multa.",
    "Quando pensi di essere davanti alla porta giusta, premi «È qui». Solo dopo vedi la strada fatta, il punto dell’errore e il conto.",
    "Le vie percorse restano nella tua mappa. La zona si allarga da sola quando la conosci, oppure la allarghi dove vuoi."
@@ -5737,16 +5737,48 @@
     ]
    },
    {
-    "id": "nomi",
-    "label": "Nomi delle vie",
+    "id": "guida",
+    "label": "Guida",
     "values": [
      [
+      "arcade",
+      "Comoda"
+     ],
+     [
+      "vera",
+      "Volante e pedali"
+     ]
+    ]
+   },
+   {
+    "id": "scritte",
+    "label": "Nomi delle vie e civici",
+    "values": [
+     [
+      "vicino",
+      "Da cercare"
+     ],
+     [
       "vista",
-      "In vista"
+      "Da lontano"
      ],
      [
       "targa",
-      "Da cercare"
+      "Solo da fermi"
+     ]
+    ]
+   },
+   {
+    "id": "sensi",
+    "label": "Sensi unici sulla mappa",
+    "values": [
+     [
+      "si",
+      "Segnati"
+     ],
+     [
+      "no",
+      "Nascosti"
      ]
     ]
    },
@@ -5770,7 +5802,7 @@
    },
    {
     "id": "sterzo",
-    "label": "Sterzo",
+    "label": "Volante e pedali: sterzo",
     "values": [
      [
       "volante",
@@ -5784,7 +5816,7 @@
    },
    {
     "id": "gas",
-    "label": "Gas",
+    "label": "Volante e pedali: gas",
     "values": [
      [
       "mano",
@@ -5798,7 +5830,7 @@
    },
    {
     "id": "corsia",
-    "label": "Aiuto a stare in corsia",
+    "label": "Volante e pedali: aiuto in corsia",
     "values": [
      [
       "corte",
