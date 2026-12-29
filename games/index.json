@@ -168,9 +168,10 @@
    "A turno si muove una figura. Se arriva su un avversario, la casella diventa un’arena e si combatte in tempo reale: chi vince la tiene.",
    "Si vince occupando i cinque punti di potere, quelli con l’occhio che lampeggia, oppure togliendo ogni figura avversaria.",
    "Le caselle colorate passano dal nero al bianco e ritorno, un gradino a giro. La Luce ha più vita sul chiaro, il Buio sullo scuro: «Valori» dice quanta.",
-   "Nell’arena la leva muove. Tieni premuto il tasto e spingi la leva: colpisci in quella direzione, ma intanto resti fermo. La campanella dice quando l’arma è di nuovo pronta.",
+   "Nell’arena la leva muove. Tieni premuto il tasto e spingi la leva verso l’avversario: colpisci da quella parte, ma intanto resti fermo. La campanella dice quando l’arma è di nuovo pronta.",
    "Gli ostacoli dell’arena compaiono e svaniscono. Quando sono appena visibili si attraversano, ma rallentano.",
    "Mago e strega conoscono sette incantesimi, da usare una volta sola ciascuno: tocca due volte la figura. Ogni incantesimo la indebolisce nella sua casella di casa.",
+   "A Facile e Medio l’avversario si adatta: dopo uno scontro perso diventa un po’ più lento, dopo uno vinto torna su.",
    "I punti di potere curano più in fretta e fermano gli incantesimi."
   ],
   "options": [
