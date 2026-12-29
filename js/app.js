@@ -7,6 +7,7 @@ import { audio } from './audio.js';
 import { Fx, clamp } from './util.js';
 import { loadSong } from './music.js';
 import { paginaMusica } from './musica.js';
+import { ascolta as ascoltaFile, scegliModo, nomeModo } from './file.js';
 import { miei, carica as caricaMiei, avvia as avviaMiei, scegliMio, paginaMiei } from './miei.js';
 import { ai, SERVIZI, LAVORI } from './ai.js';
 import { riquadro, crea } from './scorta.js';
@@ -26,6 +27,7 @@ const fam = g => FAM[g.family] || [g.family, '--ink'];
 const starStr = n => '★★★'.slice(0, n) + '☆☆☆'.slice(n);
 const num = n => Math.round(n).toLocaleString('it-IT');
 
+ascoltaFile(); addEventListener('avviso', e => toast(e.detail));
 function toast(msg, action, fn) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t);
   if (action) { const b = document.createElement('button'); b.textContent = action; b.onclick = () => { t.classList.remove('on'); fn(); }; t.append(b); }
@@ -197,7 +199,8 @@ function settings() {
   ${Object.entries(SERVIZI).map(([k, x]) => `<details class="ia-r" data-ch="${k}"${iaAperti.has(k) ? ' open' : ''}><summary><b>${x.n}</b><span class="${ai.haChiave(k) ? 'si' : ''}">${ai.haChiave(k) ? 'Chiave salvata' : 'Nessuna chiave'}</span></summary><p>${x.nota} <a href="${x.dove}" target="_blank" rel="noopener">Crea una chiave</a></p><input class="search" type="password" autocomplete="off" placeholder="Incolla qui la chiave" aria-label="Chiave di ${x.n}"><div class="stack"><button class="big alt" data-aisalva="${k}">Salva e prova</button>${ai.haChiave(k) ? `<button class="big alt" data-aitogli="${k}">Togli la chiave</button>` : ''}</div></details>`).join('')}
   <h3 class="ia-t">Chi fa che cosa</h3>
   ${Object.entries(LAVORI).map(([l, x]) => { const q = ai.per(l), S = Object.keys(x.mod), M = x.mod[q.s]; return `<details class="ia-r" data-ch="l:${l}"${iaAperti.has('l:' + l) ? ' open' : ''}><summary><b>${x.n}</b><span class="${q.k ? 'si' : ''}">${SERVIZI[q.s].n}${q.k ? '' : ': manca la chiave'}</span></summary><p>${x.d}${x.no ? ' ' + x.no : ''}</p><small>Servizio</small><div class="chips">${S.map(s => `<button class="chip" data-ias="${l} ${s}" aria-pressed="${q.s === s}">${SERVIZI[s].n}</button>`).join('')}</div>${M.length > 1 ? `<small>Modello</small><div class="chips ia-m">${M.map(([m, n]) => `<button class="chip" data-iam="${l} ${q.s} ${m}" aria-pressed="${q.m === m}">${n}</button>`).join('')}</div>` : ''}${q.k ? '' : `<p class="ia-no">Manca la chiave di ${SERVIZI[q.s].n}.</p>`}</details>`; }).join('')}</div>`)}
-  ${framed ? '' : sez('salva', 'Salvataggi', 'Esporta o importa', `<p>Record e preferiti restano su questo telefono. Esportali per spostarli.</p><div class="stack"><button class="big alt" id="exp">Esporta</button><button class="big alt" id="imp">Importa</button></div><input id="file" type="file" accept=".json,application/json" hidden>`)}
+  ${sez('file', 'File del telefono', nomeModo(), '<p>Come si aprono le tue canzoni, i libri, le foto e i salvataggi, in tutta l’app. Si cambia anche tenendo premuto un tasto che apre i file.</p><div class="stack"><button class="big alt" id="modofile">Scegli come aprirli</button></div>')}
+  ${framed ? '' : sez('salva', 'Salvataggi', 'Esporta o importa', `<p>Record e preferiti restano su questo telefono. Esportali per spostarli.</p><div class="stack"><button class="big alt" id="exp">Esporta</button><button class="big alt" id="imp" data-apre-file>Importa</button></div><input id="file" type="file" accept=".json,application/json" hidden>`)}
   ${store.get('ritorni', []).length ? sez('misure', 'Misure', 'Ritorno al menu', `<p>Misure degli ultimi ritorni, per capire lo scatto. Restano sul telefono.</p><p style="font-size:14px;line-height:1.5;overflow-wrap:anywhere">${store.get('ritorni', []).map(r => `<b>${new Date(r.q).toLocaleTimeString('it-IT')}</b> animazione del telefono: ${esc(r.a)}<br>${r.L.map(x => esc(`${x[0]} ms: ${x[1]}`)).join('<br>')}`).join('<br>')}</p>`) : ''}
   ${sez('crediti', 'Crediti', 'Fonti e licenze', `<p>Molte figure di carte, creature e oggetti vengono da <a href="https://game-icons.net">game-icons.net</a> (Lorc, Delapouite e altri autori), licenza <a href="https://creativecommons.org/licenses/by/3.0/deed.it">CC BY 3.0</a>, qui colorate e ombreggiate.</p><p>Quadri di pubblico dominio, riproduzioni da <a href="https://commons.wikimedia.org">Wikimedia Commons</a>. Le ricette del barista seguono quelle ufficiali della <a href="https://iba-world.com">International Bartenders Association</a>.</p><p>Voce italiana dell’app: SVOX Pico, © 2008-2009 SVOX AG, licenza <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Schizzi e riconoscimento dei disegni dai dati di <a href="https://quickdraw.withgoogle.com/data">Quick, Draw!</a>, resi disponibili da Google con licenza Creative Commons Attribuzione 4.0, selezionati e rielaborati. Lettere di Calligrafia: caratteri Hershey, disegnati da A. V. Hershey al National Bureau of Standards, nella versione di hersheytext (© 2014 James T, licenza MIT).</p><p>Brani registrati di Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it">Creative Commons Attribuzione 4.0</a>, accorciati e compressi: ${registrati.map(x => esc(x.title)).join(', ')}.</p><p>Musica generata dall’app. Melodie classiche e popolari di pubblico dominio (Beethoven, Grieg, Offenbach, Petzold, Korobeiniki, Bella ciao e altri canti tradizionali), con arrangiamenti originali. Dizionari dei giochi di parole: Wiktionary, FrequencyWords, Leipzig Corpora, CC-CEDICT e ConceptNet Numberbatch 19.08, rielaborati, licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">Creative Commons Attribuzione – Condividi allo stesso modo 4.0</a>; paroleitaliane, an-array-of-english-words, hsk3.1-syllabus, HanziJS e cjk-decomp, licenza MIT.</p><p>Caratteri Big Shoulders Display e Atkinson Hyperlegible, licenza SIL OFL.</p>`)}`;
   view.scrollTop = y0; view.querySelectorAll('[data-opz]').forEach(d => d.addEventListener('toggle', () => opzAperte[d.open ? 'add' : 'delete'](d.dataset.opz)));
@@ -222,6 +225,7 @@ function settings() {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([store.export()], { type: 'application/json' }));
     a.download = 'mille-salvataggi.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('Salvataggi esportati nei download.');
   };
+  $('#modofile').onclick = () => scegliModo(() => settings());
   $('#imp').onclick = () => $('#file').click();
   $('#file').onchange = async e => { try { store.import(await e.target.files[0].text()); settings(); toast('Salvataggi importati.'); } catch { toast('Questo file non contiene salvataggi di Mille.'); } };
 }
@@ -367,7 +371,7 @@ async function wake() { try { lock = await navigator.wakeLock?.request('screen')
 $('#pause').onclick = pause;
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (run) wake(); });
 addEventListener('resize', () => { storto(); if (fatta && inCasa && quante() !== colonne) list(); });
-const pt = e => ({ id: e.pointerId, x: e.clientX, y: e.clientY - stage.offsetTop - cv.offsetTop, t: audio.heard(e.timeStamp) });
+const pt = e => ({ id: e.pointerId, x: e.clientX - stage.offsetLeft - cv.offsetLeft, y: e.clientY - stage.offsetTop - cv.offsetTop, t: audio.heard(e.timeStamp) });
 const on = (ev, m) => cv.addEventListener(ev, e => { e.preventDefault(); if (run && !run.paused && !run.done) run.game[m]?.(pt(e)); });
 on('pointerdown', 'down'); on('pointermove', 'move'); on('pointerup', 'up'); on('pointercancel', 'up');
 cv.addEventListener('contextmenu', e => e.preventDefault());

@@ -70,3 +70,6 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 - **Dopo aver pubblicato** si controlla che la pubblicazione riguardi l'ultimo commit, non solo che sia verde.
 - **Categorie:** un gioco nuovo va nella categoria che gli somiglia davvero (`FAM` in `js/app.js`). Se non ce n'è una, lo si dice e si propone una categoria nuova, mai infilarlo in una qualunque. I nomi delle categorie sono di una o due parole; quelle grandi si dividono con `sotto`.
 - **Inizi guidati:** ogni passo si deve poter chiudere col dito, anche con il tempo fermo, premendo prima altri tasti o uscendo e rientrando. Prova: `ONLY=id CAOS=8 node tests/guida.mjs`.
+- **File del telefono:** si aprono solo passando da `js/file.js` (intercetta ogni `<input type="file">`): un modo solo per tutta l'app, ricordato, che si cambia tenendo premuto. Un tasto che apre un file ha `data-apre-file` (nei tavoli `bt(…, { file: 1 })`). Prova: `node tests/file.mjs`.
+- **Il dito prende ciò che sta sotto, anche in orizzontale con la fotocamera di lato:** i margini li toglie solo `js/app.js`. Prova: `node tests/lato.mjs`.
+- **Chi combatte dal vivo per il telefono ha riflessi umani:** vede con un ritardo, e la difficoltà si misura con una persona simulata (stessa bravura, stesso ritardo), non a impressione (esempio: `games/eclissi/duello.js`).

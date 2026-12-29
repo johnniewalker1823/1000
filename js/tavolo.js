@@ -8,7 +8,7 @@ import { segna } from './turno.js';
 export { C }; export { clamp } from './util.js';
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // Pulsante, barra e icona pronti da mettere nella pagina
-export const bt = (label, a, v = '', o = {}) => `<button class="tb ${o.c || ''}" data-a="${a}" data-v="${esc(v)}"${o.off ? ' disabled' : ''}${o.seg !== undefined ? ` data-segue="${o.seg}"` : ''}${o.s ? ` style="${o.s}"` : ''}>${label}</button>`;
+export const bt = (label, a, v = '', o = {}) => `<button class="tb ${o.c || ''}" data-a="${a}" data-v="${esc(v)}"${o.file ? ' data-apre-file' : ''}${o.off ? ' disabled' : ''}${o.seg !== undefined ? ` data-segue="${o.seg}"` : ''}${o.s ? ` style="${o.s}"` : ''}>${label}</button>`;
 // Fra una prova e la seguente si prosegue da soli: al posto di un tasto «Avanti» si mette segue(azione, secondi).
 // Dopo quei secondi parte l'azione; un tocco dovunque nella pagina la anticipa, un dito giù o che scorre la sospende, chi tocca un altro tasto (riascolta, chiedi) ferma l'attesa.
 // secondi 0 = nessun conto alla rovescia, basta un tocco dovunque: per le spiegazioni vere, le scelte, la fine e prima di una prova a tempo.

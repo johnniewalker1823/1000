@@ -59,9 +59,11 @@ function fuori(D, f) { for (let r = 1; r < 24; r++) for (const [x, y] of [[r, 0]
 
 // ---------- chi combatte da solo: stesse regole, stessi comandi (otto direzioni e un tasto); i livelli cambiano prontezza, mira e attenzione
 const D8 = [[0, 0], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
-const LIV = [{ og: 15, vede: .45, mira: 7, spara: .55, gira: .5, fuga: [20, 24], scosta: 40 }, { og: 9, vede: .8, mira: 3.5, spara: .85, gira: .85, fuga: [30, 38], scosta: 52 }, { og: 6, vede: 1, mira: .5, spara: 1, gira: 1, fuga: [36, 46], scosta: 76 }];
-export function mano(liv, seme) {
-  const R = semi(seme), P = LIV[liv]; let cd = 0, cmd = { dx: 0, dy: 0, a: false }, rotta = null, rt = 0, giro = R() < .5 ? 1 : -1, gt = 0, premo = 0, paz = 0;
+// rit: con quanti passi di ritardo vede l'avversario e i colpi, come chiunque abbia degli occhi (15 passi = un quarto di secondo)
+const LIV = [{ rit: 26, og: 17, vede: .4, mira: 8, spara: .42, gira: .5, fuga: [20, 24], scosta: 40 }, { rit: 15, og: 9, vede: .8, mira: 3.5, spara: .85, gira: .85, fuga: [30, 38], scosta: 52 }, { rit: 12, og: 6, vede: 1, mira: .5, spara: 1, gira: 1, fuga: [36, 46], scosta: 76 }];
+// agio: quanto si è addolcito dopo gli scontri vinti di fila contro una persona (0-4)
+export function mano(liv, seme, agio = 0) {
+  const R = semi(seme), P = { ...LIV[liv] }, visto = []; P.rit += agio * 4; P.og += agio * 2; P.spara *= 1 - agio * .08; P.mira += agio;  let cd = 0, cmd = { dx: 0, dy: 0, a: false }, rotta = null, rt = 0, giro = R() < .5 ? 1 : -1, gt = 0, premo = 0, paz = 0;
   // direzione in cui un colpo prende l'altro, tenendo conto di dove sta andando
   const mira = (D, f, e, err) => {
     const T = TIPI[f.k], ex = e.x + err[0], ey = e.y + err[1], mx = e.muove ? (e.mx || 0) * VX * TIPI[e.k].pas : 0, my = e.muove ? (e.my || 0) * VY * TIPI[e.k].pas : 0; let best = null;
@@ -72,7 +74,9 @@ export function mano(liv, seme) {
   const strada = (D, f, gx, gy) => { const N = 35, M = 20, id = (x, y) => min(N - 1, max(0, round((x - X0) / 8))) + N * min(M - 1, max(0, round((y - Y0) / 8))), a = id(f.x, f.y), b = id(gx, gy), da = new Int16Array(N * M).fill(-1), Q = [b]; da[b] = b; const ch = new Int8Array(N * M); for (let h = 0; h < Q.length; h++) { const q = Q[h]; if (q === a) break; const x = q % N, y = q / N | 0; for (let n = 1; n < 9; n++) { const X = x + D8[n][0], Y = y + D8[n][1]; if (X < 0 || Y < 0 || X >= N || Y >= M) continue; const z = X + N * Y; if (da[z] >= 0) continue; if (!ch[z]) ch[z] = urta(D, X0 + X * 8, Y0 + Y * 8) ? 2 : 1; if (ch[z] === 2 && z !== a) continue; if (z !== a && q !== b && urta(D, X0 + (X + x) * 4, Y0 + (Y + y) * 4)) continue; da[z] = q; Q.push(z); } } if (da[a] < 0 || a === b) return null; const G = []; for (let z = a, n = 0; n < 40; n++) { G.push([X0 + (z % N) * 8, min(Y1, Y0 + (z / N | 0) * 8)]); if (z === b) break; z = da[z]; } if (G.length > 1 && !urta(D, (f.x + G[1][0]) / 2, (f.y + G[1][1]) / 2)) G.shift(); return G; };
   // segue la strada un passo alla volta: nei varchi fra gli ostacoli conta il singolo punto
   const segui = f => { while (rotta?.length) { const [x, y] = rotta[0], a = x - f.x, b = y - f.y; if (abs(a) > .9 || abs(b) > .5) return { dx: abs(a) > .9 ? sign(a) : 0, dy: abs(b) > .5 ? sign(b) : 0, a: false }; rotta.shift(); } rotta = null; return cmd; };
-  return (D, i) => {
+  return (V, i) => {
+    if (V.A[i].v > 0 && V.A[1 - i].v > 0 && !V.fine) { visto.push([{ ...V.A[1 - i] }, V.C.map(c => ({ ...c }))]); if (visto.length > P.rit + 1) visto.shift(); }
+    const O = visto[0], io = V.A[i], D = !O || V.A[1 - i].v <= 0 ? V : { ...V, C: O[1], A: i ? [O[0], io] : [io, O[0]] };
     const f = D.A[i], e = D.A[1 - i], T = TIPI[f.k], E = TIPI[e.k]; if (f.v <= 0 || D.fine) return { dx: 0, dy: 0, a: false }; if (e.v <= 0) { const m = D8.map(([dx, dy]) => pericolo(D, i, f.x, f.y, dx, dy)); const n = m.indexOf(min(...m)); return { dx: D8[n][0], dy: D8[n][1], a: false }; }
     if (premo > 0) { premo--; return cmd; } if (cd-- > 0) return rotta ? cmd = segui(f) : cmd; cd = floor(P.og * (.6 + R() * .8)); if (--gt < 0) { giro = R() < .5 ? 1 : -1; gt = 6 + floor(R() * 10); }
     const dx = e.x - f.x, dy = e.y - f.y, ax = abs(dx), ay = abs(dy), zona = T.arma === 'urlo' || T.arma === 'scoppio', corpo = T.arma === 'spada' || T.arma === 'clava', pronto = f.r <= P.og * .5, err = [(R() * 2 - 1) * P.mira * 2, (R() * 2 - 1) * P.mira];

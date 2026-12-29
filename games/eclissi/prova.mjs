@@ -2,7 +2,7 @@
 import * as R from './regole.js'; import { apri, passo, mano } from './duello.js';
 const { TIPI } = R, K = [0, 1].map(p => Object.keys(TIPI).filter(k => TIPI[k].p === p));
 const CHI = { fermo: () => ({ dx: 0, dy: 0, a: false }), premuto: () => ({ dx: 1, dy: 0, a: true }), martella: (D, i) => ({ dx: i ? -1 : 1, dy: 0, a: (D.t / 6 | 0) % 2 === 0 }), insegue: (D, i) => { const a = D.A[i], b = D.A[1 - i]; return { dx: Math.sign(Math.round((b.x - a.x) / 10)), dy: Math.sign(Math.round((b.y - a.y) / 10)), a: (D.t / 20 | 0) % 2 === 0 }; } };
-for (const liv of [0, 1, 2]) for (const c in CHI) {
+const LV = process.env.LV ? [+process.env.LV] : [0, 1, 2]; for (const liv of LV) for (const c in CHI) {
   let v = 0, n = 0, t = 0, mx = 0, no = 0; K[0].forEach((a, x) => K[1].forEach((b, y) => { for (const io of [0, 1]) { const q = [{ k: a, v: TIPI[a].vita, b: 3 }, { k: b, v: TIPI[b].vita, b: 3 }]; if (b === 'mutaforma') { q[1].copia = a; q[1].v = TIPI[a].vita; } const s = x * 97 + y * 13 + io, D = apri(q, s), M = mano(liv, s + 5); while (!D.fine && D.t < 60 * 180) { const I = [0, 1].map(i => i === io ? CHI[c](D, i) : M(D, i)); passo(D, I); D.ev.length = 0; } n++; if (!D.fine) no++; else if (D.A[io].v > 0) v++; t += D.t / 60; mx = Math.max(mx, D.t / 60); } }));
   console.log(`livello ${liv} · ${c}: vince ${(v / n * 100).toFixed(0)}% · media ${(t / n).toFixed(0)} s · massimo ${mx.toFixed(0)} s · mai finiti ${no}`);
 }
