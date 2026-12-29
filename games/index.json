@@ -12987,6 +12987,54 @@
   "nato": 1798364588
  },
  {
+  "id": "scriba",
+  "order": 1112,
+  "title": "Scrivere il devanagari",
+  "family": "parole",
+  "tags": [
+   "sanscrito",
+   "hindi",
+   "devanagari",
+   "scrittura",
+   "calligrafia",
+   "alfabeto",
+   "india",
+   "lettere",
+   "imparare"
+  ],
+  "blurb": "Una penna, un foglio e l’alfabeto dell’India: ricalchi, rifai a memoria, scrivi sotto dettatura, fino alle parole intere.",
+  "how": [
+   "Ogni segno nuovo si impara in tre passi: prima si ricalca seguendo il punto rosso, poi si rifà a memoria, poi si scrive sotto dettatura.",
+   "Scrivi con il dito sul foglio, grande come vuoi. Quando il segno è completo l’app se ne accorge da sola; se no tocca Fatto.",
+   "Se sbagli, il modello compare in verde sopra la tua scrittura, e il tratto che manca in rosso. Quel segno torna più tardi.",
+   "La prova d’ingresso capisce che cosa sai già e ti fa partire dal punto giusto.",
+   "Nel quaderno resta la tua scrittura migliore di ogni segno.",
+   "L’ordine dei tratti è quello più insegnato: il corpo della lettera, la barra, la linea in alto. Non è una regola rigida, quindi l’app lo consiglia ma non lo conta come errore."
+  ],
+  "options": [
+   {
+    "id": "voce",
+    "label": "Voce",
+    "values": [
+     [
+      "si",
+      "Sì"
+     ],
+     [
+      "no",
+      "No"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "sempre": "44 lettere, 10 cifre, 55 fra sillabe e lettere unite, 60 parole sanscrite. Il ripasso torna da solo quando serve."
+  },
+  "nato": 1798587496
+ },
+ {
   "id": "duementi",
   "order": 1180,
   "title": "Atto di morte",
