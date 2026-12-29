@@ -13755,6 +13755,102 @@
   "nato": 1798273428
  },
  {
+  "id": "contese",
+  "order": 1188,
+  "title": "Terre contese",
+  "family": "strategia",
+  "tags": [
+   "heroes of might and magic",
+   "eroi",
+   "castelli",
+   "eserciti",
+   "strategia",
+   "turni",
+   "fantasy",
+   "esagoni"
+  ],
+  "blurb": "Una città, un eroe, un esercito che cresce. E qualcun altro che vuole le stesse terre.",
+  "how": [
+   "Tocca un posto sulla carta per vedere la strada, toccalo ancora per partire. Miniere, tesori e città sono di chi arriva per primo.",
+   "In città si costruisce una cosa al giorno e si assoldano le creature che nascono ogni settimana.",
+   "Le battaglie si giocano su un campo a esagoni: tocca un nemico per colpirlo, una casella chiara per spostarti.",
+   "Vince chi resta solo con città ed eroi."
+  ],
+  "options": [
+   {
+    "id": "avversari",
+    "label": "Avversari",
+    "values": [
+     [
+      "1",
+      "Uno"
+     ],
+     [
+      "2",
+      "Due"
+     ],
+     [
+      "3",
+      "Tre"
+     ]
+    ]
+   },
+   {
+    "id": "mappa",
+    "label": "Carta",
+    "values": [
+     [
+      "piccola",
+      "Piccola"
+     ],
+     [
+      "media",
+      "Media"
+     ],
+     [
+      "grande",
+      "Grande"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Ritmo",
+    "values": [
+     [
+      "calmo",
+      "Calmo"
+     ],
+     [
+      "svelto",
+      "Svelto"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "nato": 1798561506
+ },
+ {
   "id": "capisaldi",
   "order": 1189,
   "title": "Capisaldi",
