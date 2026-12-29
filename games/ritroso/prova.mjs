@@ -1,0 +1,9 @@
+// node games/ritroso/prova.mjs: ogni caso ha una soluzione sola, a ogni livello e per ogni scuola
+import { caso, vale, soluzioni, testo, regole } from './caso.js'; import { rng } from '../../js/util.js'; import { DETTI, DI } from './detti.js'; import { TEMI } from '../cartomante/temi.js';
+let e = 0; const no = (...a) => { e++; if (e < 12) console.log('NO', ...a); }, M = ['waite', 'etteilla', 'papus', 'mathers'], G = [0, 1, 2, 3, 4, 5], q = +process.argv[2] || 12; for (const k in TEMI) if (!DETTI[k] || DETTI[k].length !== 3 || !DI[k]) no('detti', k);
+const t0 = Date.now(), tot = {}, tipi = {}; let max = 0;
+for (let l = 1; l <= 60; l++) for (const m of M) for (let i = 0; i < q; i++) { const t = Date.now(), c = caso(rng(l * 1000 + i * 7 + M.indexOf(m)), m, l, G); max = Math.max(max, Date.now() - t); if (!c) { no('niente', l, m, i); continue; }
+  const n = c.n, W = c.F.map(L => L.map(d => c.S.map(st => vale(m, st.map(x => ({ ...x })), d)))); if (W.flat(2).includes(-1)) no('ambigua', l, m); const S = soluzioni(W, n, c.bug ? 1 : 0); if (S.length !== 1) no('soluzioni', l, m, S.length); else if (S[0].some((s, p) => c.giusto[s] !== p)) no('sbagliata', l, m); if (c.bug && soluzioni(W, n, 0).length) no('bugia', l, m); if (c.F.some(L => !L.length || L.length > 3)) no('frasi', l, m); for (const d of c.F.flat()) { tipi[d.k] = (tipi[d.k] || 0) + 1; if (!testo(d) || /undefined/.test(testo(d))) no('testo', d); }
+  const f = Math.ceil(l / 10); (tot[f] ||= []).push([c.g, c.F.flat().length, regole(l).g[1] < c.g || regole(l).g[0] > c.g ? 1 : 0]); }
+for (const f in tot) { const L = tot[f], m = i => (L.reduce((a, x) => a + x[i], 0) / L.length).toFixed(2); console.log(`livelli ${f * 10 - 9}-${f * 10}: giri ${m(0)}, frasi ${m(1)}, fuori misura ${m(2)}`); }
+console.log(tipi, 'il più lento', max, 'ms, tutto', Date.now() - t0, 'ms'); console.log(e ? e + ' errori' : 'tutto a posto'); process.exit(e ? 1 : 0);

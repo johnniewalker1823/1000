@@ -28,7 +28,7 @@ export default class Cartomante extends Tavolo {
   nuova() { const L = S.LIV[this.api.opt.livello] || S.LIV.medio, s = { pagina: 'studio', cal: S.calendario(this.r), g: 0, i: 0, t: L.giorno, lire: L.cassa, inc: 0, st: {}, po: [], ok: 0, tot: 0, f: 'mattina', v: null }; return s; }
   K() { const [id] = this.s.cal[this.s.g][this.s.i]; return S.cl(id); }
   chiTocca() { const s = this.s, v = s.v; if (s.f === 'arriva' || s.f === 'fondo' && !v.es || s.f === 'carta' && !v.es) return 'tu'; return s.f === 'mattina' || s.f === 'sera' ? null : ''; }
-  html() { const s = this.s; return CSS + this['p_' + s.f]() + (s.zo ? `<button class="cm-z" data-a="zoom" data-v=""><span>${cartaT(s.zo[0], this.mz, { l: Math.min(270, (self.UTILE || 640) * .4), r: s.zo[1] })}</span>${esc(nome(s.zo[0]))}${s.zo[1] ? ' (rovesciata)' : ''}</button>` : ''); }
+  html() { const s = this.s; return CSS + (s.zo ? `<button class="cm-z" data-a="zoom" data-v=""><span>${cartaT(s.zo[0], this.mz, { l: Math.min(270, (self.UTILE || 640) * .4), r: s.zo[1] })}</span>${esc(nome(s.zo[0]))}${s.zo[1] ? ' (rovesciata)' : ''}</button>` : '') + this['p_' + s.f](); }
   a_zoom(v) { this.s.zo = v ? [v.replace('r', ''), v.endsWith('r')] : null; }
   testa() { const s = this.s; return `<div class="cm-t"><span>Giorno ${s.g + 1} di ${S.GIORNI}</span><span class="or" title="Tempo della giornata"><i style="width:${Math.max(0, s.t / this.L.giorno * 100)}%"></i></span><span>${s.t} min</span><span id="lire" style="color:#ffc766">${s.lire} lire</span></div>`; }
   faccia(K, u, vuoto) { return cartone({ vuoto, seme: K.id.charCodeAt(0) + K.eta, f: K.f, eta: K.eta, tr: K.tr, es: UM[u || 'neutro'] }); }

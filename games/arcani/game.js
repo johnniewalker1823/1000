@@ -35,7 +35,7 @@ export default class Arcani extends Tavolo {
   carta(c, o = {}) { return cartaT(c, this.mz, o); }
   chiTocca() { const s = this.s; if (s.pagina !== 'sera') return null; if (s.es) return ''; const q = this.Q; if (q.k !== 'ascolta') return 'tu'; const m = this.parlanti(q)[s.u || 0]; return m ? { n: MAESTRI[m].n, c: coloreM(m), t: `Parla ${MAESTRI[m].n}` } : ''; }
   parlanti(q) { return this.s.L.filter(m => lettura(m, q.c, this.dir(m, q))); }
-  html() { return CSS + this['p_' + this.s.pagina]() + (this.s.zo ? `<button class="ar-z" data-a="zoom" data-v=""><span>${this.carta(this.s.zo[0], { l: Math.min(270, (self.UTILE || 640) * .4), r: this.s.zo[1] })}</span>${esc(nome(this.s.zo[0]))}${this.s.zo[1] ? ' (rovesciata)' : ''}</button>` : ''); }
+  html() { return CSS + (this.s.zo ? `<button class="ar-z" data-a="zoom" data-v=""><span>${this.carta(this.s.zo[0], { l: Math.min(270, (self.UTILE || 640) * .4), r: this.s.zo[1] })}</span>${esc(nome(this.s.zo[0]))}${this.s.zo[1] ? ' (rovesciata)' : ''}</button>` : '') + this['p_' + this.s.pagina](); }
   a_zoom(v) { this.s.zo = v ? [v.replace('r', ''), v.endsWith('r')] : null; }
   // ---- la strada delle tappe
   aperta(i) { return this.api.opt.tappe === 'tutte' || !i || this.Z.st[TAPPE[i - 1].id] > 0; }
