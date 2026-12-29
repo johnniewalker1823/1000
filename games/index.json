@@ -14235,6 +14235,86 @@
   "nato": 1798370162
  },
  {
+  "id": "dinastia",
+  "order": 1190.5,
+  "title": "Dinastia",
+  "family": "strategia",
+  "tags": [
+   "crusader kings",
+   "medioevo",
+   "famiglia",
+   "eredi",
+   "matrimoni",
+   "vassalli",
+   "corona",
+   "intrighi",
+   "strategia",
+   "albero genealogico"
+  ],
+  "blurb": "Due contee, un fratello scontento e cent’anni davanti. Non conta solo vincere: conta chi eredita.",
+  "how": [
+   "Tocca una contea per vedere chi la tiene e che cosa puoi farci. Per una guerra serve un motivo: una pretesa, o un titolo.",
+   "Combina le nozze: portano alleati, e i figli prendono dai genitori. Quando muori, continui con chi eredita.",
+   "I vassalli danno oro e soldati quanto ti stimano: tocca una persona e leggi perché.",
+   "Fai passare l’anno quando hai finito. Una partita dura circa un’ora e si può lasciare a metà."
+  ],
+  "options": [
+   {
+    "id": "durata",
+    "label": "Quanti anni",
+    "values": [
+     [
+      "media",
+      "Cento"
+     ],
+     [
+      "breve",
+      "Sessanta"
+     ],
+     [
+      "lunga",
+      "Centocinquanta"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Vicini",
+    "values": [
+     [
+      "medio",
+      "Ambiziosi"
+     ],
+     [
+      "facile",
+      "Prudenti"
+     ],
+     [
+      "difficile",
+      "Spietati"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Battaglie",
+    "values": [
+     [
+      "calmo",
+      "Con calma"
+     ],
+     [
+      "svelto",
+      "Svelte"
+     ]
+    ]
+   }
+  ],
+  "dritto": true,
+  "muto": true,
+  "nato": 1798564975
+ },
+ {
   "id": "conca",
   "order": 1191,
   "title": "Il fiume fermo",
