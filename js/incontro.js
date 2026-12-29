@@ -55,13 +55,16 @@ export class Lottatore {
 }
 // giocatore automatico: li 0..1 bravura
 export class Testa { constructor(li, r, st = {}) { this.li = li; this.r = r; this.t = 0; this.st = { agg: .5, ...st }; }
-  pensa(io, tu, G) {
-    const r = this.r, L = this.li, d = Math.abs(tu.x - io.x), D = Math.sign(tu.x - io.x) || 1, S = io.S; if (this.t-- > 0) { this.reag(io, tu, d, D); return; } this.t = Math.round(5 + (1 - L) * 14 + r() * 8); const c = { mx: 0, my: 0 }; io.cmd = c; this.vis = 0; if (!io.libero && io.st !== 'colpo') return;
+  // vede l'altro con il ritardo di una persona: un quarto di secondo da principiante, un quinto al massimo
+  visto(tu) { const m = this.mem ||= []; m.push({ st: tu.st, t: tu.t, mv: tu.mv, ja: tu.ja, colp: tu.colp, y: tu.y, vy: tu.vy, x: tu.x, fuori: tu.fuori, guard: tu.guard }); const n = Math.round(15 - 3 * this.li); while (m.length > n + 1) m.shift(); const v = m[0]; return { ...v, x: tu.x, fuori: tu.fuori }; }
+  pensa(io, vero, G) {
+    const tu = this.visto(vero), r = this.r, L = this.li, d = Math.abs(tu.x - io.x), D = Math.sign(tu.x - io.x) || 1, S = io.S; if (this.t-- > 0) { this.reag(io, tu, d, D); return; } this.t = Math.round(5 + (1 - L) * 14 + r() * 8); const c = { mx: 0, my: 0 }; io.cmd = c; this.vis = 0; if (!io.libero && io.st !== 'colpo') return;
     if (io.st === 'colpo') return; const libT = !tu.fuori; if (!libT) { c.mx = d > 90 ? D : d < 50 ? -D : 0; return; }
     if (tu.st === 'aperto' || tu.st === 'colpo' && tu.t > (tu.mv.tm[0] + tu.mv.tm[1]) && d < 62 && r() < .3 + L * .7) { io.chiedi(io.en >= 100 && r() < L ? 'sup' : r() < .4 ? 'c' : r() < .5 ? 's1' : 'p'); if (r() < .5) c.mx = D; return; }
     if (tu.y > 20 && d < 70 && r() < .25 + L * .5) { io.chiedi('u'); return; }
     const a = this.st.agg * (.7 + L * .6); if (d > 105) { c.mx = r() < .8 ? D : 0; if (r() < .12 * a) c.my = -1; else if (r() < .08 * L) io.chiedi('s1'); return; }
     if (d > 58) { const x = r(); if (x < .45 * a + .1) { c.mx = D; if (r() < .35) io.chiedi(r.pick(['c', 'g', 'c', 'p'])); } else if (x < .55) io.chiedi('c'); else if (x < .62) { c.my = -1; c.mx = D; this.salta = 1; } else if (x < .7 + L * .05) io.chiedi(r() < .5 ? 's1' : 's2'); else if (x < .85) c.mx = -D; return; }
+    if (r() < .08 + L * .22) { c.mx = -D; c.my = r() < .35 ? 1 : 0; this.t = Math.round(12 + r() * 10); return; } // si copre in anticipo, come fa una persona
     const x = r(); if (io.en >= 100 && x < .08 + .16 * L && tu.st !== 'parata') { io.chiedi('sup'); return; } if (x < .16 + (tu.guard ? .2 : 0) + (S.pr ? .12 : 0)) { io.chiedi('th'); return; } if (x < .34) { io.chiedi('p'); if (r() < .4) c.mx = D; } else if (x < .48) io.chiedi('c'); else if (x < .56) { io.chiedi('g'); } else if (x < .62) { c.my = 1; io.chiedi('c'); } else if (x < .84 - .3 * a) c.mx = -D; else io.chiedi('p');
   }
   reag(io, tu, d, D) { const r = this.r, L = this.li; if (io.st === 'colpo' && io.colp && !io.buf && io.fin === undefined && r() < .06 + L * .22) { io.chiedi(io.mv.li < 2 ? r.pick(['c', 'p']) : io.mv.li < 3 ? r.pick(['g', 'u', 's1']) : r() < .5 ? 's1' : 's2'); if (io.mv.li < 2 && r() < .6) io.cmd.mx = D; } if (io.st === 'salto' && !io.ja && io.vy < 2 && d < 80 && this.salta) { io.chiedi('p'); this.salta = 0; }
