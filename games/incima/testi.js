@@ -11,6 +11,8 @@ export const PAROLE = {
   figura: ['Figura', 'Un modo di muovere le note dell’accordo: tutte insieme, una alla volta, il basso da solo e poi il resto. Si applica a una battuta, a un tratto o a una parte, e poi ogni nota si può cambiare.'],
   voci: ['Voci', 'Le linee che suonano insieme. La melodia si canta. Il basso è la più grave e regge tutto. Le voci interne riempiono in mezzo: possono muoversi mentre la melodia tiene una nota lunga.'],
   legato: ['Legato e scivolata', 'Legato: la seconda nota si fa con la mano sinistra, senza pizzicare di nuovo. In su si martella il dito, in giù si strappa via. Scivolata: lo stesso dito corre sulla corda fino alla nota nuova.'],
+  effetti: ['Effetti', 'Corda tirata: il dito spinge la corda di lato e la nota sale; in tablatura una freccia, ½ per mezzo tono e 1 per un tono. Vibrato: il dito oscilla sul tasto, segnato con un’onda. Armonico: si sfiora la corda sopra il tasto 5, 7 o 12 senza premere, e viene un suono acuto e leggero; in tablatura il numero sta fra due punte, sullo spartito la testa è a rombo, scritta dove si sfiora.'],
+  accordatura: ['Accordatura', 'A quali note sono tirate le sei corde a vuoto, dalla più grave. Cambiarla sposta le note su altri tasti e regala corde a vuoto diverse. Si cambia in «Altro», nella pagina della canzone.'],
   fiducia: ['Quanto è sicuro', 'L’app confronta le note che sente con tutti gli accordi. Senza segno: è abbastanza sicura. «?»: ha un rivale vicino. «??»: ha tirato a indovinare. L’orecchio decide.'],
   ruolo: ['I colori degli accordi', 'Verde: si è a casa. Azzurro: ci si allontana. Arancio: tensione, vuole tornare a casa.'],
   prop: ['Proposte', 'In viola c’è quello che propone l’app o l’AI. Non cambia niente finché non la usi, e si può annullare.'],

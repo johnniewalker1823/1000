@@ -1,7 +1,9 @@
 // Accordi e posizioni: nomi, posizioni suonabili (chitarra e tastiera), sostituzioni, perché suona vuoto o pieno. File puro.
 import { TIPI } from './dsp.js'; export { TIPI };
 const { max, min, abs, round, floor } = Math;
-export const CORDE = [40, 45, 50, 55, 59, 64], NC = ['mi grave', 'la', 're', 'sol', 'si', 'mi acuto']; // dalla più grave
+// Accordature: la chitarra di adesso sta in CORDE, che cambia sul posto con accorda(). Ogni versione di un lavoro ha la sua (v.cor).
+export const ACCORD = { std: ['Normale', [40, 45, 50, 55, 59, 64], 'Quella di sempre.'], dropd: ['Re basso', [38, 45, 50, 55, 59, 64], 'Scende solo la sesta corda: il basso di re diventa profondo, e nelle canzoni in re resta a vuoto.'], doppiore: ['Doppio re', [38, 45, 50, 55, 59, 62], 'Scendono la sesta e la prima: due re, uno in fondo e uno in cima.'], dadgad: ['Dadgad', [38, 45, 50, 55, 57, 62], 'Corde a vuoto né maggiori né minori: molto usata nella musica celtica e nel fingerstyle.'], solap: ['Sol aperto', [38, 43, 50, 55, 59, 62], 'A vuoto suona un accordo di sol: un dito solo di traverso fa tutti gli accordi maggiori.'], reap: ['Re aperto', [38, 45, 50, 54, 57, 62], 'A vuoto suona un accordo di re.'], giu: ['Mezzo tono sotto', [39, 44, 49, 54, 58, 63], 'Tutte le corde mezzo tono più gravi, come in molti dischi rock: ogni nota si fa un tasto più in là.'] };
+export const CORDE = [40, 45, 50, 55, 59, 64], NC = ['mi grave', 'la', 're', 'sol', 'si', 'mi acuto'], CL = ['mi', 'la', 're', 'sol', 'si', 'mi']; // dalla più grave
 // ---- nomi
 const LET = ['C', 'D', 'E', 'F', 'G', 'A', 'B'], IT = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'], NAT = [0, 2, 4, 5, 7, 9, 11], BEM = [5, 10, 3, 8, 1]; // tonalità maggiori con i bemolli
 const bemolli = k => BEM.includes(k ? (k.min ? (k.pc + 3) % 12 : k.pc) : 0);
@@ -26,6 +28,8 @@ export function diCasa(k) { const S = k.min ? [[0, 'm'], [2, 'm7b5'], [3, ''], [
 // a che cosa serve un accordo nella tonalità: c = casa, p = partenza, t = tensione
 export function ruolo(a, k) { const d = (a.r - k.pc + 12) % 12, mi = TIPI[a.q].includes(3); if (d === 7 && !mi || d === 11 || ['7', 'dim7', '7b9'].includes(String(a.q)) && d !== 0) return 't'; if (!TIPI[a.q].includes(6) && (d === 0 || (k.min ? d === 3 : d === 9 || d === 4))) return 'c'; /* un semidiminuito non fa mai da casa */ return 'p'; }
 // ---- chitarra. f = tasto per corda (-1 non si suona)
+const NOTE = ['do', 'do♯', 're', 'mi♭', 'mi', 'fa', 'fa♯', 'sol', 'la♭', 'la', 'si♭', 'si'], ORD = ['sesta', 'quinta', 'quarta', 'terza', 'seconda', 'prima'];
+export function accorda(id) { const T = (ACCORD[id] || ACCORD.std)[1]; for (let c = 0; c < 6; c++) { CORDE[c] = T[c]; CL[c] = NOTE[T[c] % 12]; } for (let c = 0; c < 6; c++) NC[c] = c === 0 ? CL[c] + ' grave' : c === 5 ? CL[c] + ' acuto' : CL.slice(1, 5).filter(x => x === CL[c]).length > 1 ? `${CL[c]} (${ORD[c]} corda)` : CL[c]; }
 export const suoniG = f => f.map((x, i) => x < 0 ? -1 : CORDE[i] + x);
 export const suoni = p => !p ? [] : p.f ? suoniG(p.f).filter(m => m >= 0).sort((a, b) => a - b) : [...p.s, ...p.d].sort((a, b) => a - b);
 // come si mettono le dita: ritorna { d: dito per corda, barre: [tasto, da, a] | null, costo } o null se la mano non ce la fa
