@@ -49,3 +49,7 @@ Sinfonia n. 40, Sinfonia «La sorpresa», Gesù, gioia dei miei desideri, Badine
 ## Canzoni famose
 
 Le note non sono nel progetto: il telefono le scarica da [sheetsage-data](https://github.com/chrisdonahue/sheetsage-data) (Chris Donahue, John Thickstun, Percy Liang; trascrizioni di HookTheory, licenza CC BY-NC-SA 3.0) e ne tiene solo l'inizio. In `famose.js` ci sono soltanto titoli, autori e il numero del brano. Le trascrizioni sono di volontari: qualche nota può essere sbagliata.
+
+## Canzoni italiane
+
+Anche qui nel progetto ci sono solo titoli, voci, decennio e il posto del file. Le note le scarica il telefono dalla raccolta «clean» del [Lakh MIDI Dataset](https://colinraffel.com/projects/lmd/) di Colin Raffel (CC BY 4.0), nella [copia su GitHub](https://github.com/imsparsh/lakh-midi-dataset-clean): di ogni file solo il pezzetto dove comincia il canto. La melodia è stata riconosciuta in tre modi: dalle sillabe del testo scritte nel file, dal nome della traccia, o dal canale 4, dove di solito la mettono i file per karaoke. Dove c'erano le sillabe, il canale 4 era quello giusto 525 volte su 531. Tolte le canzoni con un inizio irriconoscibile. Le trascrizioni sono di appassionati: qualche nota può essere sbagliata.
