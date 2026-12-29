@@ -30357,6 +30357,72 @@
   "nato": 1798542251
  },
  {
+  "id": "detto",
+  "order": 2225,
+  "title": "Lo dicono in tanti",
+  "family": "tv",
+  "tags": [
+   "family feud",
+   "che cosa ha detto la gente",
+   "sondaggio",
+   "squadre",
+   "televisione",
+   "risposte più date",
+   "quiz",
+   "tabellone"
+  ],
+  "blurb": "Non conta la risposta giusta, conta quella che danno tutti. Due squadre e un tabellone di risposte vere.",
+  "how": [
+   "Sul tabellone ci sono le risposte più date da 32 persone vere, coperte. Ognuna vale quante persone l’hanno detta.",
+   "Prenota per primo e tocca la risposta che secondo te è la più data: la squadra che trova la più alta sceglie se giocare o passare.",
+   "Chi gioca risponde a turno. Al terzo errore gli altri hanno una risposta sola per rubare tutti i punti.",
+   "La terza manche vale doppio, dalla quarta triplo. Con 300 punti si vince e si va alla prova finale: cinque domande in due.",
+   "Le risposte vengono da una ricerca universitaria italiana (Pedrotti, Rambelli, Villani e Bolognesi, 2025)."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "tempo",
+    "label": "Tempo",
+    "values": [
+     [
+      "si",
+      "Come in trasmissione"
+     ],
+     [
+      "no",
+      "Senza limite"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 78,
+   "uno": "domanda",
+   "tanti": "domande",
+   "f": 1
+  },
+  "nato": 1798552792
+ },
+ {
   "id": "millenni",
   "order": 2300,
   "title": "Mille anni",
