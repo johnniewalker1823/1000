@@ -1,0 +1,12 @@
+// node prova.mjs regole | node prova.mjs liv1 liv2 partite [secondi]
+import * as R from './regole.js';
+const [, , a, b, n, sec] = process.argv; const caso = L => L[Math.floor(Math.random() * L.length)];
+if (a === 'regole') {
+  const S = R.inizio(), T = Array(7).fill(0), Z = {}; let err = 0; const ok = (v, t) => { if (!v) { err++; console.log('NO', t); } };
+  S.P.forEach((p, k) => { if (p) { T[R.tav(k)]++; Z[p] = (Z[p] || 0) + 1; ok(R.scura(k) === (p < 0), 'colore di partenza ' + k); } }); ok(T.join() === '12,6,12,0,6,12,6', 'pezzi per tavola ' + T); ok(Object.keys(Z).length === 18 && Object.values(Z).every(x => x === 3), 'tre per tipo');
+  let mo = 0, lun = 0; for (let g = 0; g < 60; g++) { let s = R.inizio(g % 2 ? 1 : -1); for (let i = 0; i < 300 && !R.finita(s); i++) { const L = R.mosse(s), o = R.obbligo(s), m = caso(L), k = R.da(m), j = R.a(m), p = s.P[k], f = R.primo(p), dt = Math.abs(R.tav(k) - R.tav(j)); mo++; lun++;
+    if (s.P[j]) ok(Math.abs(p) === 9 && R.tav(k) === 6 && R.tav(j) !== 6 && s.P[j] * p < 0, 'cattura'); else { if (f === 0) ok(R.scura(k) === R.scura(j) && (dt === 1 || dt === 0 && Math.abs(R.riga(k) - R.riga(j)) === 1 && Math.abs(R.col(k) - R.col(j)) === 1), 'sale'); if (f === 1) ok(dt < 3, 'mercurio'); }
+    if (o >= 0) ok(k === o, 'obbligo'); const q = R.applica(s, m); ok(q.P[j] === (p > 0 ? p % 9 + 1 : -(-p % 9 + 1)) && !q.P[k], 'trasforma'); ok(R.conta(q.P, 1) + R.conta(q.P, -1) === R.conta(s.P, 1) + R.conta(s.P, -1) - (s.P[j] ? 1 : 0), 'conto'); q.E.forEach((e, i) => ok(e <= 3 && (e > 0) === !!q.P[54 + i], 'tempo su Mira')); s = q; } }
+  console.log('mosse provate', mo, 'errori', err, 'mosse alla partenza', R.mosse(S).length);
+} else { const t0 = Date.now(), V = { [a]: 0, [b]: 0, patta: 0, primo: 0 }, len = [], T = {}; let i = 0; for (; i < +n && Date.now() - t0 < (sec || 45) * 1e3; i++) { let s = R.inizio(1), v = []; const chi = i % 2 ? [b, a] : [a, b]; let e; while (!(e = R.finita(s)) && s.n < (+process.argv[6] || 300)) { const l = chi[s.chi > 0 ? 0 : 1], q = Date.now(), m = l === 'caso' ? caso(R.mosse(s)) : await R.pensa(s, l, null, v); (T[l] ||= []).push(Date.now() - q); s = R.applica(s, m); v.push(R.impronta(s)); } len.push(s.n); if (!e || !e.v) V.patta++; else { V[chi[e.v > 0 ? 0 : 1]]++; if (e.v > 0) V.primo++; } }
+  for (const l in T) { T[l].sort((x, y) => x - y); T[l] = `${T[l][T[l].length >> 1]}/${T[l].at(-1)} ms`; } len.sort((x, y) => x - y); console.log(a, b, 'partite', i, JSON.stringify(V), 'lunghezza', len[0], len[len.length >> 1], len.at(-1), JSON.stringify(T)); }
