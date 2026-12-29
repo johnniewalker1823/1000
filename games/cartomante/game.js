@@ -2,7 +2,7 @@
 import { Tavolo, bt, esc, segue, quanto } from '../../js/tavolo.js';
 import { cartone } from '../../js/ritratti.js';
 import { UM } from '../../js/seduti.js';
-import { cartaT, stile, nome, MAZZI } from '../../js/taro/carte.js';
+import { cartaT, stile, nome, mazzo } from '../../js/taro/carte.js';
 import { lettura, FONTI, ROVESCI } from '../../js/taro/letture.js';
 import { MAESTRI } from '../../js/taro/maestri.js';
 import { TEMI } from './temi.js';
@@ -24,7 +24,7 @@ const DETTI = { 1: 'Le carte sono favorevoli: abbiate fiducia.', 0: 'Non è anco
 export default class Cartomante extends Tavolo {
   constructor(api) { super(api); stile(); this.avvia(); }
   get sc() { return this.api.opt.scuola || 'waite'; } get L() { return S.LIV[this.api.opt.livello] || S.LIV.medio; }
-  get mz() { const m = { waite: 'waite', etteilla: 'etteilla' }[this.sc] || 'marsiglia'; return MAZZI[m] ? m : 'tavole'; }
+  get mz() { return mazzo(this.api.opt.mazzo, { waite: 'waite', etteilla: 'etteilla' }[this.sc] || 'marsiglia'); }
   nuova() { const L = S.LIV[this.api.opt.livello] || S.LIV.medio, s = { pagina: 'studio', cal: S.calendario(this.r), g: 0, i: 0, t: L.giorno, lire: L.cassa, inc: 0, st: {}, po: [], ok: 0, tot: 0, f: 'mattina', v: null }; return s; }
   K() { const [id] = this.s.cal[this.s.g][this.s.i]; return S.cl(id); }
   chiTocca() { const s = this.s, v = s.v; if (s.f === 'arriva' || s.f === 'fondo' && !v.es || s.f === 'carta' && !v.es) return 'tu'; return s.f === 'mattina' || s.f === 'sera' ? null : ''; }

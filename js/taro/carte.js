@@ -15,17 +15,20 @@ export const etteilla = c => mag(c) ? EM[num(c)] : { b: 22, c: 36, s: 50, d: 64 
 // i mazzi: immagini di pubblico dominio in tarocchi/<id>/<carta>.webp. rovescio = colore del dorso
 export const MAZZI = {
   tavole: { n: 'Tavole di Londra', d: 'Le tavole a inchiostro di Pamela Colman Smith per il libro di Waite, 1911.', p: [58, 100], bg: '#f6ecd2' },
+  waite: { n: 'Waite-Smith', d: 'Londra, 1909. Disegni di Pamela Colman Smith.', p: [58, 100], bg: '#e9e0d2' },
 };
 // disegnati ma non ancora completi: quando ci sono tutte le 78 carte passano in MAZZI
 export const ATTESI = {
-  waite: { n: 'Waite-Smith', d: 'Londra, 1910. Disegni di Pamela Colman Smith.', p: [58, 100], bg: '#efe6cf' },
+  soprafino: { n: 'Soprafino', d: 'Milano, 1835. Incisioni di Carlo Della Rocca.', p: [48, 100], bg: '#f3efe0' },
   marsiglia: { n: 'Marsiglia', d: 'Lione, primi del Settecento. Il mazzo di Jean Dodal.', p: [54, 100], bg: '#efe3c4' },
   etteilla: { n: 'Grande Etteilla', d: 'Parigi. Il primo mazzo pensato per leggere le carte.', p: [56, 100], bg: '#f1ead6' },
 };
+// il mazzo scelto nelle opzioni, altrimenti quello adatto alla scuola, altrimenti il più vicino fra quelli completi
+export const mazzo = (scelto, adatto = 'waite') => [scelto, adatto, { marsiglia: 'soprafino' }[adatto], 'waite', 'tavole'].find(m => MAZZI[m]);
 export const src = (c, mz) => new URL(`../../tarocchi/${mz}/${c}.webp`, import.meta.url).href;
 // la carta disegnata; r rovesciata, l larghezza in px, cop coperta
 export function cartaT(c, mz = 'tavole', o = {}) {
-  if (!MAZZI[mz]) mz = 'tavole'; const M = MAZZI[mz], w = o.l || 110, h = Math.round(w * M.p[1] / M.p[0]);
+  if (!MAZZI[mz]) mz = 'tavole'; const M = MAZZI[mz], h = Math.round((o.l || 110) / .58), w = Math.round(h * M.p[0] / M.p[1]); // stessa altezza per ogni mazzo
   if (o.cop) return `<span class="ta-c ta-cop ${o.k || ''}" style="width:${w}px;height:${h}px"></span>`;
   return `<span class="ta-c ${o.r ? 'rov' : ''} ${o.k || ''}" style="width:${w}px;height:${h}px;background:${M.bg}"><img src="${src(c, mz)}" alt="${nome(c)}${o.r ? ', rovesciata' : ''}" draggable="false" loading="eager"></span>`;
 }

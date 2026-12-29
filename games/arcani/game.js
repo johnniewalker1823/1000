@@ -1,7 +1,7 @@
 // Il circolo dei tarocchi: i maestri attorno al tavolo leggono la stessa carta e non vanno d'accordo. Letture in js/taro/letture.js, tecniche in js/taro/regole.js, domande in giro.js.
 import { Tavolo, bt, esc, segue, quanto } from '../../js/tavolo.js';
 import { tondo } from '../../js/seduti.js';
-import { TUTTE, MAGGIORI, MAZZI, cartaT, stile, nome, num, seme, mag, SEMI, COLS, NUM } from '../../js/taro/carte.js';
+import { TUTTE, MAGGIORI, mazzo, cartaT, stile, nome, num, seme, mag, SEMI, COLS, NUM } from '../../js/taro/carte.js';
 import { lettura, FONTI, ROVESCI } from '../../js/taro/letture.js';
 import { MAESTRI, ORDINE, volto, coloreM } from '../../js/taro/maestri.js';
 import * as R from '../../js/taro/regole.js';
@@ -29,7 +29,7 @@ export default class Arcani extends Tavolo {
   nuova() { return { pagina: 'mappa' }; }
   get Z() { return this._z ??= this.api.load('quaderno') || { v: {}, e: [], st: {} }; }
   segnaZ() { this.api.save('quaderno', this.Z); }
-  get mz() { const o = this.api.opt.mazzo; const e = MAZZI[o] ? o : this.s.tp ? tappa(this.s.tp).mz : 'waite'; return MAZZI[e] ? e : 'tavole'; }
+  get mz() { return mazzo(this.api.opt.mazzo, this.s.tp ? tappa(this.s.tp).mz : 'waite'); }
   get Q() { return this.s.Q[this.s.i]; }
   dir(m, q = this.Q) { return !!q.r && ROVESCI.includes(m); }
   carta(c, o = {}) { return cartaT(c, this.mz, o); }

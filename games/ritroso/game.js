@@ -3,7 +3,7 @@ import { Tavolo, bt, esc, segue, quanto } from '../../js/tavolo.js';
 import { trascina } from '../../js/trascina.js';
 import { cartone } from '../../js/ritratti.js';
 import { UM } from '../../js/seduti.js';
-import { cartaT, stile, nome, MAZZI } from '../../js/taro/carte.js';
+import { cartaT, stile, nome, mazzo } from '../../js/taro/carte.js';
 import { lettura } from '../../js/taro/letture.js';
 import { CLIENTI } from '../cartomante/clienti.js';
 import { DETTI, DI } from './detti.js';
@@ -20,7 +20,7 @@ const CSS = `<style>.ri-t{display:flex;align-items:center;gap:12px;min-height:44
 export default class Ritroso extends Tavolo {
   constructor(api) { super(api); stile(); trascina(this, { prendi: 'chi', mete: { '.ri-c': (v, b) => ['qui', b.dataset.s] }, quando: () => this.s.f === 'cerca', scelto: v => String(this.s.c.sel) === String(v) }); this.avvia(); }
   get sc() { return this.api.opt.scuola || 'waite'; }
-  get mz() { const m = { waite: 'waite', etteilla: 'etteilla' }[this.sc] || 'marsiglia'; return MAZZI[m] ? m : 'tavole'; }
+  get mz() { return mazzo(this.api.opt.mazzo, { waite: 'waite', etteilla: 'etteilla' }[this.sc] || 'marsiglia'); }
   nuova() { const o = +(this.api.opt.livello || 0), q = this.api.load('livello'), l = o || clamp(q?.l || 1, 1, CIMA), s = { pagina: 'cerca', l, l0: l, au: !o, tar: !!q?.tar, G: [], max: 0 }; this.apre(s); return s; }
   apre(s) { let c = null, l = s.l; const g = this.r.shuffle(GENTE.map(x => x.id)); while (!(c = caso(this.r, this.api.opt.scuola || 'waite', l, g))) l = Math.max(1, l - 1); Object.assign(c, { m: {}, sel: 0, let: {}, tent: 2, nota: '' }); s.c = c; s.f = s.pagina = 'cerca'; s.fase = s.G.length; s.zo = null; s.car = null; }
   chiTocca() { return this.s.f === 'cerca' || this.s.f === 'coperta' ? 'tu' : ''; }
