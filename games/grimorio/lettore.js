@@ -6,6 +6,7 @@
 // Riferimenti a oggetti: { r:'self'|'t'|'trig'|'att'|'all'|'sc'|'ult'|'costo' }   a giocatori: { p:'tu'|'avv'|'ogni'|'t'|'trig'|'ctrl'|'prop'|'dif' }
 import { cond2, quanto2, perOgni2, evento2, statica2, riga2, una2, insieme, costo2, PASSI2, blocchi } from './formule.js';
 import { cond4, quanto4, perOgni4, evento4, statica4, riga4, una4, insieme4, congiungi, costo4, ripassa } from './formule3.js';
+import { cond5, quanto5, perOgni5, evento5, statica5, una5, insieme5, mana5 } from './formule4.js';
 import { cond3, quanto3, evento3, statica3, staticaDivisa, riga3, una3, insieme3 } from './formule2.js';
 export const L = {}; // le funzioni che servono anche alle formule
 export const COL = { white: 'W', blue: 'U', black: 'B', red: 'R', green: 'G' };
@@ -120,7 +121,7 @@ function quanto1(s, x) {
   if (/^your life total$/.test(s)) return { vita: 'tu' }; if (/^your devotion to (white|blue|black|red|green)$/.test(s)) return { dev: COL[s.match(/(\w+)$/)[1]] };
   return null;
 }
-const perOgni = (s, x) => perOgni1(s, x) || perOgni4(s, x) || null, perOgni1 = (s, x) => { // «for each …»
+const perOgni = (s, x) => perOgni1(s, x) || perOgni4(s, x) || perOgni5(s, x) || null, perOgni1 = (s, x) => { // «for each …»
   let m; const z2 = perOgni2(s, x); if (z2) return z2; if (/^card in your hand$/.test(s)) return { carte: 'hand', di: 'tu' }; if (/^card in your graveyard$/.test(s)) return { carte: 'gy', di: 'tu' }; if (/^(?:color of mana spent to cast it)$/.test(s)) return null;
   if ((m = s.match(/^(.+?) counter on (~|it)$/)) && !/ with |you control/.test(m[1])) return { ctr: m[1], di: m[2] === '~' ? { r: 'self' } : it(x) }; if (/^basic land type among lands you control$/.test(s)) return { dominio: 1 }; if (/^time it was kicked$/.test(s)) return { kick: 1 }; if (/^opponent$|^opponent you have$/.test(s)) return 1; if (/^player$/.test(s)) return 2;
   if (/ (?:this way|this turn)$/.test(s)) return null; const f = filtro(s); if (f?.ty?.includes('Creature') && !f.z) x.altra = { r: 'all', f }; return f && { n: f };
@@ -181,7 +182,7 @@ function mana(s) { // «{G}», «{G} or {W}», «{C}{C}», «one mana of any col
   let m; s = s.trim(); if (/^(?:\{[WUBRGC]\})+$/.test(s)) return { fisso: s.replace(/[{}]/g, '') }; if (/^(?:\{[WUBRGC]\}(?:, or | or |, |$))+$/.test(s)) return { uno: s.replace(/[^WUBRGC]/g, '') };
   if (/^(?:\{[WUBRGC]\}){2}, (?:\{[WUBRGC]\}){2}, or (?:\{[WUBRGC]\}){2}$/.test(s)) return { fra: s.replace(/[^WUBRGC,]/g, '').split(',') };
   if (/^one mana of any color$/.test(s) || /^one mana of any type$/.test(s)) return { uno: 'WUBRG' }; if (/your commander's color identity$/.test(s)) return null; if (m = s.match(/^(two|three|four|five) mana of any one color$/)) return { uno: 'WUBRG', n: num(m[1]) }; if (m = s.match(/^(two|three|four|five) mana in any combination of colors$/)) return { misto: num(m[1]) };
-  if (m = s.match(/^(?:\{([WUBRGC])\}) for each (.+)$/)) { const q = perOgni(m[2], { tg: [] }); return q && { fisso: m[1], q }; } if (m = s.match(/^(?:an amount of )\{([WUBRGC])\} equal to (.+)$/)) { const q = quanto(m[2], { tg: [] }); return q && { fisso: m[1], q }; } return null;
+  if (m = s.match(/^(?:\{([WUBRGC])\}) for each (.+)$/)) { const q = perOgni(m[2], { tg: [] }); return q && { fisso: m[1], q }; } if (m = s.match(/^(?:an amount of )\{([WUBRGC])\} equal to (.+)$/)) { const q = quanto(m[2], { tg: [] }); return q && { fisso: m[1], q }; } return mana5(s);
 }
 
 /* ---------- condizioni ---------- */
@@ -262,8 +263,8 @@ const pt = s => { const m = s.match(/^([+-])(\d+|X)\/([+-])(\d+|X)$/); if (!m) r
 // una frase che parla di «quella creatura» senza dire «it» non deve ricadere sulla carta stessa
 const QUELLA = /\b(?:that (?:creature|card|permanent|artifact|land|spell|token)|those (?:creatures|cards|permanents|tokens|lands)|they|them)\b/, ESSA = /~|\b(?:it|its|itself)\b/;
 const conQuel = f => (s, x) => { if (!x || typeof s !== 'string' || x.it && x.it.r !== 'self' || !QUELLA.test(s) || ESSA.test(s)) return f(s, x); const v = x.it, q = quel(x); x.it = q; const r = f(s, x); if (x.it === q) x.it = v; return r; };
-const unaP = (s, x) => { const z = [x.tg.length, x.it, x.pp, x.altra], e = una1(s, x); if (e) return e; const t = s.trim().replace(/\.$/, ''); if (!t) return e; const via = () => { [x.tg.length, x.it, x.pp, x.altra] = z; }; via(); const v = una4(t, x, t[0].toLowerCase() + t.slice(1)); if (!v) via(); return v || null; };
-export const una = (s, x) => conQuel(unaP)(s, x), quanto = (s, x) => conQuel((a, y) => quanto1(a, y) || quanto4(a.trim(), y) || null)(s, x), cond = (s, x) => conQuel((a, y) => cond1(a, y) || cond4(a.trim(), y) || null)(s, x);
+const unaP = (s, x) => { const z = [x.tg.length, x.it, x.pp, x.altra], e = una1(s, x); if (e) return e; const t = s.trim().replace(/\.$/, ''); if (!t) return e; const via = () => { [x.tg.length, x.it, x.pp, x.altra] = z; }; via(); let v = una4(t, x, t[0].toLowerCase() + t.slice(1)); if (!v) { via(); v = una5(t, x, t[0].toLowerCase() + t.slice(1)); } if (!v) via(); return v || null; };
+export const una = (s, x) => conQuel(unaP)(s, x), quanto = (s, x) => conQuel((a, y) => quanto1(a, y) || quanto4(a.trim(), y) || quanto5(a.trim(), y) || null)(s, x), cond = (s, x) => conQuel((a, y) => cond1(a, y) || cond4(a.trim(), y) || cond5(a.trim(), y) || null)(s, x);
 let passi = 0; // una frase lunghissima si può dividere in troppi modi: dopo un po' si rinuncia
 function una1(s, x) { if (++passi > 1500) return null;
   s = s.trim().replace(/\.$/, ''); if (!s) return []; const salva = () => [x.tg.length, x.it, x.pp, x.altra], torna = z => { x.tg.length = z[0]; x.it = z[1]; x.pp = z[2]; x.altra = z[3]; }; let m, o, q, e;
@@ -316,7 +317,7 @@ const conc = s => { const k = { kw: {}, tx: [] }; const v = s.match(/"[^"]+"/g);
 
 export function frasi(t, x) {
   const out = []; t = t.trim(); const L = []; let q = 0, a = ''; for (let i = 0; i < t.length; i++) { a += t[i]; if (t[i] === '"') { q ^= 1; if (!q && t[i - 1] === '.' && (i + 1 >= t.length || /^ [A-Z]/.test(t.slice(i + 1)))) { L.push(a.trim()); a = ''; } } else if (t[i] === '.' && !q && (i + 1 >= t.length || t[i + 1] === ' ')) { L.push(a.trim()); a = ''; } } if (a.trim()) L.push(a.trim());
-  for (let i = 0; i < L.length; i++) { let s = L[i], m; const k0 = insieme4(L, i, out, x) || insieme3(L, i, out, x) || insieme(L, i, out, x); if (k0 < 0) return null; if (k0) { i += k0 - 1; continue; }
+  for (let i = 0; i < L.length; i++) { let s = L[i], m; const k0 = insieme5(L, i, out, x) || insieme4(L, i, out, x) || insieme3(L, i, out, x) || insieme(L, i, out, x); if (k0 < 0) return null; if (k0) { i += k0 - 1; continue; }
     if (/^(It|They|That creature|Those creatures) can't be regenerated\.$/.test(s)) { const e = out.at(-1); if (!e) return null; e.norig = 1; continue; }
     if (/^Activate only (?:as a sorcery|any time you could cast a sorcery)\.$/.test(s)) { x.sorc = 1; continue; } if (/^Activate only once each turn\.$/.test(s) || /^This ability triggers only once each turn\.$/.test(s)) { x.una = 1; continue; } if (m = s.match(/^Activate only if (.+)\.$/)) { x.solose = cond(m[1], x); if (!x.solose) return null; continue; } if (/^Activate only during your turn\.$/.test(s)) { x.solose = { mio: 1 }; continue; } if (/^X can't be 0\.$/.test(s)) continue;
     if (/^If that spell is countered this way, exile it instead of putting it into its owner's graveyard\.$/.test(s) && out.at(-1)?.op === 'annulla') { out.at(-1).esilia = 1; continue; } if (/^If (?:that creature|a creature dealt damage this way|that creature or planeswalker|it) would die this turn, exile (?:it|that creature) instead\.$/.test(s) && out.at(-1)?.op === 'danno') { out.at(-1).esilia = 1; continue; }
@@ -341,7 +342,7 @@ export function frasi(t, x) {
 let o2, o3;
 
 /* ---------- eventi ---------- */
-function evento(s, x) { const a = x.att, e = evento1(s, x); if (e) return e; x.att = a; return evento4(s, x) || null; }
+function evento(s, x) { const a = x.att, e = evento1(s, x); if (e) return e; x.att = a; return evento4(s, x) || (x.att = a, evento5(s, x)) || null; }
 function evento1(s, x) {
   let m, f; const z2 = evento2(s, x) || evento3(s, x); if (z2) return z2; s = s.replace(/ the battlefield(?= under|$| or)/g, ''); const S = '(?:~|this (?:creature|artifact|enchantment|land|aura|equipment|vehicle|permanent))';
   if (m = s.match(new RegExp(`^${S} (.+)$`, 'i'))) { const r = m[1], T = { enters: ['entra'], dies: ['muore'], attacks: ['attacca'], blocks: ['blocca'], 'becomes blocked': ['bloccata'], 'blocks or becomes blocked': ['blocca', 'bloccata'], 'attacks or blocks': ['attacca', 'blocca'], 'enters or attacks': ['entra', 'attacca'], 'enters or dies': ['entra', 'muore'], 'leaves the battlefield': ['esce'], leaves: ['esce'], 'becomes tapped': ['tappata'], 'becomes untapped': ['stappata'], 'attacks alone': ['attaccasola'], 'attacks and isn\'t blocked': ['nonbloccata'], 'is put into a graveyard from': ['muore'], 'is dealt damage': ['ferita'], 'deals combat damage to a player': ['dannocomb'], 'deals combat damage to an opponent': ['dannocomb'], 'deals combat damage to a player or planeswalker': ['dannocomb'], 'deals damage to a player': ['dannog'], 'deals damage to an opponent': ['dannog'], 'deals damage': ['danno'], 'deals combat damage': ['dannoc'], 'deals combat damage to a creature': ['dannocre'], 'deals damage to a creature': ['dannocrea'], 'becomes the target of a spell or ability': ['mirata'], 'becomes the target of a spell or ability an opponent controls': ['mirataavv'], 'enters or leaves': null }[r]; if (T) return T.map(t => ({ t, self: 1 })); if (m = r.match(/^becomes blocked by (?:a|an) (.+)$/)) { f = filtro(m[1]); return f && [{ t: 'bloccatada', self: 1, f }]; } if (m = r.match(/^blocks (?:a|an) (.+)$/)) { f = filtro(m[1]); return f && [{ t: 'bloccaun', self: 1, f }]; } return null; }
@@ -363,7 +364,7 @@ export function costo(s, x) {
 }
 
 /* ---------- effetti continui ---------- */
-const statica = (s, x, C) => { s = s.replace(/\.$/, ''); return statica3(s, x, C) || statica0(s, x, C) || staticaDivisa(s, x, C) || statica4(s, x, C); };
+const statica = (s, x, C) => { s = s.replace(/\.$/, ''); return statica3(s, x, C) || statica0(s, x, C) || staticaDivisa(s, x, C) || statica4(s, x, C) || statica5(s, x, C); };
 function statica0(s, x, C) {
   let m, f, k, o; s = s.replace(/\.$/, ''); const st = e => [{ k: 'stat', ...e }]; const z2 = statica2(s, x, C); if (z2) return z2;
   if (m = s.match(/^As long as (.+?), (.+)$/)) { for (let k2 = s.indexOf(', '); k2 > 0; k2 = s.indexOf(', ', k2 + 2)) { const c = cond(s.slice(11, k2), x); if (!c) continue; let r = s.slice(k2 + 2); r = r.replace(/^(it|that creature) /, /enchanted creature|equipped creature/.test(s.slice(0, k2)) ? (/enchanted/.test(s) ? 'enchanted creature ' : 'equipped creature ') : '~ '); const e = statica(r, x, C); if (e) return e.map(z => ({ ...z, se: c })); } return null; } if (m = s.match(/^(.+) as long as (.+)$/)) { const c = cond(m[2], x), e = c && statica(m[1], x, C); return e && e.map(z => ({ ...z, se: c })); }
@@ -387,7 +388,7 @@ function statica0(s, x, C) {
 const PULISCI = (t, C) => { const nomi = [C.name, C.name.split(' // ')[0]], c = C.name.split(',')[0]; if (/Legendary/.test(C.type_line || '') && c !== C.name) nomi.push(c); if (/Legendary/.test(C.type_line || '') && / (of|the) /.test(C.name)) nomi.push(C.name.split(/ (?:of|the) /)[0]); t = t.replace(/ ?\([^()]*\)/g, ''); for (const n of nomi) if (n && n !== '~') t = t.replace(new RegExp(`(?<![A-Za-z])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z])`, 'g'), '~'); return t.replace(/\b[Tt]his (?:creature|artifact|enchantment|land|permanent|Aura|Equipment|Vehicle|card|spell|token|Saga|Class|Spacecraft|planeswalker|Case)\b/g, '~').replace(/−/g, '-').replace(/’/g, "'").replace(/ {2,}/g, ' '); };
 const ABW = /^(?:[A-Z][A-Za-z'’!-]*(?: (?:[a-zA-Z'’!-]+))*) — (?=(?:When|Whenever|At the|As long as|If|~|You|\{|This|Target|Destroy|Creatures|Draw|During|Each|Sacrifice|Exile|Tap|Discard|Pay|Choose|Return|Put|Create|Enchanted|Equipped|Equipment|Search|That|Add|Whenever))/;
 // da alzare a ogni modifica di questo file o delle formule: le carte già scaricate si rileggono da sole
-export const VERSIONE = 2;
+export const VERSIONE = 3;
 export function leggi(C) { passi = 0;
   if (C.faces?.length === 2) return facce(C);
   const [sx, dx = ''] = (C.type_line || '').split(' — '), T = sx.split(' '), R = { n: C.name, c: C.mana_cost || '', su: T.filter(t => SUPER.has(t)), ty: T.filter(t => TIPI.includes(t)), st: dx.split(' ').filter(Boolean), p: C.power == null ? null : /^\d+$/.test(C.power) ? +C.power : C.power, t: C.toughness == null ? null : /^\d+$/.test(C.toughness) ? +C.toughness : C.toughness, l: C.loyalty == null ? null : +C.loyalty, ...(C.preparata ? { preparata: 1 } : {}), kw: {}, ab: [], no: [] };
