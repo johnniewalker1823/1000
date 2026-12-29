@@ -30664,7 +30664,8 @@
    "Chi indovina prende il punto, chi sbaglia lo regala all’altro. Vince chi arriva a tre.",
    "La finale: sette motivi in trenta secondi. Il tempo si ferma mentre scegli il titolo, e con «Passo» il motivo torna alla fine.",
    "C’è chi offre meno note di quelle che gli servono, e chi si ferma troppo presto: osserva come gioca.",
-   "Puoi giocare anche con i brani tuoi (almeno 20, da Opzioni, La tua musica): al posto delle note si contano i secondi."
+   "Le canzoni famose si scaricano una volta sola (3 MB), poi si gioca senza rete. Si sentono solo le prime note, al pianoforte. Quasi tutte sono in inglese: di italiane ce ne sono poche. Salendo di livello arrivano anche quelle meno note, e l’indizio dell’asta dice di meno.",
+   "In alternativa: melodie classiche e popolari, oppure i brani tuoi (almeno 20, da Opzioni, La tua musica), dove al posto delle note si contano i secondi."
   ],
   "options": [
    {
@@ -30690,12 +30691,42 @@
     "label": "Quali canzoni",
     "values": [
      [
+      "famose",
+      "Canzoni famose"
+     ],
+     [
       "app",
-      "Melodie famose"
+      "Classica e popolari"
      ],
      [
       "mia",
       "I brani miei"
+     ]
+    ]
+   },
+   {
+    "id": "epoca",
+    "label": "Di quando",
+    "values": [
+     [
+      "tutte",
+      "Di ogni epoca"
+     ],
+     [
+      "60",
+      "Fino agli anni Settanta"
+     ],
+     [
+      "80",
+      "Ottanta e Novanta"
+     ],
+     [
+      "00",
+      "Dal Duemila"
+     ],
+     [
+      "cine",
+      "Cinema e televisione"
      ]
     ]
    },
@@ -30715,9 +30746,9 @@
    }
   ],
   "scorta": {
-   "n": 84,
-   "uno": "melodia",
-   "tanti": "melodie",
+   "n": 1405,
+   "uno": "canzone",
+   "tanti": "canzoni",
    "f": 1,
    "mai": "sentite"
   },
