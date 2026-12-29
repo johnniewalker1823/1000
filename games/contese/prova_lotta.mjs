@@ -1,0 +1,7 @@
+// Prova della battaglia: node prova_lotta.mjs
+import { rng } from '../../js/util.js'; import { CR, PO, FILA } from './dati.js'; import * as L from './lotta.js';
+const r = rng(5), K = Object.keys(PO), set = (f, w) => FILA(f).map(k => ({ k, n: Math.max(1, Math.round(CR[k].cr * w * (CR[k].g > 4 ? .7 : 1))) }));
+console.log('valore per 1000 oro:', Object.keys(CR).map(k => k + ' ' + (L.valore(k) / CR[k].o * 1000).toFixed(0)).join(' · '));
+for (const a of K) { let s = a.padEnd(7); for (const b of K) { let v = 0; for (let i = 0; i < 40; i++) { const q = i & 1, A = { es: set(a, 2) }, D = { es: set(b, 2) }, B = L.risolvi(L.crea(q ? D : A, q ? A : D, { r }), r); if ((B.fine === 1) !== !!q) v++; } s += ` ${b} ${(v / 40 * 100).toFixed(0)}%`; } console.log(s); }
+for (const [x, y] of [[3, 1], [3, 0], [2, 1], [1, 0]]) { let v = 0, g = 0; for (let i = 0; i < 40; i++) { const q = i & 1, f = r.pick(K), h = r.pick(K), B = L.risolvi(L.crea({ es: set(f, 2) }, { es: set(h, 2) }, { r }), r, q ? [y, x] : [x, y]); if ((B.fine === 1) !== !!q) v++; g += B.giro; } console.log(`bravura ${x} contro ${y}: vince ${(v / 40 * 100).toFixed(0)}%, giri ${(g / 40).toFixed(1)}`); }
+{ let v = 0, g = 0; for (let i = 0; i < 40; i++) { const f = r.pick(K), h = r.pick(K), B = L.risolvi(L.crea({ es: set(f, 3) }, { es: set(h, 2) }, { r, torri: 40 }), r); v += B.fine === 1; g += B.giro; } console.log('assedio con 3 contro 2:', v / 40 * 100 + '%', 'giri', g / 40); }

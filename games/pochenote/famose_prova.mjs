@@ -1,0 +1,4 @@
+// Controlla l'elenco delle canzoni famose: doppioni, campi vuoti, voci che contengono il titolo. node games/pochenote/famose_prova.mjs
+import * as F from './famose.js'; const L = Object.values(F).find(Array.isArray), n = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, ' ').trim(); let ko = 0; const no = (...a) => { ko++; console.log(...a); }, V = new Map(), K = new Map();
+for (const x of L) { if (!x.t || !x.a || !(x.y > 1900 && x.y < 2030) || !x.k?.length) no('incompleta', x); const q = n(x.t); if (V.has(q)) no('stesso titolo', x.t, '|', V.get(q), '|', x.a); V.set(q, x.a); for (const k of x.k) { if (K.has(k)) no('stessa musica', x.t, K.get(k)); K.set(k, x.t); } if (` ${n(x.a)} `.includes(` ${q} `)) no('la voce dice il titolo', x.t, '|', x.a); }
+console.log(L.length, 'canzoni,', ko, 'da guardare'); process.exit(ko ? 1 : 0);
