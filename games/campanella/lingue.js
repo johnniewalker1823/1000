@@ -188,7 +188,7 @@ Nessun effetto particolare.
 Spiega così così
   en Explains so-so
   de Erklärt mäßig
-  ru Объясня́ет так себе
+  ru Объясня́ет так себе́
   zh 讲 得 一般
 Spiega bene
   en Explains well
@@ -978,7 +978,7 @@ Palestra o musica hanno disturbato qualche lezione. Spostale, isolale, oppure ca
 Chi insegna conta più di tutto. Cambia chi spiega così così.
   en Who teaches matters most. Replace those who explain so-so.
   de Am wichtigsten ist, wer unterrichtet. Tausch die aus, die nur mäßig erklären.
-  ru Важне́е всего́, кто у́чит. Поменя́й тех, кто объясня́ет так себе.
+  ru Важне́е всего́, кто у́чит. Поменя́й тех, кто объясня́ет так себе́.
   zh 老师 最 重要 。 换 掉 讲 得 一般 的 老师 。
 La giornata è filata liscia.
   en The day went smoothly.
