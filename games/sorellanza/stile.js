@@ -36,6 +36,7 @@ export function stile() {
 /* scene */
 @media (max-height:748px) and (orientation:portrait){.so-ud .so-sf{flex-basis:39%!important}.so-me{max-height:64%}.so-f .so-ud p{line-height:1.33}}
 .so-ud .so-sf{flex:0 0 47%}.so-ud .so-me{flex:1;max-height:none;min-height:0}.so-ud .so-sf::after{height:14px}
+.so-me>[data-a="fu"],.so-me>[data-a="prova"][data-v="no"]{position:sticky;bottom:-14px;z-index:3;box-shadow:0 0 0 6px #1e1c1b}@media (max-height:748px) and (orientation:portrait){.so-bi .so-sf{flex:0 0 22%}.so-bi .so-me{flex:1;max-height:none;min-height:0}}
 .so-sf{position:relative;flex:1;min-height:0;overflow:hidden;background:#3a342d}.so-sf>svg{position:absolute;inset:0;width:100%;height:100%}.so-sf::after{content:"";position:absolute;inset:auto 0 0;height:60px;background:linear-gradient(transparent,#1e1c1b);pointer-events:none}
 .so-fg{position:absolute;left:50%;bottom:-4px;height:104%;aspect-ratio:330/404;transform:translateX(-54%)}.so-fig{width:100%;height:100%;display:block;overflow:visible}
 .so-fig .so-pu,.so-fig .so-pa{opacity:0}.so-fig g,.so-fig path{transition:transform .45s ease,opacity .3s ease}
