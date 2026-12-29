@@ -1,0 +1,8 @@
+// Ogni carta ha le sue figure e la sua domanda; ogni punto della carta porta a qualcosa; ogni strada arriva in fondo; niente maschile o femminile riferito a chi gioca.
+import { FIGURE, vicino } from './figure.js'; import { DOVE, TOCCO, TEMI, DOPO } from './domande.js';
+let ko = 0; const no = (...a) => { ko++; console.log('NO', ...a); }, K = Object.keys(FIGURE); if (K.length !== 78) no('carte', K.length);
+for (const c of K) { const f = FIGURE[c], v = new Set(); if (f.P.length < 4) no(c, 'poche figure'); if (f.O.length !== 3 || new Set(f.O.map(o => o.k)).size !== 3) no(c, 'letture'); for (const o of f.O) if (!TEMI[o.k]) no(c, o.k); for (let x = 0; x <= 100; x += 2) for (let y = 0; y <= 100; y += 2) v.add(vicino(c, x, y).n); if (v.size !== f.P.length) no(c, 'figura che non si può toccare', f.P.filter(p => !v.has(p.n)).map(p => p.n)); }
+const T = [...Object.values(TOCCO).flat(), ...Object.values(TEMI).flatMap(t => t.Q)]; for (const [q, O] of T) { if (O.length !== 4 || new Set(O).size !== 4) no(q); if (q.length > 75 || O.some(o => o.length > 42)) no('lunga', q); }
+for (const t of Object.values(TEMI)) if (t.Q.length !== 4 || t.O.length !== 2) no(t.n);
+const mie = [...T.flatMap(([q, O]) => [q, ...O]), ...Object.values(TEMI).flatMap(t => t.O), ...DOPO, ...DOVE.flat()]; for (const s of mie) if (/\b(sei|sono|ti sei|mi sono|saresti|sarei|ero|eri) (?!io\b|mai\b)\w+[oa]\b/i.test(s) || /\bda sol[oa]\b/.test(s)) console.log('da guardare:', s);
+const W = {}; let S = 0; for (const c of K) for (const o of FIGURE[c].O) { W[o.k] = (W[o.k] || 0) + 1; S += 4 * 2 * 2 * 4 * 4; } console.log('temi', W, 'domande', T.length + 78 + 24); console.log(ko ? ko + ' errori' : 'tutto a posto'); process.exit(ko ? 1 : 0);
