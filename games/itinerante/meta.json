@@ -1,0 +1,14 @@
+{
+  "order": 1198,
+  "title": "La cuoca itinerante",
+  "family": "gdr",
+  "tags": ["battle chef brigade", "cucina", "cucinare", "cuoca", "chef", "ingredienti", "gare di cucina", "gdr", "gioco di ruolo", "viaggio", "carretto", "asino", "russo", "cinese", "tedesco", "inglese", "lingue"],
+  "blurb": "Un carretto, un asino, cinque paesi. Si ascolta chi giudica, poi si cucina davvero, con le mani.",
+  "how": ["Parla con tutti: ogni giudice racconta che cosa gli piace, senza dirlo chiaro. In ogni paese c’è anche chi ha conosciuto il re.", "Al mercato si comprano gli ingredienti; i più rari si pescano, si raccolgono, si scavano.", "In cucina trascina il cibo in padella, tocca i pezzi per girarli, taglia sul tagliere, tieni premuto un vasetto per condire, porta tutto nel piatto e servi.", "Tre sigilli aprono la porta della Rocca, dove un re non mangia più con piacere. Il perché va capito.", "I dialoghi si leggono in cinque lingue: tocca una parola per il suo significato."],
+  "options": [
+    { "id": "livello", "label": "Livello", "values": [["facile", "Facile"], ["medio", "Medio"], ["difficile", "Difficile"]] },
+    { "id": "testo", "label": "Lingua", "comune": "testo", "values": [["it", "Italiano"], ["en", "English"], ["de", "Deutsch"], ["ru", "Русский · B1"], ["zh", "中文 · HSK 3.0, livello 4"]] }
+  ],
+  "dritto": true,
+  "muto": true
+}

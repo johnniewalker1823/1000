@@ -1,0 +1,19 @@
+// Il piatto: pezzi che cuociono sul lato appoggiato, condimenti a mano, sapori, voti. Niente disegno.
+import { ING, COND, ASSI } from './dati.js'; const { min, max, floor, hypot } = Math, cl = (v, a, b) => max(a, min(b, v));
+export const FUOCO = [0, .6, 1, 1.6], COTTO = 1, DORATO = 1.7, BRUCIATO = 2.5;
+export const pezzo = (k, tagli = 0) => ({ k, tagli, a: 0, b: 0, giu: 0, dove: 'banco' });
+// quanto è cotto: ogni lato conta per metà
+export const cottura = p => (p.a + p.b) / 2;
+export function sapori(p) { const v = ING[p.k].v, S = [0, 0, 0, 0, 0, 0]; for (const c of [p.a, p.b]) for (let i = 0; i < 6; i++) { let x; if (c <= COTTO) x = v[0][i] + (v[1][i] - v[0][i]) * c; else if (c <= DORATO) x = v[1][i] + (v[2][i] - v[1][i]) * (c - COTTO) / (DORATO - COTTO); else if (c <= BRUCIATO - .35) x = v[2][i]; else { const u = cl((c - BRUCIATO + .35) / .7, 0, 1); x = v[2][i] + ((i === 3 ? 5 : i === 5 ? 3 : 0) - v[2][i]) * u; } S[i] += x / 2; } return S; }
+export const stato = p => { const c = cottura(p), m = max(p.a, p.b); return m > BRUCIATO ? 'bruciato' : c < .7 ? 'crudo' : c < 1.35 ? 'cotto' : 'dorato'; };
+export const nuovoPiatto = () => ({ P: [], cond: {}, fuoco: 0, t: 0, ev: [] });
+export function passo(S, dt) { S.t += dt; for (const p of S.P) if (p.dove === 'padella' && S.fuoco) { const l = p.giu ? 'b' : 'a', c = p[l]; p[l] = min(3.4, c + dt * FUOCO[S.fuoco] / ING[p.k].t * (1 + p.tagli * .22)); if (c < DORATO && p[l] >= DORATO) S.ev.push('dorato'); if (c < BRUCIATO && p[l] >= BRUCIATO) S.ev.push('bruciato'); } }
+export const gira = S => { for (const p of S.P) if (p.dove === 'padella') p.giu ^= 1; };
+export const condisci = (S, k, sec) => { S.cond[k] = (S.cond[k] || 0) + sec; };
+// i sapori del piatto (di ciò che sta in uno dei posti detti)
+export function piatto(S, dove = ['piatto']) { const P = S.P.filter(p => dove.includes(p.dove)), T = [0, 0, 0, 0, 0, 0]; if (!P.length) return T; let cr = 0; for (const p of P) { const s = sapori(p); for (let i = 0; i < 6; i++) T[i] += s[i] / P.length * (i < 5 ? 1.25 : 1); cr = max(cr, s[5]); } T[5] = T[5] * .55 + cr * .45; const q = 4 / max(3, P.length); for (const k in S.cond) for (let i = 0; i < 6; i++) T[i] += COND[k].a[i] * S.cond[k] * q; const [d, s, a, m] = T; T[2] = max(0, a - d * .18); T[0] = max(0, d - a * .12); T[3] = max(0, m - s * .22); return T.map(x => cl(x, 0, 5)); }
+// dolce, salato, acido e amaro oltre questo punto sono troppi per chiunque
+export const TROPPO = 4.4, tetto = (i, b) => min(b, i < 4 ? TROPPO : 9);
+// voto di un giudice: 10 meno quanto manca o avanza. Ritorna anche i motivi
+export function voto(S, g, tema, caldo = 1) { const T = piatto(S), P = S.P.filter(p => p.dove === 'piatto'), M = []; if (!P.length) return { v: 0, M: [['vuoto']], T }; let v = 10; for (const [ax, a, b] of g.slice(1)) { const i = ASSI.indexOf(ax), t = tetto(i, b), d = T[i] < a ? T[i] - a : T[i] > t ? T[i] - t : 0; if (d) { v -= min(5, .8 + Math.abs(d) * 3.6); M.push([ax, d < 0 ? 'poco' : 'troppo']); } else M.push([ax, 'bene']); } for (let i = 0; i < 4; i++) if (T[i] > TROPPO && !g.slice(1).some(w => w[0] === ASSI[i])) { v -= 2; M.push([ASSI[i], 'troppo']); } const cr = P.filter(p => ING[p.k].obb && cottura(p) < .7).length, br = P.filter(p => stato(p) === 'bruciato').length, div = new Set(P.map(p => p.k)).size; if (cr) { v -= 3; M.push(['crudo', cr]); } if (br) { v -= 1.5 * min(2, br); M.push(['bruciato', br]); } if (div < 3) { v -= (3 - div) * 1.5; M.push(['povero']); } if (tema?.length && !P.some(p => tema.includes(p.k))) { v -= 4; M.push(['tema']); } if (P.some(p => ING[p.k].raro) || Object.keys(S.cond).some(k => COND[k].raro && S.cond[k] > .15)) { v += 1; M.push(['raro']); } if (!caldo) { v -= 4; M.push(['freddo']); } return { v: cl(v, 0, 10), M, T }; }
+export const media = V => floor(V.reduce((a, x) => a + x.v, 0) / V.length * 10 + .5) / 10; void hypot;
