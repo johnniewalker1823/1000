@@ -1,0 +1,5 @@
+// Prova la guida: migliaia di sedute con risposte a caso devono finire sempre, senza vicoli ciechi né istruzioni ripetute di fila.
+import { inizia, prossima, rispondi, ritorno, SOGLIE } from './guida.js';
+let max = 0, min = 99, tot = 0, rip = 0, N = 20000; const visti = {};
+for (let t = 0; t < N; t++) { const r = Math.random; let s = inizia(r, SOGLIE[t % 6][0], t % 3 ? null : { chi: ['persona', 'animale', 'cosa', 'altro'][t % 4], umore: 'ostile', andato: t % 2, fatte: [] }), u = ''; while (!s.finito) { const q = prossima(r, s, t % 3); if (!q.x || !q.O.length || /undefined|NaN/.test(q.x)) throw new Error('vuota ' + s.passo); if (q.x === u) rip++; u = q.x; visti[q.p] = (visti[q.p] || 0) + 1; rispondi(s, q, Math.floor(r() * q.O.length)); if (s.n > 90) throw new Error('non finisce ' + JSON.stringify(s).slice(0, 300)); } ritorno(s); max = Math.max(max, s.n); min = Math.min(min, s.n); tot += s.n; }
+console.log('sedute', N, 'passi da', min, 'a', max, 'in media', (tot / N).toFixed(1), 'ripetute di fila', rip, 'passi visti', Object.keys(visti).length);

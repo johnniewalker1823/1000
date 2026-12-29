@@ -1,0 +1,15 @@
+// Il microfono per risposte brevissime: si apre dopo la domanda, si chiude quando chi parla smette. Non registra su file: tiene al massimo pochi secondi in memoria, e solo se servono all'AI.
+export class Taglio { // decide da solo quando una frase comincia e finisce; si prova con node
+  constructor(max = 6) { this.max = max; this.fondo = .01; this.su = 0; this.giu = 0; this.t = 0; this.parla = 0; this.durata = 0; }
+  senti(v, dt) { this.t += dt; const soglia = Math.max(.012, this.fondo * 2.8); if (!this.parla) { if (v < soglia) { this.fondo += (v - this.fondo) * Math.min(1, dt * 3); this.su = Math.max(0, this.su - dt * 2); return 'attesa'; } this.su += dt; if (this.su > .14) { this.parla = 1; this.durata = this.su; this.giu = 0; return 'inizio'; } return 'attesa'; }
+    this.durata += dt; this.giu = v < soglia * .75 ? this.giu + dt : 0; if (this.giu > .9) return 'fine'; if (this.durata > this.max) return 'lungo'; return 'parla'; }
+}
+export class Orecchio {
+  // apre il microfono una volta per seduta; '' se va bene, altrimenti il motivo
+  async apri() { if (this.st) return ''; if (!navigator.mediaDevices?.getUserMedia) return 'manca'; const g = this.g = (this.g || 0) + 1; let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); } catch (e) { return e.name === 'NotAllowedError' ? 'negato' : 'manca'; }
+    if (g !== this.g) { st.getTracks().forEach(t => t.stop()); return 'chiuso'; } this.st = st; const A = this.A = new (window.AudioContext || window.webkitAudioContext)(); this.src = A.createMediaStreamSource(st); this.no = A.createScriptProcessor(2048, 1, 1); this.no.onaudioprocess = e => this.pezzo(e.inputBuffer.getChannelData(0)); this.src.connect(this.no); this.no.connect(A.destination); return ''; }
+  // ascolta una frase: su(livello) per la luce, poi(tipo, campioni a 16000) con tipo 'fine' o 'lungo'
+  ascolta(o) { this.o = o; this.T = new Taglio(o.max); this.buf = []; this.A?.resume?.(); } basta() { this.o = null; this.buf = []; }
+  pezzo(x) { const o = this.o; if (!o) return; let e = 0; for (const v of x) e += v * v; const v = Math.sqrt(e / x.length), r = this.T.senti(v, x.length / this.A.sampleRate); o.su?.(v, r); this.buf.push(Float32Array.from(x)); if (r === 'attesa' && this.buf.length > 12) this.buf.shift(); if (r === 'fine' || r === 'lungo') { const B = this.buf, k = this.A.sampleRate / 16000, n = B.length * x.length, L = new Float32Array(n); B.forEach((b, i) => L.set(b, i * x.length)); const y = new Float32Array(Math.floor(n / k)); for (let i = 0; i < y.length; i++) { const a = Math.floor(i * k), b = Math.max(a + 1, Math.floor((i + 1) * k)); let q = 0; for (let j = a; j < b; j++) q += L[j] || 0; y[i] = q / (b - a); } this.o = null; this.buf = []; o.poi(r, y); } }
+  chiudi() { this.g = (this.g || 0) + 1; this.o = null; this.buf = []; try { this.src?.disconnect(); this.no?.disconnect(); this.A?.close(); } catch { } this.st?.getTracks().forEach(t => t.stop()); this.st = this.A = this.src = this.no = null; }
+}
