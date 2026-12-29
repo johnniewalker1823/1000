@@ -33,6 +33,7 @@ const F = {
     if (P) { P.setPano(o.pano); P.setPov(o.pov); P.setZoom(0); } else { P = new L.StreetViewPanorama($('s'), { ...o, disableDefaultUI: true, linksControl: false, clickToGo: false, showRoadLabels: false, motionTracking: false, motionTrackingControl: false }); di({ t: 'aperta' }); P.addListener('pov_changed', () => di({ t: 'pov', h: P.getPov().heading })); }
     di({ t: 'posto', n, lat: q.location.latLng.lat(), lng: q.location.latLng.lng(), quando: q.imageDate || '' });
   },
+  zoom(d) { if (P) P.setZoom(Math.max(0, Math.min(4, (P.getZoom() || 0) + d.v * .7))); },
   nulla() { mostra(''); },
 };
 addEventListener('message', e => { if (e.source !== parent) return; const f = F[e.data?.t]; if (f && (api || e.data.t === 'avvia' || e.data.t === 'nulla')) Promise.resolve(f(e.data)).catch(x => di({ t: 'no', che: 'altro', x: String(x?.message || x).slice(0, 160) })); });
