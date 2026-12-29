@@ -30069,6 +30069,85 @@
   "nato": 1798531888
  },
  {
+  "id": "millegru",
+  "order": 2223,
+  "title": "Mille gru",
+  "family": "sala",
+  "tags": [
+   "Kiki Kaikai",
+   "Pocky & Rocky",
+   "sala giochi",
+   "pixel",
+   "yokai",
+   "sacerdotessa",
+   "Giappone",
+   "spiriti",
+   "sparatutto dall'alto",
+   "anni Ottanta"
+  ],
+  "blurb": "Sette campane rubate, sette notti di spiriti. Gru di carta, una scopa e niente paura.",
+  "how": [
+   "Trascina il dito in basso per camminare, in otto direzioni. Le gru volano dove guardi. Tenendo premuto partono con calma, a tocchi vanno più svelte.",
+   "La scopa colpisce da vicino e rimanda i colpi a chi li ha tirati. Rimandati fanno il doppio del danno.",
+   "Un colpo e si cade. Le carte cambiano le gru: rossa più forti, blu passano oltre, verde di più insieme. Due uguali valgono doppio, e cadendo si perdono.",
+   "Il sonaglio pulisce lo schermo. Se ne portano al massimo tre: tienilo per i momenti brutti.",
+   "Giare, botti e pupazzi si rompono, e a volte nascondono qualcosa. Chi resta fermo troppo a lungo si trova addosso un corvo.",
+   "In fondo a ogni notte c’è un grande spirito. Quando a terra si accende un cerchio, spostati da lì.",
+   "Le notti raggiunte restano aperte. Con «I tuoi disegni e suoni» puoi mettere i tuoi file al posto dei nostri: restano sul telefono."
+  ],
+  "options": [
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "musica",
+    "label": "Musica",
+    "values": [
+     [
+      "si",
+      "Sì"
+     ],
+     [
+      "no",
+      "Solo i suoni"
+     ]
+    ]
+   },
+   {
+    "id": "mano",
+    "label": "Tasti",
+    "values": [
+     [
+      "destra",
+      "A destra"
+     ],
+     [
+      "sinistra",
+      "A sinistra"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "dritto": true,
+  "nato": 1798542251
+ },
+ {
   "id": "millenni",
   "order": 2300,
   "title": "Mille anni",
