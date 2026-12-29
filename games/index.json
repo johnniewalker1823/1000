@@ -13946,6 +13946,84 @@
   "nato": 1798268702
  },
  {
+  "id": "pianeta",
+  "order": 1189,
+  "title": "Un pianeta da spartire",
+  "family": "strategia",
+  "tags": [
+   "civilization",
+   "alpha centauri",
+   "civiltà",
+   "colonie",
+   "spazio",
+   "esagoni",
+   "turni",
+   "4x",
+   "diplomazia"
+  ],
+  "blurb": "Le navi sono arrivate insieme, il pianeta è uno solo. Cento turni per farne una casa.",
+  "how": [
+   "Fonda colonie, fai lavorare le terre attorno, scegli che cosa scoprire.",
+   "Gli altri hanno un carattere: nella loro scheda c’è scritto perché ti stimano o no, e che cosa accetterebbero.",
+   "Si vince con il Motore del clima, con il consiglio, con la conquista o con i punti. Una partita dura circa un’ora e si può lasciare a metà."
+  ],
+  "options": [
+   {
+    "id": "avversari",
+    "label": "Altre spedizioni",
+    "values": [
+     [
+      "2",
+      "Due"
+     ],
+     [
+      "1",
+      "Una"
+     ],
+     [
+      "3",
+      "Tre"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Livello",
+    "values": [
+     [
+      "medio",
+      "Medio"
+     ],
+     [
+      "facile",
+      "Facile"
+     ],
+     [
+      "difficile",
+      "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "ritmo",
+    "label": "Mosse degli altri",
+    "values": [
+     [
+      "calmo",
+      "Con calma"
+     ],
+     [
+      "svelto",
+      "Svelte"
+     ]
+    ]
+   }
+  ],
+  "dritto": true,
+  "muto": true,
+  "nato": 1798563333
+ },
+ {
   "id": "sorellanza",
   "order": 1190,
   "title": "Dodici madri",
