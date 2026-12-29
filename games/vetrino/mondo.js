@@ -5,11 +5,11 @@ import { CARATTERI } from './personaggi.js';
 import { ARENE } from './arene.js';
 import { Testa } from './testa.js';
 const { cos, sin, hypot, PI, min, max, abs, sqrt, floor, exp, ceil } = Math;
-export const INIZIO = 20, PIU = 1.25, VEL = 62, CALO = .002, PEZZI = 16, DIVIDE = 36, ESPELLE = 36, COSTO = 18, GOCCIA = 13, RICCIO = 100, SCOPPIA = 133, PASTI = 7, FONTE = 200, RIUNISCE = 30, RIUNISCE_M = .0233; // PIU: quante volte bisogna essere più grandi per mangiare
-export const DURATA = 360, ASCIUGA = 360, SVISTA = 9200, PARTE = .1; // SVISTA: unità quadrate che si vedono sullo schermo alla taglia di partenza. PARTE: a squadre si vince solo se chi gioca ha almeno questa parte della massa della squadra (sua o regalata)
+export const INIZIO = 20, PIU = 1.25, VEL = 75, SLANCIO = 2.6, CALO = .002, PEZZI = 16, DIVIDE = 36, ESPELLE = 36, COSTO = 18, GOCCIA = 13, RICCIO = 100, SCOPPIA = 133, PASTI = 7, FONTE = 200, RIUNISCE = 30, RIUNISCE_M = .0233; // PIU: quante volte bisogna essere più grandi per mangiare
+export const DURATA = 360, ASCIUGA = 360, SVISTA = 16000, PARTE = .1; // SVISTA: unità quadrate che si vedono sullo schermo alla taglia di partenza. PARTE: a squadre si vince solo se chi gioca ha almeno questa parte della massa della squadra (sua o regalata)
 const LATO = { tempo: 430, squadre: 460, asciuga: 440, sempre: 400 }, QUANTI = { tempo: 13, squadre: 14, asciuga: 14, sempre: 11 }, DENSO = .0044;
 export const TAPPE = [300, 650, 1100, 1650, 2300]; export const tappa = n => TAPPE[n] ?? 2300 + (n - 4) * 800; // «Senza fine»: a queste masse il vetrino si allarga
-export const raggio = m => sqrt(m), velocita = m => VEL * m ** -.22, balzo = m => 30 + sqrt(m) * 1.2; // balzo: quanto lontano arriva la metà lanciata
+export const raggio = m => sqrt(m), velocita = m => VEL * m ** -.2245, balzo = () => 78; // balzo: quanto lontano arriva la metà lanciata, uguale a ogni grandezza. SLANCIO: quanto in fretta si spegne
 export class Mondo {
   // o: { modo: tempo | squadre | asciuga | sempre, lv: 0-2, arena, seme, chi: caratteri (facoltativo) }
   constructor(o, S) {
@@ -48,12 +48,12 @@ export class Mondo {
     if (!p.vivo || p.C.length >= PEZZI) return false; const l = hypot(p.dx, p.dy); let fatto = false; const [ax, ay] = l > .01 ? [p.dx / l, p.dy / l] : p.guarda || [1, 0];
     for (const c of [...p.C].sort((a, b) => b.m - a.m)) { if (c.m < DIVIDE || p.C.length >= PEZZI) continue; c.m /= 2; const n = this.lancia(p, c, c.m, ax, ay, balzo(c.m * 2)); c.u = n.u = this.attendeUnione(c.m); fatto = true; } if (fatto) this.ev.push({ t: 'divide', p, x: p.X, y: p.Y }); return fatto;
   }
-  lancia(p, c, m, ax, ay, d) { const n = this.pezzo(c.x + ax * .5, c.y + ay * .5, m); n.bx = ax * d * 4.2; n.by = ay * d * 4.2; p.C.push(n); return n; }
+  lancia(p, c, m, ax, ay, d) { const n = this.pezzo(c.x + ax * .5, c.y + ay * .5, m); n.bx = ax * d * SLANCIO; n.by = ay * d * SLANCIO; p.C.push(n); return n; }
   espelli(p) {
-    if (!p.vivo) return false; const l = hypot(p.dx, p.dy), [ax, ay] = l > .01 ? [p.dx / l, p.dy / l] : p.guarda || [1, 0]; let fatto = false; for (const c of p.C) { if (c.m < ESPELLE) continue; c.m -= COSTO; const r = sqrt(c.m), k = (this.r() - .5) * .12, X = ax * cos(k) - ay * sin(k), Y = ay * cos(k) + ax * sin(k); this.gocce.push({ id: this.nid++, x: c.x + X * (r + 2), y: c.y + Y * (r + 2), bx: X * 150, by: Y * 150, da: p.id, eta: 0 }); fatto = true; } if (fatto) this.ev.push({ t: 'espelle', p, x: p.X, y: p.Y }); return fatto;
+    if (!p.vivo) return false; const l = hypot(p.dx, p.dy), [ax, ay] = l > .01 ? [p.dx / l, p.dy / l] : p.guarda || [1, 0]; let fatto = false; for (const c of p.C) { if (c.m < ESPELLE) continue; c.m -= COSTO; const r = sqrt(c.m), k = (this.r() - .5) * .12, X = ax * cos(k) - ay * sin(k), Y = ay * cos(k) + ax * sin(k); this.gocce.push({ id: this.nid++, x: c.x + X * (r + 2), y: c.y + Y * (r + 2), bx: X * 203, by: Y * 203, da: p.id, eta: 0 }); fatto = true; } if (fatto) this.ev.push({ t: 'espelle', p, x: p.X, y: p.Y }); return fatto;
   }
   scoppia(p, c, s) {
-    c.m += s.m; const n = PEZZI - p.C.length; if (n > 0) { const k = min(n, floor(c.m / 22)), q = min(c.m * .5 / k, 60), a0 = this.r() * 6.3; for (let i = 0; i < k; i++) { const a = a0 + i / k * PI * 2, e = this.lancia(p, c, q, cos(a), sin(a), 14 + sqrt(c.m) * 1.1 * (.7 + this.r() * .6)); e.u = this.attendeUnione(e.m); c.m -= q; } c.u = this.attendeUnione(c.m); } this.ev.push({ t: 'scoppia', p, x: s.x, y: s.y, fonte: s.fonte, n });
+    c.m += s.m; const n = PEZZI - p.C.length; if (n > 0) { const k = min(n, floor(c.m / 22)), q = min(c.m * .5 / k, 60), a0 = this.r() * 6.3; for (let i = 0; i < k; i++) { const a = a0 + i / k * PI * 2, e = this.lancia(p, c, q, cos(a), sin(a), balzo() * (.55 + this.r() * .45)); e.u = this.attendeUnione(e.m); c.m -= q; } c.u = this.attendeUnione(c.m); } this.ev.push({ t: 'scoppia', p, x: s.x, y: s.y, fonte: s.fonte, n });
   }
   // ---------- un sessantesimo di secondo
   passo(dt) {
@@ -62,7 +62,7 @@ export class Mondo {
     this.muoviGocce(dt); this.muoviRicci(dt); this.mangiaSparsi(); this.mangiaCorpi(); this.conta(dt);
   }
   muovi(p, dt) {
-    const C = p.C, l = hypot(p.dx, p.dy), n = C.length; if (l > .05) p.guarda = [p.dx / l, p.dy / l]; const lungo = 40 + (n > 1 ? p.largo || 0 : 0), TX = p.X + p.dx * lungo, TY = p.Y + p.dy * lungo, e = 1 - exp(-dt * 9), s = exp(-dt * 4.2), cala = CALO * (1 + this.tappa * .4); // «Senza fine»: più il vetrino è largo, più in fretta si cala, tutti
+    const C = p.C, l = hypot(p.dx, p.dy), n = C.length; if (l > .05) p.guarda = [p.dx / l, p.dy / l]; const lungo = 40 + (n > 1 ? p.largo || 0 : 0), TX = p.X + p.dx * lungo, TY = p.Y + p.dy * lungo, e = 1 - exp(-dt * 9), s = exp(-dt * SLANCIO), cala = CALO * (1 + this.tappa * .4); // «Senza fine»: più il vetrino è largo, più in fretta si cala, tutti
     for (const c of C) {
       const v = velocita(c.m); let x = p.dx, y = p.dy; if (n > 1) { x = TX - c.x; y = TY - c.y; const d = hypot(x, y); if (l > .05) { x *= min(1, l) / d; y *= min(1, l) / d; } else { const k = min(1, d / 12) / (d || 1); x *= k; y *= k; } } // ogni pezzo va verso lo stesso punto: andando si ritrovano vicini
       c.vx += (x * v - c.vx) * e; c.vy += (y * v - c.vy) * e; c.x += (c.vx + c.bx) * dt; c.y += (c.vy + c.by) * dt; c.bx *= s; c.by *= s; c.eta += dt; if (c.u > 0) c.u -= dt; c.m = max(min(c.m, INIZIO), c.m - c.m * cala * dt);
@@ -77,7 +77,7 @@ export class Mondo {
     p.X = X / M; p.Y = Y / M; let L = 0; for (const c of C) L = max(L, hypot(c.x - p.X, c.y - p.Y) + (C.length > 1 ? sqrt(c.m) : 0)); p.largo = L; p.massa = M; p.max = max(p.max, M);
   }
   muoviGocce(dt) {
-    const s = exp(-dt * 3.4), G = this.gocce; for (let i = G.length; i--;) { const e = G[i]; e.eta += dt; if (abs(e.bx) + abs(e.by) > .3) { e.x = clamp(e.x + e.bx * dt, 3, this.w - 3); e.y = clamp(e.y + e.by * dt, 3, this.h - 3); e.bx *= s; e.by *= s; }
+    const s = exp(-dt * SLANCIO), G = this.gocce; for (let i = G.length; i--;) { const e = G[i]; e.eta += dt; if (abs(e.bx) + abs(e.by) > .3) { e.x = clamp(e.x + e.bx * dt, 3, this.w - 3); e.y = clamp(e.y + e.by * dt, 3, this.h - 3); e.bx *= s; e.by *= s; }
       for (const v of this.ricci) if (hypot(v.x - e.x, v.y - e.y) < sqrt(v.m) + 1) { G.splice(i, 1); const l = hypot(e.bx, e.by) || 1; if (v.fonte) { v.vx += e.bx / l * 16; v.vy += e.by / l * 16; } else { v.n++; v.m += 3; this.ev.push({ t: 'nutre', x: v.x, y: v.y, s: v }); if (v.n >= PASTI && this.ricci.length < 60) { v.n = 0; v.m = RICCIO; const n = { ...v, id: this.nid++, x: v.x + e.bx / l * 4, y: v.y + e.by / l * 4, vx: e.bx / l * 260, vy: e.by / l * 260, a: 0, da: e.da }; this.ricci.push(n); this.ev.push({ t: 'lancia', x: v.x, y: v.y, p: this.P[e.da] }); } } break; }
     } if (G.length > 260) G.splice(0, G.length - 260);
   }

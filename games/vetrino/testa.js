@@ -72,7 +72,7 @@ const caso = function (M, p) { if ((this.g = (this.g || 0) - 1) <= 0) { this.g =
 const testa = (c, l) => class extends Testa { constructor(p, seme) { super(p, { fame: 1, caccia: .6, paura: 1.1, scatto: .3, fretta: 0, riparo: 0, tana: 0, dispetto: 0, ...c }, 1, seme); this.L = { ...mezzo(l), ...c.L }; } livello() { } };
 export const PROVE = {
   fermo: finto(() => { }), caso: finto(caso), puntini: finto(function (M, p) { if ((this.n = (this.n || 0) + 1) % 8 === 1) alga(M, p); }),
-  scappa: testa({ caccia: 0, scatto: 0, paura: 1.8 }, 1), discreto: testa({ caccia: .8, scatto: .25, L: { occhi: .38, ogni: .26, svago: .12, err: .15, caccia: .85, scatto: .5, teme: .75, occhio: .8 } }, 1), bravo: testa({ fame: 2, caccia: 1.2, paura: 1.2, scatto: .15, L: { occhi: .28 } }, 2),
+  scappa: testa({ caccia: 0, scatto: 0, paura: 1.8 }, 1), discreto: testa({ caccia: .8, scatto: .25, L: { occhi: .38, ogni: .26, svago: .12, err: .15, caccia: .85, scatto: .5, teme: .75, occhio: .8 } }, 1), caccia: testa({ fame: 1.5, caccia: 1.5, paura: 1.1, scatto: 1, L: { occhi: .3, svago: .08 } }, 2), bravo: testa({ fame: 2, caccia: 1.2, paura: 1.2, scatto: .15, L: { occhi: .28 } }, 2),
   dividi: finto(function (M, p) { if ((this.n = (this.n || 0) + 1) % 8 === 1) alga(M, p); if (this.n % 40 === 0) M.dividi(p); }), espelli: finto(function (M, p) { if ((this.n = (this.n || 0) + 1) % 8 === 1) alga(M, p); if (this.n % 20 === 0) M.espelli(p); }),
   angolo: finto(function (M, p) { verso(p, 4 - p.X, 4 - p.Y); }), riccio: finto(function (M, p) { let b = 1e9, s = null; for (const v of M.ricci) { const d = hypot(v.x - p.X, v.y - p.Y); if (!v.fonte && d < b) { b = d; s = v; } } if (s && b > 1) verso(p, s.x - p.X, s.y - p.Y); else p.dx = p.dy = 0; }),
 };

@@ -8,11 +8,12 @@ Gioco originale nello stile di Agar.io. Dall'originale vengono le regole e il ge
 |---|---|---|---|
 | Crescere | Mangiando i puntini sparsi e i corpi più piccoli | Wikipedia | Uguale |
 | Chi si può mangiare | Serve essere più grandi del 25% circa; la soglia cambia un po' fra le versioni | Guide (estratti) | 1,25 volte la massa, coprendo l'altro quasi del tutto |
-| Velocità | Più massa, più lenti | Wikipedia | Uguale; la curva è nostra |
+| Velocità | Cala con la massa elevata a 0,2245: inseguendo e basta non si raggiunge quasi mai chi è più piccolo | Codice di MultiOgar (server libero che rifà l'originale), `Cell.js` | Uguale |
 | Massa che cala | Poco alla volta, sempre; chi è grande perde di più | Wikipedia e guide (estratti) | 0,2% al secondo; mai sotto 20 |
-| Dividersi | In due parti uguali, una scatta avanti; al massimo 16 pezzi | Wikipedia | Uguale; servono 36 di massa per pezzo (numero nostro) |
+| Dividersi | In due parti uguali, una scatta avanti; al massimo 16 pezzi; servono 36 di massa. La metà lanciata fa 780 delle loro misure (78 delle nostre), qualunque sia la grandezza | Wikipedia; MultiOgar, `GameServer.js` | Uguale |
+| Quanto si vede | 1920 × 1080 delle loro misure, più largo per chi cresce | MultiOgar, `PlayerTracker.js` | Circa tre quarti: di più, su un telefono, sarebbe troppo piccolo |
 | Riunirsi | Circa 30 secondi più il 2,33% della massa; altre guide dicono 15 secondi o un minuto | Agar.io Wiki e guide (estratti) | 30 secondi più il 2,33% della massa del pezzo |
-| Espellere massa | Una piccola parte, anche per nutrire altri; non torna tutta | Wikipedia e guide (estratti) | Costa 18, la goccia vale 13 (numeri nostri) |
+| Espellere massa | Una piccola parte, anche per nutrire altri; non torna tutta | Wikipedia e guide (estratti) | Costa 18, la goccia vale 13, e vola lontano quanto la metà lanciata (in MultiOgar 18 e 14) |
 | Corpi spinosi (virus verdi) | Chi li mangia si spezza in tanti pezzi e prende 100 di massa; chi è piccolo ci si nasconde sotto | Wikipedia | Uguale |
 | Da quando si scoppia | Oltre 130 o 133 | Guide (estratti) | 133 |
 | Nutrire un corpo spinoso | Dopo 7 gocce ne parte uno nuovo, nella direzione dell'ultima | Guide (estratti); Wikipedia dice solo che si divide in due | Uguale |
@@ -36,3 +37,5 @@ Lasciati fuori: Party (serve la rete), Rush e Burst (le fonti ne danno solo il n
 
 ## Prove
 `node games/vetrino/prova.mjs` con `partite`, `caratteri`, `regole`, `fermi`, `tempi`: gli usi sono scritti in testa al file.
+
+`caccia` (giocatore simulato che si divide per prendere) in sei minuti ne prende da 4 a 6 e vince il 33%, 22% e 11% delle partite ai tre livelli.
