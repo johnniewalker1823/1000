@@ -1,3 +1,4 @@
+import { trascina } from '../../js/trascina.js';
 import { segue, quanto } from '../../js/tavolo.js';
 import { Rami, bt, F, J, sm, vl, nomeF, comb, con, legami, mazzi, griglia } from '../../js/scale.js';
 // Burraco. Regolamenti presi dai codici di gara: ABI (prima edizione 2026, abiburraco.it), FIBUR (italiano 2024, Internazionale, Revolution 2026), FITAB 2024 (lo usa anche AICS), e dal confronto fra associazioni di burraco.com (Fedibur, FE.BUR.IT., FGB, CSAIn).
@@ -27,7 +28,7 @@ const LEZ = [
 ];
 export default class extends Rami {
   static musica = 'bossa:sognante:88:1';
-  constructor(api) { super(api); this.O = O; this.impara = api.opt.modo === 'impara'; this.avvia(); }
+  constructor(api) { super(api); this.O = O; this.impara = api.opt.modo === 'impara'; trascina(this, { prendi: 'c', quando: () => this.s.fase === 'gioca' && !this.s.tu, scelto: v => this.s.sel.includes(+v), pulisci: () => { this.s.sel = []; }, mete: { '[data-a="gruppo"]': (v, b) => ['gruppo', b.dataset.v], '[data-a="scarti"],[data-a="scarta"]': () => ['scarta'], '.tondo,.tavola': () => ['cala'] } }); this.avvia(); }
   tv(g) { return this.s.tav[g % 2]; } get meta() { return +this.api.opt.meta || 0; } get turno() { const m = this.api.opt.meta; return m?.[0] === 't' ? +m[1] : 0; } get reg() { return this.impara ? 'abi' : REG[this.api.opt.regole] ? this.api.opt.regole : 'abi'; } get Q() { return REG[this.reg]; }
   nuova() { if (this.impara) return this.lez({ lez: 0 }); const n = +this.api.opt.giocatori || 2; return this.dai({ n, nomi: this.nomi(n), pt: [0, 0], mano: 0, perVal: false, leggi: true }); }
   base(s) { Object.assign(s, { sel: [], nuove: [], err: '', msg: '', foto: null, preso: [], fase: 'pesca', chiuso: null, scartato: false, unica: null, st: 0, stallo: false, obb: false, una: false }); return s; }

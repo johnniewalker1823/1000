@@ -1,3 +1,4 @@
+import { trascina } from '../../js/trascina.js';
 import { Tavolo, bt } from '../../js/tavolo.js';
 import { carta, pannello, letta, segno } from '../../js/carta.js';
 import { faccia } from '../../js/seduti.js';
@@ -21,7 +22,7 @@ const cifre = k => { const c = K[k], e = c.e || [], o = [], p = (...x) => o.push
 const VO = { e_azione: 'Mano: azioni che puoi ancora giocare', e_pesca: 'Mazzo: carte che peschi', e_borsa: 'Borsa: acquisti in più', e_monete: 'Monete: per comprare', e_punti: 'Alloro: punti a fine partita', e_brucia: 'Croce: carte tolte o scartate' };
 export default class extends Tavolo {
   static musica = 'bossa:solare:118'; static vol = .25;
-  constructor(api) { super(api); this.sel = null; this.prx = 0; this.avvia(); this.s.nome ??= this.r.pick(['Carla', 'Tullio', 'Marta', 'Bruno']); this.score = this.punti(this.s.g[0]); }
+  constructor(api) { super(api); this.sel = null; this.prx = 0; trascina(this, { prendi: 'mano', scelto: v => this.sel === 'm' + v, quando: () => !this.s.chi && !this.s.att && !this.s.mil && this.s.fase === 'azioni', libero: v => ['mano', v] }); this.avvia(); this.s.nome ??= this.r.pick(['Carla', 'Tullio', 'Marta', 'Bruno']); this.score = this.punti(this.s.g[0]); }
   nuova() {
     const r = this.r, k = r.shuffle(Object.keys(K).filter(x => !FISSE.includes(x) && x !== 'rovina')).slice(0, 10).sort((a, b) => K[a].c - K[b].c), banco = {}; for (const x of FISSE) banco[x] = K[x].pv ? 8 : 30; k.forEach(x => banco[x] = K[x].m ? 10 : 10); banco.rovina = 10;
     const g = [0, 1].map(() => ({ pila: r.shuffle([...Array(7).fill('rame'), ...Array(3).fill('podere')]), sc: [], mano: [], gio: [] })); this.s = { pagina: 'gioco', regno: k, banco, g, chi: 0, turno: 1, log: [] }; g.forEach(p => this.pesca(p, 5)); this.inizia(); return this.s;

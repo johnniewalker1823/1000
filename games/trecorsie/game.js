@@ -1,3 +1,4 @@
+import { trascina } from '../../js/trascina.js';
 import { Tavolo, bt } from '../../js/tavolo.js';
 import { carta, quadro, pannello, letta, vita, segno, fig, sporge, trema } from '../../js/carta.js';
 import { passoLento } from '../../js/moti.js';
@@ -15,7 +16,7 @@ const arte = (k, nem) => nem ? { luogo: ['colli', 'grotta', 'citta'][k.length % 
 const chiave = e => e.k || Object.keys(N).find(k => N[k][0] === e.n.replace(/\+*$/, '')) || 'fante';
 export default class extends Tavolo {
   static musica = 'epico:malinconico:100'; static vol = .28;
-  constructor(api) { super(api); this.sel = null; this.moti = []; this.prx = 0; this.avvia(); this.score = this.s.punti; }
+  constructor(api) { super(api); this.sel = null; this.moti = []; this.prx = 0; trascina(this, { prendi: 'mano', mete: ['corsia'], leggi: ['spia'], quando: () => this.s.b?.fa == null }); this.avvia(); this.score = this.s.punti; }
   nuova() { const m = ['lupo', 'lupo', 'corvo', 'riccio', 'topo', 'topo', 'vipera', 'talpa', 'capra', 'rospo'].map(k => this.crea(k)); this.s = { pagina: 'lotta', st: 0, vita: this.by(24, 20, 16), max: this.by(24, 20, 16), mazzo: m, punti: 0 }; this.lotta(); return this.s; }
   crea(k) { const [n, a, h, c, s] = C[k]; return { n, a, h, m: h, c, s: s ? [s] : [], k }; }
   lotta() {

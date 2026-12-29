@@ -1,3 +1,4 @@
+import { trascina } from '../../js/trascina.js';
 import { Tavolo, bt } from '../../js/tavolo.js';
 import { carta, quadro, pannello, letta, segno, pezzo, fig } from '../../js/carta.js';
 const N = 6, RIS = { cibo: ['Cibo', 'var(--mint)'], legna: ['Legna', 'var(--ora)'], pietra: ['Pietra', 'var(--dim)'], fede: ['Animo', 'var(--viola)'] };
@@ -21,7 +22,7 @@ const EV = [['Razziatori', 'Prendono 5 cibo e 5 legna, se non hai una torre.', s
 const STAG = ['Primavera', 'Estate', 'Autunno'];
 export default class extends Tavolo {
   static musica = 'ambient:sognante:80'; static vol = .35;
-  constructor(api) { super(api); this.sel = null; this.info = null; this.avvia(); this.score = this.s.punti; }
+  constructor(api) { super(api); this.sel = null; this.info = null; trascina(this, { prendi: 'carta', mete: ['casella', 'scarta'] }); this.avvia(); this.score = this.s.punti; }
   nuova() {
     const r = this.r, t = Array(N * N).fill('p'); const chiazza = (k, n) => { let i = r.int(0, 35); while (n > 0) { if (t[i] === 'p') { t[i] = k; n--; } i = r.pick(this.vic(i)); } }; chiazza('a', 6); chiazza('b', 5); chiazza('b', 4); chiazza('m', 5);
     const s = { pagina: 'stagione', t, ed: Array(36).fill(null), r: { cibo: 6, legna: 5, pietra: 2, fede: 3 }, pop: 3, anno: 1, st: 0, mazzo: ['campo', 'campo', 'taglia', 'taglia', 'capanna', 'capanna', 'cava', 'pesca', 'orto', 'caccia'], sc: [], mano: [], punti: 0, log: 'Tre persone, un inverno davanti.' }; this.s = s; s.pila = r.shuffle([...s.mazzo]); this.pesca(); s.ev = r.int(0, EV.length - 1); return s;

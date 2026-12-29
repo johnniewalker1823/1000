@@ -1,10 +1,11 @@
+import { trascina } from '../../js/trascina.js';
 import { Rami, bt, F, sm, vl, nomeF, comb, mazzi } from '../../js/scale.js';
 // Sul tavolo si può smontare tutto: alla fine del turno ogni gruppo deve essere valido e almeno una carta deve venire dalla mano.
 const spezza = l => { // divide una scala o un gruppo con dei buchi in pezzi validi, null se non si può
   if (!l.length) return []; if (comb(l)) return [l]; const v0 = vl(l[0]); if (l.every(c => vl(c) === v0)) return null; const o = l.map(c => [vl(c), c]); if (o.some(x => x[0] === 1) && o.some(x => x[0] > 11)) o.forEach(x => { if (x[0] === 1) x[0] = 14; }); o.sort((a, b) => a[0] - b[0]); const p = [[o[0][1]]]; for (let i = 1; i < o.length; i++) o[i][0] === o[i - 1][0] + 1 ? p.at(-1).push(o[i][1]) : p.push([o[i][1]]); return p.every(x => x.length > 2) ? p : null; };
 export default class extends Rami {
   static musica = 'lofi:sognante:84';
-  constructor(api) { super(api); this.O = {}; this.avvia(); }
+  constructor(api) { super(api); this.O = {}; trascina(this, { prendi: 'c', quando: () => !this.s.tu, scelto: v => this.s.sel.includes(+v), pulisci: () => { this.s.sel = []; }, mete: { '.mc-t .gruppo': (v, b) => { const i = [...this.el.querySelectorAll('.mc-t .gruppo')].indexOf(b); return this.s.tav[i]?.includes(+v) ? null : ['qui', i]; }, '.tondo,.tavola': () => ['nuovo'] } }); this.avvia(); }
   tv() { return this.s.tav; }
   nuova() { const n = +this.api.opt.giocatori || 3; const s = { n, nomi: this.nomi(n), perVal: false, tav: [], sel: [], nuove: [], err: '', msg: '', tu: this.r.int(0, n - 1), fase: 'gioca', turni: 0 }, d = this.r.shuffle(mazzi(false)); s.mani = Array.from({ length: n }, () => d.splice(0, 13)); s.d = d; s.foto = JSON.stringify({ mani: s.mani, tav: s.tav, nuove: [] }); return s; }
   // cerca di sistemare una carta: gruppo nuovo con carte della mano e carte staccabili dal tavolo

@@ -1,3 +1,4 @@
+import { trascina } from '../../js/trascina.js';
 import { segue } from '../../js/tavolo.js';
 import { Rami, bt, F, J, sm, vl, nomeF, comb, migliore, legami, mazzi, griglia } from '../../js/scale.js';
 // Scala 40: si apre con almeno 40 punti, si chiude scartando l'ultima carta. Chi supera il limite è fuori.
@@ -5,7 +6,7 @@ const PM = c => J(c) ? 25 : vl(c) === 1 ? 11 : Math.min(10, vl(c));
 const PC = ids => { const k = comb(ids); return k.t === 'T' ? k.c.length * (k.v === 1 ? 11 : Math.min(10, k.v)) : k.c.reduce((a, _, i) => { const v = k.lo + i; return a + (v === 14 ? 11 : Math.min(10, v)); }, 0); };
 export default class extends Rami {
   static musica = 'lofi:sognante:78';
-  constructor(api) { super(api); this.O = {}; this.avvia(); }
+  constructor(api) { super(api); this.O = {}; trascina(this, { prendi: 'c', quando: () => this.s.fase === 'gioca' && !this.s.tu, scelto: v => this.s.sel.includes(+v), pulisci: () => { this.s.sel = []; }, mete: { '[data-a="gruppo"]': (v, b) => ['gruppo', b.dataset.v], '[data-a="scarti"],[data-a="scarta"]': () => ['scarta'], '.tondo': () => ['cala'] } }); this.avvia(); }
   tv() { return this.s.tav; } get lim() { return +this.api.opt.limite || 0; }
   nuova() { const n = +this.api.opt.giocatori || 3; return this.dai({ n, nomi: this.nomi(n), pt: Array(n).fill(0), via: Array(n).fill(false), mano: 0, perVal: false }); }
   dai(s) { const d = this.r.shuffle(mazzi(true)); s.mani = s.via.map(v => v ? [] : d.splice(0, 13)); s.sc = [d.pop()]; s.d = d; s.tav = []; s.rg = []; s.ap = s.via.map(() => false); s.nuove = []; s.sel = []; s.err = ''; s.msg = ''; s.tu = s.mano % s.n; s.mano++; if (s.via[s.tu]) this.pros(s); s.fase = 'pesca'; s.foto = null; s.preso = null; s.tot = 0; return s; }

@@ -1,3 +1,4 @@
+import { trascina } from '../../js/trascina.js';
 import { segue } from '../../js/tavolo.js';
 import { Tavolo, bt, esc } from '../../js/tavolo.js';
 import { carta, quadro, pannello, letta, vita, stato, fig, segno, sporge, trema } from '../../js/carta.js';
@@ -19,7 +20,7 @@ export const testo = (f) => { const o = []; const s = (n, a, b) => n === 1 ? a :
   if (f.for) o.push(`Forza +${f.for}`); if (f.des) o.push(`Destrezza +${f.des}`); if (f.spi) o.push(`Spine ${f.spi}`); if (f.cura) o.push(`Cura ${f.cura}`); if (f.perdi) o.push(`Perdi ${f.perdi} vita`); if (f.ene) o.push(`+${f.ene} energia`); if (f.pesca) o.push(`Pesca ${f.pesca}`); if (f.brucia) o.push('Scarta 1 a caso'); if (f.pot) o.push(POTERI[f.pot[0]](f.pot[1])); if (f.esa) o.push('Si consuma'); return o.join('. ') + (o.length ? '.' : 'Non si può giocare.'); };
 export default class extends Tavolo {
   static musica = 'epico:oscuro:92'; static vol = .3;
-  constructor(api) { super(api); this.sel = null; this.info = null; this.moti = []; this.prx = 0; this.avvia(); this.score = this.s.punti; }
+  constructor(api) { super(api); this.sel = null; this.info = null; this.moti = []; this.prx = 0; trascina(this, { prendi: 'carta', mete: ['nemico', 'io'], leggi: ['nemico'], quando: () => this.s.b?.ag == null, libero: v => ['carta', v] }); this.avvia(); this.score = this.s.punti; }
   nuova() {
     const hp = this.by(82, 74, 66), s = { pagina: 'mappa', hp, max: hp, oro: 60, atto: 0, passo: 0, punti: 0, mazzo: [...Array(5).fill('fendente'), ...Array(4).fill('parata'), 'spallata'].map(x => [x, 0]), rel: ['sasso'], pen: 0, visti: [], vie: [] };
     this.s = s; this.mappa(); return s;

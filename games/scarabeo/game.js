@@ -1,3 +1,4 @@
+import { trascina } from '../../js/trascina.js';
 import { Tavolo, bt, esc } from '../../js/tavolo.js';
 import { carica, scheda, SACCO, OPZ } from '../../js/parole.js';
 import { Cerca } from '../../js/mosse.js';
@@ -8,7 +9,7 @@ let D, CE, TER; const B = {
 const COL = { P: ['3P', '#b8412c'], p: ['2P', '#a8605f'], L: ['3L', '#2b6f8f'], l: ['2L', '#3f7f8a'] }, NOMI = ['Teresa', 'Marco', 'Olga'];
 export default class extends Tavolo {
   static async prepara(o) { const { l, h } = OPZ(o); D = await carica(l, h); CE = l === 'zh' ? new Cerca(D, [...new Set(D.lex.map(x => x.py))].sort()) : new Cerca(D); }
-  constructor(api) { super(api); this.sac = SACCO[D.l === 'zh' ? 'py' : D.l]; this.lett = Object.keys(this.sac.l); this.n = +api.opt.tabellone || 15; const b = B[this.n]; this.bon = [...b, ...b.slice(0, -1).reverse()].join(''); this.avvia(); this.score = this.s.g[0].pt; }
+  constructor(api) { super(api); this.sac = SACCO[D.l === 'zh' ? 'py' : D.l]; this.lett = Object.keys(this.sac.l); trascina(this, { prendi: 'mano', mete: ['cella', 'mano'], quando: (x, v) => !this.s.di && !this.s.fin && !this.s.cambio && !this.s.jolly && !this.s.giu.some(c => c[3] === +v), scelto: v => this.s.sel === +v, pulisci: () => { this.s.sel = null; } }); this.n = +api.opt.tabellone || 15; const b = B[this.n]; this.bon = [...b, ...b.slice(0, -1).reverse()].join(''); this.avvia(); this.score = this.s.g[0].pt; }
   val(c, j) { return j ? 0 : this.sac.l[c][1]; }
   nuova() { const k = this.n === 11 ? .6 : 1, sacco = this.r.shuffle([...Object.entries(this.sac.l).flatMap(([c, [q]]) => Array(Math.max(1, Math.round(q * k))).fill(c)), ...Array(this.sac.jolly).fill('*')]), g = Array.from({ length: 1 + (+this.api.opt.avversari || 1) }, () => ({ mano: sacco.splice(0, 7), pt: 0 })); return { t: Array(this.n * this.n).fill(''), j: {}, sacco, g, di: 0, giu: [], sel: null, storia: [], passi: 0, msg: 'La prima parola passa dalla casella al centro.' }; }
   // punteggio di una giocata: celle = [[i, lettera, jolly]]; restituisce {pt, parole} oppure {err}

@@ -1,3 +1,4 @@
+import { trascina } from '../../js/trascina.js';
 import { segue } from '../../js/tavolo.js';
 import { scorta } from '../../js/scorta.js';
 import { Tavolo, bt } from '../../js/tavolo.js';
@@ -27,7 +28,7 @@ export const K = {
 const BASE = ['documento', 'documento', 'foto', 'vicino', 'controesame', 'madre', 'pausa', 'vizio', 'obiezione', 'sguardo'];
 export default class extends Tavolo {
   static musica = 'ambient:malinconico:72'; static vol = .3;
-  constructor(api) { super(api); this.sel = null; this.info = null; this.prx = 0; this.avvia(); this.score = this.s.punti; }
+  constructor(api) { super(api); this.sel = null; this.info = null; this.prx = 0; trascina(this, { prendi: 'carta', mete: ['giurato'], leggi: ['giurato'], quando: () => !this.s.ag, libero: v => ['carta', v] }); this.avvia(); this.score = this.s.punti; }
   nuova() { const s = { mazzo: [...BASE], caso: 0, casi: scorta.ordine(this.r, 'processo', CASI).slice(0, 6), punti: 0, vinte: 0, rep: this.by(4, 3, 2) }; this.s = s; s.pagina = 'fascicolo'; return s; }
   a_inizia() {
     const s = this.s, r = this.r, n = r.shuffle([...NOMI]), k = Object.keys(IND); s.pagina = 'aula'; scorta.segna('processo', s.casi[s.caso]); s.g = Array.from({ length: 6 }, (_, i) => ({ n: n[i], k: r.pick(k), o: -r.int(this.by(2, 3, 4), 6 + Math.ceil(s.caso / 2)), v: i < 2 })); s.pila = r.shuffle([...s.mazzo]); s.sc = []; s.mano = []; s.t = 0; s.forza = 0; s.usati = []; s.log = [CASI[s.casi[s.caso]].apre]; this.turno();

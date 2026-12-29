@@ -1,3 +1,4 @@
+import { trascina } from '../../js/trascina.js';
 import { Tavolo, bt } from '../../js/tavolo.js';
 import { quadro, pannello, letta, vita, stato, segno, fig, sporge, trema } from '../../js/carta.js';
 import { passoLento } from '../../js/moti.js';
@@ -12,7 +13,7 @@ const ST = [['ratto', 'ratto', 'goblin'], ['goblin', 'goblin', 'arciere'], ['lup
 const MAGIE = [['Dardo', 2, '2 danni a un nemico', 'e', 'mg_dardo', '#8fc4f0'], ['Scudo d’aria', 2, '1 scudo a tutti', '', 'mg_aria', '#bfe3ee'], ['Fulmine', 4, '5 danni a un nemico', 'e', 'mg_fulmine', '#ffd23a'], ['Soffio di vita', 3, 'Cura 2 a tutti', '', 'mg_soffio', '#7fe0a0']];
 export default class extends Tavolo {
   static musica = 'chiptune:oscuro:136'; static vol = .22;
-  constructor(api) { super(api); this.sel = null; this.info = null; this.moti = []; this.prx = 0; this.lanc = 0; this.avvia(); this.score = this.s.punti; }
+  constructor(api) { super(api); this.sel = null; this.info = null; this.moti = []; this.prx = 0; this.lanc = 0; trascina(this, { prendi: 'dado', mete: ['nemico', 'dado'], leggi: ['nemico'], quando: (a, v) => { const s = this.s, e = s.eroi?.[v]; return s.ag == null && !!e && s.fase === 'usa' && !e.usato && e.h > 0 && 'avdxfscb'.includes(e.f[e.d][0]) && !(this.mirabili(e.f[e.d][0]).length === 1 && 'avdxf'.includes(e.f[e.d][0])) || String(this.sel) === String(v); } }); this.avvia(); this.score = this.s.punti; }
   nuova() { this.s = { st: 0, punti: 0, eroi: Object.keys(E).map(k => ({ k, n: E[k].n, h: E[k].h, m: E[k].h, f: [...E[k].f], col: E[k].col })) }; this.scontro(); return this.s; }
   scontro() { const s = this.s, m = this.by(.85, 1, 1.15); s.pagina = 'scontro'; s.en = ST[s.st].map(k => { const h = Math.max(2, Math.round(N[k][1] * m)); return { k, h, m: h, v: 0, die: N[k][3] || 0 }; }); s.mana = 0; s.eroi.forEach(e => { e.sc = 0; e.v = 0; if (e.h <= 0) e.h = Math.ceil(e.m / 2); }); s.t = 0; this.turno(); }
   vivi() { return this.s.en.filter(e => e.h > 0); } ev() { return this.s.eroi.filter(e => e.h > 0); }
