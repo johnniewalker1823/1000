@@ -32776,6 +32776,24 @@
       "Tutte aperte"
      ]
     ]
+   },
+   {
+    "id": "mazzo",
+    "label": "Mazzo",
+    "values": [
+     [
+      "epoca",
+      "Quello della tappa"
+     ],
+     [
+      "waite",
+      "Waite-Smith a colori"
+     ],
+     [
+      "tavole",
+      "Waite-Smith a inchiostro"
+     ]
+    ]
    }
   ],
   "muto": true,
@@ -32849,6 +32867,24 @@
      [
       "difficile",
       "Difficile"
+     ]
+    ]
+   },
+   {
+    "id": "mazzo",
+    "label": "Mazzo",
+    "values": [
+     [
+      "epoca",
+      "Quello della scuola"
+     ],
+     [
+      "waite",
+      "Waite-Smith a colori"
+     ],
+     [
+      "tavole",
+      "Waite-Smith a inchiostro"
      ]
     ]
    }
@@ -32926,6 +32962,24 @@
       "Difficile"
      ]
     ]
+   },
+   {
+    "id": "mazzo",
+    "label": "Mazzo",
+    "values": [
+     [
+      "epoca",
+      "Quello della scuola"
+     ],
+     [
+      "waite",
+      "Waite-Smith a colori"
+     ],
+     [
+      "tavole",
+      "Waite-Smith a inchiostro"
+     ]
+    ]
    }
   ],
   "muto": true,
@@ -32958,7 +33012,22 @@
    "Se vuoi, lo tieni nel diario. Dopo qualche volta il diario mostra quali carte e quali temi ritornano. Resta solo sul telefono.",
    "È un gioco per pensarci su, non una cura. Se qualcosa pesa troppo, conviene parlarne con una persona di fiducia o con chi lo fa di mestiere."
   ],
-  "options": [],
+  "options": [
+   {
+    "id": "mazzo",
+    "label": "Mazzo",
+    "values": [
+     [
+      "waite",
+      "Waite-Smith a colori"
+     ],
+     [
+      "tavole",
+      "Waite-Smith a inchiostro"
+     ]
+    ]
+   }
+  ],
   "muto": true,
   "dritto": true,
   "scorta": {
