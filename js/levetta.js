@@ -12,8 +12,8 @@ export class Levetta {
   get x() { return this.d ? this.asse((this.d.x - this.d.x0) / this.r) : 0; }
   get y() { return this.d ? this.asse((this.d.y0 - this.d.y) / this.r) : 0; }
   // solo un anello e un pomello leggero: sotto si continua a vedere il gioco. col: il colore del pomello
-  disegna(g, dt = .016, col = '#ffc233') {
-    const R = this.r; this.k += ((this.d ? 1 : 0) - this.k) * (1 - exp(-dt * 16)); if (this.d) this.u = { ...this.d }; const u = this.u; if (!u || this.k < .03) return; const X = max(-R, min(R, u.x - u.x0)), Y = max(-R, min(R, u.y - u.y0)); g.save(); g.globalAlpha = this.k;
-    g.strokeStyle = '#0d252699'; g.lineWidth = 7; g.beginPath(); g.arc(u.x0, u.y0, R + 14, 0, 7); g.stroke(); g.strokeStyle = '#f6ecd8'; g.lineWidth = 3; g.stroke(); g.globalAlpha = this.k * .72; g.fillStyle = col; g.strokeStyle = '#0d2526'; g.beginPath(); g.arc(u.x0 + X, u.y0 + Y, 25, 0, 7); g.fill(); g.stroke(); g.restore();
+  disegna(g, dt = .016, col = '#ffc233', vis = 1) {
+    const R = this.r; this.k += ((this.d ? 1 : 0) - this.k) * (1 - exp(-dt * 16)); if (this.d) this.u = { ...this.d }; const u = this.u; if (!u || this.k < .03) return; const X = max(-R, min(R, u.x - u.x0)), Y = max(-R, min(R, u.y - u.y0)); g.save(); g.globalAlpha = this.k * vis;
+    g.strokeStyle = '#0d252699'; g.lineWidth = 7; g.beginPath(); g.arc(u.x0, u.y0, R + 14, 0, 7); g.stroke(); g.strokeStyle = '#f6ecd8'; g.lineWidth = 3; g.stroke(); g.globalAlpha = this.k * .72 * vis; g.fillStyle = col; g.strokeStyle = '#0d2526'; g.beginPath(); g.arc(u.x0 + X, u.y0 + Y, 25, 0, 7); g.fill(); g.stroke(); g.restore();
   }
 }

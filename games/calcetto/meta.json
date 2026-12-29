@@ -1,0 +1,16 @@
+{
+  "order": 1197,
+  "title": "Il calcetto di quartiere",
+  "family": "gdr",
+  "tags": ["inazuma eleven", "calcio", "calcetto", "cinque contro cinque", "futsal", "gdr", "gioco di ruolo", "squadra", "torneo", "quartiere", "russo", "cinese", "tedesco", "inglese", "lingue"],
+  "blurb": "Otto persone da convincere, ognuna a modo suo. Poi si scende in campo, e la partita si gioca davvero.",
+  "how": ["Gira il quartiere e parla con tutti: chi vuole tre rigori, chi una gara di corsa, chi una vecchia cinghia, chi soltanto sentirsi dire la verità.", "Ogni settimana hai tre pomeriggi per sfide, allenamenti e cene. Parlare non costa niente. Poi si gioca.", "In campo: trascina un dito per correre, tocca per passare, tieni premuto un secondo dito per tirare.", "I dialoghi si leggono in cinque lingue: tocca una parola per il suo significato."],
+  "options": [
+    { "id": "modo", "label": "Che cosa", "values": [["storia", "La storia"], ["libera", "Amichevole"]] },
+    { "id": "livello", "label": "Livello", "values": [["facile", "Facile"], ["medio", "Medio"], ["difficile", "Difficile"]] },
+    { "id": "durata", "label": "Ogni tempo", "values": [["75", "75 secondi"], ["50", "50 secondi"], ["120", "2 minuti"]] },
+    { "id": "testo", "label": "Lingua", "comune": "testo", "values": [["it", "Italiano"], ["en", "English"], ["de", "Deutsch"], ["ru", "Русский · B1"], ["zh", "中文 · HSK 3.0, livello 4"]] }
+  ],
+  "dritto": true,
+  "muto": true
+}
