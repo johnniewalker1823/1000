@@ -3,6 +3,9 @@
 const { min, max, abs, hypot, atan2, PI, floor, round } = Math;
 export const giro = a => { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; };
 export const CELLA = 400;
+// il riquadro di ogni città in gradi (ovest, sud, est, nord): lo stesso dato a tools/citta.py
+export const GRADI = { roma: [12.36, 41.79, 12.62, 42] };
+export const gradi = (id, x, y) => { const [o, s, , n] = GRADI[id]; return [n - y / 110574, o + x / (111320 * Math.cos((s + n) / 360 * Math.PI))]; };
 class Leggi {
   constructor(b, i = 0) { this.b = b; this.i = i; }
   u() { let v = 0, s = 1, c; do { c = this.b[this.i++]; v += (c & 127) * s; s *= 128; } while (c > 127); return v; }

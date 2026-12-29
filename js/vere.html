@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<!-- Pagina chiusa in una cornice senza accesso all'app (js/vere.js): qui dentro girano le foto di Google, che non possono leggere salvataggi e chiavi. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob: https://maps.googleapis.com https://maps.gstatic.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.googleusercontent.com https://*.ggpht.com; connect-src data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com; worker-src blob:; frame-src https://*.google.com">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0d2526}#m,#s{position:absolute;inset:0;visibility:hidden}#m.on,#s.on{visibility:visible}</style></head>
+<body><div id="m"></div><div id="s"></div>
+<script>
+let M, P, V, api, ultimo = 0, chiesta = 0;
+const $ = i => document.getElementById(i), di = o => parent.postMessage({ vere: 1, ...o }, '*');
+const mostra = q => { $('m').className = q === 'mappa' ? 'on' : ''; $('s').className = q === 'strada' ? 'on' : ''; };
+window.gm_authFailure = () => di({ t: 'no', che: 'chiave' });
+// se Google mostra il suo riquadro d'errore, per qualunque motivo, non deve restare davanti a chi gioca: si torna al disegno
+new MutationObserver((_, o) => { if (document.querySelector('.dismissButton,.gm-err-container')) { o.disconnect(); di({ t: 'no', che: 'chiave' }); } }).observe(document.body, { childList: true, subtree: true });
+const F = {
+  avvia({ k }) {
+    if (api) return; window.pronta = () => { api = google.maps; di({ t: 'api' }); };
+    const s = document.createElement('script'); s.src = 'https://maps.googleapis.com/maps/api/js?loading=async&callback=pronta&language=it&v=weekly' + (k ? '&key=' + encodeURIComponent(k) : ''); s.onerror = () => di({ t: 'no', che: 'rete' }); document.head.append(s);
+  },
+  // la vista dall'alto: un solo oggetto per tutta la partita (si paga per oggetto creato, non per spostamento)
+  async mappa(d) {
+    mostra('mappa'); if (M) return F.cam(d); M = 1; const { Map, RenderingType } = await api.importLibrary('maps');
+    M = new Map($('m'), { center: { lat: d.lat, lng: d.lng }, zoom: d.z, heading: d.h, tilt: 0, mapTypeId: 'satellite', renderingType: RenderingType.VECTOR, isFractionalZoomEnabled: true, disableDefaultUI: true, keyboardShortcuts: false, clickableIcons: false, gestureHandling: 'none', maxZoom: 22, backgroundColor: '#3c3f3a' });
+    let v = 0; const dice = () => { const r = M.getRenderingType(); if (v && r !== 'UNINITIALIZED') di({ t: 'mappa', gira: r === 'VECTOR' }); };
+    M.addListener('renderingtype_changed', dice); M.addListener('tilesloaded', () => { v = 1; dice(); });
+  },
+  cam(d) { mostra('mappa'); if (M?.moveCamera) M.moveCamera({ center: { lat: d.lat, lng: d.lng }, zoom: d.z, heading: d.h, tilt: 0 }); },
+  // la foto della strada più vicina a un punto, girata da una parte
+  async strada(d) {
+    mostra('strada'); const n = d.n; chiesta = n; const L = await api.importLibrary('streetView'), S = V ||= new L.StreetViewService(), prova = r => S.getPanorama({ location: { lat: d.lat, lng: d.lng }, radius: r, preference: L.StreetViewPreference.NEAREST, sources: [L.StreetViewSource.GOOGLE] }).then(x => x.data);
+    let q; try { q = await prova(d.r || 22); } catch (e) { if (/DENIED|KEY/i.test(e?.code || e?.message || '')) return di({ t: 'no', che: 'chiave' }); try { q = await prova(60); } catch { if (n === chiesta) di({ t: 'vuoto', n }); return; } }
+    if (n !== chiesta) return; const o = { pano: q.location.pano, pov: { heading: d.h, pitch: 0 }, zoom: 0 };
+    if (P) { P.setPano(o.pano); P.setPov(o.pov); P.setZoom(0); } else { P = new L.StreetViewPanorama($('s'), { ...o, disableDefaultUI: true, linksControl: false, clickToGo: false, showRoadLabels: false, motionTracking: false, motionTrackingControl: false }); di({ t: 'aperta' }); P.addListener('pov_changed', () => di({ t: 'pov', h: P.getPov().heading })); }
+    di({ t: 'posto', n, lat: q.location.latLng.lat(), lng: q.location.latLng.lng(), quando: q.imageDate || '' });
+  },
+  nulla() { mostra(''); },
+};
+addEventListener('message', e => { if (e.source !== parent) return; const f = F[e.data?.t]; if (f && (api || e.data.t === 'avvia' || e.data.t === 'nulla')) Promise.resolve(f(e.data)).catch(x => di({ t: 'no', che: 'altro', x: String(x?.message || x).slice(0, 160) })); });
+di({ t: 'pagina' });
+</script></body></html>
