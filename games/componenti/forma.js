@@ -1,6 +1,6 @@
 // Disposizione dei pezzi: un albero di { o: 'H' affiancati | 'V' sovrapposti | 'E' uno dentro l'altro, p: [...] }; una foglia è un pezzo.
 import { TESSERE } from './hanzi.js';
-import { STRUTTURE, KANGXI, CINA, GIAPPONE } from './strutture.js';
+import { STRUTTURE, KANGXI, CINA, GIAPPONE, MEMORIA } from './strutture.js';
 const PIU = { 玉: '𤣩', 竹: '𥫗', 足: '𧾷', 日: '曰', 月: '⺝⺼', 手: '龵', 羊: '⺷', 人: '𠆢', 牛: '⺧', 西: '覀', 己: '已巳', 示: '⺬', 匚: '匸', 儿: '𠒆', 彐: '⺕', 耂: '⺹', 食: '𩙿' };
 export const BASE = {}, GRUPPI = {};
 for (const t of TESSERE) { const [b, ...f] = [...t]; if (f.length) { GRUPPI[b] = f; for (const x of f) BASE[x] = b; } }
@@ -26,8 +26,8 @@ export const sacco = s => (s.match(/[^HVE(),]/gu) || []).sort().join('');
 // le tradizioni di pezzi. Nelle chiavi giapponesi alcune forme sono indicate da un carattere che le contiene
 const GIA = { 化: '亻', 个: '人', 刈: '刂', 込: '辶', 尚: '小', 忙: '忄', 扎: '扌', 汁: '氵', 犯: '犭', 艾: '艹', 邦: '阝', 阡: '阝', 杰: '灬', 礼: '礻', 疔: '疒', 初: '衤', 買: '罒', 并: '丷', 乞: '𠂉', ハ: '八', マ: '龴', ヨ: '彐', '｜': '丨', ノ: '丿' }, TRATTI = new Set([...'丨丿丶亅㇒㇏乚㇉㇆𠃌㇇㇀乀乁〡⺀⺊〢𠃊𠄌𠃍㇄㇅㇈㇊㇋㇎']);
 const ins = (L, tratti) => new Set(L.map(base).filter(c => tratti || !TRATTI.has(c)));
-export const TRADIZIONI = { kangxi: ins([...KANGXI], 1), cina: ins([...CINA]), giappone: ins([...GIAPPONE].map(c => GIA[c] || c)), prima: ins(TESSERE.map(t => [...t][0])) };
-TRADIZIONI.tutte = new Set([...TRADIZIONI.kangxi, ...TRADIZIONI.cina, ...TRADIZIONI.giappone, ...TRADIZIONI.prima].filter(c => !TRATTI.has(c)));
+export const TRADIZIONI = { kangxi: ins([...KANGXI], 1), cina: ins([...CINA]), giappone: ins([...GIAPPONE].map(c => GIA[c] || c)), memoria: ins([...MEMORIA], 1), prima: ins(TESSERE.map(t => [...t][0])) };
+TRADIZIONI.tutte = new Set([...TRADIZIONI.kangxi, ...TRADIZIONI.cina, ...TRADIZIONI.giappone, ...TRADIZIONI.memoria, ...TRADIZIONI.prima].filter(c => !TRATTI.has(c)));
 // i modi di comporre un carattere con i pezzi di un insieme: prima con i più grandi, poi aprendone uno
 export function modi(c, P, max = 5) {
   const riduci = (x, prof = 0) => { if (x.o) { const p = x.p.map(y => riduci(y, prof)); return p.includes(null) ? null : { ...x, p }; } const b = base(x); if (P.has(b)) return b; if (GRUPPI[b]) return null; const S = prof < 6 && strutture(x)[0]; return S ? riduci(S, prof + 1) : null; }, O = [], gia = new Set();
