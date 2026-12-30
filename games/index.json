@@ -18888,6 +18888,41 @@
   "nato": 1798589397
  },
  {
+  "id": "lullo",
+  "order": 1337,
+  "title": "Le ruote di Lullo",
+  "family": "immaginazione",
+  "sotto": "Ragionare a mente",
+  "tags": [
+   "raimondo lullo",
+   "ramon llull",
+   "ars brevis",
+   "ars magna",
+   "arte combinatoria",
+   "filosofia",
+   "teologia",
+   "medioevo",
+   "logica",
+   "disputa",
+   "memoria"
+  ],
+  "blurb": "Nove lettere su tre cerchi che girano: l’arte del 1308 per rispondere a ogni domanda ragionando. Prima a mente, poi in una disputa.",
+  "how": [
+   "Impari l’alfabeto dell’Arte: ogni lettera, dalla B alla K, ha sei significati. Tre alla volta, finché li sai.",
+   "Giri le ruote a mente: leggi come si muovono i cerchi e dici quale lettera finisce sotto quale. Il livello sale e scende da solo.",
+   "Svuoti una camera: con le parole di due lettere formi tutte le dodici frasi possibili, senza ripeterti.",
+   "Risolvi una disputa di Lullo: sì o no, e poi quale delle tre strade lo prova davvero.",
+   "Sostieni una tesi tua: le ruote ti danno i principi, tu trovi le ragioni a mente, e ascolti anche quelle contrarie."
+  ],
+  "options": [],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "sempre": "28 dispute di Lullo, 30 questioni da sostenere e ruote sempre nuove."
+  },
+  "nato": 1798590321
+ },
+ {
   "id": "raggiera",
   "order": 1340,
   "title": "La raggiera",
