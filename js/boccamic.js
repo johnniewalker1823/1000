@@ -2,7 +2,7 @@
 import { taglia, spettro } from './bocca.js';
 const { min, max, sqrt, log2, round } = Math;
 export class Bocca {
-  // dico({ x, sr, T, fondo, stanza }) a ogni gruppo di suoni finito; vivo({ t, e, c }) a ogni pezzetto
+  // dico({ x, t0, sr, T, fondo, stanza }) a ogni gruppo di suoni finito (t0: quando comincia x, nel tempo dell'audio); vivo({ t, e, c }) a ogni pezzetto
   constructor({ dico, vivo, perso } = {}) { Object.assign(this, { dico, vivo, perso }); this.acceso = false; this.giro = 0; this.sordo = 0; }
   async accendi(x) {
     this.spegni(); const g = ++this.giro; if (!x || !navigator.mediaDevices?.getUserMedia) return 'manca'; let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } }); } catch (e) { return g !== this.giro ? 'via' : ['NotAllowedError', 'SecurityError'].includes(e.name) ? 'no' : 'manca'; }
@@ -15,13 +15,13 @@ export class Bocca {
   senti(x, t) {
     if (t < this.sordo) { this.R = []; this.att = 0; return; } let s = 0; for (const v of x) s += v * v; const e = sqrt(s / x.length), dt = x.length / this.sr; this.n++;
     if (!this.att) this.fondo = this.n < 12 ? (this.n === 1 ? e : this.fondo * .7 + e * .3) : e < this.fondo ? this.fondo * .85 + e * .15 : min(.05, this.fondo * 1.004);
-    const su = max(this.fondo * 4, .007), giu = max(this.fondo * 2, su * .35); this.R.push(x); this.tenuti += x.length;
+    const su = max(this.fondo * 4, .007), giu = max(this.fondo * 2, su * .35); this.R.push(x); this.tenuti += x.length; this.fine_ = t + dt;
     if (this.n > 12) { if (!this.att && e > su) { this.att = 1; this.zitto = 0; this.lungo = 0; this.R = this.R.slice(-8); } else if (this.att) { this.lungo += dt; if (e < giu) this.zitto += dt; else this.zitto = 0; if (this.zitto > .17 || this.lungo > 9) this.chiudi(); } }
     if (!this.att) { if (this.R.length > 30) this.R.shift(); if (this.n % 6 === 0 && this.R.length > 3 && e < su * .8) { const P = spettro(this.unisci(this.R.slice(-2)), 0, this.N); this.stanza = this.stanza ? this.stanza.map((v, i) => v * .85 + P[i] * .15) : P; } }
     if (this.vivo) { const P = spettro(x, 0, 512), df = this.sr / 512; let w = 0, c = 0, m = 0; for (let k = 1; k < 240; k++) m = max(m, P[k]); for (let k = 1; k < 240; k++) if (P[k] > m * 1e-5) { const q = sqrt(P[k]); w += q; c += q * log2(k * df); } this.vivo({ t, e, c: w ? 2 ** (c / w) : 0, dentro: this.att }); }
   }
   unisci(L) { const o = new Float32Array(L.reduce((s, v) => s + v.length, 0)); let i = 0; for (const v of L) { o.set(v, i); i += v.length; } return o; }
-  chiudi() { const x = this.unisci(this.R), k = taglia(x, this.sr, { fondo: this.fondo }); this.att = 0; this.R = []; if (k.T.length) this.dico?.({ x, sr: this.sr, T: k.T, fondo: this.fondo, stanza: this.stanza }); }
+  chiudi() { const x = this.unisci(this.R), k = taglia(x, this.sr, { fondo: this.fondo }); this.att = 0; this.R = []; if (k.T.length) this.dico?.({ x, t0: this.fine_ - x.length / this.sr, sr: this.sr, T: k.T, fondo: this.fondo, stanza: this.stanza }); }
   spegni() { this.giro++; this.acceso = false; this.R = []; this.att = 0; try { this.nodo?.port?.postMessage(0); } catch { /* già chiuso */ } for (const k of ['src', 'nodo', 'muto']) { try { this[k]?.disconnect(); } catch { /* già staccato */ } this[k] = null; } this.st?.getTracks().forEach(t => t.stop()); this.st = null; }
 }
 // risuona dei campioni; il volume si pareggia
