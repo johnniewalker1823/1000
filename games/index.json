@@ -3369,6 +3369,101 @@
   "nato": 1798473851
  },
  {
+  "id": "unabocca",
+  "order": 45,
+  "title": "Uomo orchestra",
+  "family": "musica",
+  "sotto": "Beatbox",
+  "tags": [
+   "beatbox",
+   "loop",
+   "looper",
+   "loop station",
+   "strati",
+   "bocca",
+   "voce",
+   "microfono",
+   "cassa",
+   "basso",
+   "tromba",
+   "hip hop",
+   "house",
+   "reggae",
+   "bossa nova",
+   "funk",
+   "drum and bass",
+   "registrare",
+   "comporre"
+  ],
+  "blurb": "Registri un giro sopra l’altro, cassa, basso, trombetta, fino a un pezzo intero fatto solo con la bocca.",
+  "how": [
+   "Scegli un brano da costruire, oppure il banco libero. Ogni strato è un giro che si ripete.",
+   "Tocca «Registra»: quattro colpi di metronomo, poi tocca a te per un giro intero. I segni colorati dicono dove cadono i colpi, la luce gialla dice a che battito sei.",
+   "Senza cuffie gli altri strati tacciono mentre registri, altrimenti rientrerebbero nel microfono: il tempo lo leggi. Con le cuffie accendi «Cuffie» e senti tutto. Il ritardo del telefono si corregge da solo.",
+   "Finito il giro lo senti insieme agli altri: lo tieni o lo rifai. Il telefono dice quanti colpi ci sono, se il suono è del genere giusto e quanto sei lontano dal tempo.",
+   "Tocca uno strato per il volume, per metterlo a tempo, cambiarne il tono, aggiungere eco, stanza, radio o sporco. M lo zittisce.",
+   "Alla fine «Il pezzo»: una griglia dove decidi chi suona e quando. Si ascolta intero e si salva come file."
+  ],
+  "options": [
+   {
+    "id": "apre",
+    "label": "Si apre su",
+    "values": [
+     [
+      "riprendi",
+      "Dove eri"
+     ],
+     [
+      "casa",
+      "Scelta del brano"
+     ]
+    ]
+   }
+  ],
+  "dritto": true,
+  "scorta": {
+   "sempre": "sei brani da costruire, e un banco libero senza fine"
+  },
+  "nato": 1798656702
+ },
+ {
+  "id": "unfiato",
+  "order": 46,
+  "title": "Il fiato",
+  "family": "musica",
+  "sotto": "Beatbox",
+  "tags": [
+   "beatbox",
+   "respiro",
+   "respirazione",
+   "fiato",
+   "inspirato",
+   "inward k",
+   "resistenza",
+   "bocca",
+   "voce",
+   "microfono",
+   "ritmo",
+   "sss",
+   "polmoni"
+  ],
+  "blurb": "Ritmi sempre più lunghi senza fermarsi, prendendo aria dentro i suoni.",
+  "how": [
+   "«Ritmo senza fine»: il telefono suona un giro, poi continui tu senza stacco. Le frecce celesti sono i colpi da fare prendendo aria, i pallini arancioni quelli che la buttano fuori.",
+   "Un giro è pieno se ci sono almeno tre colpi su quattro. Tre silenzi troppo lunghi e la prova finisce. Salendo di livello si respira più di rado.",
+   "Il telefono segue il tuo tempo: se rallenti un poco, ti viene dietro.",
+   "«Il soffio lungo»: una «sss» tenuta sempre alla stessa forza. «Finché reggi»: il ritmo che vuoi, e si conta quanto dura.",
+   "Il telefono non può sentire se un colpo è fatto prendendo o buttando aria: sente se ti fermi. La colonnina dell’aria è un conto fatto sul disegno, non una misura dei tuoi polmoni.",
+   "Se gira la testa, fermati e respira normalmente. Meglio tante prove corte."
+  ],
+  "options": [],
+  "dritto": true,
+  "scorta": {
+   "sempre": "i ritmi nascono sul momento, quaranta livelli"
+  },
+  "nato": 1798656702
+ },
+ {
   "id": "intruso",
   "order": 46,
   "title": "Intruso",
