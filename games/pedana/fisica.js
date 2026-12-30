@@ -13,7 +13,7 @@ function segseg(a, b, c, d) { const ps = (p, a, b) => { const dx = b[0] - a[0], 
 // le parti che colpiscono: coppie di punti dello scheletro
 export function parti(J, m, E) {
   const k = J.k, r = (m.rr || 11) * k; switch (m.con) {
-    case 'ma': return [[J.ga, J.ma, r]]; case 'mani': return [[J.ga, J.ma, r], [J.gb, J.mb, r]]; case 'arma': return J.ar ? [[J.ma, J.ar, r]] : [[J.ga, J.ma, r]]; case 'pa': return [[J.ka, J.pa, r]]; case 'pb': return [[J.kb, J.pb, r]];
+    case 'ma': return [[J.ga, J.ma, r]]; case 'mani': return [[J.ga, J.ma, r], [J.gb, J.mb, r]]; case 'arma': return J.ar ? [[J.ma, J.ar, r], [J.ga, J.ma, r * .8]] : [[J.ga, J.ma, r]]; case 'pa': return [[J.ka, J.pa, r]]; case 'pb': return [[J.kb, J.pb, r]];
     case 'gambe': case 'piedi': return [[J.ka, J.pa, r], [J.kb, J.pb, r]]; case 'testa': return [[J.sp, J.te, r]]; case 'corpo': return [[J.an, J.te, r]]; case 'coda': return J.co ? [[J.an, J.co, r]] : [[J.kb, J.pb, r]];
     case 'sfera': return [[J.an, J.sp, r]]; case 'fiato': return [[[J.te[0] + 22 * k, J.te[1] - 6 * k], [J.te[0] + 104 * k, J.te[1] - 20 * k], r]]; default: return [];
   }
@@ -39,7 +39,7 @@ export class Lotta {
     for (const p of this.pp) if (p.m) { const x = p.bx + sin(this.t * p.m[2] / 60) * p.m[0], y = p.by + sin(this.t * p.m[2] / 60 + (p.m[3] || 0)) * p.m[1]; p.dx = x - p.x0; p.dy = y - p.y; p.x0 = x; p.x1 = x + p.w; p.y = y; }
     if (this.A.passo) this.A.passo(this);
     for (const f of this.F) if (!f.fuori) { for (const b of f.buf) b.t--; f.buf = f.buf.filter(b => b.t > 0); if (f.gel > 0) { f.gel--; continue; } this.uno(f); }
-    this.colpi(); this.proiettili(); if (this.oggetti) this.nuovoOggetto(); this.cose(); for (const f of this.F) if (!f.fuori && !['attesa'].includes(f.st)) { if (abs(f.x) > FUORI.x || f.y < FUORI.giu || f.y > FUORI.su && f.ky > 3) this.cade(f); }
+    this.scosta(); this.colpi(); this.proiettili(); if (this.oggetti) this.nuovoOggetto(); this.cose(); for (const f of this.F) if (!f.fuori && !['attesa'].includes(f.st)) { if (abs(f.x) > FUORI.x || f.y < FUORI.giu || f.y > FUORI.su && f.ky > 3) this.cade(f); }
     for (const f of this.F) { f.storia.push([f.x, f.y, f.st, f.t, f.mv, f.vx + f.kx, f.vy + f.ky]); if (f.storia.length > 34) f.storia.shift(); }
     if (this.lim && this.t >= this.lim && !this.fine) this.tempoScaduto(); if (this.t % 6 === 0) for (const f of this.F) if (f.st !== 'scudo' && f.scudo < SCUDO) f.scudo = min(SCUDO, f.scudo + .75);
   }
@@ -96,7 +96,7 @@ export class Lotta {
       }
       case 'sale': { const L = f.bordo; if (!L) { this.va(f, 'aria'); break; } const u = f.t / 22, p = L.p; f.x = (L.l < 0 ? p.x0 : p.x1) + L.l * 14 * (1 - u) - L.l * 26 * u; f.y = p.y - f.E.alto * .86 * max(0, 1 - u * 1.5); f.inv = 3; if (f.t >= 22) { f.y = p.y; f.pt = p; f.bordo = null; this.va(f, 'terra'); if (f.attS) { f.attS = 0; this.parte(f, E.f); } } break; }
       case 'tiene': {
-        const v = f.tiene; f.vx *= .7; if (!v || v.st !== 'preso') { f.tiene = null; this.va(f, 'terra'); break; } v.x = f.x + f.dir * (f.E.sp + v.E.sp + 16) * f.E.s; v.y = f.y + 4; v.dir = -f.dir; if (this.prende(f, 'a', 'g')) { if (!(f.pug > 0)) { this.danno(v, 1.5, f); f.pug = 9; this.dice('colpo', { x: v.x, y: v.y + 60, f, v, d: 1, k: 'pugno' }); } } if (f.pug > 0) f.pug--;
+        const v = f.tiene; f.vx *= .7; if (!v || v.st !== 'preso') { f.tiene = null; this.va(f, 'terra'); break; } v.x = f.x + f.dir * (f.E.sp + v.E.sp + 16) * f.E.s; v.y = f.y + 4; v.dir = -f.dir; if (this.prende(f, 'a', 'g')) { if (!(f.pug > 0)) { this.danno(v, 1.5, f); f.pug = 9; this.dice('colpo', { x: v.x, y: v.y + 60, f, v, d: 1, c: 'pugno' }); } } if (f.pug > 0) f.pug--;
         const b = this.prende(f, 'S'), dx = b?.dx || c.x, dy = b?.dy || c.y; if (f.t > 7 && (abs(dx) > .55 || abs(dy) > .6 || b) || f.t > 58 + v.pct * .35) this.scaglia(f, v, dx, dy); break;
       }
       case 'preso': f.vx = f.vy = f.kx = f.ky = 0; if (!f.daChi || f.daChi.tiene !== f) this.va(f, 'aria'); break;
@@ -136,7 +136,7 @@ export class Lotta {
       const h = p.h || 80; if (f.x > p.x0 - 5 && f.x < p.x1 + 5 && y0 >= p.y - 2 - max(0, p.dy) && f.y <= p.y && vy <= p.dy + .01) { if (p.s && (f.cala > 0 || f.cmd.y < -.7 && ['aria', 'sfinito'].includes(f.st))) continue; this.tocca(f, p); return; }
       if (!p.s && f.y < p.y - 3 && f.y + f.E.alto * .8 > p.y - h) { const w = f.E.sp * f.E.s; if (f.x > p.x0 - w && f.x < p.x1 + w) { if (x0 <= p.x0 - w + 1) f.x = p.x0 - w, f.kx = -f.kx * .5; else if (x0 >= p.x1 + w - 1) f.x = p.x1 + w, f.kx = -f.kx * .5; else if (vy > 0 && y0 + f.E.alto * .8 <= p.y - h + 8) { f.y = p.y - h - f.E.alto * .8; f.vy = min(0, f.vy); f.ky = 0; } else f.x += f.x < (p.x0 + p.x1) / 2 ? -4 : 4; } }
       // ci si aggrappa al bordo cadendo, o mentre si risale
-      if (!p.s && !f.E.grande && !(f.nog > 0) && ['aria', 'sfinito', 'att'].includes(f.st) && (f.st !== 'att' || f.mv.id === 'su' && f.t > f.mv.a + 3) && f.cmd.y > -.6 && (vy < 1.5 || f.st === 'att')) for (const l of [-1, 1]) { const X = l < 0 ? p.x0 : p.x1, dx = (f.x - X) * l, dy = p.y - (f.y + f.E.alto * .86); if (dx > -4 && dx < 38 && dy > -26 && dy < 30) { const o = this.F.find(g => g.st === 'bordo' && g.bordo?.p === p && g.bordo.l === l); if (o) { if (o.t < 20) continue; this.lascia(o); } f.bordo = { p, l }; f.dir = -l; f.inv = f.bordi_ === undefined || this.t - f.bordi_ > 150 ? 32 : 0; f.bordi_ = this.t; f.salti = f.E.salti; f.risal = 1; f.schA = 1; f.pt = null; this.dice('bordo', { f }); this.va(f, 'bordo'); return; } }
+      if (!p.s && !f.E.grande && !(f.nog > 0) && ['aria', 'sfinito', 'att'].includes(f.st) && (f.st !== 'att' || f.mv.id === 'su' && f.t > f.mv.a + 3) && f.cmd.y > -.6 && (vy < 1.5 || f.st === 'att')) for (const l of [-1, 1]) { const X = l < 0 ? p.x0 : p.x1, dx = (f.x - X) * l, dy = p.y - (f.y + f.E.alto * .86); if (dx > -4 && dx < 50 && dy > -28 && dy < 44) { const o = this.F.find(g => g.st === 'bordo' && g.bordo?.p === p && g.bordo.l === l); if (o) { if (o.t < 20) continue; this.lascia(o); } f.bordo = { p, l }; f.dir = -l; f.inv = f.bordi_ === undefined || this.t - f.bordi_ > 150 ? 32 : 0; f.bordi_ = this.t; f.salti = f.E.salti; f.risal = 1; f.schA = 1; f.pt = null; this.dice('bordo', { f }); this.va(f, 'bordo'); return; } }
     }
   }
   tocca(f, p) {
@@ -147,6 +147,10 @@ export class Lotta {
   }
   // ---- colpi, parate, prese
   danno(v, d, da) { v.presi += d; if (da) { da.dati += d; if (da.sq !== v.sq) { v.dato = da; v.datoT = this.t; } } if (v.vita > 0) { v.vita = max(0, v.vita - d); if (!v.vita && !this.fine) { v.vite = 0; v.fuori = true; this.molla(v); this.dice('crolla', { f: v }); this.vinto(); } } else v.pct = min(999, v.pct + d); }
+  // i corpi hanno un ingombro: chi sta a terra uno dentro l'altro viene scostato piano, senza spingere nessuno giù dal bordo
+  scosta() {
+    const T = ['terra', 'atterra', 'scudo', 'att']; for (let i = 0; i < this.F.length; i++) for (let j = i + 1; j < this.F.length; j++) { const a = this.F[i], b = this.F[j]; if (a.fuori || b.fuori || !a.pt || a.pt !== b.pt || !T.includes(a.st) || !T.includes(b.st) || a.mv?.mv?.[0] || b.mv?.mv?.[0] || a.gel > 0 || b.gel > 0) continue; const D = (a.E.sp * a.E.s + b.E.sp * b.E.s) * 1.5, d = b.x - a.x; if (abs(d) >= D) continue; const q = (d || 1) > 0 ? 1 : -1, u = min(1.5, (D - abs(d)) * .16 + .2); for (const [f, v] of [[a, -q], [b, q]]) { if (f.E.grande) continue; const x = f.x + v * u; if (x > f.pt.x0 + 6 && x < f.pt.x1 - 6) f.x = x; } }
+  }
   colpi() {
     for (const a of this.F) { const m = a.mv; if (a.fuori || a.st !== 'att' || !m || !m.con || m.presa || a.gel > 0 || a.t <= m.a || a.t > m.a + m.b) continue; const P = parti(this.ossa(a), m, a.E); if (!P.length) continue;
       const giro = m.multi ? Math.floor((a.t - m.a - 1) / m.multi) : 0, ult = m.multi && m.ult && a.t + m.multi > m.a + m.b;
@@ -156,15 +160,15 @@ export class Lotta {
     }
   }
   // ripetere sempre lo stesso colpo lo indebolisce
-  usura(a, m) { const L = a.ultimi ||= [], n = L.filter(x => x === m.id).length; if (a.usT !== this.t && a.colpiti.size === 1) { a.usT = this.t; L.push(m.id); if (L.length > 7) L.shift(); } return max(.6, 1.05 - n * .075); }
+  usura(a, m) { const L = a.ultimi ||= [], n = L.filter(x => x === m.id).length; if (a.usT !== this.t && a.colpiti.size === 1) { a.usT = this.t; L.push(m.id); if (L.length > 7) L.shift(); } return max(.45, 1.05 - n * .1); }
   ferisce(a, v, m, h, verso, pro) {
     const dir = verso || (pro ? sign(pro.vx) || (v.x > pro.x ? 1 : -1) : m.multi || m.con === 'sfera' || m.giri ? sign(v.x - a.x) || a.dir : m.dietro ? a.dir : a.dir);
     if (v.attende && !pro) { this.dice('risponde', { f: v, x: h[0], y: h[1] }); v.dir = sign(a.x - v.x) || v.dir; v.inv = 20; const d = clamp(m.d * 1.35, 8, 26); a.gel = 16; this.gelo = 9; this.parte(v, { ...v.E.f, d, kb: 34, kg: .85, an: 42, id: 'rs', a: 3, b: 6, c: 14 }); return; }
     if (v.st === 'scudo' || v.st === 'stordito' && 0) { v.scudo -= m.d * 1.15; v.stun = round(m.d * .7 + 4); v.vx = dir * min(7, 1.5 + m.d * .28); if (!pro) a.vx -= dir * 1.2; a.gel = pro ? 0 : 4; v.gel = 4; this.dice('parata', { x: h[0], y: h[1], f: v }); if (v.scudo <= 0) this.rompe(v); return; }
-    if (m.gela && !(v.gelT > this.t)) { this.danno(v, m.d, a); if (v.fuori) return; this.molla(v); v.gelT = this.t + 260; v.dura = m.gela + v.pct * .28; v.vx = dir * 1.5; v.vy = v.pt ? 0 : 2; v.kx = v.ky = 0; this.va(v, 'gelato'); this.dice('colpo', { x: h[0], y: h[1], f: a, v, d: 5, k: 'gelo' }); return; }
-    if (v.st === 'gelato') this.dice('rompeghiaccio', { f: v }); this.danno(v, m.d, a); if (v.fuori) { this.dice('colpo', { x: h[0], y: h[1], f: a, v, d: m.d, k: m.ef || m.con, forte: 1 }); return; }
+    if (m.gela && !(v.gelT > this.t)) { this.danno(v, m.d, a); if (v.fuori) return; this.molla(v); v.gelT = this.t + 260; v.dura = m.gela + v.pct * .28; v.vx = dir * 1.5; v.vy = v.pt ? 0 : 2; v.kx = v.ky = 0; this.va(v, 'gelato'); this.dice('colpo', { x: h[0], y: h[1], f: a, v, d: 5, c: 'gelo' }); return; }
+    if (v.st === 'gelato') this.dice('rompeghiaccio', { f: v }); this.danno(v, m.d, a); if (v.fuori) { this.dice('colpo', { x: h[0], y: h[1], f: a, v, d: m.d, c: m.ef || m.con, forte: 1 }); return; }
     const lag = min(m.multi ? 3 : 13, round(m.d * .42 + 3)); if (!pro) a.gel = lag; v.gel = lag; let kb = spinta(v.pct, m.d, v.E.peso, m.kb, m.kg); const duro = v.st === 'att' && v.mv.armi && v.t > v.mv.a * .35 && v.t < v.mv.a + v.mv.b && kb < 120 || v.E.grande && kb < 1e9;
-    this.dice('colpo', { x: h[0], y: h[1], f: a, v, d: m.d, k: m.ef || m.con, forte: kb > 85, kb }); if (duro) return; this.molla(v); if (v.st === 'bordo' || v.st === 'sale') v.bordo = null; if (v.ogg && m.d > 8) this.perde(v);
+    this.dice('colpo', { x: h[0], y: h[1], f: a, v, d: m.d, c: m.ef || m.con, forte: kb > 85, kb }); if (duro) return; this.molla(v); if (v.st === 'bordo' || v.st === 'sale') v.bordo = null; if (v.ogg && m.d > 8) this.perde(v);
     // chi vola può piegare la traiettoria con la leva
     let an = m.an < 0 && v.pt ? (kb > 80 ? 80 : 60) : m.an, A = an * G2R, vx = cos(A) * dir, vy = sin(A); const px = -vy, py = vx, D = v.cmd.x * px + v.cmd.y * py; A = atan2(vy, vx) + clamp(D, -1, 1) * 18 * G2R; const s = kb * .03 * U; v.vx = 0; v.vy = 0; v.kx = cos(A) * s; v.ky = sin(A) * s; if (v.pt && v.ky > 1.2) v.pt = null; else if (v.pt) v.ky = 0;
     v.dir = -dir; v.forte = kb > 72 ? 1 : 0; v.giraV = 0; v.hs = round(kb * (m.multi && !v.forte ? .3 : .4)); this.va(v, 'male'); v.y0a = 0; if (kb > 135) this.gelo = 5;
