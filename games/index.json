@@ -18854,6 +18854,40 @@
   "nato": 1798586288
  },
  {
+  "id": "variazione",
+  "order": 1336,
+  "title": "La variazione",
+  "family": "immaginazione",
+  "sotto": "Ragionare a mente",
+  "tags": [
+   "husserl",
+   "fenomenologia",
+   "filosofia",
+   "essenza",
+   "variazione eidetica",
+   "controesempi",
+   "definizioni",
+   "concetti",
+   "pensiero",
+   "logica"
+  ],
+  "blurb": "Che cosa fa di una tazza una tazza? Tu proponi una legge, il gioco la cambia sotto i tuoi occhi finché cade o regge.",
+  "how": [
+   "Scegli una cosa: una tazza, una faccia, una promessa, una melodia. Poi scegli che cosa, secondo te, non le può mancare: è la tua prima legge.",
+   "Arriva una variazione: la tazza ha un buco, la promessa non viene mantenuta. Per te lo è ancora? Rispondi sì, no, oppure al confine.",
+   "Se il tuo giudizio e la tua legge non vanno d’accordo, uno dei due deve cambiare: togli una condizione, ne aggiungi una, o ci ripensi.",
+   "Quando la legge regge a sei variazioni di fila, tocca a te immaginarne una che la faccia cadere.",
+   "Non ci sono risposte giuste: il gioco controlla solo che tu non ti contraddica. Può anche venire fuori che una cosa non ha un confine netto."
+  ],
+  "options": [],
+  "muto": true,
+  "dritto": true,
+  "scorta": {
+   "sempre": "12 cose e 226 variazioni."
+  },
+  "nato": 1798589397
+ },
+ {
   "id": "raggiera",
   "order": 1340,
   "title": "La raggiera",
