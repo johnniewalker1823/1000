@@ -12102,7 +12102,7 @@
    "Trascina i pezzi nel riquadro per comporre un carattere che esiste davvero. Va bene anche toccare un pezzo e poi il posto.",
    "Ogni pezzo si mette a sinistra, a destra, sopra, sotto, dentro o attorno a quello che c’è già. Il bordo del riquadro vale per tutta la composizione, l’interno per un pezzo solo.",
    "Le forme diverse dello stesso pezzo, come 水 e 氵, stanno su una sola tessera. Più pezzi usi, più punti.",
-   "I pezzi vengono da più tradizioni e si scelgono nelle opzioni. Le chiavi giapponesi sono di RADKFILE (EDRDG, edrdg.org), le disposizioni delle tavole IDS di BabelStone e Mojidata."
+   "I pezzi vengono da più tradizioni e si scelgono nelle opzioni. Le chiavi giapponesi sono di RADKFILE (EDRDG, edrdg.org), le forme di Remembering the Hanzi dall’elenco di P. Ross, le disposizioni dalle tavole IDS di BabelStone e Mojidata."
   ],
   "options": [
    {
@@ -12146,6 +12146,10 @@
      [
       "tutte",
       "Tutti insieme"
+     ],
+     [
+      "memoria",
+      "Remembering the Hanzi"
      ],
      [
       "cina",
