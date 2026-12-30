@@ -2764,6 +2764,90 @@
   "nato": 1798139768
  },
  {
+  "id": "beatbox",
+  "order": 43,
+  "title": "Palestra di beatbox",
+  "family": "musica",
+  "sotto": "Beatbox",
+  "tags": [
+   "beatbox",
+   "beatboxing",
+   "bocca",
+   "voce",
+   "microfono",
+   "cassa",
+   "kick",
+   "rullante",
+   "charleston",
+   "lip bass",
+   "basso di gola",
+   "throat bass",
+   "tromba",
+   "papera",
+   "percussione vocale",
+   "suoni",
+   "timbro",
+   "analisi",
+   "livelli"
+  ],
+  "blurb": "Fai un suono con la bocca e guarda com’è fatto. Poi cambialo come vuoi tu.",
+  "how": [
+   "Accendi il microfono e fai un suono qualsiasi. Il telefono lo taglia da solo, lo disegna e ne misura le voci: attacco, coda, nota, luce, aria, ruvidità, vibrato, wah. Non c’è niente da insegnargli.",
+   "Il disegno: più è alto più è forte, più è chiaro il colore più il suono è acuto e brillante, i bordi frastagliati sono il graffio, i puntini sono il soffio, la linea scura è la nota.",
+   "Tocca una voce per sapere che cos’è, sentire com’è con poco e con tanto, e farne un obiettivo: portarla a un valore, tenerla ferma mentre cambi il resto, farla salire a gradini, farla uscire uguale otto volte.",
+   "La scuola costruisce dieci suoni a passi, dalla cassa alla voce da papera, con la bocca vista in sezione. Gli esercizi: un parametro alla volta, il ritratto, la ricetta, le trasformazioni, i limiti.",
+   "Un suono che ti piace si mette da parte: ritrovi il primo giorno accanto a oggi, e una mappa delle varianti che non hai ancora provato.",
+   "Il microfono è acceso solo quando lo accendi tu. I suoni restano nel telefono. Tieni il telefono sempre alla stessa distanza, a una spanna dalla bocca. Se la gola brucia, fermati."
+  ],
+  "options": [
+   {
+    "id": "apre",
+    "label": "Si apre su",
+    "values": [
+     [
+      "casa",
+      "Scelta"
+     ],
+     [
+      "banco",
+      "Banco libero"
+     ],
+     [
+      "scuola",
+      "Scuola"
+     ]
+    ]
+   },
+   {
+    "id": "severo",
+    "label": "Quanto è severo",
+    "values": [
+     [
+      "auto",
+      "Cresce con te"
+     ],
+     [
+      "largo",
+      "Di manica larga"
+     ],
+     [
+      "giusto",
+      "Giusto"
+     ],
+     [
+      "stretto",
+      "Severo"
+     ]
+    ]
+   }
+  ],
+  "dritto": true,
+  "scorta": {
+   "sempre": "gli esercizi nascono sul momento dai suoni che fai"
+  },
+  "nato": 1798654305
+ },
+ {
   "id": "dividi",
   "order": 44,
   "title": "Dividi il tempo",
