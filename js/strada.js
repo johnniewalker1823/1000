@@ -2,6 +2,7 @@
 import { Base, C, text, clamp } from './base.js';
 import { store } from './store.js';
 import { Levetta } from './levetta.js';
+import { motore, continuo } from './rumori.js';
 const SL = 200, VISTA = 150, CAM = 1400, CARRO = 1000, ZC = 1700; // lunghezza di un segmento, segmenti visibili, altezza camera, mezza strada, distanza dell'auto
 export { SL, CARRO, C, text, clamp };
 export const TEMI = {
@@ -56,10 +57,10 @@ export const largo = t => (VEI[t] || VEI[t.slice(0, -1)])[0];
 export class Strada extends Base {
   constructor(api, tema = 'bosco') {
     super(api); this.seg = []; this.z = 0; this.x = 0; this.v = 0; this.vmax = 11000; this.acc = 4200; this.y = 0; this.tema = TEMI[tema]; this.auto = []; this.st = 0; this.scia = 0; this.par = 0; this.colp = 0; this.salto = 0; this.vy = 0; this.pp = []; this.mio = ['sportiva', TINTE[0]]; this.sterza = 2.5; this.centr = .3; this.fuori = false; this.anello = false;
-    const c = this.A.ctx; this.mg = c.createGain(); this.mg.gain.value = 0; this.mf = c.createBiquadFilter(); this.mf.frequency.value = 500; this.mo = [0, 9].map(d => { const o = c.createOscillator(); o.type = 'sawtooth'; o.detune.value = d; o.frequency.value = 50; o.connect(this.mf); o.start(); return o; }); this.mf.connect(this.mg); this.mg.connect(this.bus);
+    
     if (api.opt.guida === 'inclina') { this.gy = e => { if (e.gamma === null) return; const a = screen.orientation?.angle ?? 0, k = a === 90 ? e.beta : a === 270 ? -e.beta : e.gamma; this.tilt = clamp(k / 24, -1, 1); }; addEventListener('deviceorientation', this.gy); }
   }
-  close() { if (this.gy) removeEventListener('deviceorientation', this.gy); this.mo.forEach(o => { try { o.stop(); } catch {} }); }
+  close() { if (this.gy) removeEventListener('deviceorientation', this.gy); this.mo?.via(); this.mo = null; }
   suonafondo(m, vol = .32) { if (!store.get('sottofondo', false)) return; const r = this.r; this.startSong(`gen:${m}:${[0, 0, 0, 0].map(() => r.int(1, 46000)).join(':')}`, { loop: true, delay: .4, count: 0 }); this.pl.out.gain.value *= vol; }
   // costruzione: tratto(quanti segmenti, curva, dislivello)
   tratto(n, cu = 0, dy = 0, o = {}) { const e = Math.max(4, Math.round(n * .3)), y0 = this.seg.at(-1)?.y || 0, m = n + 2 * e; for (let i = 0; i < m; i++) { const k = i < e ? (i / e) ** 2 : i >= e + n ? 1 - ((i - e - n) / e) ** 2 : 1, q = i / m; this.seg.push({ i: this.seg.length, c: cu * k, y: y0 + dy * (q * q * (3 - 2 * q)), og: [], w: 1, ...o }); } }
@@ -84,7 +85,12 @@ export class Strada extends Base {
     this.st += (this.volante - this.st) * Math.min(1, dt * 11); const pre = (o.presa ?? 1) * (this.salto > 0 ? .25 : 1); this.x += this.st * dt * this.sterza * Math.min(1, k * 1.5) * pre; this.x -= dt * 2 * k * k * s.c * this.centr * (o.centr ?? 1) * (this.salto > 0 ? .3 : 1); this.x = clamp(this.x, -s.w - 1.5, s.w + 1.5);
     this.fuori = Math.abs(this.x) > s.w * 1.03 || Math.abs(this.x) < (s.iso || 0); this.z += this.v * dt; if (this.anello && this.z >= this.lung) { this.z -= this.lung; this.giro_?.(); } this.par += s.c * k * dt * .55; this.colp = Math.max(0, this.colp - dt);
     if (this.salto > 0 || this.vy > 0) { this.salto += this.vy * dt; this.vy -= 5200 * dt; if (this.salto <= 0) { this.salto = 0; this.vy = 0; this.api.buzz(20); this.play('tamburo', 0, 0, .2, .5); } }
-    if (this.fuori && this.v > 2500 && !this.salto) this.polvere(1); this.mg.gain.setTargetAtTime(this.over ? 0 : .035 + k * .03, this.ct, .05); this.mf.frequency.setTargetAtTime(260 + k * 900, this.ct, .05); const mar = (k * 3.4) % 1, f = 46 + mar * 46 + k * 62; this.mo.forEach(x => x.frequency.setTargetAtTime(f, this.ct, .04)); return s;
+    if (this.fuori && this.v > 2500 && !this.salto) this.polvere(1); this.romba(k, o.freno); return s;
+  }
+  // il motore: a scoppio, con le marce e il gas che si sente; per ciò che vola, solo aria
+  romba(k, freno) {
+    const vola = this.mio[0] === 'astro'; this.mo ||= vola ? continuo('rumore', 0, 700) : motore(); if (this.over) return this.mo.set(0); const g = this.gm = (this.gm || 0) + ((freno ? 0 : k > (this.k_ || 0) + .0005 ? 1 : .35) - (this.gm || 0)) * .1; this.k_ = k;
+    if (vola) this.mo.set(.03 + k * .07 + g * .02, .5 + k * 1.6); else this.mo.set(.05 + g * .07 + k * .03, k < .02 ? .55 : .9 + ((k * 3.4) % 1) * .75 + k * .5, g);
   }
   polvere(n, c) { const t = this.tema; for (let i = 0; i < n && this.pp.length < 90; i++) this.pp.push({ x: this.W / 2 + (Math.random() < .5 ? -1 : 1) * this.pw * .4, y: this.py, vx: (Math.random() - .5) * 90 - this.st * 90, vy: -30 - Math.random() * 90, l: 1, r: 3 + Math.random() * 6, c: c || t.erba[1] }); }
   // urto con ogg o auto: true se il rettangolo del giocatore tocca

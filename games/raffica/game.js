@@ -1,6 +1,6 @@
 import { Base, clamp, text } from '../../js/base.js';
 import { font, TAU } from '../../js/util.js';
-import { rumore, continuo } from '../../js/rumori.js';
+import { rumore, continuo, motore } from '../../js/rumori.js';
 import { Mondo, NEMICI, dx, giro, L, CIMA } from './volo.js';
 import { PILOTI } from './pilota.js';
 import { TIPI, NOMI_TIPI, APRE, IMPRESE, COLORI, vuota, verifica } from './pezzi.js';
@@ -20,7 +20,7 @@ export default class extends Base {
   // ---------- partenza e fine
   parti_() {
     this.fase = 'aria'; this.off.voli++; this.api.save('officina', this.off); this.M = new Mondo(this.lv, { ...this.off.monta }, floor(random() * 1e9)); if (this.off.voli < 4) this.M.prossimo = 6; this.parti = []; this.scritte = []; this.sciaA = []; this.dita.clear(); this.nuovi = []; this.roll = 0; this.giri = 0; this.fiato = 0; this.scossa = 0; this.lento = 0; this.orologio = 0; this.detti = new Set(); this.avvisi = []; this.controllo = 1; this.lampo = 0; this.chiuso = false; this.uscita = 0; this.pilota = null;
-    this.cam.x = this.M.p.x + 60; this.cam.y = this.M.p.y; this.mot = continuo('sawtooth', 72, 520); this.vento = continuo('rumore', 0, 500); rumore('potere', .5, .7);
+    this.cam.x = this.M.p.x + 60; this.cam.y = this.M.p.y; this.mot = motore(); this.vento = continuo('rumore', 0, 500); rumore('potere', .5, .7);
   }
   // somma i conti del volo una volta sola, anche se si esce a metà
   chiudi() { if (this.chiuso || !this.M) return; this.chiuso = true; const n = verifica(this.off, this.M.s, this.M.monta, true); this.nuovi.push(...n); this.api.save('officina', this.off); }
@@ -87,7 +87,7 @@ export default class extends Base {
   vivo(dt) {
     const M = this.M, p = M.p, e = 1 - exp(-dt * 9); this.orologio += dt; this.scossa = max(0, this.scossa - dt * 1.9); this.lampo = max(0, this.lampo - dt); this.vampa = max(0, (this.vampa || 0) - dt); this.fiato = max(0, this.fiato - dt * 3); this.serieV = max(0, (this.serieV || 0) - dt); this.intero = max(0, (this.intero || 0) - dt); this.giri += dt * (6 + p.gas * 46);
     const rollio = (o, w) => { if (abs(cos(o.a)) > .25) o.verso = cos(o.a) > 0 ? 0 : PI; const v = (o.verso || 0) + clamp(w * .3, -1.1, 1.1); o.ro = (o.ro ?? v) + giro(v - (o.ro ?? v)) * e; }; rollio(p, p.w); for (const x of M.E) if (x.k === 'caccia' || x.k === 'asso') { rollio(x, x.w); if (x.k === 'asso') this.traccia(x); }
-    this.traccia(p); if (!M.giu) { const v = hypot(p.vx, p.vy); this.mot?.set(.03 + p.gas * .085, .75 + p.gas * .55 + v / 900); this.vento?.set(clamp((v - 160) / 2600, 0, .13) * (1 - p.gas * .55), .5 + v / 420); const q = p.vita / p.max; if (q < .55 && random() < dt * (60 - q * 70)) this.p({ k: q < .3 && random() < .4 ? 'fuoco' : 'fumo', x: p.x - cos(p.a) * 12, y: p.y - sin(p.a) * 12, vx: p.vx * .2, vy: p.vy * .2 - 20, r: 4 + random() * 5, l: .7, m: .7 }); }
+    this.traccia(p); if (!M.giu) { const v = hypot(p.vx, p.vy); this.mot?.set(.07 + p.gas * .16, 1 + p.gas * .6 + v / 900, p.gas); this.vento?.set(clamp((v - 160) / 2600, 0, .13) * (1 - p.gas * .55), .5 + v / 420); const q = p.vita / p.max; if (q < .55 && random() < dt * (60 - q * 70)) this.p({ k: q < .3 && random() < .4 ? 'fuoco' : 'fumo', x: p.x - cos(p.a) * 12, y: p.y - sin(p.a) * 12, vx: p.vx * .2, vy: p.vy * .2 - 20, r: 4 + random() * 5, l: .7, m: .7 }); }
     else if (random() < dt * 40) this.p({ k: random() < .5 ? 'fuoco' : 'fumo', x: p.x, y: p.y, vx: p.vx * .3, vy: p.vy * .3, r: 8 + random() * 8, l: .8, m: .8 });
     for (const o of M.rott) if (random() < dt * (NEMICI[o.k].vita > 100 ? 34 : 22)) { const l = (NEMICI[o.k].lung || 10) * .7; this.p({ k: random() < .4 ? 'fuoco' : 'fumo', x: o.x + (random() - .5) * l, y: min(-4, o.y - 6), vx: 0, vy: -40, r: 6 + random() * 9, l: .8, m: .8 }); } for (const o of M.E) if (o.max > 20 && o.vita < o.max * .5 && random() < dt * 14) this.p({ k: random() < o.vita / o.max ? 'fumo' : 'fuoco', x: o.x + (random() - .5) * (NEMICI[o.k].lung || 10) * .6, y: o.y - 22, vx: 0, vy: -46, r: 7 + random() * 7, l: .9, m: .9 });
     for (const q of M.tiri) if (q.razzo && random() < dt * 45) this.p({ k: 'fumo', x: q.x - cos(q.a) * 9, y: q.y - sin(q.a) * 9, vx: 0, vy: 0, r: 4, l: .4, m: .4 });

@@ -13,7 +13,8 @@ export class Guida {
   punto(p, q) { const c = cos(this.a), s = sin(this.a); return [this.x + c * p - s * q, this.y + s * p + c * q]; }
   // m: { st da -1 a 1, gas 0-1, freno 0-1, retro }. Torna { botto: forza } se si è toccato un muro
   passo(dt, m) {
-    const T = this.T; let ev = null; dt = min(dt, .05); const v = this.v, av = abs(v);
+    let ev = null; dt = min(dt, .05); const v = this.v, av = abs(v);
+    if (this.agile) { ev = this.passoAgile(dt, m); return ev; }
     // volante: più si va forte, meno girano le ruote; l'aiuto corregge solo quando il volante è quasi fermo e non sceglie mai una strada
     let u = max(-1, min(1, m.st || 0)); u = sign(u) * abs(u) ** 1.35; const pieno = min(TAXI.st, atan(TAXI.passo * 6.6 / max(4, v * v))); let mira = u * pieno; if (this.assist && !m.retro && v > 1.2 && abs(u) < .35) mira += this.aiuta() * (1 - abs(u) / .35);
     this.st += max(-3.8 * dt, min(3.8 * dt, mira - this.st));
@@ -23,8 +24,20 @@ export class Guida {
     const w = nv * tan(this.st) / TAXI.passo, lat = nv * w, lim = 5.6; let w2 = w; this.slitta = max(0, this.slitta - dt * 3); if (abs(lat) > lim) { w2 = w * lim / abs(lat); this.slitta = min(1, this.slitta + (abs(lat) - lim) * dt * 2.4); } if (m.freno > .9 && v > 9) this.slitta = min(1, this.slitta + dt * 2.2); this.ay += (nv * w2 - this.ay) * (1 - exp(-dt * 8)); this.w = w2;
     const rx = this.x - cos(this.a) * TAXI.dietro, ry = this.y - sin(this.a) * TAXI.dietro, am = this.a + w2 * dt / 2; this.a = giro(this.a + w2 * dt); this.x = rx + cos(am) * nv * dt + cos(this.a) * TAXI.dietro; this.y = ry + sin(am) * nv * dt + sin(this.a) * TAXI.dietro; this.km += abs(nv) * dt;
     if (this.slitta > .25 && av > 2) { const k = this.scie, d = k.length && k[k.length - 1]; if (!d || hypot(d[0] - this.x, d[1] - this.y) > .5) { k.push([this.x, this.y, this.a]); if (k.length > 160) k.splice(0, 30); } }
-    // case: si viene respinti e si perde la velocità che andava contro il muro
-    this.urto = max(0, this.urto - dt); for (let g = 0; g < 3; g++) { let k = null; for (const [p, q] of PUNTI) { const [X, Y] = this.punto(p, q), r = T.muro(X, Y, this.sotto); if (r && (!k || r.x * r.x + r.y * r.y > k.x * k.x + k.y * k.y)) k = { ...r, p, q }; } if (!k) break; const d = hypot(k.x, k.y) || 1e-6; this.respingi(k.x / d, k.y / d, min(d + .02, .6), k.p, k.q); if (!g && !ev) ev = this.colpo_; }
+    return this.muri(dt);
+  }
+  // guida da gioco di corse: il muso gira subito dove va il dito, anche quasi da fermi, così ci si rigira in una via stretta; e si torna indietro svelti
+  passoAgile(dt, m) {
+    const v = this.v, av = abs(v), u0 = max(-1, min(1, m.st || 0)), u = sign(u0) * abs(u0) ** 1.25; let a = 0; this.st += (u * TAXI.st - this.st) * (1 - exp(-dt * 13));
+    if (m.retro) a = v > .3 ? -11 : -6 * max(0, 1 + v / 5.2); else if (m.freno > 0) a = -sign(v) * 10 * m.freno; else if (m.gas > 0) a = v < -.2 ? 11 : 6.2 * m.gas * max(0, 1 - (v / 27) ** 2); else a = -sign(v) * (.5 + av * .05); if (this.suolo > 1 && av > 3) a -= sign(v) * 1.6; let nv = v + a * dt; if (!m.gas && !m.retro && (sign(nv) !== sign(v) || abs(nv) < .05)) nv = 0; this.ax += ((nv - v) / dt - this.ax) * (1 - exp(-dt * 9)); this.v = nv; this.gas = m.gas || 0; this.freno = m.freno > 0 && v > .1 || m.retro && v > .3; this.retro = !!m.retro && nv < 0;
+    let w = this.st / TAXI.st * min(2.5, 8.5 / max(1, abs(nv))) * min(1, abs(nv) / 1.5) * (nv < 0 ? -1 : 1); if (!m.retro && nv > 1.2 && abs(u) < .3) { const k = this.aiuta(); w += max(-.5, min(.5, k * nv * .38)) * (1 - abs(u) / .3); }
+    this.slitta = max(0, this.slitta - dt * 3); if (abs(u) > .8 && nv > 9 || m.freno > .9 && nv > 10) this.slitta = min(1, this.slitta + dt * 5.5); this.ay += (nv * w - this.ay) * (1 - exp(-dt * 8)); this.w = w;
+    const rx = this.x - cos(this.a) * TAXI.dietro * .6, ry = this.y - sin(this.a) * TAXI.dietro * .6, am = this.a + w * dt / 2; this.a = giro(this.a + w * dt); this.x = rx + cos(am) * nv * dt + cos(this.a) * TAXI.dietro * .6; this.y = ry + sin(am) * nv * dt + sin(this.a) * TAXI.dietro * .6; this.km += abs(nv) * dt;
+    if (this.slitta > .25 && av > 2) { const k = this.scie, d = k.length && k[k.length - 1]; if (!d || hypot(d[0] - this.x, d[1] - this.y) > .5) { k.push([this.x, this.y, this.a]); if (k.length > 160) k.splice(0, 30); } } return this.muri(dt);
+  }
+  // case: si viene respinti e si perde la velocità che andava contro il muro
+  muri(dt) {
+    const T = this.T, K = this.corpo || 1; let ev = null; this.urto = max(0, this.urto - dt); for (let g = 0; g < 3; g++) { let k = null; for (const [p0, q0] of PUNTI) { const p = p0 * K, q = q0 * K, [X, Y] = this.punto(p, q), r = T.muro(X, Y, this.sotto); if (r && (!k || r.x * r.x + r.y * r.y > k.x * k.x + k.y * k.y)) k = { ...r, p, q }; } if (!k) break; const d = hypot(k.x, k.y) || 1e-6; this.respingi(k.x / d, k.y / d, min(d + .02, .6), k.p, k.q); if (!g && !ev) ev = this.colpo_; }
     this.ruote = 0; let fuori = 0; for (const [p, q] of RUOTE) { const [X, Y] = this.punto(p, q); if (T.bordo(X, Y, this.sotto) > .32) fuori++; } this.fuori = fuori; this.suolo = fuori > 1 ? 2 : 0; this.aggancia(dt); return ev;
   }
   // spinta fuori da un ostacolo, lungo (nx, ny), nel punto p, q dell'auto

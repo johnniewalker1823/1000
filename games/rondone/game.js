@@ -1,6 +1,6 @@
 import { Base, clamp, text } from '../../js/base.js';
 import { font, TAU } from '../../js/util.js';
-import { rumore, continuo } from '../../js/rumori.js';
+import { rumore, continuo, motore } from '../../js/rumori.js';
 import { Volo, posa, rotta, NEM, LIV, TERRA, PASSO } from './volo.js';
 import { MONDI, mondo } from './mondi.js';
 import { PILOTI } from './pilota.js';
@@ -32,7 +32,7 @@ export default class extends Base {
   }
   parte(ripresa) { this.dest = ripresa?.id || MONDI[this.scelto].id; this.ripresa = ripresa; for (const k in this.cieli) if (!mondo(this.dest).tratti.some(t => t.posto === k)) { this.T?.via(this.cieli[k].t); delete this.cieli[k]; } this.fase = 'arrivo'; this.t0 = null; this.pronto = 0; }
   decolla() {
-    const p = this.P, r = this.ripresa; this.V = new Volo(this.dest, this.lv, r || { energia: p.energia, scudo: p.scudo, punti: p.punti, stat: p.stat, t: p.t, seme: 1 + p.fatti.length }); this.ripresa = null; this.fase = 'volo'; this.svuota(); this.fx3 = []; this.avvisi = []; this.velo = 1; this.colV = [1, 1, 1]; this.tt = 0; this.cadeT = 0; this.pil = PILOTI.bravo(5); this.man = 0; this.nomeT = 0; this.salvaT = 0; this.mot = continuo('sawtooth', 58, 420); this.vento = continuo('rumore', 0, 700); this.dita.clear();
+    const p = this.P, r = this.ripresa; this.V = new Volo(this.dest, this.lv, r || { energia: p.energia, scudo: p.scudo, punti: p.punti, stat: p.stat, t: p.t, seme: 1 + p.fatti.length }); this.ripresa = null; this.fase = 'volo'; this.svuota(); this.fx3 = []; this.avvisi = []; this.velo = 1; this.colV = [1, 1, 1]; this.tt = 0; this.cadeT = 0; this.pil = PILOTI.bravo(5); this.man = 0; this.nomeT = 0; this.salvaT = 0; this.mot = motore(); this.vento = continuo('rumore', 0, 700); this.dita.clear();
   }
   svuota() { for (const m of this.pz.values()) this.T.butta(m); this.pz.clear(); }
   pezzi(tutti) { const V = this.V, a = floor((V.s - 70) / PEZZO), b = a + quanti(V.tr); let n = 0; for (const [k, m] of this.pz) if (k < a || k > b + 1) { this.T.butta(m); this.pz.delete(k); } for (let k = a; k <= b && n < (tutti ? 99 : 1); k++) if (!this.pz.has(k)) { const q = monta(V, k); this.pz.set(k, q ? this.T.mesh(q) : null); n++; } }
@@ -77,7 +77,7 @@ export default class extends Base {
     this.begin(now, NOTTE); const g = this.g, W = this.W, H = this.H, dt = this.dt; if (this.over) return;
     if (this.fase === 'mappa') return this.mappa(); if (this.fase === 'arrivo') return this.arrivo();
     this.scossa = max(0, this.scossa - dt * 2.2); this.rosso = max(0, (this.rosso || 0) - dt * 2.4); this.bolla = max(0, (this.bolla || 0) - dt * 2.6); if (this.luceB) this.luceB.l -= dt * 2.6; for (const a of this.avvisi) a.l -= dt; this.avvisi = this.avvisi.filter(a => a.l > 0);
-    if (this.fase === 'volo') { const V = this.V, I = this.comandi(); let r = dt; while (r > 0 && !V.esito) { const h = min(r, 1 / 58); V.passo(h, I); I.dx = I.dy = 0; I.missili = false; r -= h; this.eventi(); if (this.fase !== 'volo') break; } this.score = V.punti; this.tt += dt; this.nomeT -= dt; if ((this.salvaT += dt) > 3) { this.salvaT = 0; this.tieni(); } this.mot?.set(.05 + .035 * (V.v / 500), .7 + V.v / 420); this.vento?.set(.05 + V.v / 5200, .5 + V.v / 420); }
+    if (this.fase === 'volo') { const V = this.V, I = this.comandi(); let r = dt; while (r > 0 && !V.esito) { const h = min(r, 1 / 58); V.passo(h, I); I.dx = I.dy = 0; I.missili = false; r -= h; this.eventi(); if (this.fase !== 'volo') break; } this.score = V.punti; this.tt += dt; this.nomeT -= dt; if ((this.salvaT += dt) > 3) { this.salvaT = 0; this.tieni(); } this.mot?.set(.09 + .07 * (V.v / 500), .9 + V.v / 420, .3); this.vento?.set(.05 + V.v / 5200, .5 + V.v / 420); }
     if (this.fase === 'cade') { this.cadeT += dt; if (random() < dt * 9) this.boom(6 + random() * 8, this.V.x + (random() - .5) * 8, this.V.y - this.cadeT * 6, 4); if (this.cadeT > 2.3) return this.chiudi(false); }
     if (this.fase === 'esito') { this.uscita(); this.velaSu(dt); return this.esito(); }
     this.pezzi(); this.scena(dt); this.velaSu(dt); this.cruscotto();

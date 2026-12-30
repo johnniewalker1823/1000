@@ -14,3 +14,16 @@ export function rumore(k, v = 1, alt = 1, lato = 0) {
 }
 // suono continuo (motore, vento, raggio): restituisce { set(volume, tono), via() }
 export function continuo(forma = 'sawtooth', f = 80, filtro = 600) { const x = audio.ctx; if (!x?.createOscillator) return { set() { }, via() { } }; try { const b = audio.bus(1), o = forma === 'rumore' ? noise(x) : x.createOscillator(), g = x.createGain(), q = x.createBiquadFilter(); if (forma !== 'rumore') { o.type = forma; o.frequency.value = f; } q.type = 'lowpass'; q.frequency.value = filtro; g.gain.value = 0; o.connect(q); q.connect(g); g.connect(b); o.start(); return { set(v, k = 1) { g.gain.setTargetAtTime(v, x.currentTime, .05); if (o.frequency) o.frequency.setTargetAtTime(f * k, x.currentTime, .05); else q.frequency.setTargetAtTime(filtro * k, x.currentTime, .05); }, via() { try { g.gain.setTargetAtTime(0, x.currentTime, .05); o.stop(x.currentTime + .3); setTimeout(() => b.disconnect(), 400); } catch { } } }; } catch { return { set() { }, via() { } }; } }
+// il ciclo di un motore a scoppio: tanti piccoli colpi, uno per ogni cilindro, mai due uguali. Il tono lo dà quanto corrono i colpi, non una nota fissa
+export function scoppi(rate, giri = 12, cil = 4) {
+  const T = Math.round(rate / 60), n = T * giri * cil, d = new Float32Array(n); let u = 7; const rnd = () => (u = u * 16807 % 2147483647) / 2147483647, forza = [1, .82, .93, .76, .97, .8]; let lp = 0;
+  for (let k = 0; k < giri * cil; k++) { const a = forza[k % cil] * (.86 + rnd() * .28), f = 88 + rnd() * 14, da = k * T + Math.round((rnd() - .5) * T * .07); for (let i = 0; i < T * 3; i++) { const t = i / rate; lp += (rnd() * 2 - 1 - lp) * .35; d[(da + i + n) % n] += a * (Math.sin(2 * Math.PI * f * t) * Math.exp(-t * 95) + Math.sin(2 * Math.PI * f * 2.7 * t) * .4 * Math.exp(-t * 170) + lp * .9 * Math.exp(-t * 150)) * Math.min(1, t * 1500); } }
+  let m = 0; for (const x of d) m = Math.max(m, Math.abs(x)); for (let i = 0; i < n; i++) d[i] /= m; return d;
+}
+let sc; // set(volume, regime: 1 = 1800 giri al minuto, gas 0-1); via()
+export function motore() {
+  const x = audio.ctx; if (!x?.createBufferSource) return { set() { }, via() { } }; try {
+    if (!sc) { const d = scoppi(x.sampleRate); sc = x.createBuffer(1, d.length, x.sampleRate); sc.getChannelData(0).set(d); } const b = audio.bus(1), s = x.createBufferSource(), f = x.createBiquadFilter(), g = x.createGain(); s.buffer = sc; s.loop = true; f.type = 'lowpass'; f.frequency.value = 500; f.Q.value = .5; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(b); s.start();
+    return { set(v, k = 1, gas = 0) { const t = x.currentTime; g.gain.setTargetAtTime(v, t, .07); s.playbackRate.setTargetAtTime(Math.max(.2, k), t, .06); f.frequency.setTargetAtTime(420 + k * 420 + gas * 1500, t, .06); }, via() { try { g.gain.setTargetAtTime(0, x.currentTime, .05); s.stop(x.currentTime + .3); setTimeout(() => b.disconnect(), 400); } catch { } } };
+  } catch { return { set() { }, via() { } }; }
+}

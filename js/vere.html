@@ -3,15 +3,23 @@
 <!-- Pagina chiusa in una cornice senza accesso all'app (js/vere.js): qui dentro girano le foto di Google, che non possono leggere salvataggi e chiavi. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob: https://maps.googleapis.com https://maps.gstatic.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.googleusercontent.com https://*.ggpht.com; connect-src data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com; worker-src blob:; frame-src https://*.google.com">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#0d2526}#m,#s{position:absolute;inset:0;visibility:hidden}#m.on,#s.on{visibility:visible}</style></head>
-<body><div id="m"></div><div id="s"></div>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0d2526}#m,#s{position:absolute;inset:0;visibility:hidden}#m.on,#s.on{visibility:visible}#c{position:absolute;left:0;right:0;bottom:0;height:22px;font:12px/22px Roboto,Arial,sans-serif;color:#fff;background:#000a;padding:0 8px;white-space:nowrap;overflow:hidden;display:none}#c b{font-size:14px;margin-right:8px}#c.on{display:block}</style></head>
+<body><div id="m"></div><div id="s"></div><div id="c"><b>Google Maps</b><span></span></div>
 <script>
 let M, P, V, api, ultimo = 0, chiesta = 0;
 const $ = i => document.getElementById(i), di = o => parent.postMessage({ vere: 1, ...o }, '*');
-const mostra = q => { $('m').className = q === 'mappa' ? 'on' : ''; $('s').className = q === 'strada' ? 'on' : ''; };
+const mostra = q => { if (q !== 'mappa') $('c').className = ''; $('m').className = q === 'mappa' ? 'on' : ''; $('s').className = q === 'strada' ? 'on' : ''; };
 window.gm_authFailure = () => di({ t: 'no', che: 'chiave' });
 // se Google mostra il suo riquadro d'errore, per qualunque motivo, non deve restare davanti a chi gioca: si torna al disegno
 new MutationObserver((_, o) => { if (document.querySelector('.dismissButton,.gm-err-container')) { o.disconnect(); di({ t: 'no', che: 'chiave' }); } }).observe(document.body, { childList: true, subtree: true });
+// la mappa a tasselli sa stare solo con il nord in alto: per farla girare con il taxi si gira tutto il riquadro, più grande di quel che si vede.
+// Il nome di Google e di chi ha fatto le foto girerebbe con lei: si riscrive dritto, in fondo.
+let gira = true, detta = 0;
+function tonda(h) {
+  const m = $('m'), l = Math.ceil(Math.hypot(innerWidth, innerHeight)) + 4; if (m.lato !== l + ',' + innerWidth) { m.lato = l + ',' + innerWidth; Object.assign(m.style, { inset: 'auto', width: l + 'px', height: l + 'px', left: (innerWidth - l) / 2 + 'px', top: (innerHeight - l) / 2 + 'px', willChange: 'transform' }); }
+  m.style.transform = `rotate(${-h}deg)`; $('c').className = 'on'; const t = performance.now(); if (t - detta > 1500) { detta = t; const q = [...m.querySelectorAll('.gm-style-cc span')].map(x => x.textContent.trim()).filter(x => x.includes('©') || /20\d\d/.test(x)).sort((a, b) => b.length - a.length)[0]; if (q) $('c').lastChild.textContent = q; }
+}
+function dritta() { const m = $('m'); if (!m.lato) return; m.lato = 0; m.removeAttribute('style'); $('c').className = ''; }
 const F = {
   avvia({ k }) {
     if (api) return; window.pronta = () => { api = google.maps; di({ t: 'api' }); };
@@ -21,10 +29,10 @@ const F = {
   async mappa(d) {
     mostra('mappa'); if (M) return F.cam(d); M = 1; const { Map, RenderingType } = await api.importLibrary('maps');
     M = new Map($('m'), { center: { lat: d.lat, lng: d.lng }, zoom: d.z, heading: d.h, tilt: 0, mapTypeId: 'satellite', renderingType: RenderingType.VECTOR, isFractionalZoomEnabled: true, disableDefaultUI: true, keyboardShortcuts: false, clickableIcons: false, gestureHandling: 'none', maxZoom: 22, backgroundColor: '#3c3f3a' });
-    let v = 0; const dice = () => { const r = M.getRenderingType(); if (v && r !== 'UNINITIALIZED') di({ t: 'mappa', gira: r === 'VECTOR' }); };
+    let v = 0; const dice = () => { const r = M.getRenderingType(); if (v && r !== 'UNINITIALIZED') { gira = r === 'VECTOR'; if (gira) dritta(); di({ t: 'mappa', gira }); } };
     M.addListener('renderingtype_changed', dice); M.addListener('tilesloaded', () => { v = 1; dice(); });
   },
-  cam(d) { mostra('mappa'); if (M?.moveCamera) M.moveCamera({ center: { lat: d.lat, lng: d.lng }, zoom: d.z, heading: d.h, tilt: 0 }); },
+  cam(d) { mostra('mappa'); if (!M?.moveCamera) return; if (gira) M.moveCamera({ center: { lat: d.lat, lng: d.lng }, zoom: d.z, heading: d.h, tilt: 0 }); else { tonda(d.h); M.moveCamera({ center: { lat: d.lat, lng: d.lng }, zoom: d.z }); } },
   // la foto della strada più vicina a un punto, girata da una parte
   async strada(d) {
     mostra('strada'); const n = d.n; chiesta = n; const L = await api.importLibrary('streetView'), S = V ||= new L.StreetViewService(), prova = r => S.getPanorama({ location: { lat: d.lat, lng: d.lng }, radius: r, preference: L.StreetViewPreference.NEAREST, sources: [L.StreetViewSource.GOOGLE] }).then(x => x.data);

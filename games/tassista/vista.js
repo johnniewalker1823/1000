@@ -37,7 +37,7 @@ export class Vista {
   // lo sguardo segue il muso con un po' di ritardo e guarda dentro la curva
   segui(G, dt) { if (this.ferma) return; const w = G.a + clamp(G.w || 0, -1, 1) * .16; this.a = this.a === undefined || dt > 1 ? w : giro(this.a + giro(w - this.a) * (1 - exp(-dt * 5.5))); }
   // metri davanti, metri a destra, altezza → schermo
-  pr(f, l, z = 0) { if (this.piombo) { const q = this.q, k = this.k0; q[0] = this.cx + l * k; q[1] = this.cy - (f + z * .3) * k; q[2] = k; return q; } const d = this.k0 * this.D / (this.D + f * CT - z * ST), q = this.q; q[0] = this.cx + l * d; q[1] = this.cy - (f * ST + z * CT) * d; q[2] = d; return q; }
+  pr(f, l, z = 0) { if (this.piombo) { const q = this.q, k = this.k0; q[0] = this.cx + l * k; q[1] = this.cy - (f + z * .14) * k; q[2] = k; return q; } const d = this.k0 * this.D / (this.D + f * CT - z * ST), q = this.q; q[0] = this.cx + l * d; q[1] = this.cy - (f * ST + z * CT) * d; q[2] = d; return q; }
   fl(x, y) { const dx = x - this.x, dy = y - this.y; return [dx * this.co + dy * this.si, -dx * this.si + dy * this.co]; }
   sch(x, y, z = 0) { const [f, l] = this.fl(x, y); if (f < (this.ferma ? -60 : -20)) return [-999, -999]; const q = this.pr(f, l, z); return [q[0], q[1]]; }
   metà(f) { return this.piombo ? this.W / 2 / this.k0 :  this.W / 2 / (this.k0 * this.D / (this.D + f * CT)); }
@@ -127,12 +127,12 @@ export class Vista {
     const dietro = cos(a) > -.15, zf = .62; if (dietro) for (const q of [-h * .72, h * .72]) this.lampo(g, f, l, a, -L, q, zf, .17, fr ? '#ff4433' : '#9a2a22'); if (cos(a) < .3) for (const q of [-h * .7, h * .7]) this.lampo(g, f, l, a, L, q, zf, .18, '#fff3c4'); const fre = A.fermo === 1 ? [-1, 1] : A.fr ? [A.fr] : []; if (lamp) for (const s of fre) for (const p of [-L, L]) this.lampo(g, f, l, a, p, s * h * .92, zf + .05, .2, '#ffa51f'); g.globalAlpha = 1;
   }
   taxi(g, G, o) {
-    const a = giro(G.a - this.a), ro = clamp(-(G.ay || 0) * .012, -.075, .075), be = clamp((G.ax || 0) * .0075, -.06, .045), col = [250, 249, 244], w = (p0, p1, h, z0, z1, c, ...r) => this.scatola(g, 0, 0, a, p0, p1, h, z0, z1, c, ro, be, ...r); this.ombra(g, G.x, G.y, G.a, 2.35, 1.02);
+    const a = giro(G.a - this.a), ro = clamp(-(G.ay || 0) * .012, -.075, .075), be = clamp((G.ax || 0) * .0075, -.06, .045), col = [250, 249, 244], K = G.mis || 1, w = (p0, p1, h, z0, z1, c, ...r) => this.scatola(g, 0, 0, a, p0 * K, p1 * K, h * K, z0 * K, z1 * K, c, ro, be, ...r.map(v => v * K)), lam = (p, q, z, ...r) => this.lampo(g, 0, 0, a, p * K, q * K, z * K, ...r); this.ombra(g, G.x, G.y, G.a, 2.35 * K, 1.02 * K);
     // ruote davanti girate
-    for (const q of [-.8, .8]) for (const p of [1.4, -1.2]) { const c = cos(a), s = sin(a); this.scatola(g, c * p - s * q, s * p + c * q, a + (p > 0 ? G.st || 0 : 0), -.34, .34, .13, 0, .5, [28, 30, 34]); }
+    for (const q of [-.8 * K, .8 * K]) for (const p of [1.4 * K, -1.2 * K]) { const c = cos(a), s = sin(a); this.scatola(g, c * p - s * q, s * p + c * q, a + (p > 0 ? G.st || 0 : 0), -.34 * K, .34 * K, .13 * K, 0, .5 * K, [28, 30, 34]); }
     w(-2.2, 2.2, .88, .16, .34, [40, 42, 46]); w(-2.25, 2.25, .92, .3, .84, col, .88); w(-1.75, .95, .85, .84, 1.4, [58, 72, 86], .67, -1.3, .25); w(-1.3, .25, .67, 1.38, 1.45, col); w(-.62, -.3, .34, 1.45, 1.66, [255, 194, 51]);
-    const lamp = (this.t * 2.6 % 1) < .55, z = .62; for (const q of [-.68, .68]) this.lampo(g, 0, 0, a, -2.25, q, z, G.freno ? .25 : .19, G.freno ? '#ff3b2a' : '#9d2b20', be, ro); if (G.retro) this.lampo(g, 0, 0, a, -2.25, .3, z, .14, '#ffffff', be, ro); if (cos(a) < .5) for (const q of [-.66, .66]) this.lampo(g, 0, 0, a, 2.25, q, z, .17, '#fff3c4', be, ro); if (o.freccia && lamp) for (const p of [-2.2, 2.2]) this.lampo(g, 0, 0, a, p, o.freccia * .86, z + .06, .22, '#ffa51f', be, ro);
-    if (G.slitta > .25) { g.globalAlpha = min(.5, G.slitta * .5); for (const q of [-.8, .8]) this.lampo(g, 0, 0, a, -1.8, q, .1, .5 + .3 * sin(this.t * 40 + q), '#e9e4da'); g.globalAlpha = 1; }
+    const lamp = (this.t * 2.6 % 1) < .55, z = .62; for (const q of [-.68, .68]) lam(-2.25, q, z, G.freno ? .25 : .19, G.freno ? '#ff3b2a' : '#9d2b20', be, ro); if (G.retro) lam(-2.25, .3, z, .14, '#ffffff', be, ro); if (cos(a) < .5) for (const q of [-.66, .66]) lam(2.25, q, z, .17, '#fff3c4', be, ro); if (o.freccia && lamp) for (const p of [-2.2, 2.2]) lam(p, o.freccia * .86, z + .06, .22, '#ffa51f', be, ro);
+    if (G.slitta > .25) { g.globalAlpha = min(.5, G.slitta * .5); for (const q of [-.8, .8]) lam(-1.8, q, .1, .5 + .3 * sin(this.t * 40 + q), '#e9e4da'); g.globalAlpha = 1; }
   }
   // ---------- persone: di lato, con le gambe di js/passo.js
   persona(g, p, f, l, dt) {

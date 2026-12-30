@@ -1,6 +1,7 @@
 // Corse viste dall'alto: circuito chiuso, fisica con derapata, scie, avversari che seguono la linea.
 import { Base, C, text, clamp } from './base.js';
 import { store } from './store.js';
+import { motore } from './rumori.js';
 export { C, text, clamp };
 const mod = (a, n) => ((a % n) + n) % n;
 // linea chiusa morbida per i punti dati, un campione ogni `passo` unità
@@ -16,10 +17,10 @@ export function autina(g, x, y, a, u, c, o = {}) {
   g.fillStyle = c; g.beginPath(); g.roundRect(-1, -.48, 2, .96, .22); g.fill(); g.fillStyle = '#1b2a36'; g.beginPath(); g.roundRect(-.5, -.38, .92, .76, .16); g.fill(); g.fillStyle = c; g.fillRect(-.36, -.32, .5, .64); if (o.riga) { g.fillStyle = o.riga; g.fillRect(-1, -.09, .5, .18); g.fillRect(-.36, -.09, .5, .18); g.fillRect(.42, -.09, .56, .18); } g.fillStyle = '#fff3c4'; g.fillRect(.86, -.4, .12, .2); g.fillRect(.86, .2, .12, .2); g.fillStyle = '#ff4a3a'; g.fillRect(-1, -.4, .1, .2); g.fillRect(-1, .2, .1, .2); if (o.lampi !== undefined) { g.fillStyle = o.lampi ? '#ff3a3a' : '#701818'; g.fillRect(-.24, -.32, .2, .3); g.fillStyle = o.lampi ? '#18306a' : '#4a8aff'; g.fillRect(-.24, .02, .2, .3); } g.restore();
 }
 export class Pista extends Base {
-  constructor(api) { super(api); this.cx = 0; this.cy = 0; this.zoom = 1; this.segni = []; const c = this.A.ctx; this.mg = c.createGain(); this.mg.gain.value = 0; const f = c.createBiquadFilter(); f.frequency.value = 700; this.mo = c.createOscillator(); this.mo.type = 'sawtooth'; this.mo.frequency.value = 60; this.mo.connect(f); f.connect(this.mg); this.mg.connect(this.bus); this.mo.start(); if (api.opt.guida === 'inclina') { this.gy = e => { if (e.gamma === null) return; const a = screen.orientation?.angle ?? 0; this.tilt = clamp((a === 90 ? e.beta : a === 270 ? -e.beta : e.gamma) / 24, -1, 1); }; addEventListener('deviceorientation', this.gy); } }
-  close() { if (this.gy) removeEventListener('deviceorientation', this.gy); try { this.mo.stop(); } catch {} }
+  constructor(api) { super(api); this.cx = 0; this.cy = 0; this.zoom = 1; this.segni = []; this.mo = motore(); if (api.opt.guida === 'inclina') { this.gy = e => { if (e.gamma === null) return; const a = screen.orientation?.angle ?? 0; this.tilt = clamp((a === 90 ? e.beta : a === 270 ? -e.beta : e.gamma) / 24, -1, 1); }; addEventListener('deviceorientation', this.gy); } }
+  close() { if (this.gy) removeEventListener('deviceorientation', this.gy); this.mo.via(); }
   suonafondo(m, vol = .32) { if (!store.get('sottofondo', false)) return; const r = this.r; this.startSong(`gen:${m}:${[0, 0, 0, 0].map(() => r.int(1, 46000)).join(':')}`, { loop: true, delay: .4, count: 0 }); this.pl.out.gain.value *= vol; }
-  motore(k, su = true) { this.mg.gain.setTargetAtTime(su && !this.over ? .022 + k * .02 : 0, this.ct, .06); this.mo.frequency.setTargetAtTime(50 + ((k * 3) % 1) * 45 + k * 70, this.ct, .05); }
+  motore(k, su = true) { const su_ = su && !this.over, g = k > (this.k_ || 0) - .001 && k > .02 ? 1 : 0; this.gm = (this.gm || 0) + (g - (this.gm || 0)) * .12; this.k_ = k; this.mo.set(su_ ? .05 + this.gm * .07 + k * .03 : 0, k < .02 ? .55 : .9 + ((k * 3.4) % 1) * .75 + k * .5, this.gm); }
   // «dito»: l'auto va dove punta il dito sullo schermo; «volante»: destra e sinistra viste da chi guida
   get punta() { return this.api.opt.guida === undefined || this.api.opt.guida === 'dito'; }
   touch(p) { this.dito = p.id; this.dx0 = p.x; this.dy0 = p.y; this.dx = this.dy = 0; }
@@ -31,7 +32,7 @@ export class Pista extends Base {
   get volante() { if (this.bot !== undefined) return this.bot; if (this.now < this.kt) return this.kx; if (this.punta && this.dito != null) { const m = this.mia; return m && Math.hypot(this.dx, this.dy) > .22 ? clamp(dang(m.a, Math.atan2(this.dy, this.dx)) * 2.6, -1, 1) : 0; } return clamp((this.dito != null ? this.dx : 0) * 1.15 + (this.tilt || 0), -1, 1); }
   // un'auto: x,y,a direzione; vx,vy velocità; la componente laterale si smorza con l'aderenza
   fisica(c, dt, { st = 0, gas = 1, max = 260, acc = 260, presa = 5, giro = 3.1, attr = .6 }) {
-    const ca = Math.cos(c.a), sa = Math.sin(c.a); let vf = c.vx * ca + c.vy * sa, vl = -c.vx * sa + c.vy * ca; const k = clamp(Math.abs(vf) / 120, 0, 1); c.a += st * giro * k * dt * (vf < 0 ? -1 : 1) * (1 - clamp(vf / 900, 0, .35)); if (gas > 0) vf += acc * gas * dt * Math.max(0, 1 - vf / max); else vf += gas * 420 * dt; vf -= vf * attr * dt * (vf > max ? 2 : .15); if (gas <= 0 && vf < -60) vf = -60; vl *= Math.exp(-presa * dt); c.lat = vl; c.vf = vf; const cb = Math.cos(c.a), sb = Math.sin(c.a), cm = (ca + cb) / 2, sm = (sa + sb) / 2; c.vx = cm * vf - sm * vl; c.vy = sm * vf + cm * vl; c.x += c.vx * dt; c.y += c.vy * dt; c.st = st;
+    const ca = Math.cos(c.a), sa = Math.sin(c.a); let vf = c.vx * ca + c.vy * sa, vl = -c.vx * sa + c.vy * ca; const k = Math.max(clamp(Math.abs(vf) / 120, 0, 1), this.punta && c === this.mia && this.dito != null && gas > 0 ? .5 : 0); /* chi gioca si rigira anche da fermo, col muso contro un muro */ c.a += st * giro * k * dt * (vf < 0 ? -1 : 1) * (1 - clamp(vf / 900, 0, .35)); if (gas > 0) vf += acc * gas * dt * Math.max(0, 1 - vf / max); else vf += gas * 420 * dt; vf -= vf * attr * dt * (vf > max ? 2 : .15); if (gas <= 0 && vf < -60) vf = -60; vl *= Math.exp(-presa * dt); c.lat = vl; c.vf = vf; const cb = Math.cos(c.a), sb = Math.sin(c.a), cm = (ca + cb) / 2, sm = (sa + sb) / 2; c.vx = cm * vf - sm * vl; c.vy = sm * vf + cm * vl; c.x += c.vx * dt; c.y += c.vy * dt; c.st = st;
   }
   // punto della linea più vicino, cercato vicino all'ultimo noto
   vicino(c, L = this.L) { let b = c.i ?? 0, bd = 1e9; const n = L.length, da = c.i === undefined ? 0 : -14, a = c.i === undefined ? n : 26; for (let k = da; k < a; k++) { const i = mod((c.i ?? 0) + k, n), d = (L[i].x - c.x) ** 2 + (L[i].y - c.y) ** 2; if (d < bd) { bd = d; b = i; } } if (c.i !== undefined) { const q = dgiro(c.i, b, n); c.pr = (c.pr || 0) + q; } c.i = b; c.d = Math.sqrt(bd); return c.d; }
