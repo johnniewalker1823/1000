@@ -18,7 +18,7 @@ export default class extends BoccaGioco {
   // il telefono suona un giro, e chi gioca entra subito dopo, senza stacco
   async a_via() {
     const s = this.s; if (!this.mic.acceso) { await super.a_mic(); if (this.over || !this.mic.acceso) return; } s.es = null; s.msg = ''; this.at = new Attacchi(); this.V = []; this.buco = -9;
-    if (s.modo === 'ritmo') { s.fase = 'senti'; this.t0 = this.orol + .1; this.suona(this.audio.x, this.audio.sr); const D = s.f.n16 * s.f.passo; this.t0 = this.orol + .03; this.mic.sordo = this.t0 + D - .06; this.seg = new Seguace(s.f, this.t0 + D); this.fila = []; } else { s.fase = 'fai'; this.t0 = null; this.ult = null; this.V0 = this.orol; } this.disegna();
+    if (s.modo === 'ritmo') { s.fase = 'senti'; this.t0 = this.orol + .1; this.suona(this.audio.x, this.audio.sr); const D = s.f.n16 * s.f.passo; this.t0 = this.orol + .03; this.mic.sordo = this.t0 + D - .06 + min(.35, this.A.ctx?.outputLatency || 0); this.seg = new Seguace(s.f, this.t0 + D); this.fila = []; } else { s.fase = 'fai'; this.t0 = null; this.ult = null; this.V0 = this.orol; } this.disegna();
   }
   sente(v) {
     const s = this.s; if (s.fase !== 'senti' && s.fase !== 'fai') return; const t = this.at.metti(v);
@@ -43,14 +43,14 @@ export default class extends BoccaGioco {
     if (s.fase === 'senti') t = '<b>Ascolta un giro.</b><span>Poi entri tu, senza stacco.</span>'; else if (s.fase === 'fai') t = R ? '<b style="font-size:22px" id="fi-tt">Tocca a te</b><span>Celeste: prendi aria. Arancione: butta fuori.</span>' : s.modo === 'soffio' ? `<b style="font-size:22px">Tocca a te</b><span>Fai «sss» per ${this.metaSoffio} secondi, sempre con la stessa forza.</span>` : '<b style="font-size:22px">Tocca a te</b><span>Comincia quando vuoi. Un silenzio di un secondo chiude la prova.</span>';
     else if (e) { cl = e.ok ? 'si' : 'no'; if (R) t = `<b>${e.p} battute piene su ${e.m}.</b><span>${e.buchi ? (e.buchi === 1 ? 'Un silenzio' : e.buchi + ' silenzi') + (e.buchi === 1 ? ' troppo lungo. ' : ' troppo lunghi. ') : ''}${abs(e.tard) > .02 ? e.tard > 0 ? 'Hai rallentato. ' : 'Hai accelerato. ' : ''}${e.ok ? 'Avanti così.' : e.buchi >= 3 ? 'Prova a prendere aria sul «K».' : 'Mancavano dei colpi.'}</span>`; else if (s.modo === 'soffio') t = `<b>${e.sec.toFixed(1).replace('.', ',')} secondi su ${e.m}.</b><span>${e.fermo > .85 ? 'Fermo come una riga.' : e.fermo > .55 ? 'Abbastanza uguale.' : 'La forza cambiava troppo: parti più piano e tienila.'}</span>`; else t = `<b>${mmss(e.sec)} senza un silenzio.</b><span>${e.ok ? 'È il tuo record.' : `Il record resta ${mmss(s.top)}.`}</span>`; }
     else t = R ? `<b>${f.meta} giri di fila, ${mmss(secondi(f))}.</b><span>${s.msg || 'Celeste: prendi aria. Arancione: butta fuori.'}</span>` : s.modo === 'soffio' ? `<b>«Sss» per ${this.metaSoffio} secondi.</b><span>${s.msg || 'Conta che la forza resti uguale, non che sia forte.'}</span>` : `<b>Un ritmo tuo, senza mai fermarti.</b><span>${s.msg || 'Va bene qualsiasi suono.'}</span>`;
-    const va = s.fase === 'senti' || s.fase === 'fai', pie = e && e.ok && s.modo !== 'libero' ? segue('altra', 5, { t: 'La prossima', c: 'y' }) : va ? bt('Ferma', 'ferma') : bt(e ? 'Riprova' : su ? 'Comincia' : 'Accendi il microfono e comincia', 'via', '', { c: 'y' });
+    const va = s.fase === 'senti' || s.fase === 'fai', pie = e && e.ok && s.modo !== 'libero' ? segue('altra', 0, { t: 'La prossima', c: 'y' }) : va ? bt('Ferma', 'ferma') : bt(e ? 'Riprova' : su ? 'Comincia' : 'Accendi il microfono e comincia', 'via', '', { c: 'y' });
     return this.testa(T + (s.modo === 'libero' ? '' : ` <span style="font-size:15px;color:var(--dim)">livello ${this.liv}</span>`)) + `<div class="bx-i ${cl}">${t}</div><div class="fi-p"><canvas id="fi-c"></canvas></div><div class="fi-t"><span>${R ? 'Giri' : s.modo === 'libero' ? s.top ? 'Record ' + mmss(s.top) : 'Ancora nessun record' : 'Meta'}</span><b id="fi-n">${R ? this.numero() : s.modo === 'soffio' ? this.metaSoffio + ' s' : ''}</b></div>${pie}<div class="g2">${bt('Senti il ritmo', 'esempio', '', { off: !R || va })}${bt(R || s.modo === 'soffio' ? 'Più facile' : 'Torna alla scelta', R || s.modo === 'soffio' ? 'facile' : 'vai', 'casa', { off: va || s.modo !== 'libero' && this.liv < 2 })}</div>`;
   }
   // ---------- tasti
   a_vai() { const s = this.s; this.voce_?.ferma(); s.pag = 'casa'; s.fase = ''; s.es = null; this.seg = null; }
   a_gioca(m) { const s = this.s; s.modo = m; s.pag = 'gioca'; s.msg = ''; this.V = []; this.crea(); }
   a_altra() { this.crea(); if (this.mic.acceso) this.a_via(); }
-  a_ferma() { const s = this.s; this.voce_?.ferma(); this.mic.sordo = min(this.mic.sordo, this.orol + .2); s.fase = 'pronto'; this.seg = null; this.fila = []; }
+  a_ferma() { const s = this.s; this.voce_?.ferma(); this.mic.sordo = min(this.mic.sordo, this.orol + this.coda); s.fase = 'pronto'; this.seg = null; this.fila = []; }
   a_esempio() { this.suona(this.audio.x, this.audio.sr); this.es0 = this.orol + .03; }
   a_facile() { this.s.lv[this.s.modo] = max(1, this.liv - 2); this.crea(); }
   // ---------- disegno
