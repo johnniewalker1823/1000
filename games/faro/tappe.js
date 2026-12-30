@@ -34,7 +34,7 @@ const grotta = () => stanza({
 const spiaggia = () => stanza({
   tipo: 'spiaggia', sfondo: 'fmare', musica: 'costa', inizio: [2, 10],
   suolo: [[16, 10], [3, null], [14, 10], [5, null], [10, 10]], arredi: [['sassi', 5], ['relitto', 11], ['reti', 27], ['casa', 41]],
-  metti: [[8, 9, 'G'], [12, 6, 'ooo'], [16, 11, 'P'], [21, 6, '***'], [23, 9, 'N'], [26, 9, 'I'], [30, 9, 'I'], [31, 2, 'B'], [35, 7, 'o'], [35, 11, 'P'], [41, 9, 'I'], [44, 9, 'F']],
+  metti: [[8, 9, 'G'], [12, 6, 'ooo'], [16, 11, 'P'], [21, 6, '***'], [23, 9, 'N'], [26, 9, 'I'], [31, 9, 'I'], [31, 2, 'B'], [35, 7, 'o'], [35, 11, 'P'], [41, 9, 'I'], [44, 9, 'F']],
 });
 const paese = () => stanza({
   tipo: 'molo', sfondo: 'ftramonto', musica: 'paese', inizio: [2, 10], tavolette: { '45,2': 'C', '69,4': 'P' }, stele: { '62,9': 3 }, dentro: { '32,5': 'H' }, bauli: { '46,2': 15 },

@@ -26,7 +26,7 @@ export class Mondo {
     this.t += dt; const h = this.h_; if (this.stato === 'caduto') { h.vy += 700 * dt; h.y += h.vy * dt; h.tm += dt; return; } if (this.stato !== 'va') return; for (const k of ['inv', 'male', 'pu', 'ric']) if (h[k] > 0) h[k] -= dt;
     const mo = this.st.monta, v = h.male > 0 ? 0 : max(-1, min(1, c.x || 0)), L = mo ? 9 : 6, H = mo ? 40 : 28; if (h.mo > 0) h.mo -= dt; if (c.su) h.buf = .13; else h.buf -= dt; h.coy = h.terra ? .09 : h.coy - dt;
     if (h.male <= 0) { const m = v * (mo ? 172 : 100), a = v ? sign(v) !== sign(h.vx) && h.vx ? 900 : h.terra ? 520 : 430 : h.terra ? 640 : 220; h.vx += max(-a * dt, min(a * dt, m - h.vx)); if (v && h.pu <= .12) h.d = sign(v); }
-    if (h.buf > 0 && h.coy > 0 && h.male <= 0) { h.vy = mo ? -300 : -268; h.buf = 0; h.coy = 0; h.terra = false; h.sale = true; this.dico('salto', h.x, h.y); } if (!c.salto && !(h.mo > 0)) h.sale = false;
+    if (h.buf > 0 && h.coy > 0 && h.male <= 0) { h.vy = mo ? -300 : -274; h.buf = 0; h.coy = 0; h.terra = false; h.sale = true; this.dico('salto', h.x, h.y); } if (!c.salto && !(h.mo > 0)) h.sale = false;
     h.plana = this.eq.anello && c.salto && h.vy > 40 && !h.terra ? 1 : 0; h.vy = min(h.plana ? 70 : 270, h.vy + (h.vy < 0 ? h.sale ? 560 : 1250 : 900) * dt);
     const px = h.x, vy0 = h.vy, [mu, te, su] = this.sposta(h, h.vx * dt, h.vy * dt, L, H); if (mu) h.vx = 0; if (su && h.vy < 0) { h.vy = 0; h.sale = false; } if (te) { if (!h.terra && vy0 > 120) this.dico(this.cella(h.x, h.y + 2) === 'z' ? 'canta' : 'atterra', h.x, h.y); h.vy = 0; } h.terra = te || h.vy >= 0 && this.suolo(h, L); if (h.terra && h.vy > 0) h.vy = 0; h.passo += abs(h.x - px);
     if (h.terra) { h.tt = (h.tt || 0) + dt; if (h.tt > .12 && !this.B.some(b => DURI.has(b.k) && abs(b.x - h.x) < 40) && this.pieno(h.x - 14, h.y + 2) && this.pieno(h.x + 14, h.y + 2)) this.sicuro = [h.x, h.y]; } else h.tt = 0;
@@ -68,7 +68,7 @@ export class Mondo {
     const h = this.h_; this.vicino = null; for (const c of this.C) {
       c.t += dt; if (c.lib) { c.vy = min(200, c.vy + 420 * dt); const [m, te] = this.sposta(c, c.vx * dt, c.vy * dt, 3, 8); if (m) c.vx *= -1; if (te) { c.vy = 0; c.vx = 0; } if (c.t > 9 || 'wW'.includes(this.cella(c.x, c.y - 4))) { c.via = 1; continue; } if (c.t < .25) continue; }
       const dx = abs(c.x - h.x), dy = c.y - h.y; if (dx > 24 || abs(dy + 0) > 40) continue;
-      if (c.k === 'b') { if (c.sch > 0) c.sch -= dt; if (dx < 17 && h.vy > 0 && h.y > c.y - 18 && h.y <= c.y + 1 && !h.terra) { h.vy = -412; h.sale = true; h.mo = .75; h.terra = false; c.sch = .25; this.dico('molla', c.x, c.y - 14); } }
+      if (c.k === 'b') { if (c.sch > 0) c.sch -= dt; if (h.y <= c.y + 1 && h.y > c.y - 18 && (h.terra ? dx < 9 && !(c.sch > 0) : dx < 17 && h.vy > 0)) { h.vy = -412; h.sale = true; h.mo = .75; h.terra = false; c.sch = .25; this.dico('molla', c.x, c.y - 14); } }
       else if ('oOHAJ'.includes(c.k)) { if (dx < 14 && c.y > h.y - 34 && c.y - 14 < h.y) { c.via = 1; if (!c.lib) this.presi.add(c.id); this.punti += { o: 10, O: 80, H: 50, A: 200, J: 200 }[c.k]; if (c.k === 'H') this.cuori = min(3, this.cuori + 1); this.dico('presa', c.x, c.y - 8, c.k === 'A' ? 'A' + (this.st.tavolette?.[c.id] || '') : c.k); } }
       else if (c.k === 'K') { if (dx < 16 && abs(dy) < 20) { c.via = 1; this.presi.add(c.id); this.dico('baule', c.x, c.y - 8, this.st.bauli?.[c.id] || 10); } }
       else if (c.k === 'L') { if (dx < 14 && abs(dy) < 34 && this.lume !== c.id) { this.lume = c.id; this.dico('lume', c.x, c.y - 24); } }
