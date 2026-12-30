@@ -14,12 +14,27 @@ window.gm_authFailure = () => di({ t: 'no', che: 'chiave' });
 new MutationObserver((_, o) => { if (document.querySelector('.dismissButton,.gm-err-container')) { o.disconnect(); di({ t: 'no', che: 'chiave' }); } }).observe(document.body, { childList: true, subtree: true });
 // la mappa a tasselli sa stare solo con il nord in alto: per farla girare con il taxi si gira tutto il riquadro, più grande di quel che si vede.
 // Il nome di Google e di chi ha fatto le foto girerebbe con lei: si riscrive dritto, in fondo.
-let gira = true, detta = 0;
+let gira = true, detta = 0, conf = null, dove = null;
 function tonda(h) {
   const m = $('m'), l = Math.ceil(Math.hypot(innerWidth, innerHeight)) + 4; if (m.lato !== l + ',' + innerWidth) { m.lato = l + ',' + innerWidth; Object.assign(m.style, { inset: 'auto', width: l + 'px', height: l + 'px', left: (innerWidth - l) / 2 + 'px', top: (innerHeight - l) / 2 + 'px', willChange: 'transform' }); }
   m.style.transform = `rotate(${-h}deg)`; $('c').className = 'on'; const t = performance.now(); if (t - detta > 1500) { detta = t; const q = [...m.querySelectorAll('.gm-style-cc span')].map(x => x.textContent.trim()).filter(x => x.includes('©') || /20\d\d/.test(x)).sort((a, b) => b.length - a.length)[0]; if (q) $('c').lastChild.textContent = q; }
 }
 function dritta() { const m = $('m'); if (!m.lato) return; m.lato = 0; m.removeAttribute('style'); $('c').className = ''; }
+// girando il telefono la tela di Google può restare larga come prima: le si dà il tempo di accorgersene, e se non lo fa si rifà
+const corta = m => { const L = [...m.querySelectorAll('canvas')].map(c => c.getBoundingClientRect()).filter(q => q.width > 60), w = Math.max(...L.map(q => q.right)), h = Math.max(...L.map(q => q.bottom)); return L.length && (w < innerWidth - 3 || h < innerHeight - 3); };
+const nuovo = i => { const v = $(i), d = v.cloneNode(false); d.removeAttribute('style'); v.replaceWith(d); return d; };
+let giro = 0, fermo = 0;
+addEventListener('resize', () => {
+  if (!api) return; const n = ++giro; fermo = performance.now() + 220; setTimeout(() => { if (n !== giro) return; for (const x of [M, P]) if (x?.setOptions) api.event.trigger(x, 'resize'); if (dove) F.cam(dove); }, 230);
+  setTimeout(() => { if (n !== giro) return; if (M?.moveCamera && (gira ? corta($('m')) : true)) { api.event.clearInstanceListeners(M); nuovo('m'); crea(dove || conf); di({ t: 'rifatta', che: 'mappa' }); } if (P?.setPano && corta($('s'))) { const o = { pano: P.getPano(), pov: P.getPov(), zoom: P.getZoom() }; api.event.clearInstanceListeners(P); nuovo('s'); apri(o); di({ t: 'rifatta', che: 'strada' }); } }, 700);
+});
+let Mappa, Vista, tipo;
+function crea(d) {
+  conf = d; $('m').className = $('s').className === 'on' ? '' : 'on'; const io = M = new Mappa($('m'), { center: { lat: d.lat, lng: d.lng }, zoom: d.z, heading: d.h, tilt: 0, mapTypeId: 'satellite', renderingType: tipo, isFractionalZoomEnabled: true, disableDefaultUI: true, keyboardShortcuts: false, clickableIcons: false, gestureHandling: 'none', maxZoom: 22, backgroundColor: '#3c3f3a' });
+  let v = 0; const dice = () => { const r = io.getRenderingType(); if (v && r !== 'UNINITIALIZED') { gira = r === 'VECTOR'; if (gira) dritta(); di({ t: 'mappa', gira }); } };
+  io.addListener('renderingtype_changed', dice); io.addListener('tilesloaded', () => { v = 1; dice(); });
+}
+function apri(o) { P = new Vista($('s'), { ...o, disableDefaultUI: true, linksControl: false, clickToGo: false, showRoadLabels: false, motionTracking: false, motionTrackingControl: false }); P.addListener('pov_changed', () => di({ t: 'pov', h: P.getPov().heading })); }
 const F = {
   avvia({ k }) {
     if (api) return; window.pronta = () => { api = google.maps; di({ t: 'api' }); };
@@ -28,17 +43,15 @@ const F = {
   // la vista dall'alto: un solo oggetto per tutta la partita (si paga per oggetto creato, non per spostamento)
   async mappa(d) {
     mostra('mappa'); if (M) return F.cam(d); M = 1; const { Map, RenderingType } = await api.importLibrary('maps');
-    M = new Map($('m'), { center: { lat: d.lat, lng: d.lng }, zoom: d.z, heading: d.h, tilt: 0, mapTypeId: 'satellite', renderingType: RenderingType.VECTOR, isFractionalZoomEnabled: true, disableDefaultUI: true, keyboardShortcuts: false, clickableIcons: false, gestureHandling: 'none', maxZoom: 22, backgroundColor: '#3c3f3a' });
-    let v = 0; const dice = () => { const r = M.getRenderingType(); if (v && r !== 'UNINITIALIZED') { gira = r === 'VECTOR'; if (gira) dritta(); di({ t: 'mappa', gira }); } };
-    M.addListener('renderingtype_changed', dice); M.addListener('tilesloaded', () => { v = 1; dice(); });
+    Mappa = Map; tipo = RenderingType.VECTOR; crea(d);
   },
-  cam(d) { mostra('mappa'); if (!M?.moveCamera) return; if (gira) M.moveCamera({ center: { lat: d.lat, lng: d.lng }, zoom: d.z, heading: d.h, tilt: 0 }); else { tonda(d.h); M.moveCamera({ center: { lat: d.lat, lng: d.lng }, zoom: d.z }); } },
+  cam(d) { mostra('mappa'); dove = d; if (!M?.moveCamera || performance.now() < fermo) return; if (gira) M.moveCamera({ center: { lat: d.lat, lng: d.lng }, zoom: d.z, heading: d.h, tilt: 0 }); else { tonda(d.h); M.moveCamera({ center: { lat: d.lat, lng: d.lng }, zoom: d.z }); } },
   // la foto della strada più vicina a un punto, girata da una parte
   async strada(d) {
     mostra('strada'); const n = d.n; chiesta = n; const L = await api.importLibrary('streetView'), S = V ||= new L.StreetViewService(), prova = r => S.getPanorama({ location: { lat: d.lat, lng: d.lng }, radius: r, preference: L.StreetViewPreference.NEAREST, sources: [L.StreetViewSource.GOOGLE] }).then(x => x.data);
     let q; try { q = await prova(d.r || 22); } catch (e) { if (/DENIED|KEY/i.test(e?.code || e?.message || '')) return di({ t: 'no', che: 'chiave' }); try { q = await prova(60); } catch { if (n === chiesta) di({ t: 'vuoto', n }); return; } }
     if (n !== chiesta) return; const o = { pano: q.location.pano, pov: { heading: d.h, pitch: 0 }, zoom: 0 };
-    if (P) { P.setPano(o.pano); P.setPov(o.pov); P.setZoom(0); } else { P = new L.StreetViewPanorama($('s'), { ...o, disableDefaultUI: true, linksControl: false, clickToGo: false, showRoadLabels: false, motionTracking: false, motionTrackingControl: false }); di({ t: 'aperta' }); P.addListener('pov_changed', () => di({ t: 'pov', h: P.getPov().heading })); }
+    if (P) { P.setPano(o.pano); P.setPov(o.pov); P.setZoom(0); } else { Vista = L.StreetViewPanorama; apri(o); di({ t: 'aperta' }); }
     di({ t: 'posto', n, lat: q.location.latLng.lat(), lng: q.location.latLng.lng(), quando: q.imageDate || '' });
   },
   zoom(d) { if (P) P.setZoom(Math.max(0, Math.min(4, (P.getZoom() || 0) + d.v * .7))); },

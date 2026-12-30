@@ -339,7 +339,12 @@ function start(meta, opt, Game, nuova) {
     const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); api.W = r.width; api.H = r.height;
     cv.width = r.width * d; cv.height = r.height * d; api.g.setTransform(d, 0, 0, d, 0, 0); me.game?.resize?.();
   };
-  me.fit(); me.game = new Game(api);
+  // se il gioco non riesce ad aprirsi si toglie ciò che aveva messo sullo schermo; se la colpa è di una partita salvata tempo fa, la si mette da parte e se ne comincia una nuova
+  const prima = new Set(stage.children); me.fit(); try { me.game = new Game(api); } catch (e) {
+    console.error(e); for (const x of [...stage.children]) if (!prima.has(x)) x.remove(); run = null; const ch = nomiMeta(meta, opt).filter(k => store.get(`g:${meta.id}:${k}`));
+    if (!nuova && ch.length) { store.set(`g:${meta.id}:daparte`, store.get(`g:${meta.id}:${ch[0]}`)); start(meta, opt, Game, true); toast('La partita a metà non si apriva più: ne comincia una nuova.'); return; }
+    stage.hidden = true; view.hidden = false; throw e;
+  }
   const loop = t => {
     if (run !== me || me.paused || me.done) return;
     const g = api.g; g.globalAlpha = 1; g.lineCap = 'butt'; me.game.frame(audio.heard(t || performance.now())); me.raf = requestAnimationFrame(loop);

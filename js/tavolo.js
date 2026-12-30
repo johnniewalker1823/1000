@@ -31,11 +31,13 @@ export class Tavolo extends Base {
   get chiave() { return 'partita:' + Object.entries(this.api.opt).filter(x => x[0] !== 'testo').map(x => x[1]).join('/'); }
   // se lo spazio cambia (barre del telefono, rotazione) le altezze ricordate per tenere fermi i tasti non valgono più
   scorda() { const m = this.el.clientWidth + 'x' + this.el.clientHeight; if (m === this._mis) return; const v = this._mis; this._mis = m; if (!v || v[0] === '0') return; this.alti = {}; this.anc = null; for (const [e, k, v0] of (this._ten || []).reverse()) e.style[k] = v0; this._ten = []; }
+  // telefono ruotato: la pagina si rifà con le misure nuove (non mentre si scrive: la tastiera aperta non è una rotazione)
+  resize() { const o = this.W > this.H; if (o === this._or || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return; const v = this._or; this._or = o; if (v !== undefined && !this.over && this.s && this.el?.isConnected) this.disegna(); }
   // da chiamare alla fine del costruttore del gioco
   avvia() { const v = !this.api.nuova && this.api.load(this.chiave); if (v) { this.s = v; this.ripresa = true; } else this.s = this.nuova(); this.disegna(); }
   salva() { if (!this.over && this.s) this.api.save(this.chiave, this.s); }
   fai(a, v = '', b) { this['a_' + a]?.(v, b); if (this.over) return; this.salva(); this.disegna(); }
-  disegna() { if (this.over) return; this.scorda(); this._ten = []; const top = this.el.scrollTop, p = this.pagina, era = prima(this.el); this.el.innerHTML = this.html(); this.el.lastElementChild?.classList.add('ult'); this.abbellisci?.(); if (this.chiTocca) segna(this, this.chiTocca()); this.el.scrollTop = p === this.s?.pagina ? top : 0; this.pagina = this.s?.pagina;
+  disegna() { if (this.over) return; this._or = this.W > this.H; this.scorda(); this._ten = []; const top = this.el.scrollTop, p = this.pagina, era = prima(this.el); this.el.innerHTML = this.html(); this.el.lastElementChild?.classList.add('ult'); this.abbellisci?.(); if (this.chiTocca) segna(this, this.chiTocca()); this.el.scrollTop = p === this.s?.pagina ? top : 0; this.pagina = this.s?.pagina;
     // spazi stabili: data-f="nome" non si restringe mai finché si resta nella stessa pagina, così ciò che si tocca non cambia posto
     if (p !== this.pagina) this.alti = {}; for (const e of this.el.querySelectorAll('[data-f]')) { const k = e.dataset.f, h = Math.max(this.alti?.[k] || 0, e.offsetHeight); (this.alti ??= {})[k] = h; this._ten.push([e, 'minHeight', e.style.minHeight]); e.style.minHeight = h + 'px'; }
     this.ferme(); this.dopo?.(); if (p === this.pagina) dopo(this.el, era, { chi: this.chiMuove, verso: this.versoChi }); for (const [q, t, c] of this.vola.splice(0)) this.volo(q, t, c); if (this.chiTocca) segna(this, this.chiTocca()); }

@@ -79,3 +79,5 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 - **Guidare:** ci si deve poter girare in pochi secondi anche in una via stretta e col muso contro un muro; il mezzo ha la misura di quelli veri che ha attorno; lo sterzo non si rovescia mai (la vista gira col mezzo, o il mezzo va verso il dito); si gioca anche in orizzontale, volante a sinistra e gas a destra. Si misura: `node games/tassista/provagiro.mjs`.
 - **Rumore di motore:** `motore()` in `js/rumori.js`, mai una nota tenuta. Da fermi tace.
 - **Mappe da studiare:** ciò che limita il percorso (sensi unici) si vede tutto e viene prima dei nomi; nasconderlo è un’opzione detta chiaramente.
+- **Il telefono si ruota quando si vuole:** ruotando a partita aperta tutto si rifà con la misura nuova, tele, foto e posto dei tasti. Lo fa `Tavolo.resize`; chi ne scrive uno suo chiama `super.resize()`. Prova: `node tests/gira.mjs`.
+- **Partite salvate da una versione precedente:** cambiando ciò che si salva, si prova a riaprire una partita vecchia in ogni fase, anche quando i dati scaricati arrivano dopo. Prova: `ONLY=id node tests/vecchia.mjs`.
