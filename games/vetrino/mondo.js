@@ -6,8 +6,10 @@ import { ARENE } from './arene.js';
 import { Testa } from './testa.js';
 const { cos, sin, hypot, PI, min, max, abs, sqrt, floor, exp, ceil } = Math;
 export const INIZIO = 20, PIU = 1.25, VEL = 75, SLANCIO = 2.6, CALO = .002, PEZZI = 16, DIVIDE = 36, ESPELLE = 36, COSTO = 18, GOCCIA = 13, RICCIO = 100, SCOPPIA = 133, PASTI = 7, FONTE = 200, RIUNISCE = 30, RIUNISCE_M = .0233; // PIU: quante volte bisogna essere più grandi per mangiare
+export const PESA = 500; // più un corpo è grande, più in fretta cala: così nessuno riempie da solo il vetrino
+export const PARTENZA = [36, 28, 20]; // chi gioca, per livello: chi comincia trova subito qualcuno più piccolo
 export const DURATA = 360, ASCIUGA = 360, SVISTA = 16000, PARTE = .1; // SVISTA: unità quadrate che si vedono sullo schermo alla taglia di partenza. PARTE: a squadre si vince solo se chi gioca ha almeno questa parte della massa della squadra (sua o regalata)
-const LATO = { tempo: 430, squadre: 460, asciuga: 440, sempre: 400 }, QUANTI = { tempo: 13, squadre: 14, asciuga: 14, sempre: 11 }, DENSO = .0044;
+const LATO = { tempo: 400, squadre: 440, asciuga: 440, sempre: 400 }, QUANTI = { tempo: 13, squadre: 14, asciuga: 14, sempre: 11 }, DENSO = .0044;
 export const TAPPE = [300, 650, 1100, 1650, 2300]; export const tappa = n => TAPPE[n] ?? 2300 + (n - 4) * 800; // «Senza fine»: a queste masse il vetrino si allarga
 export const raggio = m => sqrt(m), velocita = m => VEL * m ** -.2245, balzo = () => 78; // balzo: quanto lontano arriva la metà lanciata, uguale a ogni grandezza. SLANCIO: quanto in fretta si spegne
 const modo_ = o => o.modo !== 'asciuga', FISSI = CARATTERI.filter(c => !c.pas).length, PASSANO = CARATTERI.length - FISSI; // chi va e viene: come in una partita già cominciata, c'è sempre qualcuno appena arrivato
@@ -45,7 +47,7 @@ export class Mondo {
   get acqua() { const R = hypot(this.w, this.h) / 2; return R * (1 - clamp((this.t - 45) / (ASCIUGA - 45), 0, 1)) ** .85; }
   nuovoRiccio(fonte) { const r = this.r; let b = null, bv = -1e9; for (let i = 0; i < 12; i++) { const [x, y] = this.punto(24); let v = 1e9; for (const s of this.ricci) v = min(v, hypot(s.x - x, s.y - y)); for (const p of this.P) for (const c of p.C) v = min(v, hypot(c.x - x, c.y - y) - sqrt(c.m) - 6); if (v > bv) { bv = v; b = [x, y]; } } this.ricci.push({ id: this.nid++, x: b[0], y: b[1], m: fonte ? FONTE : RICCIO, vx: 0, vy: 0, n: 0, fonte: !!fonte, a: r() * 6, sputa: 0, debito: 0 }); }
   // si entra lontano da chi potrebbe mangiare subito
-  nasci(p) { let b = null, bv = -1e9; for (let i = 0; i < 24; i++) { const [x, y] = this.punto(12); let v = 200; for (const q of this.P) if (q !== p && q.vivo) for (const c of q.C) v = min(v, hypot(c.x - x, c.y - y) - sqrt(c.m) * 2); for (const s of this.ricci) if (s.fonte) v = min(v, hypot(s.x - x, s.y - y) - 14); if (v > bv) { bv = v; b = [x, y]; } } p.C = [this.pezzo(b[0], b[1], INIZIO)]; p.vivo = true; p.nato = this.t; p.massa = INIZIO; p.X = b[0]; p.Y = b[1]; p.max = max(p.max, INIZIO); p.dx = p.dy = 0; p.via = this.t + 30 + this.r() * 25; p.testa?.nata?.(this); this.ev.push({ t: 'nasce', p, x: b[0], y: b[1] }); }
+  nasci(p) { let b = null, bv = -1e9; for (let i = 0; i < 24; i++) { const [x, y] = this.punto(12); let v = 200; for (const q of this.P) if (q !== p && q.vivo) for (const c of q.C) v = min(v, hypot(c.x - x, c.y - y) - sqrt(c.m) * 2); for (const s of this.ricci) if (s.fonte) v = min(v, hypot(s.x - x, s.y - y) - 14); if (v > bv) { bv = v; b = [x, y]; } } const m0 = p.k < 0 && modo_(this.o) ? PARTENZA[this.lv] : INIZIO; p.C = [this.pezzo(b[0], b[1], m0)]; p.vivo = true; p.nato = this.t; p.massa = m0; p.X = b[0]; p.Y = b[1]; p.max = max(p.max, INIZIO); p.dx = p.dy = 0; p.via = this.t + 30 + this.r() * 25; p.testa?.nata?.(this); this.ev.push({ t: 'nasce', p, x: b[0], y: b[1] }); }
   pezzo(x, y, m) { return { id: this.nid++, x, y, m, vx: 0, vy: 0, bx: 0, by: 0, u: 0, eta: 0 }; } // b: lo slancio; u: quanto manca prima di potersi riunire
   attendeUnione(m) { return RIUNISCE + m * RIUNISCE_M; }
   // ---------- le due azioni
@@ -70,7 +72,7 @@ export class Mondo {
     const C = p.C, l = hypot(p.dx, p.dy), n = C.length; if (l > .05) p.guarda = [p.dx / l, p.dy / l]; const lungo = 40 + (n > 1 ? p.largo || 0 : 0), TX = p.X + p.dx * lungo, TY = p.Y + p.dy * lungo, e = 1 - exp(-dt * 9), s = exp(-dt * SLANCIO), cala = CALO * (1 + this.tappa * .4); // «Senza fine»: più il vetrino è largo, più in fretta si cala, tutti
     for (const c of C) {
       const v = velocita(c.m); let x = p.dx, y = p.dy; if (n > 1) { x = TX - c.x; y = TY - c.y; const d = hypot(x, y); if (l > .05) { x *= min(1, l) / d; y *= min(1, l) / d; } else { const k = min(1, d / 12) / (d || 1); x *= k; y *= k; } } // ogni pezzo va verso lo stesso punto: andando si ritrovano vicini
-      c.vx += (x * v - c.vx) * e; c.vy += (y * v - c.vy) * e; c.x += (c.vx + c.bx) * dt; c.y += (c.vy + c.by) * dt; c.bx *= s; c.by *= s; c.eta += dt; if (c.u > 0) c.u -= dt; c.m = max(min(c.m, INIZIO), c.m - c.m * cala * dt);
+      c.vx += (x * v - c.vx) * e; c.vy += (y * v - c.vy) * e; c.x += (c.vx + c.bx) * dt; c.y += (c.vy + c.by) * dt; c.bx *= s; c.by *= s; c.eta += dt; if (c.u > 0) c.u -= dt; c.m = max(min(c.m, INIZIO), c.m - c.m * cala * (1 + c.m / PESA) * dt);
     }
     if (n > 1) for (let i = 0; i < C.length; i++) for (let j = i + 1; j < C.length; j++) {
       const a = C[i], b = C[j], dx = b.x - a.x, dy = b.y - a.y, ra = sqrt(a.m), rb = sqrt(b.m), d = hypot(dx, dy) || .01; if (d > ra + rb) continue;

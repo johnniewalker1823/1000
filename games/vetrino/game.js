@@ -62,6 +62,7 @@ export default class extends Base {
     const M = this.M, C = this.cam, io = M.io; for (const e of M.ev) {
       const p = e.p, mio = p === io, vis = e.x !== undefined && C.vede(e.x, e.y, 8), vol = e.x === undefined ? 0 : clamp(1 - hypot(e.x - io.X, e.y - io.Y) * C.z / 700, 0, 1);
       if (e.t === 'cibo') { if (vis && this.risucchi.length < 90) this.risucchi.push({ x: e.x, y: e.y, k: e.k, c: e.c, l: 0, d: .13 }); if (mio && this.t0 > (this.gnam || 0)) { this.gnam = this.t0 + .06; rumore('spillo', .16, 1.1 + random() * .7); } }
+      else if (e.t === 'accorge') { if (vis && !(p.avvisa > this.t0)) { p.avvisa = this.t0 + 3; this.voli.push({ s: '!', x: p.X, y: p.Y - sqrt(p.massa) * .6, l: .9, px: 30, c: '#ffe08a' }); } }
       else if (e.t === 'goccia') { if (mio) rumore('passo', .5, 1.5); if (vis) this.risucchi.push({ x: e.x, y: e.y, go: this.T[e.da.id], c: e.c, l: 0, d: .15 }); }
       else if (e.t === 'mangia') {
         if (vis) { this.risucchi.push({ x: e.x, y: e.y, chi: e.chi, r: sqrt(e.m), c: e.c, l: 0, d: .3 }); this.spruzza(e.x, e.y, this.T[e.chi.id].c, min(14, 4 + e.m / 30), sqrt(e.m)); const P = this.pelli.get(e.c.id); P?.colpo(Math.atan2(e.y - e.c.y, e.x - e.c.x), 5); }

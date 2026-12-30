@@ -9,7 +9,7 @@ Gioco originale nello stile di Agar.io. Dall'originale vengono le regole e il ge
 | Crescere | Mangiando i puntini sparsi e i corpi più piccoli | Wikipedia | Uguale |
 | Chi si può mangiare | Serve essere più grandi del 25% circa; la soglia cambia un po' fra le versioni | Guide (estratti) | 1,25 volte la massa, coprendo l'altro quasi del tutto |
 | Velocità | Cala con la massa elevata a 0,2245: inseguendo e basta non si raggiunge quasi mai chi è più piccolo | Codice di MultiOgar (server libero che rifà l'originale), `Cell.js` | Uguale |
-| Massa che cala | Poco alla volta, sempre; chi è grande perde di più | Wikipedia e guide (estratti) | 0,2% al secondo; mai sotto 20 |
+| Massa che cala | Poco alla volta, sempre; chi è grande perde di più | Wikipedia e guide (estratti) | 0,2% al secondo per chi è piccolo, di più per chi è grande (a 500 il doppio); mai sotto 20 |
 | Dividersi | In due parti uguali, una scatta avanti; al massimo 16 pezzi; servono 36 di massa. La metà lanciata fa 780 delle loro misure (78 delle nostre), qualunque sia la grandezza | Wikipedia; MultiOgar, `GameServer.js` | Uguale |
 | Quanto si vede | 1920 × 1080 delle loro misure, più largo per chi cresce | MultiOgar, `PlayerTracker.js` | Circa tre quarti: di più, su un telefono, sarebbe troppo piccolo |
 | Con chi si gioca | Si entra in una partita già cominciata: di continuo c'è chi arriva piccolo e chi se ne va, accanto a chi gioca da molto | Funzionamento dei server; Wikipedia | Chi è già lì parte fra 20 e 60, e in più otto vanno e vengono ogni 30-55 secondi. Tranne in «La goccia si asciuga», dove si parte tutti uguali |
@@ -33,10 +33,12 @@ Lasciati fuori: Party (serve la rete), Rush e Burst (le fonti ne danno solo il n
 - **Triangoli:** verde si può mangiare, rosso può mangiarti, vuoto può mangiare solo i tuoi pezzi piccoli. Dicono solo ciò che si vede già dalla grandezza.
 - **Comando:** la direzione resta anche alzando il dito, così lo stesso dito può premere un tasto; un tocco senza trascinare ferma.
 - **Avversari guidati dal telefono, e il gioco lo dice.** Stesse regole e stessi comandi. Vedono soltanto un riquadro grande quanto lo schermo di chi gioca alla loro taglia, com'era da un quarto di secondo a mezzo secondo prima; non vedono chi è del tutto sotto un corpo spinoso; sbagliano le misure a occhio e si distraggono. La difficoltà cambia solo questi difetti e quanto osano. La piantina mostra solo chi gioca, i compagni e i corpi spinosi.
+- **Ci si distrae.** Chi mangia o insegue non si guarda sempre attorno: si accorge di chi arriva dopo un po', prima se è davanti, grosso o vicinissimo, e dopo qualche secondo tranquillo si distrae di nuovo (`vede()` in `testa.js`). Così ci si mangia davvero, come fra persone. Quando si accorge di chi gioca compare un «!».
+- **Partenza:** chi gioca comincia da 36, 28 o 20 secondo il livello.
 - **Nessun potenziamento.** I sei colori sono aperti da subito.
 - Classifica, comando, telecamera e facce sulla tela vengono da `games/lembi`.
 
 ## Prove
 `node games/vetrino/prova.mjs` con `partite`, `caratteri`, `regole`, `fermi`, `tempi`: gli usi sono scritti in testa al file.
 
-`caccia` (giocatore simulato che si divide per prendere) in sei minuti ne prende da 4 a 6 e vince il 33%, 22% e 11% delle partite ai tre livelli.
+`succede` misura quanto succede davvero a chi gioca senza trucchi (`insegue`) o dividendosi (`taglia`): prede al minuto circa 4, 2 e 1 ai tre livelli; prima dell'attenzione erano 1,2, 0,7 e 0,5.
