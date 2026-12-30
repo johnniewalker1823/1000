@@ -5719,8 +5719,8 @@
   ],
   "blurb": "Le strade vere di Roma, da imparare a memoria. Guardi la mappa prima, poi guidi senza, cercando targhe e civici.",
   "how": [
-   "Sale un cliente e dice dove va. Guarda la mappa quanto vuoi, o fatti spiegare la strada una volta: poi sparisce tutto. Le frecce blu sono i sensi unici: per una sfida più dura si nascondono nelle opzioni.",
-   "Appoggia il dito dove vuoi sulla strada: di lato sterzi, in avanti corri, indietro freni e poi vai in retromarcia. Se alzi il dito, il taxi si ferma. Nelle opzioni ci sono anche le frecce e il volante con i pedali.",
+   "Sale un cliente e dice dove va. Guarda la mappa quanto vuoi, fatti mostrare una strada, o fattela spiegare una volta: poi sparisce tutto. Le frecce blu sono i sensi unici. Per una sfida più dura, nelle opzioni la mappa mostra solo la forma delle vie.",
+   "Appoggia il dito dove vuoi sulla strada: di lato gira il volante, in avanti è il gas, indietro freni e poi vai in retromarcia. Per girarti tieni il dito tutto da una parte. Con il telefono in orizzontale il volante sta a sinistra e il gas a destra.",
    "In viaggio la mappa non dice né vie né numeri, e nessuno ti dice se sbagli. Fermati e premi «Guarda»: ti giri attorno con il dito e cerchi la targa all’angolo e il numero al portone. Per un aiuto, nelle opzioni si fanno comparire da soli.",
    "Sensi vietati, inversioni agli incroci, rossi: si possono fare, ma ogni volta un cartello lo segnala. Se un vigile ti vede paghi la multa.",
    "Quando pensi di essere davanti alla porta giusta, premi «È qui». Solo dopo vedi la strada fatta, il punto dell’errore e il conto.",
@@ -5798,15 +5798,15 @@
    },
    {
     "id": "sensi",
-    "label": "Sensi unici sulla mappa",
+    "label": "Mappa da studiare",
     "values": [
      [
       "si",
-      "Segnati"
+      "Con i sensi unici"
      ],
      [
       "no",
-      "Nascosti"
+      "Solo la forma delle vie"
      ]
     ]
    },
@@ -5876,7 +5876,6 @@
    }
   ],
   "muto": true,
-  "dritto": true,
   "nato": 1798305333
  },
  {
@@ -15884,7 +15883,6 @@
   "scorta": {
    "unica": "Dodici manovre in tutto: poi si rifanno in esame, o con altri mezzi."
   },
-  "dritto": true,
   "nato": 1798169746
  },
  {
