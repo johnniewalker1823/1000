@@ -6,7 +6,7 @@ const VIVI = 'GNBPVU';
 export class Mondo {
   constructor(st, { sev = 'cuori', eq = {}, presi, lume, cuori = 3 } = {}) {
     Object.assign(this, { st, w: st.w, h: st.h, sev, eq, cuori, presi: new Set(presi || []), G: st.G.map(r => [...r]), t: 0, ev: [], stato: 'va', punti: 0 });
-    for (const k of this.presi) if (k[0] === 'r') { const [x, y] = k.slice(1).split(',').map(Number); this.G[y][x] = '.'; }
+    for (const k of this.presi) if (k[0] === 'r') { const [x, y] = k.slice(1).split(',').map(Number); if (ROMPE.has(this.G[y]?.[x])) this.G[y][x] = '.'; }
     this.lume = lume || null; this.popola(); const L = lume && st.E.find(e => e.id === lume), [x, y] = L ? [L.x, L.y] : [st.inizio[0] * T + 8, st.inizio[1] * T]; this.h_ = { x, y, vx: 0, vy: 0, d: 1, terra: true, coy: 0, buf: 0, pu: 0, inv: 0, male: 0, passo: 0, plana: 0 }; this.sicuro = [x, y];
   }
   get e() { return this.h_; }
@@ -41,7 +41,7 @@ export class Mondo {
     const a = floor(x / T), b = floor(y / T), c = this.cella(x, y); if (!ROMPE.has(c) || a < 0 || a >= this.w) return false; this.G[b] = this.G[b].with(a, "."); this.presi.add("r" + a + ',' + b); this.punti += 10; this.dico('rompe', a * T + 8, b * T + 8, c); const k = this.st.dentro?.[a + ',' + b] || (c === '*' ? 'o' : '');
     if (k) for (let i = 0; i < (k === 'o' ? 2 : 1); i++) this.C.push({ k, x: a * T + 8, y: b * T + 14, id: 'd' + a + ',' + b + i, t: 0, vx: (i ? 1 : -1) * 26, vy: -130, lib: 1 }); return true;
   }
-  colpisci(x, y, l, a, d) { for (const b of this.B) { if (b.via || b.app) continue; const [q, z] = MIS[b.k]; if (abs(b.x - x) < q + l && y + a > b.y - z && y - a < b.y) { if (DURI.has(b.k)) { if (b.k === 'f') continue; this.dico('para', b.x, b.y); continue; } if (b.k === 'N' && !b.guscio) { b.guscio = 1; b.vx = d * 200; b.rim = 0; b.tg = 0; b.y -= 2; this.dico('guscio', b.x, b.y); return true; } if (b.guscio) { if (b.tg < .2) continue; b.vx = d * 200; b.tg = 0; return true; } this.batti(b); return true; } } return false; }
+  colpisci(x, y, l, a, d) { for (const b of this.B) { if (b.via || b.app) continue; const [q, z] = MIS[b.k]; if (abs(b.x - x) < q + l && y + a > b.y - z && y - a < b.y) { if (b.k === 'c' && b.f === 2) { this.dico('para', b.x, b.y); continue; } if (DURI.has(b.k)) { if (b.k === 'f') continue; this.dico('para', b.x, b.y); continue; } if (b.k === 'N' && !b.guscio) { b.guscio = 1; b.vx = d * 200; b.rim = 0; b.tg = 0; b.y -= 2; this.dico('guscio', b.x, b.y); return true; } if (b.guscio) { if (b.tg < .2) continue; b.vx = d * 200; b.tg = 0; return true; } this.batti(b); return true; } } return false; }
   batti(b) { b.via = 1; this.punti += 50; this.dico('batte', b.x, b.y - 8, b.k); if (b.k !== 'bo' || this.t * 10 % 3 < 1) this.C.push({ k: 'o', x: b.x, y: b.y - 4, id: 'b' + b.id + this.t, t: 0, vx: 0, vy: -120, lib: 1 }); }
   bestie(dt) {
     const h = this.h_, [L, H] = this.st.monta ? [9, 38] : [6, 26]; for (const o of this.O) { if (abs(o.x - h.x) > 330 || o.x < h.x) continue; o.t += dt; if (o.t > 3.1) { o.t = 0; this.B.push({ k: 'bo', id: 'R' + this.t, x: o.x, y: o.y, vx: -80, vy: 0, t: 0, d: -1 }); } }

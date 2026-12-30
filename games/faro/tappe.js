@@ -37,26 +37,49 @@ const spiaggia = () => stanza({
   metti: [[8, 9, 'G'], [12, 6, 'ooo'], [16, 11, 'P'], [21, 6, '***'], [23, 9, 'N'], [26, 9, 'I'], [31, 9, 'I'], [31, 2, 'B'], [35, 7, 'o'], [35, 11, 'P'], [41, 9, 'I'], [44, 9, 'F']],
 });
 const paese = () => stanza({
-  tipo: 'molo', sfondo: 'ftramonto', musica: 'paese', inizio: [2, 10], tavolette: { '45,2': 'C', '69,4': 'P' }, stele: { '62,9': 3 }, dentro: { '32,5': 'H' }, bauli: { '46,2': 15 },
+  tipo: 'molo', sfondo: 'ftramonto', musica: 'paese', inizio: [2, 10], tavolette: { '45,2': 'C', '69,4': 'P' }, stele: { '62,9': 3 }, dentro: { '32,6': 'H' }, bauli: { '46,2': 15 },
   suolo: [[18, 10], [4, null], [20, 10], [3, null], [12, 9], [4, null], [15, 10], [4, null], [16, 10]],
   arredi: [['casa', 4], ['reti', 12], ['casa', 25], ['bottega', 33], ['casa', 50.8], ['reti', 56], ['casa', 70.5], ['reti', 85.5]],
-  metti: [[8, 7, 'oo'], [14, 9, 'G'], [19, 8, '=='], [19, 6, 'oo'], [24, 6, '**'], [27, 9, 'G'], [31, 5, '***'], [33, 9, 'C'], [38, 9, 'R'], [36, 2, 'B'], [40, 6, '=='], [43, 4, '===='], [45, 2, 'A'], [46, 2, 'K'],
-    [43, 11, 'P'], [48, 8, 'L'], [54, 8, 'I'], [55, 5, 'ooo'], [58, 8, '='], [59, 11, 'P'], [62, 9, 'Z'], [66, 6, '==='], [69, 4, 'A'], [68, 5, '==='], [74, 9, 'I'], [70, 2, 'B'], [76, 7, '=='], [76, 5, 'oo'], [78, 11, 'P'], [82, 9, 'I'], [84, 6, '***'], [86, 9, 'N'], [89, 9, 'I'], [93, 9, 'D']],
+  metti: [[8, 7, 'oo'], [14, 9, 'G'], [19, 8, '=='], [19, 6, 'oo'], [24, 6, '**'], [27, 9, 'G'], [31, 6, '***'], [33, 9, 'C'], [38, 9, 'R'], [36, 2, 'B'], [40, 6, '=='], [43, 4, '===='], [45, 2, 'A'], [46, 2, 'K'],
+    [43, 11, 'P'], [48, 8, 'L'], [54, 8, 'I'], [55, 5, 'ooo'], [58, 8, '='], [59, 11, 'P'], [62, 9, 'Z'], [66, 7, '==='], [69, 4, 'A'], [69, 5, '==='], [74, 9, 'I'], [70, 2, 'B'], [76, 7, '=='], [76, 5, 'oo'], [78, 11, 'P'], [82, 9, 'I'], [84, 6, '***'], [86, 9, 'N'], [89, 9, 'I'], [93, 9, 'D']],
 });
-const margine = () => stanza({
-  tipo: 'bosco', sfondo: 'fbosco', musica: 'bosco', inizio: [2, 10], tavolette: { '32,2': 'I', '103,1': 'D' }, stele: {}, dentro: { '98,6': 'H' }, mago: [78, 9],
-  suolo: [[16, 10], [4, null], [12, 10], [9, 8], [5, null], [14, 10], [6, null], [8, 9], [10, 10], [5, null], [26, 10]],
-  arredi: [['quercia', 6], ['abete', 13], ['felce', 21.5], ['abete', 25], ['quercia', 36], ['ceppo', 55], ['abete', 58], ['idolo', 76], ['abete', 81], ['bottega', 91], ['quercia', 98], ['felce', 105]],
-  metti: [[9, 9, 'G'], [12, 6, '***'], [17, 7, 'oo'], [23, 9, 'c'], [28, 9, 'b'], [30, 3, '===='], [32, 2, 'A'], [31, 5, 'oo'], [36, 7, 'Q'], [43, 6, 'a'], [42, 8, '=='], [50, 9, 'y'], [54, 9, 'G'], [57, 6, '**'], [62, 8, '=='], [62, 6, 'oo'], [64, 5, 'f'],
-    [69, 8, 'L'], [78, 9, 'Q'], [79, 5, '==='], [80, 4, 'V'], [86, 7, '=='], [86, 4, 'f'], [91, 9, 'C'], [96, 9, 'c'], [97, 6, '*#*'], [101, 9, 'b'], [101, 2, '===='], [103, 1, 'A'], [102, 4, 'oo'], [107, 9, 'Q'], [112, 9, 'D']],
-});
-const fitto = () => stanza({
-  h: 26, tipo: 'bosco', sfondo: 'fbosco', musica: 'bosco', inizio: [2, 23], tavolette: { '10,10': 'G', '67,1': 'U' }, stele: { '47,17': 4 }, bauli: { '12,10': 20 }, dentro: { '71,5': 'O' }, mago: [54, 6],
-  suolo: [[26, 23], [5, null], [13, 23], [8, 18], [8, 13], [25, 9]],
-  arredi: [['quercia', 5], ['abete', 11], ['quercia', 18], ['felce', 24], ['abete', 33], ['quercia', 39], ['idolo', 50], ['abete', 54], ['ceppo', 63], ['quercia', 73], ['felce', 79]],
-  metti: [[8, 22, 'G'], [12, 22, 'Q'], [14, 20, '==='], [18, 17, '==='], [19, 16, 'V'], [14, 14, '==='], [9, 11, '====='], [10, 10, 'A'], [12, 10, 'K'], [15, 18, 'o'], [19, 14, 'o'], [15, 12, 'o'], [22, 22, 'c'], [28, 21, '='], [28, 17, 'a'],
-    [34, 22, 'L'], [38, 22, 'c'], [41, 22, 'b'], [42, 16, 'oo'], [47, 17, 'Z'], [50, 17, 'b'], [51, 11, 'oo'], [54, 12, 'Q'], [57, 11, '=='], [57, 8, 'f'], [62, 8, 'L'], [64, 8, 'b'], [65, 2, '===='], [67, 1, 'A'], [70, 5, '***'], [69, 8, 'c'], [75, 8, 'Q'], [77, 4, 'f'], [81, 8, 'D']],
-});
+// Una stanza si disegna per scene, una dopo l'altra. Ogni scena ha un perché, scritto accanto: insegna, chiede, combina, premia o fa riposare. Ciò che non ha un perché non ci va.
+// Le colonne partono da zero in ogni scena; t, s, d sono tavolette, stele e contenuto delle casse, con la colonna della scena.
+const fila = (testa, ...S) => {
+  let x = 0; const o = { ...testa, suolo: [], arredi: [], metti: [], tavolette: {}, stele: {}, bauli: {}, dentro: {} }, sposta = (a, b) => { for (const k in b || {}) { const [c, r] = k.split(',').map(Number); a[c + x + ',' + r] = b[k]; } };
+  for (const c of S) { o.suolo.push(...c.suolo); for (const [n, q] of c.arredi || []) o.arredi.push([n, q + x]); for (const [q, ...r] of c.metti || []) o.metti.push([q + x, ...r]); sposta(o.tavolette, c.t); sposta(o.stele, c.s); sposta(o.bauli, c.b); sposta(o.dentro, c.d); if (c.mago) o.mago = [c.mago + x, 9]; x += c.suolo.reduce((a, q) => a + q[0], 0); }
+  return stanza(o);
+};
+// Idea della stanza: il fungo che lancia.
+const margine = () => fila({ tipo: 'bosco', sfondo: 'fbosco', musica: 'bosco', inizio: [2, 10] },
+  // insegna: il fungo è sulla strada, davanti a una parete che non si salta. Niente pericoli, le gocce disegnano il volo
+  { suolo: [[13, 10], [7, 4]], arredi: [['quercia', 4]], metti: [[10, 9, 'b'], [10, 5, 'o'], [11, 2, 'o'], [13, 1, 'o']] },
+  // presenta: il cinghiale, da solo e in piano. Si vede dall'alto prima di scendere; se carica e lo si salta, batte nel gradino e resta stordito
+  { suolo: [[17, 10]], arredi: [['felce', 5], ['abete', 12]], metti: [[11, 9, 'c']] },
+  // chiede: lo stesso fungo, ma per scelta. Sul ramo c'è una tavoletta: tenendo solo avanti si vola oltre, bisogna guidare il volo
+  { suolo: [[13, 8]], arredi: [['quercia', 8]], metti: [[2, 7, 'L'], [5, 7, 'b'], [7, 1, '===='], [9, 0, 'A']], t: { '9,0': 'I' } },
+  // presenta: il ragno sale e scende proprio sull'unico appoggio. Dalla riva lo si guarda quanto si vuole, poi si sceglie il momento
+  { suolo: [[8, null]], metti: [[3, 8, '=='], [3, 5, 'a']] },
+  // riposo: la radura col pozzo. Nessuno in giro, e qualcuno che si allontana. In alto si vede un ramo che da qui non si raggiunge
+  { suolo: [[19, 10]], arredi: [['ceppo', 5], ['quercia', 13]], metti: [[9, 9, 'y'], [15, 3, '===='], [16, 2, 'A']], t: { '16,2': 'D' }, mago: 21 },
+  // combina: fungo e fuoco fatuo. Il fuoco gira dove passa il volo: si aspetta che si scosti. Dalla cima, tornando indietro, si arriva al ramo visto prima
+  { suolo: [[6, 10], [10, 4]], arredi: [['abete', 11]], metti: [[3, 9, 'b'], [4, 4, 'f'], [13, 3, 'L']] },
+  // chiede: due cinghiali in fila; chi colpisce il primo e aspetta che il secondo batta contro la parete passa pulito. In fondo la bottega, prima dell'arco
+  { suolo: [[18, 10], [18, 8]], arredi: [['abete', 6], ['felce', 14], ['bottega', 24], ['quercia', 31]], metti: [[8, 9, 'c'], [13, 9, 'c'], [24, 7, 'C'], [33, 7, 'D']] });
+// Idea della stanza: salire. Ogni terrazza si raggiunge in un modo diverso, e da ognuna si vede la seguente.
+const fitto = () => fila({ h: 26, tipo: 'bosco', sfondo: 'fbosco', musica: 'bosco', inizio: [2, 23] },
+  // premia: chi sale sull'albero di ramo in ramo trova il baule. Il gufo dorme sopra il terzo ramo: si sveglia quando gli si passa sotto
+  { suolo: [[24, 23]], arredi: [['quercia', 4], ['quercia', 17]], metti: [[13, 20, '==='], [18, 17, '==='], [19, 13, 'V'], [13, 14, '==='], [7, 11, '====='], [8, 10, 'A'], [10, 10, 'K'], [14, 18, 'o'], [19, 15, 'o'], [14, 12, 'o']], t: { '8,10': 'G' }, b: { '10,10': 20 } },
+  // chiede: il ragno di prima, con un appoggio più stretto
+  { suolo: [[7, null]], metti: [[3, 21, '='], [3, 18, 'a']] },
+  // combina: il fungo è l'uscita, il cinghiale sta in mezzo. Il lume è al sicuro, per guardare e riprovare
+  { suolo: [[17, 23]], arredi: [['abete', 6], ['felce', 11]], metti: [[2, 22, 'L'], [9, 22, 'c'], [15, 22, 'b'], [15, 18, 'o']] },
+  // riposo: la pietra che dice come cade il guardiano, sotto l'idolo. Il fungo qui è tranquillo
+  { suolo: [[11, 17]], arredi: [['idolo', 6]], metti: [[3, 16, 'Z'], [9, 16, 'b']], s: { '3,16': 4 } },
+  // combina: rovi e fuoco. Il gradino serve a saltare in due tempi, il fuoco decide quando
+  { suolo: [[12, 11]], arredi: [['ceppo', 2]], metti: [[6, 10, 'Q'], [9, 9, '=='], [10, 5, 'f']] },
+  // riposo e scelta: la cima. Il fungo porta alla tavoletta più alta del bosco, con un gufo che la sorveglia; l'arco è lì accanto per chi tira dritto
+  { suolo: [[24, 7]], arredi: [['quercia', 16]], metti: [[3, 6, 'L'], [7, 6, 'b'], [9, 1, '===='], [11, 0, 'A'], [21, 6, 'D']], t: { '11,0': 'U' }, mago: 14 });
 const corsa = () => stanza({
   tipo: 'bosco', sfondo: 'fbosco', musica: 'corsa', monta: true, buio: true, inizio: [6, 10], tavolette: { '172,4': 'V' },
   suolo: [[22, 10], [6, null], [18, 10], [7, null], [14, 9], [7, null], [22, 10], [8, null], [16, 8], [7, null], [20, 10], [8, null], [14, 9], [7, null], [10, 10], [6, null], [10, 8], [8, null], [26, 10]],
