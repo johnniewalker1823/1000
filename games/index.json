@@ -18921,6 +18921,44 @@
   "nato": 1798590321
  },
  {
+  "id": "coscienza",
+  "order": 1338,
+  "title": "Casi di coscienza",
+  "family": "immaginazione",
+  "sotto": "Ragionare a mente",
+  "tags": [
+   "catechismo",
+   "catechismo della chiesa cattolica",
+   "chiesa",
+   "cattolico",
+   "teologia",
+   "morale",
+   "etica",
+   "coscienza",
+   "religione",
+   "santi",
+   "concili",
+   "enigmi",
+   "libro"
+  ],
+  "blurb": "Dubbi veri, scrupoli, liti fra santi e scene con un errore: si risolvono cercando nel proprio Catechismo di carta.",
+  "how": [
+   "Serve il Catechismo della Chiesa Cattolica, di carta, in qualunque lingua: i numeri dei paragrafi sono gli stessi.",
+   "Leggi il caso, pensa dove il libro può parlarne, cerca, e scrivi il numero del paragrafo.",
+   "Se il numero è sbagliato, il gioco dice quanto sei lontano: altra parte, capitolo giusto, a pochi passi.",
+   "Puoi chiedere aiuti sempre più precisi: la parte, il capitolo, una parola tedesca, una ventina di numeri, il numero.",
+   "Trovi quindici modi diversi di ragionare: storie, eresie, scene disegnate, versetti che uniscono due pagine lontane. Un caso può restare aperto per giorni.",
+   "Se pensi che valga anche il tuo numero, dillo: il gioco ti mostra il suo e potete confrontarli."
+  ],
+  "options": [],
+  "muto": true,
+  "scorta": {
+   "sempre": "111 casi, da rifare quando si vuole."
+  },
+  "dritto": true,
+  "nato": 1798612632
+ },
+ {
   "id": "raggiera",
   "order": 1340,
   "title": "La raggiera",
