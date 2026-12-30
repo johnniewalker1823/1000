@@ -8,15 +8,23 @@ export default class extends Tavolo {
   static async prepara(o) { const { l, h } = OPZ(o); D = await carica(l, l === 'zh' && o.modo === 'coppia' ? Math.max(h, 6) : h); }
   constructor(api) { super(api); this.zh = D.l === 'zh'; this.modo = api.opt.modo || 'tutte'; this.prima = null; this.noti = D.lex.slice(0, [3000, 6500, 12000][this.lv]).filter(x => x.t !== 'x' || x.w.length > 3); this.avvia(); this.score = this.s.pt; }
   nuova() { const s = { giro: 0, pt: 0, presi: 0, tot: 0, storia: [] }; this.prepara1(s); return s; }
+  // memoria di ciò che è già uscito, per lingua: v = quante volte una parola è stata possibile, t = pezzi usati di recente
+  get mem() { return this.mem_ ??= { v: {}, t: {}, ...this.api.load?.('visti:' + D.l) }; }
+  peso(w) { return 1 / (1 + 2.5 * (this.mem.v[w] || 0)); }
+  ricorda(T, P) { const M = this.mem; for (const t in M.t) if ((M.t[t] *= .72) < .1) delete M.t[t]; for (const t of T) M.t[t] = (M.t[t] || 0) + 1; for (const w of P) M.v[w] = (M.v[w] || 0) + 1; this.api.save?.('visti:' + D.l, M); }
   get giri() { return this.modo === 'tutte' ? 1 : 8; }
   sciogli(w) { let o, g = 0; do o = this.r.shuffle([...w]); while (o.join('') === w && g++ < 9); return o; }
   prepara1(s) {
     const r = this.r; s.sel = []; s.msg = ''; s.t = 0; s.aiuti = 0; s.esito = null;
     if (this.modo === 'tutte') {
       if (this.zh) { // si parte da parole che condividono caratteri
-        const L = this.noti.filter(x => x.w.length > 1); let best; for (let k = 0; k < 25; k++) { const set = new Set(r.pick(L).w); while (set.size < 8) { const v = {}; for (const x of L) { const m = [...x.w].filter(c => !set.has(c)); if (m.length === 1) v[m[0]] = (v[m[0]] || 0) + 1 + r() * .6; } const q = Object.entries(v).sort((a, b) => b[1] - a[1])[0]; set.add(q ? q[0] : r.pick(L).w[0]); } const c = L.filter(x => [...x.w].every(y => set.has(y))); if (!best || c.length > best.c.length) best = { set, c }; }
+        const L = this.noti.filter(x => x.w.length > 1).map(x => ({ w: x.w, c: [...new Set(x.w)], p: this.peso(x.w) })), tot = L.reduce((a, x) => a + x.p ** 2, 0), sorte = () => { let q = tot * r(); for (const x of L) if ((q -= x.p ** 2) <= 0) return x; return L.at(-1); }; let best;
+        for (let k = 0; k < 12; k++) { const set = new Set(sorte().c); while (set.size < 8) { const v = {}; for (const x of L) { const m = x.c.filter(c => !set.has(c)); if (m.length === 1) v[m[0]] = (v[m[0]] || 0) + x.p; } const q = Object.entries(v).map(([c, z]) => [c, z * (.5 + r()) / (1 + 1.6 * (this.mem.t[c] || 0))]).sort((a, b) => b[1] - a[1])[0]; set.add(q ? q[0] : sorte().c[0]); } const c = L.filter(x => x.c.every(y => set.has(y))), voto = Math.min(9, c.reduce((a, x) => a + x.p, 0)) + Math.min(0, c.length - 7) * 1.2; if (!best || voto > best.voto) best = { set, c, voto }; }
         s.lett = r.shuffle([...best.set]); s.meta = best.c.map(x => x.w).slice(0, 24);
-      } else { const n = [6, 7, 8][this.lv]; let L, w; for (let k = 0; k < 60; k++) { w = r.pick(this.noti.filter(x => x.w.length === n)).w; L = this.noti.filter(x => x.w.length > 2 && sta(x.w, w)).map(x => x.w); if (L.length >= 9 && L.length <= 32) break; } s.lett = this.sciogli(w); s.meta = L; }
+      } else { // fra le parole da cui se ne ricavano abbastanza si sceglie quella che ne dà di meno viste
+        const n = [6, 7, 8][this.lv], fonti = D.lex.slice(0, [9000, 14000, 20000][this.lv]).filter(x => x.w.length === n), corte = this.noti.filter(x => x.w.length > 2 && x.w.length <= n); let best, buone = 0; for (let k = 0; k < 400 && buone < 14; k++) { const w = r.pick(fonti).w, L = corte.filter(x => sta(x.w, w)).map(x => x.w); if (!L.includes(w)) L.push(w); if (L.length < 8 || L.length > 32) continue; buone++; const voto = L.reduce((a, x) => a + this.peso(x), 0) / L.length - (this.mem.t[w] || 0) + r() * .1; if (!best || voto > best.voto) best = { w, L, voto }; }
+        if (!best) { const w = r.pick(this.noti.filter(x => x.w.length === n)).w; best = { w, L: corte.filter(x => sta(x.w, w)).map(x => x.w) }; } s.lett = this.sciogli(best.w); s.meta = best.L; }
+      this.ricorda(this.zh ? s.lett : [s.meta.find(w => w.length === s.lett.length) || s.lett.join('')], s.meta);
       s.meta.sort((a, b) => a.length - b.length || (a < b ? -1 : 1)); s.ok = []; s.extra = [];
     } else if (this.modo === 'coppia') { // una parola che, rimescolata, ne dà un'altra: si dà il significato della seconda
       if (!this.gruppi) { const G = {}; for (const x of D.lex) if (x.w.length > (this.zh ? 1 : 3) && !(D.l === 'en' && x.i > 9000)) (G[ord(x.w)] ??= []).push(x.w); this.gruppi = Object.values(G).map(g => g.filter((w, i) => this.zh || !g.slice(0, i).some(v => v.slice(0, 3) === w.slice(0, 3)))).filter(g => g.length > 1); }

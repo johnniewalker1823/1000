@@ -1,0 +1,5 @@
+// Varietà delle partite e combinazioni accettate. Uso: node games/componenti/prova.mjs
+import { TESSERE, CARATTERI } from './hanzi.js'; import { ALTRI, MODI } from './altri.js';
+let no = 0; const dico = (ok, ...t) => { if (!ok) no++; console.log(ok ? 'ok ' : 'NO ', ...t); }, tutti = [...CARATTERI, ...ALTRI], ord = m => [...m].sort().join(''), I = {}, M = Object.fromEntries(MODI); for (const x of tutti) for (const m of [...x.m, ...(M[x.c] || [])]) (I[ord(m)] ??= new Set()).add(x.c);
+for (const [p, c] of [['一大', '天'], ['木一', '本'], ['木一', '末'], ['日十', '早'], ['十口', '古'], ['日月', '明'], ['人木', '休'], ['言十', '计'], ['口十一', '吐'], ['田力', '男'], ['女子', '好'], ['日一', '旦'], ['小大', '尖'], ['工力', '功'], ['山山', '出'], ['艹古', '苦'], ['口口', '吕']]) dico(I[ord([...p])]?.has(c), p, '→', c);
+const ts = new Set(TESSERE.map(t => [...t][0])); dico(tutti.every(x => x.m.every(m => m.every(t => ts.has(t)))), 'ogni pezzo ha la sua tessera'); dico(new Set(tutti.map(x => x.c)).size === tutti.length, 'nessun carattere doppio', tutti.length); process.exit(no ? 1 : 0);
