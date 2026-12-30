@@ -9,7 +9,7 @@ export const INIZIO = 20, PIU = 1.25, VEL = 75, SLANCIO = 2.6, CALO = .002, PEZZ
 export const PESA = 500; // più un corpo è grande, più in fretta cala: così nessuno riempie da solo il vetrino
 export const PARTENZA = [36, 28, 20]; // chi gioca, per livello: chi comincia trova subito qualcuno più piccolo
 export const DURATA = 360, ASCIUGA = 360, SVISTA = 16000, PARTE = .1; // SVISTA: unità quadrate che si vedono sullo schermo alla taglia di partenza. PARTE: a squadre si vince solo se chi gioca ha almeno questa parte della massa della squadra (sua o regalata)
-const LATO = { tempo: 400, squadre: 440, asciuga: 440, sempre: 400 }, QUANTI = { tempo: 13, squadre: 14, asciuga: 14, sempre: 11 }, DENSO = .0044;
+const LATO = { tempo: 300, squadre: 345, asciuga: 360, sempre: 310 }, QUANTI = { tempo: 13, squadre: 14, asciuga: 14, sempre: 11 }, DENSO = .0044;
 export const TAPPE = [300, 650, 1100, 1650, 2300]; export const tappa = n => TAPPE[n] ?? 2300 + (n - 4) * 800; // «Senza fine»: a queste masse il vetrino si allarga
 export const raggio = m => sqrt(m), velocita = m => VEL * m ** -.2245, balzo = () => 78; // balzo: quanto lontano arriva la metà lanciata, uguale a ogni grandezza. SLANCIO: quanto in fretta si spegne
 const modo_ = o => o.modo !== 'asciuga', FISSI = CARATTERI.filter(c => !c.pas).length, PASSANO = CARATTERI.length - FISSI; // chi va e viene: come in una partita già cominciata, c'è sempre qualcuno appena arrivato
@@ -20,7 +20,7 @@ export class Mondo {
     this.cx = []; this.cy = []; this.ck = []; this.cs = []; this.vuoti = []; this.G = 14; this.griglia();
     if (S) return this.rimetti(S);
     const n = o.quanti ?? QUANTI[o.modo], chi = o.chi || this.r.shuffle([...Array(FISSI).keys()]).slice(0, n); this.P.push(this.nuovo(0, -1, 1)); chi.forEach((k, i) => this.P.push(this.nuovo(i + 1, k, o.modo === 'squadre' ? 1 + floor((i + 1) / 5) : i + 2))); if (modo_(o) && !o.quanti && !o.chi) for (let i = 0; i < PASSANO; i++) { const id = this.P.length, p = this.nuovo(id, FISSI + i, o.modo === 'squadre' ? 1 + i % 3 : id + 1); p.pas = 1; this.P.push(p); }
-    for (let i = 0; i < A.ricci; i++) this.nuovoRiccio(); for (let i = 0; i < A.fonti; i++) this.nuovoRiccio(true); this.riempi(this.quantoCibo()); for (const p of this.P) this.nasci(p); this.ev.length = 0; if (modo_(o)) this.giaIniziata();
+    for (let i = 0; i < this.quantiRicci(); i++) this.nuovoRiccio(); for (let i = 0; i < A.fonti; i++) this.nuovoRiccio(true); this.riempi(this.quantoCibo()); for (const p of this.P) this.nasci(p); this.ev.length = 0; if (modo_(o)) this.giaIniziata();
   }
   // si entra in un vetrino già abitato: chi è cresciuto da un po', e chi va e viene (resta poco, quindi è quasi sempre piccolo)
   giaIniziata() { const L = this.r.shuffle(this.P.filter(p => p.id && !p.pas)), n = L.length; L.forEach((p, i) => { p.C[0].m = p.massa = p.max = INIZIO * 3 ** (i / max(1, n - 1)); }); this.P.filter(p => p.pas).forEach((p, i, A) => { p.via = this.t + 6 + i * 40 / A.length; p.C[0].m = p.massa = p.max = 20 + this.r() * 22; }); }
@@ -28,6 +28,7 @@ export class Mondo {
   passanti() { for (const p of this.P) if (p.pas && p.vivo && this.t > p.via) { p.dx = p.dy = 0; if (this.t > p.via + 7) this.muore(p, null, 'esce'); } }
   get io() { return this.P[0]; }
   nuovo(id, k, t) { const p = { id, k, t, C: [], dx: 0, dy: 0, vivo: false, massa: 0, max: 0, catture: 0, morti: 0, dato: 0, vita: 0, rinasce: 0, attesa: 0, da: null, posto: 0, X: 0, Y: 0, testa: null }; if (k >= 0) p.testa = new Testa(p, CARATTERI[k], this.livelloDi(), floor(this.r() * 1e9)); return p; }
+  quantiRicci() { return Math.round(this.A.ricci * LATO[this.modo] ** 2 / 175000); } // i numeri di arene.js valgono per un vetrino largo 420
   livelloDi() { return this.modo === 'sempre' ? min(2.3, this.lv + this.tappa * .45) : this.lv; }
   amici(p, q) { return p.t === q.t; }
   // metà del lato del riquadro che si vede: la stessa formula dello schermo di chi gioca, per tutti
@@ -90,7 +91,7 @@ export class Mondo {
   }
   muoviRicci(dt) {
     const s = exp(-dt * 3); for (const v of this.ricci) { if (abs(v.vx) + abs(v.vy) > .3) { v.x = clamp(v.x + v.vx * dt, 11, this.w - 11); v.y = clamp(v.y + v.vy * dt, 11, this.h - 11); v.vx *= s; v.vy *= s; } if (v.fonte && (v.sputa -= dt) <= 0) { const vicino = this.B[this.dove(v.x, v.y)].length < 12; v.sputa = v.debito > 0 ? .06 : .55; if (v.debito > 0) v.debito--; if (vicino || v.debito > 0) { const a = this.r() * 6.3, d = 15 + this.r() * 26; this.metti(v.x + cos(a) * d, v.y + sin(a) * d, 6); } } }
-    if (this.tic % 60 === 0) { const c = this.ricci.filter(v => !v.fonte).length, f = this.ricci.length - c, q = this.modo === 'asciuga' ? clamp(this.acqua / 200, 0, 1) : 1; if (this.modo === 'asciuga') this.ricci = this.ricci.filter(v => hypot(v.x - this.w / 2, v.y - this.h / 2) < this.acqua + 20); if (c < this.A.ricci * q) this.nuovoRiccio(); if (f < this.A.fonti * q) this.nuovoRiccio(true); }
+    if (this.tic % 60 === 0) { const c = this.ricci.filter(v => !v.fonte).length, f = this.ricci.length - c, q = this.modo === 'asciuga' ? clamp(this.acqua / 200, 0, 1) : 1; if (this.modo === 'asciuga') this.ricci = this.ricci.filter(v => hypot(v.x - this.w / 2, v.y - this.h / 2) < this.acqua + 20); if (c < this.quantiRicci() * q) this.nuovoRiccio(); if (f < this.A.fonti * q) this.nuovoRiccio(true); }
     // il cibo ricresce piano
     this.cresce = (this.cresce || 0) + dt * (modo_(this.o) ? 21 : 15) * this.A.cibo * (this.w * this.h / 185000); const manca = this.quantoCibo() - this.cibo; while (this.cresce > 1) { this.cresce--; if (manca > 0) { const [x, y] = this.punto(); this.metti(x, y, floor(this.r() * 6)); } }
     if (this.modo === 'asciuga' && this.tic % 30 === 0) { const R = this.acqua; for (let i = 0; i < this.cx.length; i++) if (this.ck[i] >= 0 && hypot(this.cx[i] - this.w / 2, this.cy[i] - this.h / 2) > R + 6) this.togli(i); }

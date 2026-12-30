@@ -22,7 +22,7 @@ export const CARATTERI = [
   f('irma', 'Irma', '#8c5a3c', 'Non corre rischi: conta di arrivare in fondo.', { caccia: .1, paura: 1.9, riparo: .4, scatto: 0 }, t(true, 74, 51, 0, 'larga', 'chignon', '#e6e4df', 'giu', 'sorriso', 'sottili', 'patata', { le: 'mezzi' })),
   f('otto', 'Otto', '#c23a3a', 'Grosso e sicuro: tiene il centro e fa scappare tutti.', { caccia: 1.1, paura: .6, scatto: .4 }, t(false, 47, 52, 2, 'larga', 'calvo', '#3b2619', 'stretti', 'ghigno', 'folte', 'patata', { ba: 'piena' })),
   f('nadia', 'Nadia', '#2a9cc4', 'Aspetta un corpo spinoso fra sé e gli altri, poi scatta.', { caccia: .8, paura: 1, scatto: .6, riparo: .6 }, t(true, 41, 53, 3, 'lunga', 'onde', '#3b2619', 'stretti', 'piena', 'dritte', 'lungo')),
-  f('elio', 'Elio', '#a06a00', 'Un po’ distratto, ma quando è grande è difficile fermarlo.', { fame: 1.3, caccia: .6, paura: .7, scatto: .3, fretta: .2 }, t(false, 26, 54, 5, 'tonda', 'corti', '#1d1714', 'tondi', 'denti', 'arco', 'largo')),
+  f('elio', 'Elio', '#a06a00', 'Pensa solo a mangiare, ma quando è grande è difficile fermarlo.', { fame: 1.3, caccia: .6, paura: .7, scatto: .3, fretta: .2 }, t(false, 26, 54, 5, 'tonda', 'corti', '#1d1714', 'tondi', 'denti', 'arco', 'largo')),
   // chi va e viene: resta meno di un minuto, poi lascia il vetrino
   f('remo', 'Remo', '#5b7fa6', 'Di passaggio: resta poco, poi lascia il vetrino.', { pas: 1, caccia: 0.7, scatto: 0.4 }, t(false, 38, 61, 2, 'tonda', 'riga', '#3b2619', 'tondi', 'sorriso', 'dritte', 'largo')),
   f('vera', 'Vera', '#c4527a', 'Di passaggio: resta poco, poi lascia il vetrino.', { pas: 1, caccia: 0.3, paura: 1.4 }, t(true, 52, 62, 0, 'lunga', 'onde', '#8f8a84', 'giu', 'piena', 'arco', 'punta', { le: 'tondi' })),

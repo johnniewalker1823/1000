@@ -32,8 +32,8 @@ Lasciati fuori: Party (serve la rete), Rush e Burst (le fonti ne danno solo il n
 - **All'asciutto** si perde massa in fretta, e sotto 9 si sparisce.
 - **Triangoli:** verde si può mangiare, rosso può mangiarti, vuoto può mangiare solo i tuoi pezzi piccoli. Dicono solo ciò che si vede già dalla grandezza.
 - **Comando:** la direzione resta anche alzando il dito, così lo stesso dito può premere un tasto; un tocco senza trascinare ferma.
-- **Avversari guidati dal telefono, e il gioco lo dice.** Stesse regole e stessi comandi. Vedono soltanto un riquadro grande quanto lo schermo di chi gioca alla loro taglia, com'era da un quarto di secondo a mezzo secondo prima; non vedono chi è del tutto sotto un corpo spinoso; sbagliano le misure a occhio e si distraggono. La difficoltà cambia solo questi difetti e quanto osano. La piantina mostra solo chi gioca, i compagni e i corpi spinosi.
-- **Ci si distrae.** Chi mangia o insegue non si guarda sempre attorno: si accorge di chi arriva dopo un po', prima se è davanti, grosso o vicinissimo, e dopo qualche secondo tranquillo si distrae di nuovo (`vede()` in `testa.js`). Così ci si mangia davvero, come fra persone. Quando si accorge di chi gioca compare un «!».
+- **Avversari guidati dal telefono, e il gioco lo dice.** Stesse regole e stessi comandi. Vedono soltanto un riquadro grande quanto lo schermo di chi gioca alla loro taglia, com'era da un quarto di secondo a mezzo secondo prima; non vedono chi è del tutto sotto un corpo spinoso; sbagliano le misure a occhio. La difficoltà cambia solo questi difetti e quanto osano. La piantina mostra solo chi gioca, i compagni e i corpi spinosi.
+- **Ci si fa prendere per come si gioca, mai per finta distrazione.** Chi è sullo schermo si vede sempre. Gli errori sono di giudizio (`LIV` in `testa.js`): quanto lontano arriva chi si divide, quanto ci si avvicina al pericolo per mangiare, se la fuga porta contro il bordo o addosso a un altro. La difficoltà cambia questi. Il vetrino è più piccolo di prima (da 400 a 300 di lato), così le strade chiuse si creano da sole, anche per chi gioca.
 - **Partenza:** chi gioca comincia da 36, 28 o 20 secondo il livello.
 - **Nessun potenziamento.** I sei colori sono aperti da subito.
 - Classifica, comando, telecamera e facce sulla tela vengono da `games/lembi`.
@@ -41,4 +41,4 @@ Lasciati fuori: Party (serve la rete), Rush e Burst (le fonti ne danno solo il n
 ## Prove
 `node games/vetrino/prova.mjs` con `partite`, `caratteri`, `regole`, `fermi`, `tempi`: gli usi sono scritti in testa al file.
 
-`succede` misura quanto succede davvero a chi gioca senza trucchi (`insegue`) o dividendosi (`taglia`): prede al minuto circa 4, 2 e 1 ai tre livelli; prima dell'attenzione erano 1,2, 0,7 e 0,5.
+`succede` misura quanto succede a chi gioca senza trucchi (`insegue`) o dividendosi (`taglia`). `come` dice in che modo avviene ogni cattura: divisione, a pezzi, bordo, in mezzo a due, o semplice rincorsa. La rincorsa deve restare una piccola parte.

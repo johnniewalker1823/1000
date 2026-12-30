@@ -1,10 +1,10 @@
 // Come ragiona chi è guidato dal telefono. Vede solo ciò che starebbe sul suo schermo (Mondo.vede: né chi è nascosto, né nel buio, né dentro l'inchiostro),
-// com'era un attimo fa; decide poche volte al secondo, si distrae, sbaglia a occhio le forze. Usa gli stessi comandi di chi gioca: direzione, scatto, abilità, evoluzione.
+// com'era un attimo fa; decide poche volte al secondo, sbaglia a occhio le forze. Usa gli stessi comandi di chi gioca: direzione, scatto, abilità, evoluzione.
 import { rng, clamp } from '../../js/util.js';
 import { ANIMALI, ABILITA } from './dati.js';
 const { cos, sin, hypot, PI, min, max, abs, atan2, floor, sqrt, ceil } = Math, TAU = PI * 2;
 // per livello (anche in mezzo): ritardo degli occhi, ogni quanto decide, distrazione, errore a occhio, voglia di attaccare, uso giusto di scatto e abilità, quanto teme, quanto sceglie bene il cibo, margine per tornare a respirare, attesa prima di evolvere
-const LIV = [{ occhi: .47, ogni: .46, svago: .49, err: .3, caccia: .37, abile: .22, teme: .57, occhio: .42, fiato: .65, attesa: 4.6 }, { occhi: .37, ogni: .36, svago: .37, err: .24, caccia: .5, abile: .33, teme: .8, occhio: .6, fiato: 1, attesa: 2.6 }, { occhi: .2, ogni: .15, svago: .05, err: .08, caccia: 1.1, abile: .95, teme: 1.05, occhio: 1, fiato: 1.3, attesa: .8 }];
+const LIV = [{ occhi: .47, ogni: .46, svago: 0, err: .3, caccia: .37, abile: .22, teme: .57, occhio: .42, fiato: .65, attesa: 4.6 }, { occhi: .37, ogni: .36, svago: 0, err: .24, caccia: .5, abile: .33, teme: .8, occhio: .6, fiato: 1, attesa: 2.6 }, { occhi: .2, ogni: .15, svago: 0, err: .08, caccia: 1.1, abile: .95, teme: 1.05, occhio: 1, fiato: 1.3, attesa: .8 }];
 const mezzo = l => { const a = clamp(floor(l), 0, 1), k = min(1.5, l - a), o = {}; for (const q in LIV[0]) o[q] = max(.02, LIV[a][q] + (LIV[a + 1][q] - LIV[a][q]) * k); return o; };
 export const potenza = p => sqrt(p.hp * p.A.d);
 export class Testa {

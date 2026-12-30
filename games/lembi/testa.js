@@ -1,13 +1,13 @@
 // Come ragiona chi è guidato dal telefono. Vede solo un pezzo di foglio attorno a sé, con il ritardo di chi guarda uno schermo,
-// decide poche volte al secondo, si distrae, sbaglia le distanze. Muove la stessa cosa che muove chi gioca: la direzione (p.mira).
+// decide poche volte al secondo, sbaglia le distanze. Muove la stessa cosa che muove chi gioca: la direzione (p.mira).
 import { rng, clamp } from '../../js/util.js';
 const { cos, sin, hypot, PI, min, max, abs, atan2, floor, sqrt } = Math, TAU = PI * 2;
 const giro = a => { a %= TAU; return a > PI ? a - TAU : a < -PI ? a + TAU : a; };
 export const VISTA = 44; // quadretti: più o meno quanto si vede sullo schermo
 const R = 24, COS = Array.from({ length: R }, (_, k) => cos(k / R * TAU)), SEN = Array.from({ length: R }, (_, k) => sin(k / R * TAU));
 // per livello (0 facile, 1 medio, 2 difficile, anche in mezzo): ritardo degli occhi, ogni quanto decide, quanto si distrae, errore sulle distanze, voglia di caccia, distanza da cui caccia
-const LIV = [{ occhi: .5, ogni: .32, svago: .5, err: .5, caccia: .14, lungo: 12, passo: .46, sosta: 3.4, certo: 1.3, astuto: 0 }, { occhi: .36, ogni: .22, svago: .2, err: .26, caccia: .62, lungo: 22, passo: .88, sosta: .9, certo: 1.15, astuto: .25 }, { occhi: .24, ogni: .15, svago: .03, err: .1, caccia: 1.2, lungo: 36, passo: 1.1, sosta: .12, certo: .9, astuto: .6 }];
-const mezzo = l => { const a = clamp(floor(l), 0, 1), k = min(1.25, l - a), o = {}; for (const q in LIV[0]) o[q] = max(q === 'svago' ? .01 : 0, LIV[a][q] + (LIV[a + 1][q] - LIV[a][q]) * k); return o; };
+const LIV = [{ occhi: .5, ogni: .32, svago: 0, err: .5, caccia: .14, lungo: 12, passo: .46, sosta: 3.4, certo: 1.3, astuto: 0 }, { occhi: .36, ogni: .22, svago: 0, err: .42, caccia: .46, lungo: 19, passo: .82, sosta: .9, certo: 1.24, astuto: .12 }, { occhi: .24, ogni: .15, svago: 0, err: .1, caccia: 1.2, lungo: 36, passo: 1.1, sosta: .12, certo: .9, astuto: .6 }];
+const mezzo = l => { const a = clamp(floor(l), 0, 1), k = min(1.25, l - a), o = {}; for (const q in LIV[0]) o[q] = max(q === 'svago' ? 0 : 0, LIV[a][q] + (LIV[a + 1][q] - LIV[a][q]) * k); return o; };
 export class Testa {
   constructor(p, c, lv, seme) { this.p = p; this.c = c; this.r = rng(seme); this.livello(lv); this.ira = { chi: -1, t: 0 }; this.umore = 'calmo'; this.um = 0; this.nata(null); }
   // più il livello è alto, meno i difetti del carattere costano: chi rischia troppo impara a tornare, chi ruba soltanto prende anche il foglio libero
