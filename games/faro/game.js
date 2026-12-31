@@ -33,8 +33,10 @@ export default class extends Base {
     for (const n of ['figure', 'bosco', 'vulcano', 'titolo', 'fmare', 'mappa', 'scena1']) foto(n); this.p = this.vecchia(api.load('partita')) || this.seguito() || this.nuovo(); if (this.p.t > (api.load('aperte') || 0)) api.save('aperte', this.p.t); this.va('titolo');
     this.tg = e => { const k = { ArrowLeft: 'l', ArrowRight: 'r', a: 'l', d: 'r', ' ': 's', ArrowUp: 's', w: 's', x: 'p', Control: 'p' }[e.key]; if (!k) return; this.kk ||= {}; if (e.type === 'keydown') { if (!e.repeat) { if (k === 's') this.vs = 1; if (k === 'p') this.vp = -1; } this.kk[k] = 1; } else delete this.kk[k]; }; addEventListener('keydown', this.tg); addEventListener('keyup', this.tg);
   }
-  nuovo() { return { v: 1, t: 0, st: 0, dove: 'prologo', lume: null, presi: [], cuori: 3, gocce: 0, eq: {}, segni: [...NOTI], letti: [], luce: this.api.opt.colpi === 'uno' ? 10 : 6, punti: 0, cad: 0, viste: 0 }; }
-  vecchia(p) { if (!p || p.v !== 1 || !TAPPE[p.t]) return null; p = { ...this.nuovo(), ...p }; return p.dove === 'fine' && TAPPE[p.t + 1] ? this.oltre(p) : p; }
+  nuovo() { return { v: 1, dis: 2, t: 0, st: 0, dove: 'prologo', lume: null, presi: [], cuori: 3, gocce: 0, eq: {}, segni: [...NOTI], letti: [], luce: this.api.opt.colpi === 'uno' ? 10 : 6, punti: 0, cad: 0, viste: 0 }; }
+  vecchia(p) { if (!p || p.v !== 1 || !TAPPE[p.t]) return null; p = this.rifatte({ ...this.nuovo(), ...p }); return p.dove === 'fine' && TAPPE[p.t + 1] ? this.oltre(p) : p; }
+  // le stanze ridisegnate non hanno più lumi e cose dov'erano: chi era a metà ricomincia la stanza, con gocce, segni e oggetti che aveva
+  rifatte(p) { if (p.dis === 2) return p; const v = (t, q) => { if (q && (t < 2 || t === 2 && q.st === 2) && !(t === 1 && q.st === 1)) { q.lume = null; q.presi = []; } }; v(p.t, p); for (const t in p.ferme || {}) v(+t, p.ferme[t]); p.dis = 2; return p; }
   oltre(p) { return { ...p, t: p.t + 1, st: 0, dove: 'mappa', presi: [], lume: null, sotto: null, cuori: 3, luce: this.api.opt.colpi === 'uno' ? 10 : 6 }; }
   // chi ha finito le tappe che c'erano riparte da quella nuova, con i segni e le gocce di allora
   seguito() { const f = this.api.load('fatto'); return f && TAPPE[f.t + 1] ? this.oltre({ ...this.nuovo(), ...f }) : null; }

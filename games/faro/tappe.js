@@ -10,39 +10,6 @@ export function stanza({ h = 13, tipo = 'prato', suolo, metti = [], cambi = [], 
   for (const [cx, cy, s, n = 1] of [...cambi, ...metti]) for (let r = 0; r < n; r++) [...s].forEach((c, i) => { const X = cx + i, Y = cy + r; if (c === ' ') return; if ('.etTsSgmpM=*#xwkjlrz_1234q'.includes(c)) G[Y][X] = c; else E.push({ k: c, x: X * 16 + 8, y: Y * 16 + 16, id: X + ',' + Y }); });
   return { w, h, G, E, cima, tipo, ...resto };
 }
-const costa = () => stanza({
-  sfondo: 'fmare', musica: 'costa', inizio: [6, 10], tavolette: { '40,2': 'A', '75,9': 'N' }, stele: { '15,9': 0 }, dentro: { '34,6': 'H', '100,6': 'O' },
-  suolo: [[20, 10], [3, null], [14, 10], [8, 8], [4, null], [11, 9], [7, null], [17, 10], [3, null], [10, 7], [8, 10], [6, null], [19, 9]],
-  arredi: [['faro', 2.5], ['cespuglio', 11], ['pino', 18], ['bottega', 30], ['cespuglio', 35.5], ['pino', 43], ['sassi', 50], ['pino', 56.5], ['relitto', 69], ['pino', 80], ['pino', 88], ['cespuglio', 94], ['sassi', 98], ['pino', 113], ['cespuglio', 117], ['sassi', 127]],
-  metti: [[15, 9, 'Z'], [10, 9, 'o o'], [18, 6, 'oo'], [20, 5, 'o'], [24, 6, '***'], [25, 9, 'G'], [30, 9, 'C'], [34, 6, '*'], [36, 5, 'oo'],
-    [38, 4, '===='], [40, 2, 'A'], [41, 7, 'G'], [44, 4, 'o o o'], [46, 11, 'P'], [51, 5, '**'], [54, 8, 'N'], [57, 2, 'B'],
-    [61, 8, '=='], [61, 6, 'oo'], [65, 7, '=='], [65, 5, 'oo'], [63, 11, 'P'], [68, 9, 'L'], [71, 9, 'G'], [73, 7, '#   #'], [73, 8, '#   #'], [73, 9, '# A #'], [73, 6, '#####'], [79, 9, 'G'],
-    [84, 8, '=='], [84, 6, 'oo'], [88, 6, 'G'], [90, 3, '***'], [90, 2, 'ooo'], [94, 1, 'B'], [98, 9, 'I'], [100, 6, '**'], [102, 9, 'N'],
-    [105, 8, '=='], [108, 7, '='], [108, 5, 'O'], [106, 11, 'P'], [112, 8, 'G'], [115, 5, '***'], [119, 8, 'I'], [124, 8, 'D']],
-});
-const grotta = () => stanza({
-  h: 26, tipo: 'grotta', sfondo: 'fgrotta', musica: 'grotta', inizio: [2, 10], tavolette: { '31,22': 'T', '71,16': 'R' }, stele: { '34,22': 2, '87,22': 1 }, bauli: { '32,22': 25 }, dentro: { '52,20': 'H' },
-  suolo: [[14, 10, 3], [3, null, 3], [16, 10, 3], [6, 8, 2], [6, 23, 2], [16, 23, 14], [3, null, 14], [11, 21, 13], [6, null, 14], [13, 23, 14], [6, 23, 2], [10, 10, 3]],
-  // la stanza segreta, a sinistra in fondo al pozzo
-  cambi: [[30, 20, '........', 3], [38, 20, 'g'], [38, 21, 'x', 2], [30, 23, 'mmmmmmmm']],
-  metti: [[8, 9, 'U'], [15, 7, 'o'], [19, 3, 'V'], [22, 9, 'I'], [24, 6, 'ooo'], [27, 3, 'V'], [30, 9, 'U'], [36, 5, 'o'],
-    [40, 13, '=='], [40, 11, 'oo'], [43, 17, '=='], [43, 15, 'oo'], [34, 22, 'Z'], [32, 22, 'K'], [31, 22, 'A'], [41, 22, 'L'],
-    [47, 14, 'V'], [49, 22, 'U'], [51, 20, '***'], [55, 22, 'I'], [57, 14, 'V'], [62, 19, 'o'], [65, 20, 'U'], [68, 18, '==='], [71, 16, 'A'], [70, 17, '=='], [72, 20, 'U'],
-    [77, 20, '=='], [77, 18, 'oo'], [83, 14, 'V'], [87, 22, 'Z'], [90, 22, 'U'], [93, 22, 'L'],
-    [97, 20, '=='], [94, 17, '=='], [97, 14, '=='], [94, 11, '=='], [94, 15, 'oo'], [97, 12, 'oo'], [94, 9, 'oo'], [101, 3, 'V'], [106, 9, 'D']],
-});
-const spiaggia = () => stanza({
-  tipo: 'spiaggia', sfondo: 'fmare', musica: 'costa', inizio: [2, 10],
-  suolo: [[16, 10], [3, null], [14, 10], [5, null], [10, 10]], arredi: [['sassi', 5], ['relitto', 11], ['reti', 27], ['casa', 41]],
-  metti: [[8, 9, 'G'], [12, 6, 'ooo'], [16, 11, 'P'], [21, 6, '***'], [23, 9, 'N'], [26, 9, 'I'], [31, 9, 'I'], [31, 2, 'B'], [35, 7, 'o'], [35, 11, 'P'], [41, 9, 'I'], [44, 9, 'F']],
-});
-const paese = () => stanza({
-  tipo: 'molo', sfondo: 'ftramonto', musica: 'paese', inizio: [2, 10], tavolette: { '45,2': 'C', '69,4': 'P' }, stele: { '62,9': 3 }, dentro: { '32,6': 'H' }, bauli: { '46,2': 15 },
-  suolo: [[18, 10], [4, null], [20, 10], [3, null], [12, 9], [4, null], [15, 10], [4, null], [16, 10]],
-  arredi: [['casa', 4], ['reti', 12], ['casa', 25], ['bottega', 33], ['casa', 50.8], ['reti', 56], ['casa', 70.5], ['reti', 85.5]],
-  metti: [[8, 7, 'oo'], [14, 9, 'G'], [19, 8, '=='], [19, 6, 'oo'], [24, 6, '**'], [27, 9, 'G'], [31, 6, '***'], [33, 9, 'C'], [38, 9, 'R'], [36, 2, 'B'], [40, 6, '=='], [43, 4, '===='], [45, 2, 'A'], [46, 2, 'K'],
-    [43, 11, 'P'], [48, 8, 'L'], [54, 8, 'I'], [55, 5, 'ooo'], [58, 8, '='], [59, 11, 'P'], [62, 9, 'Z'], [66, 7, '==='], [69, 4, 'A'], [69, 5, '==='], [74, 9, 'I'], [70, 2, 'B'], [76, 7, '=='], [76, 5, 'oo'], [78, 11, 'P'], [82, 9, 'I'], [84, 6, '***'], [86, 9, 'N'], [89, 9, 'I'], [93, 9, 'D']],
-});
 // Una stanza si disegna per scene, una dopo l'altra. Ogni scena ha un perché, scritto accanto: insegna, chiede, combina, premia o fa riposare. Ciò che non ha un perché non ci va.
 // Le colonne partono da zero in ogni scena; t, s, d sono tavolette, stele e contenuto delle casse, con la colonna della scena.
 const fila = (testa, ...S) => {
@@ -50,6 +17,78 @@ const fila = (testa, ...S) => {
   for (const c of S) { o.suolo.push(...c.suolo); for (const [n, q] of c.arredi || []) o.arredi.push([n, q + x]); for (const [q, ...r] of c.metti || []) o.metti.push([q + x, ...r]); for (const [q, ...r] of c.g || []) o.getti.push([q + x, ...r]); sposta(o.tavolette, c.t); sposta(o.stele, c.s); sposta(o.bauli, c.b); sposta(o.dentro, c.d); if (c.mago) o.mago = [c.mago + x, 9]; x += c.suolo.reduce((a, q) => a + q[0], 0); }
   return stanza(o);
 };
+// Idea della stanza: il pugno. Che cosa apre, che cosa manda via, e una cosa su cui non serve.
+const costa = () => fila({ sfondo: 'fmare', musica: 'costa', inizio: [6, 10] },
+  // insegna: camminare e saltare, con il faro alle spalle e niente da temere. Le gocce disegnano i due salti
+  { suolo: [[15, 10], [8, 8]], arredi: [['faro', 2.5], ['cespuglio', 17]], metti: [[10, 9, 'Z'], [14, 7, 'o'], [18, 5, 'o']], s: { '10,9': 0 } },
+  // insegna: una catasta chiude la strada ed è troppo alta. Si rompe col pugno, e chi la rompe ci trova le gocce
+  { suolo: [[13, 10]], arredi: [['pino', 2]], metti: [[7, 5, '#'], [7, 6, '#'], [7, 7, '#'], [7, 8, '*'], [7, 9, '*']] },
+  // presenta: il granchio, solo e in piano. Il pugno appena imparato basta
+  { suolo: [[13, 10]], arredi: [['cespuglio', 3]], metti: [[8, 9, 'G']] },
+  // insegna: l'acqua. Un salto corto, poi uno con il pesce: esce sempre dallo stesso punto e prima fa le bolle
+  { suolo: [[3, null], [9, 10], [5, null]], arredi: [['sassi', 7]], metti: [[1, 6, 'o'], [14, 11, 'P']] },
+  // riposo: la bottega e il primo lume. Sopra il tetto si vede un ripiano con qualcosa che brilla
+  { suolo: [[17, 10]], arredi: [['bottega', 5], ['pino', 14]], metti: [[2, 9, 'L'], [5, 9, 'C'], [9, 6, '==='], [13, 3, '==='], [14, 2, 'A']], t: { '14,2': 'A' } },
+  // sorpresa: il paguro non si stende, si chiude. Il guscio parte e porta via i granchi in fila dietro di lui
+  { suolo: [[2, 9], [18, 10], [6, 8]], metti: [[7, 9, 'N'], [12, 9, 'G'], [15, 9, 'G'], [21, 5, 'o'], [23, 5, 'o']] },
+  // presenta: il gabbiano, a cielo aperto. Punta e scende una volta sola: basta non stare fermi
+  { suolo: [[16, 8]], arredi: [['cespuglio', 3]], metti: [[13, 1, 'B']] },
+  // chiede: due pontili e il pesce in mezzo, con il lume appena prima
+  { suolo: [[4, 9], [9, null]], metti: [[1, 8, 'L'], [6, 8, '=='], [8, 11, 'P'], [10, 8, '=='], [6, 6, 'oo'], [10, 6, 'oo']] },
+  // rovescia: il riccio. Qui il pugno non serve, si salta. È solo, sulla strada, prima della casetta di casse
+  { suolo: [[11, 10]], metti: [[6, 9, 'I']] },
+  // premia: una casetta di casse con la tavoletta dentro, che si vede da fuori
+  { suolo: [[12, 10]], arredi: [['pino', 10]], metti: [[4, 6, '#####'], [4, 7, '#   #'], [4, 8, '#   #'], [4, 9, '# A #']], t: { '6,9': 'N' } },
+  // chiede tutto: il paguro davanti, il riccio dietro. Il guscio torna indietro: lo si salta, come il riccio
+  { suolo: [[17, 10], [15, 8]], arredi: [['sassi', 14], ['cespuglio', 21]], metti: [[4, 9, 'N'], [11, 9, 'I'], [19, 4, '***'], [28, 7, 'D']], d: { '20,4': 'H' } });
+// Idea della stanza: la pietra crepata. Prima chiude la strada, poi, a chi se la ricorda, apre una stanza che nessuno nomina.
+const grotta = () => fila({ h: 26, tipo: 'grotta', sfondo: 'fgrotta', musica: 'grotta', inizio: [2, 10] },
+  // insegna: la crepa è sulla strada, dal pavimento al soffitto. Cede al pugno
+  { suolo: [[12, 10, 3]], metti: [[8, 3, 'x', 7]] },
+  // presenta: il pipistrello dorme sul piano. Si vede prima, si sveglia quando ci si passa sotto
+  { suolo: [[13, 10, 3]], metti: [[8, 3, 'V'], [11, 7, 'o']] },
+  // presenta: la lumaca, lenta, sull'orlo di un salto corto
+  { suolo: [[3, null, 3], [11, 10, 3]], metti: [[1, 6, 'o'], [8, 9, 'U']] },
+  // si scende: il pozzo, ripiano per ripiano. In fondo a sinistra la parete ha la stessa crepa dell'inizio; di là, murata, la stele del mago
+  { suolo: [[7, 10, 3], [6, 23, 3], [9, 23, 14]], metti: [[1, 20, '......', 3], [7, 19, 'g'], [7, 20, 'g'], [7, 21, 'x', 2], [0, 23, 'mmmmmmm'], [7, 13, '=='], [11, 16, '=='], [7, 11, 'o'], [11, 14, 'o'], [7, 18, 'o'], [4, 22, 'Z'], [3, 22, 'K'], [2, 22, 'A'], [16, 22, 'L']], t: { '2,22': 'T' }, s: { '4,22': 2 }, b: { '3,22': 25 } },
+  // cambia: nel buio di sotto il riccio sta in fondo al corridoio. Il pugno apre le pietre, non lui
+  { suolo: [[14, 23, 14]], metti: [[5, 20, '**'], [11, 22, 'I']], d: { '6,20': 'H' } },
+  // chiede: il lago. Due ripiani, e un pipistrello che dorme sopra il secondo: lo si sveglia dalla riva e si aspetta che passi
+  { suolo: [[10, null, 13]], metti: [[2, 21, '=='], [7, 20, '=='], [8, 13, 'V'], [2, 19, 'oo']] },
+  // scelta: dal ripiano alto si sale alla tavoletta; chi tira dritto se la vede sopra la testa
+  { suolo: [[15, 23, 13]], metti: [[2, 20, '==='], [6, 17, '==='], [7, 16, 'A'], [11, 22, 'U']], t: { '7,16': 'R' } },
+  // riposo: la pietra del gigante, da leggere prima del mare, e un lume
+  { suolo: [[10, 23, 14]], metti: [[3, 22, 'Z'], [7, 22, 'L']], s: { '3,22': 1 } },
+  // si risale: un ripiano a destra e uno a sinistra, verso la luce. I pipistrelli dormono dalla parte opposta a quella dove si salta
+  { suolo: [[7, 23, 2], [11, 10, 3]], metti: [[3, 20, '=='], [0, 17, '=='], [4, 14, '=='], [2, 11, '=='], [0, 15, 'o'], [4, 12, 'o'], [2, 9, 'o'], [10, 3, 'V'], [16, 9, 'D']] });
+// Idea della stanza: il guscio che spazza. Quello che sulla costa era una sorpresa qui si usa apposta; in fondo aspetta la barca.
+const spiaggia = () => fila({ tipo: 'spiaggia', sfondo: 'fmare', musica: 'costa', inizio: [2, 10] },
+  // chiede: una conca con quattro granchi e un paguro. Un pugno solo li manda via tutti; a uno a uno è più lunga
+  { suolo: [[5, 10], [21, 11], [5, 9]], arredi: [['sassi', 2], ['relitto', 28]], metti: [[10, 10, 'N'], [14, 10, 'G'], [17, 10, 'G'], [20, 10, 'G'], [23, 10, 'G']] },
+  // combina: due salti sull'acqua col pesce, e il riccio ad aspettare dove verrebbe da correre
+  { suolo: [[4, null], [5, 10], [5, null], [11, 10]], metti: [[2, 11, 'P'], [1, 6, 'oo'], [11, 11, 'P'], [10, 6, 'oo'], [19, 9, 'I']] },
+  // l'ultimo: il gabbiano scende dove c'è il secondo riccio. Si corre sotto il primo e si salta l'altro
+  { suolo: [[13, 10]], arredi: [['reti', 3]], metti: [[7, 9, 'I'], [12, 2, 'B']] },
+  // riposo: la barca. Qui non c'è più niente da battere
+  { suolo: [[12, 10]], arredi: [['casa', 4]], metti: [[9, 9, 'F']] });
+// Idea della stanza: le botti che rotolano. Vengono sempre da destra: si saltano, si rompono, o si passa sopra.
+const paese = () => fila({ tipo: 'molo', sfondo: 'ftramonto', musica: 'paese', inizio: [2, 10] },
+  // riposo: l'arrivo. Case, reti, gocce; il rumore delle botti si sente già
+  { suolo: [[13, 10]], arredi: [['casa', 4], ['reti', 10.5]], metti: [[7, 7, 'oo']] },
+  // insegna: una botte alla volta, in piano. Finisce in acqua alle spalle di chi la salta
+  { suolo: [[3, null], [16, 10], [6, 8]], arredi: [['casa', 9]], metti: [[1, 6, 'o'], [20, 7, 'R']] },
+  // riposo: la bottega, al riparo del gradino
+  { suolo: [[13, 10]], arredi: [['bottega', 5]], metti: [[5, 9, 'C'], [10, 6, '***']], d: { '11,6': 'H' } },
+  // scelta: sotto passano le botti, sopra ci sono le tende. Chi sale trova la tavoletta e il baule, ma lassù c'è il gabbiano
+  { suolo: [[22, 10], [7, 9]], arredi: [['casa', 8], ['casa', 15]], metti: [[2, 7, '==='], [7, 4, '===='], [13, 4, '====='], [15, 3, 'A'], [17, 3, 'K'], [18, 1, 'B'], [24, 8, 'R']], t: { '15,3': 'C' }, b: { '17,3': 15 } },
+  // presenta: i pontili stretti, senza botti. Il pesce salta fra l'uno e l'altro
+  { suolo: [[8, null]], metti: [[2, 8, '=='], [4, 11, 'P'], [6, 8, '=']] },
+  // riposo: la pietra che dice quando il gigante resta senza palo, e il lume
+  { suolo: [[13, 10]], arredi: [['reti', 9]], metti: [[2, 9, 'L'], [6, 9, 'Z']], s: { '6,9': 3 } },
+  // combina: le botti passano anche dov'è il riccio, e atterrare su di lui fa male. Si aspetta la botte prima, poi si salta lui
+  { suolo: [[17, 10], [7, 8]], arredi: [['casa', 13]], metti: [[7, 9, 'I'], [11, 6, '=='], [14, 4, '==='], [15, 3, 'A'], [21, 7, 'R']], t: { '15,3': 'P' } },
+  // chiede tutto: pontile, pesce, e il gabbiano che scende sulla riva di là
+  { suolo: [[8, null], [14, 10]], arredi: [['reti', 14.5]], metti: [[3, 8, '=='], [6, 11, 'P'], [3, 6, 'oo'], [15, 2, 'B'], [19, 9, 'D']] });
 // Idea della stanza: il fungo che lancia.
 const margine = () => fila({ tipo: 'bosco', sfondo: 'fbosco', musica: 'bosco', inizio: [2, 10] },
   // insegna: il fungo è sulla strada, davanti a una parete che non si salta. Niente pericoli, le gocce disegnano il volo
@@ -80,12 +119,28 @@ const fitto = () => fila({ h: 26, tipo: 'bosco', sfondo: 'fbosco', musica: 'bosc
   { suolo: [[12, 11]], arredi: [['ceppo', 2]], metti: [[6, 10, 'Q'], [9, 9, '=='], [10, 5, 'f']] },
   // riposo e scelta: la cima. Il fungo porta alla tavoletta più alta del bosco, con un gufo che la sorveglia; l'arco è lì accanto per chi tira dritto
   { suolo: [[24, 7]], arredi: [['quercia', 16]], metti: [[3, 6, 'L'], [7, 6, 'b'], [9, 1, '===='], [11, 0, 'A'], [21, 6, 'D']], t: { '11,0': 'U' }, mago: 14 });
-const corsa = () => stanza({
-  tipo: 'bosco', sfondo: 'fbosco', musica: 'corsa', monta: true, buio: true, inizio: [6, 10], tavolette: { '172,4': 'V' },
-  suolo: [[22, 10], [6, null], [18, 10], [7, null], [14, 9], [7, null], [22, 10], [8, null], [16, 8], [7, null], [20, 10], [8, null], [14, 9], [7, null], [10, 10], [6, null], [10, 8], [8, null], [26, 10]],
-  arredi: [['quercia', 5], ['abete', 18], ['felce', 31], ['abete', 42], ['quercia', 60], ['ceppo', 76], ['abete', 87], ['quercia', 112], ['abete', 130], ['idolo', 144], ['quercia', 162], ['felce', 183], ['abete', 196], ['quercia', 220], ['abete', 228]],
-  metti: [[14, 9, 'Q'], [24, 6, 'ooo'], [34, 8, '#'], [34, 9, '#'], [40, 9, 'Q'], [48, 5, 'ooo'], [57, 8, 'Q'], [62, 7, '#'], [62, 8, '#'], [69, 5, 'ooo'], [79, 9, 'L'], [84, 9, 'Q'], [90, 8, '#'], [90, 9, '#'], [98, 4, 'oooo'], [109, 7, 'Q'], [115, 7, 'Q'], [122, 4, 'ooo'], [131, 9, 'L'], [136, 9, 'Q'], [141, 8, '#'], [141, 9, '#'], [149, 4, 'oooo'], [160, 8, 'Q'], [172, 4, 'A'], [180, 9, 'Q'], [188, 5, 'oo'], [197, 6, '#'], [197, 7, '#'], [204, 3, 'oooo'], [216, 9, 'Q'], [222, 9, 'Q'], [230, 9, 'D']],
-});
+// Idea della stanza: il ritmo del galoppo. Il buio insegue; ogni frase riprende la precedente e aggiunge un colpo. Il cervo salta dieci caselle.
+const corsa = () => fila({ tipo: 'bosco', sfondo: 'fbosco', musica: 'corsa', monta: true, buio: true, inizio: [6, 10] },
+  // insegna: un rovo solo, in piano, visto da lontano
+  { suolo: [[27, 10]], arredi: [['quercia', 5], ['abete', 22]], metti: [[18, 9, 'Q']] },
+  // insegna: lo stesso salto, ma sul vuoto. Le gocce disegnano la curva
+  { suolo: [[6, null], [16, 10]], arredi: [['felce', 12]], metti: [[1, 7, 'o'], [3, 5, 'o'], [5, 7, 'o']] },
+  // insegna: due casse in mezzo alla strada. Il pugno in corsa le apre senza rallentare
+  { suolo: [[18, 10]], arredi: [['abete', 13]], metti: [[7, 8, '#'], [7, 9, '*']] },
+  // combina: rovo, poi casse. Salto, colpo
+  { suolo: [[27, 10]], arredi: [['ceppo', 14]], metti: [[6, 9, 'Q'], [19, 8, '#'], [19, 9, '*']] },
+  // chiede: due vuoti con un'isola in mezzo. Salto, un respiro, salto. Poi il lume
+  { suolo: [[7, null], [10, 9], [7, null], [17, 10]], arredi: [['abete', 38]], metti: [[2, 6, 'o'], [4, 6, 'o'], [19, 6, 'o'], [21, 6, 'o'], [28, 9, 'L']] },
+  // scelta: la tavoletta sta alta sopra il vuoto, dove il salto è più alto. Chi parte presto la prende, chi parte tardi passa sotto
+  { suolo: [[8, null], [16, 9]], arredi: [['quercia', 17]], metti: [[3, 3, 'A']], t: { '3,3': 'V' } },
+  // combina: casse sull'orlo. Colpo, salto; l'ordine di prima si rovescia
+  { suolo: [[17, 9], [7, null], [15, 10]], arredi: [['felce', 4]], metti: [[9, 7, '#'], [9, 8, '*'], [19, 6, 'o'], [21, 6, 'o']] },
+  // respiro: il cervo corre e basta, davanti all'idolo che guarda indietro
+  { suolo: [[20, 10]], arredi: [['idolo', 8], ['abete', 15]], metti: [[3, 9, 'L'], [11, 7, 'ooo']] },
+  // chiede tutto: rovo, colpo, vuoto, rovo. La frase intera, una volta
+  { suolo: [[30, 10], [7, null], [21, 9]], arredi: [['ceppo', 12], ['abete', 52]], metti: [[6, 9, 'Q'], [19, 8, '#'], [19, 9, '*'], [32, 6, 'o'], [34, 6, 'o'], [48, 8, 'Q']] },
+  // riposo: la luce fra gli alberi
+  { suolo: [[22, 10]], arredi: [['quercia', 10]], metti: [[18, 9, 'D']] });
 const tempio = () => stanza({
   tipo: 'rovina', sfondo: 'fbosco', musica: 'gigante', capo: true, inizio: [3, 10], suolo: [[34, 10]], lastre: [[9, 3], [16, 3], [23, 3]], arredi: [['arco', 2.5], ['idolo', 13.5], ['idolo', 20.5], ['arco', 31]],
   cambi: [9, 16, 23].flatMap(x => [[x, 10, 'zzz'], [x, 11, '...'], [x, 12, '...']]),
