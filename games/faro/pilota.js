@@ -1,7 +1,7 @@
 // Chi gioca da solo: cerca una strada provando le mosse in copie del mondo. Serve alle prove (la tappa si può finire senza farsi male?) e alla dimostrazione.
 import { Mondo, T, PIENI } from './mondo.js';
 const { floor, min, abs } = Math;
-export function copia(m) { const n = Object.create(Mondo.prototype); Object.assign(n, m); n.h_ = { ...m.h_ }; n.G = m.G.slice(); for (const k of ['B', 'C', 'O', 'onde']) n[k] = m[k].map(q => ({ ...q })); n.presi = new Set(m.presi); n.eq = { ...m.eq }; n.ev = []; return n; }
+export function copia(m) { const n = Object.create(Mondo.prototype); Object.assign(n, m); n.h_ = { ...m.h_ }; n.G = m.G.slice(); n.cr = { ...m.cr }; n.rotte = { ...m.rotte }; for (const k of ['B', 'C', 'O', 'onde', 'fi']) n[k] = m[k].map(q => ({ ...q })); n.presi = new Set(m.presi); n.eq = { ...m.eq }; n.ev = []; return n; }
 // distanza di ogni casella dalla meta, girando attorno ai muri (le casse costano di più: vanno rotte)
 export function campo(m, meta) {
   const D = m.G.map(r => r.map(() => 1e9)), g = [floor(meta.x / T), floor((meta.y - 1) / T)], F = [[...g, 0]]; D[g[1]][g[0]] = 0; const S = [[], [], [], [], [], [], []]; let d = 0, Q = F; const B = new Map([[0, F]]);
