@@ -28,6 +28,7 @@ Raccolta di giochi per telefono (Android, app installata), in italiano, giocabil
 - Ritmo calmo come valore di partenza; chi vuole lo accelera dalle opzioni o toccando il tavolo.
 - **Chi si muove da solo trova la strada**: gira attorno a ostacoli, muri, acqua e compagni, non ci si pianta contro. Si misura con una prova automatica (quanto tempo resta fermo chi vorrebbe andare).
 - Movimento dolce: velocità graduali; il passo dipende dalla strada fatta, mai dal tempo.
+- **Chi si muove non trema mai.** È un errore che torna spesso: si controlla in ogni gioco nuovo, camminando davvero e guardando più fotogrammi di fila, non una schermata ferma. Tre cause: la figura e la telecamera arrotondate al pixel ognuna per conto suo (si usa `aggancia()` di `js/passo.js`); i fotogrammi centrati sulla loro larghezza, che cambia quando si allunga un braccio (ognuno ha un perno fisso, `PERNO` in `games/faro/atlante.js`); le figure generate con faccia, bottoni o colori diversi da un fotogramma all'altro (nel passo la testa è una sola, copiata in tutti). Prova: `node tests/trema.mjs`, con dentro anche il gioco nuovo se è a pixel.
 - Le collisioni usano la forma disegnata. Tenere premuto un tasto non deve bastare a finire un gioco.
 
 ## Il gusto

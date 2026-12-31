@@ -1,0 +1,22 @@
+// Chi cammina non deve tremare: nei giochi disegnati a pixel interi si segue la figura sullo schermo, fotogramma per fotogramma, e si contano i pixel avanti e subito indietro.
+// node tests/trema.mjs            (prima la regola da sola, poi La corona del sole con il gioco vero)
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { join, extname } from 'node:path'; import { createRequire } from 'node:module';
+import { aggancia } from '../js/passo.js';
+const { chromium } = createRequire('/')('playwright'), root = join(import.meta.dirname, '..'); let ko = 0; const ok = (q, s) => { if (!q) ko++; console.log((q ? 'ok  ' : 'NO  ') + s); };
+export const tremolii = X => { let n = 0; for (let i = 1; i < X.length; i++) { const d = X[i] - X[i - 1]; if (!d) continue; for (let j = i + 1; j < Math.min(X.length, i + 6); j++) { const e = X[j] - X[j - 1]; if (e && Math.sign(e) !== Math.sign(d)) { n++; break; } } } return n; };
+// la regola: una figura che cammina, si ferma, si gira, con una telecamera che la insegue con ritardo e uno schermo dal ritmo irregolare
+{ let r = 7; const caso = () => (r = r * 16807 % 2147483647) / 2147483647; for (const v of [61, 100, 172]) { let x = 60, cam = 0, m = {}, A = [], B = []; for (let i = 0; i < 1500; i++) { const dt = (1 + (caso() - .5) * .16) / 60, d = i % 700 < 420 ? 1 : i % 700 < 480 ? 0 : -1; x = Math.max(20, x + d * v * dt); cam += (Math.max(0, Math.min(1600, x - 120)) - cam) * Math.min(1, dt * 6); A.push(Math.round(x) - Math.round(cam)); B.push(Math.round(x) - aggancia(m, x, cam, 1600)); } ok(tremolii(B) <= 8, `velocità ${v}: arrotondando a parte ${tremolii(A)} tremolii, con aggancia() ${tremolii(B)}`); } }
+const M = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2' };
+const srv = createServer(async (q, s) => { try { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p === '/') p = '/index.html'; const b = await readFile(join(root, p)); s.writeHead(200, { 'content-type': M[extname(p)] || 'application/octet-stream' }); s.end(b); } catch { s.writeHead(404); s.end(); } }).listen(0); await new Promise(r => srv.once('listening', r));
+const br = await chromium.launch(), cx = await br.newContext({ viewport: { width: 800, height: 360 }, hasTouch: true, serviceWorkers: 'block' }), p = await cx.newPage(); const err = []; p.on('pageerror', e => err.push(e.message));
+await p.addInitScript(() => location.protocol === 'http:' && localStorage.setItem('mille:skipcal', 'true')); await p.goto(`http://localhost:${srv.address().port}/#/g/faro`); await p.waitForSelector('#play'); await p.click('#play'); await p.waitForFunction(() => __mille.run?.game?.M !== undefined || __mille.run?.game?.p); await p.waitForTimeout(500);
+for (const [nome, t, st, x, dir, sec] of [['a piedi, a destra', 0, 0, 390, 1, 3.3], ['a piedi, a sinistra', 0, 0, 760, -1, 3.3], ['sul cervo', 2, 2, 60, 1, 1.8]]) {
+  const R = await p.evaluate(async ([t, st, x, dir, sec]) => {
+    const G = __mille.run.game, { PERNO } = await import('/games/faro/atlante.js'); G.sanno = { passo: 1, salto: 1, pugno: 1 }; Object.assign(G.p, { t, st, presi: [], lume: null, sotto: null }); G.M = null; G.cx = null; G.apri(); G.M.B = []; G.M.G = G.M.G.map(r => r.map(c => '#*'.includes(c) ? '.' : c)); G.M.h_.x = x; const X = [], T = CanvasRenderingContext2D.prototype, vero = T.drawImage; let ora = null;
+    // dove cade sullo schermo la colonna del perno, letta da ciò che si disegna davvero
+    T.drawImage = function (...a) { if (ora && a.length === 9) { const m = this.getTransform(), q = PERNO[ora]; X.push([m.a < 0 ? m.e - a[5] - q - 1 : m.e + a[5] + q, ora]); } return vero.apply(this, a); }; const sp = G.sp; G.sp = function (g, n, ...r) { ora = /^(fermo|batte|c\d|barca)$/.test(n) ? n : null; sp.call(this, g, n, ...r); ora = null; };
+    const com = G.comando; G.comando = () => ({ x: dir, su: false, salto: false, pugno: 0 }); await new Promise(r => setTimeout(r, sec * 1000)); G.comando = com; G.sp = sp; T.drawImage = vero; return X;
+  }, [t, st, x, dir, sec]);
+  const n = tremolii(R.map(q => q[0])); ok(R.length > 30 && n <= 3, `${nome}: ${R.length} fotogrammi, ${new Set(R.map(q => q[1])).size} pose, ${n} tremolii`);
+}
+ok(!err.length, 'nessun errore ' + err.slice(0, 2)); await br.close(); srv.close(); process.exit(ko ? 1 : 0);

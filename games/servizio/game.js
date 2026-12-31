@@ -1,6 +1,6 @@
 // Fuori servizio. L'albergo in albergo.js, le stanze in camere.js, i disegni in punti.js e quadri.js, la musica in banda.js, chi gioca da solo in robot.js, le misure in prova.mjs, le fonti in ELENCO.md.
 import { Base, clamp } from '../../js/base.js';
-import { rumore } from '../../js/rumori.js';
+import { rumore } from '../../js/rumori.js'; import { aggancia } from '../../js/passo.js';
 import { nuovo, riprendi, STANZE, GIOCHI, VUOTE, PIENO } from './camere.js';
 import { Albergo, PORTE, CENTRO, LUNGO } from './albergo.js';
 import { mano, giro as corridoio } from './robot.js';
@@ -80,7 +80,7 @@ export default class extends Base {
   scenaAlbergo(dt) {
     const A = this.alb, m = this.mis.A, t = this.t0, v = this.vista, h = A.h, qt = this.dt; if (this.ferma > 0) { this.ferma -= dt; dt = 0; if (this.ferma <= 0 && A.vite <= 0) return this.finisci(); }
     if (v === 'albergo' && dt) { let i; if (this.auto) { this.bot ||= corridoio('bravo'); i = this.bot(A, dt); this.ult = i; } else { const c = this.comandi(), cab = h.dove === 'cabina'; i = { x: c.x, ap: c.ap && !cab, bp: c.bp && !cab, su: c.bp && cab, giu: c.ap && cab }; } const n = ceil(dt * 60 - .15) || 1; for (let k = 0; k < n; k++) { A.passo(dt / n, k ? { x: i.x } : i); if (A.stanza >= 0) break; } this.eventiA(); } else if (v !== 'albergo' && dt) for (const n of A.N) A.gira(n, dt);
-    if (this.aiuto > 0) this.aiuto -= dt; const X = this.ferma > 0 && this.preso ? this.preso.x : h.x, meta = clamp(X - m.vw / 2, 0, LUNGO - m.vw); this.cx = this.cx === undefined || v === 'esce' && this.quando < .05 ? meta : this.cx + (meta - this.cx) * min(1, qt * 9); const cx = round(this.cx), f = this.lo('albergo', m.vw, ALTO), q = f.getContext('2d');
+    if (this.aiuto > 0) this.aiuto -= dt; const X = this.ferma > 0 && this.preso ? this.preso.x : h.x, meta = clamp(X - m.vw / 2, 0, LUNGO - m.vw); this.cx = this.cx === undefined || v === 'esce' && this.quando < .05 ? meta : this.cx + (meta - this.cx) * min(1, qt * 9); const cx = aggancia(this.agg ||= {}, X, this.cx, LUNGO - m.vw), f = this.lo('albergo', m.vw, ALTO), q = f.getContext('2d');
     albergo(q, m.vw, cx, A, { t, aperta: v === 'entra' || v === 'esce' && this.quando < .3 ? this.dietro : -1, via: v === 'entra' && this.quando > .22, preso: this.ferma > 0 && this.preso ? { ...this.preso, q: 1 - this.ferma / 1.2 } : null }); q.save(); q.translate(-cx, 0); this.scritte(q, qt, LUNGO); q.restore();
     // entrando, lo schermo scivola via a sinistra e la stanza compare di colpo
     const sci = v === 'entra' ? clamp((this.quando - .25) / .3, 0, 1) : 0, g = this.g, r = this.mis.r, ox = floor(sci * m.vw / 8) * 8 * m.k; g.save(); g.beginPath(); g.rect(m.x, m.y, m.vw * m.k, ALTO * m.k); g.clip(); this.posa(f, m.x - round(ox * r) / r, m.y, m.k); g.restore();

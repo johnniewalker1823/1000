@@ -6,7 +6,7 @@ import { Mondo, NOTTI, LARGO, SPIRITI } from './mondo.js';
 import * as F from './figure.js';
 import { terreno } from './luoghi.js';
 import { Musica, effetto } from './musica.js';
-import { proprie } from './propri.js';
+import { proprie } from './propri.js'; import { aggancia } from '../../js/passo.js';
 const { sin, cos, min, max, floor, round, abs, PI, ceil } = Math, INK = '#f6ecd6', num = n => round(n).toLocaleString('it-IT'), PO = { rossa: ['Carta rossa', 'gru più forti'], blu: ['Carta blu', 'gru che passano oltre'], verde: ['Carta verde', 'gru in più insieme'], sonaglio: ['Sonaglio', 'uno in più'] }, VIE = [0, 1, 2, 3, 4, 3, 2, 1];
 export default class extends Base {
   constructor(api) {
@@ -46,7 +46,7 @@ export default class extends Base {
   }
   sp(g, f, x, y, o = {}) { if (!f) return; const q = o.b ? f.l : o.s ? f.s : f.n; g.drawImage(q || f.n || f, round(x - f.w / 2), round(y - f.h)); }
   scena(now) {
-    const g = this.tela.getContext('2d'), M = this.M, h = M.h, T = this.T, V = this.vh; g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false; if (this.scossa > 0) this.scossa -= this.dt; const cy = round(M.cy), sc = this.scossa > 0 ? round(sin(now * 70) * 2) : 0; g.translate(sc, -cy); g.drawImage(T.c, 0, cy, LARGO, V, 0, cy, LARGO, V);
+    const g = this.tela.getContext('2d'), M = this.M, h = M.h, T = this.T, V = this.vh; g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false; if (this.scossa > 0) this.scossa -= this.dt; const cy = aggancia(this.agg ||= {}, h.y, M.cy, M.m.R * 16 - V), sc = this.scossa > 0 ? round(sin(now * 70) * 2) : 0; g.translate(sc, -cy); g.drawImage(T.c, 0, cy, LARGO, V, 0, cy, LARGO, V);
     const om = (x, y, r) => { g.fillStyle = 'rgba(20,16,40,.32)'; g.fillRect(round(x - r), round(y - 2), r * 2, 3); g.fillRect(round(x - r + 2), round(y - 3), r * 2 - 4, 5); }, b = M.grande;
     // bersagli a terra di chi sta per piombare
     const se = (x, y, r) => { const q = floor(now * 8) % 2; g.fillStyle = q ? 'rgba(214,58,63,.55)' : 'rgba(255,228,138,.5)'; for (let i = 0; i < 16; i++) { const a = i * PI / 8 + now * 2; g.fillRect(round(x + cos(a) * r) - 1, round(y + sin(a) * r * .7) - 1, 3, 3); } }; for (const m of M.mani) if (m.f) se(m.x, m.ty + 8, 15); if (b && !b.via) { const q = b.q; if (b.k === 'tasso' && q % 7 > 3.600 && q % 7 < 5 || b.k === 're' && q % 9.500 > 3.200 && q % 9.500 < 5.200) se(b.tx, b.ty + 10, 28); if (b.k === 'rospo' && q % 5.400 < 1.900) se(b.tx ?? b.x, (b.ty ?? b.y) + 18, 28); if (b.k === 'lanterna' && b.f && !(b.li > 4)) { g.fillStyle = `rgba(232,80,90,${.25 + .2 * (floor(now * 8) % 2)})`; g.fillRect(round(b.x) - 8, round(b.y) + 20, 16, V); } }
