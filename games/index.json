@@ -36747,5 +36747,114 @@
   ],
   "muto": true,
   "nato": 1798758505
+ },
+ {
+  "id": "zaino",
+  "order": 2707,
+  "title": "Con quel che c’è",
+  "family": "feste",
+  "tags": [
+   "adapt this",
+   "oggetti",
+   "ostacoli",
+   "creatività",
+   "ingegno",
+   "fantasia",
+   "zaino",
+   "macgyver",
+   "gruppo",
+   "enigmi"
+  ],
+  "blurb": "Cinque ostacoli in fila e sette oggetti presi a caso. Vince chi passa nel modo più ingegnoso.",
+  "how": [
+   "Davanti a ogni ostacolo scegli un modo di passare e l’oggetto da usare. Ogni modo dice com’è fatto ciò che serve: per un ponte, qualcosa di lungo, rigido e che regga una persona. Se l’oggetto è così, si passa.",
+   "Chi passa prende 1 punto. Uno in più per una trovata, cioè un oggetto usato per qualcosa a cui di solito non serve. Uno in più se il modo richiede due oggetti insieme. Uno in più se nessun altro è passato allo stesso modo.",
+   "Ogni oggetto si usa una volta sola, e si perde anche se la prova non riesce. Gli ostacoli seguenti si vedono in alto e si possono toccare; l’ultimo resta coperto fino in fondo.",
+   "Tocca una persona per vedere che cosa le resta: si può capire come passerà, e scegliere un’altra strada.",
+   "Con l’AI che giudica, il modo lo scrivi tu, senza elenco e senza fretta: l’AI dice se funziona e dà da 0 a 3 punti alla fantasia, con lo stesso metro per tutti. Una partita costa circa cinque centesimi di dollaro."
+  ],
+  "options": [
+   {
+    "id": "giudice",
+    "label": "Chi giudica",
+    "values": [
+     [
+      "regole",
+      "Le regole di casa"
+     ],
+     [
+      "ai",
+      "L’AI, e il modo lo scrivi tu"
+     ]
+    ]
+   },
+   {
+    "id": "livello",
+    "label": "Gli altri",
+    "values": [
+     [
+      "facile",
+      "Passano come capita"
+     ],
+     [
+      "medio",
+      "Cercano il modo migliore"
+     ],
+     [
+      "difficile",
+      "Pensano anche a dopo"
+     ]
+    ]
+   },
+   {
+    "id": "viaggio",
+    "label": "Viaggio",
+    "values": [
+     [
+      "caso",
+      "A sorpresa"
+     ],
+     [
+      "monte",
+      "Montagna"
+     ],
+     [
+      "castello",
+      "Castello"
+     ],
+     [
+      "citta",
+      "Città di notte"
+     ],
+     [
+      "mare",
+      "Isola"
+     ]
+    ]
+   },
+   {
+    "id": "qualita",
+    "label": "Com’è fatto un oggetto",
+    "values": [
+     [
+      "viste",
+      "Si legge toccandolo"
+     ],
+     [
+      "memoria",
+      "Bisogna pensarci"
+     ]
+    ]
+   }
+  ],
+  "muto": true,
+  "scorta": {
+   "n": 28,
+   "uno": "ostacolo",
+   "tanti": "ostacoli",
+   "f": 0,
+   "ai": 6
+  },
+  "nato": 1798759493
  }
 ]
