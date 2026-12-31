@@ -95,7 +95,7 @@ const daCapo = () => { const t = casa.querySelector('.top'), y = t.offsetTop + t
 function home() {
   if (!['tutti', 'pref', 'novita', 'fabio'].includes(filter) && !games.some(g => g.family === filter)) filter = 'tutti';
   if (fatta) { // il menu c'è già: si aggiorna solo quello che è cambiato
-    for (const id of visti) { const n = store.stars(id); if (n) casa.querySelectorAll(`[data-go="#/g/${id}"] .st`).forEach(e => { const t = starStr(n); if (e.textContent !== t) e.textContent = t; }); } visti.clear(); if (fatta !== firma()) list(); return;
+    for (const id of visti) { const n = store.stars(id); if (n) casa.querySelectorAll(`[data-go="#/g/${id}"] .stl`).forEach(e => { const t = starStr(n); if (e.textContent !== t) e.textContent = t; }); } visti.clear(); if (fatta !== firma()) list(); return;
   }
   casa.innerHTML = `<div class="top"><h1>Mille</h1><div><button class="link" id="rnd">A caso</button> <button class="link" data-go="#/opzioni">Opzioni</button></div></div>
   <div class="menubar"><input class="search" type="search" placeholder="Cerca fra ${games.length} giochi" aria-label="Cerca un gioco" value="${esc(query)}">
@@ -128,7 +128,7 @@ function list() {
   colonne = quante(); fatta = firma(); const stelle = store.get('best', {}), quanteStelle = id => Math.max(0, ...Object.values(stelle[id] || {}).map(x => x.stars));
   const favs = store.get('fav', []), q = query.trim(), ps = cercate(q), voto = new Map(ps.length ? games.map(g => [g, trova(g, ps)]) : []);
   const qui = games.filter(g => (['tutti', 'novita'].includes(filter) || (filter === 'pref' ? favs.includes(g.id) : filter === 'fabio' ? g.fabio : g.family === filter)) && (!ps.length || voto.get(g))), altrove = ps.length && !qui.length, tutti = altrove ? games.filter(g => voto.get(g)) : qui, out = ps.length ? tutti.filter(g => voto.get(g) === 2) : tutti, citati = ps.length ? tutti.filter(g => voto.get(g) === 1) : []; // se nella categoria scelta non c'è niente, si guarda in tutte
-  const tile = g => { const s = quanteStelle(g.id); return `<div class="tile" style="--c:var(${col(g)})"><button class="go" data-go="#/g/${g.id}"><img src="games/${g.id}/icon.svg" alt=""><h2${/\S{17}/.test(g.title) ? ' class="lungo piu"' : /\S{12}/.test(g.title) ? ' class="lungo"' : ''}>${esc(g.title)}</h2><span class="st">${s ? starStr(s) : esc(g.sotto || fam(g)[0])}</span></button>
+  const tile = g => { const s = quanteStelle(g.id); return `<div class="tile" style="--c:var(${col(g)})"><button class="go" data-go="#/g/${g.id}"><img src="games/${g.id}/icon.svg" alt=""><h2${/\S{17}/.test(g.title) ? ' class="lungo piu"' : /\S{12}/.test(g.title) || g.title.length > 25 ? ' class="lungo"' : ''}>${esc(g.title)}</h2><span class="st">${esc(FAM[filter] && g.sotto || fam(g)[0])}</span><span class="stl">${s ? starStr(s) : ''}</span></button>
   <button class="fav" data-fav="${g.id}" aria-label="Preferito: ${esc(g.title)}" aria-pressed="${favs.includes(g.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button></div>`; };
   const gruppi = [...new Set(out.map(g => g.sotto || ''))], divisi = FAM[filter] && gruppi.length > 1, titolo = gs => filter === 'novita' ? 'Arrivati il ' + giorno(gs[0]) : divisi ? gs[0].sotto || 'Altri' : fam(gs[0])[0];
   $('.fai').hidden = !['ritmici', 'musica', 'chord'].includes(filter);
