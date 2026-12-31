@@ -32,7 +32,7 @@ export const POSTI = { 1: [[50, 0]], 2: [[17, 10], [83, 10]], 3: [[11, 31], [50,
 // P: [{ n nome, d riga sotto, t tocca a lui, via spento, sotto html davanti a lui, id, f ritratto }]
 // o: h altezza css, anti = si gira in senso antiorario (il prossimo sta a destra), mio = html davanti a chi gioca, bordo = colore del bordo, alto = le persone stanno sul lato alto e il resto scorre sotto
 const sedia = ([p, [x, y], i]) => `<div data-sd="${p.sd ?? i + 1}" class="sd ${p.t ? 'tocca' : ''} ${p.via ? 'via' : ''}" ${p.id ? `id="${p.id}"` : ''} style="--pc:${coloreDi(p.n)};left:${x}%;top:${y}%"><span class="fa">${p.f || faccia(p.n, p.u)}</span><b>${esc(p.n)}</b><span class="de">${p.d || ''}</span></div>`;
-const ALTO = { 0: [], 1: [[50, 0]], 2: [[22, 0], [78, 0]], 3: [[16, 0], [50, 0], [84, 0]] };
+const ALTO = { 0: [], 4: [[13, 4], [38, 0], [62, 0], [87, 4]], 1: [[50, 0]], 2: [[22, 0], [78, 0]], 3: [[16, 0], [50, 0], [84, 0]] };
 export const inAlto = P => P.map((p, i) => sedia([p, ALTO[P.length][i], i])).join('');
 export function tondo(P, centro, o = {}) {
   const n = P.length, pos = o.alto ? ALTO[n] : POSTI[n], L = P.map((p, i) => [p, pos[o.anti ? n - 1 - i : i], i]);
