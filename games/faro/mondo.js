@@ -19,6 +19,8 @@ export class Mondo {
   sposta(o, dx, dy, l, h, salta = true) {
     let muro = false, terra = false, testa = false; for (let n = Math.ceil(abs(dx) / 6), i = 0; i < n; i++) { const p = dx / n; if (this.urta(o.x + p, o.y, l, h)) { muro = true; break; } o.x += p; }
     for (let n = Math.ceil(abs(dy) / 6), i = 0; i < n; i++) { const p = dy / n, y1 = o.y + p; if (p > 0 && salta) { const r = floor((y1 - .01) / T), cima = r * T; if (o.y <= cima + .01 && y1 > cima) for (const i of [-l + 2, l - 2]) if (this.cella(o.x + i, cima + 1) === '=') { o.y = cima; return [muro, true, testa]; } } if (this.urta(o.x, y1, l, h)) { if (p > 0) { o.y = floor((y1 - .01) / T) * T; terra = true; } else testa = true; break; } o.y = y1; }
+    // appoggiato resta appoggiato: senza questo la gravità lo affonda di un pixel e lo riporta su, e chi cammina trema
+    if (!terra && !testa && dy >= 0 && dy < 1.5 && this.suolo(o, l) && this.pieno(o.x, o.y + 1) + this.pieno(o.x - l + 1, o.y + 1) + this.pieno(o.x + l - 1, o.y + 1)) { o.y = floor((o.y + 1) / T) * T; terra = true; }
     return [muro, terra, testa];
   }
   suolo(o, l) { for (const i of [-l + 1, l - 1]) { if (this.pieno(o.x + i, o.y + 1)) return true; if (this.cella(o.x + i, o.y + 1) === '=' && abs(o.y % T) < .02) return true; } return false; }

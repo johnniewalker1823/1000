@@ -11,7 +11,7 @@ const { min, max, hypot } = Math;
 const A = '← ↑ → ↓', W = 'W A S D', O = '← →', V = '↑ ↓';
 const corsa = (t = [], k = {}) => ({ l: [.3, .6], k: { ' ': /^Freno( a mano)?$|^Derapa|^Retro/, ...k }, t: [[A, 'sterza, in giù frena'], ...t] });
 const pista = (t, k = {}) => ({ l: [.5, .55], k: { ' ': /^Freno|^Retro/, ...k }, t: [[A, 'dove andare'], ...t] });
-const squadra = (a, b) => ({ l: [.2, .7, 46], k: { ' ': [.8, .7] }, t: [[A, 'corri'], ['Spazio', `breve ${a}, tenuto ${b}`]] });
+const squadra = (a, b) => ({ l: [.2, .7], r: 44, k: { ' ': [.8, .7] }, t: [[A, 'corri'], ['Spazio', `breve ${a}, tenuto ${b}`]] });
 const SP = (k, n = 0) => G => { const q = G.tasti()[n]; return q && [q[0], q[1]]; }, lato = nomi => ({ l: G => G.leva, r: 50, k: { ' ': SP('', 0), x: SP('', 1), c: SP('', 2) }, t: [[A, 'muoviti'], ['Spazio', nomi[0]], ['X', nomi[1]], ['C', nomi[2]]] });
 const lotta = { l: [.2, .7], r: 46, k: { ' ': [.72, .72], x: { d: 1 }, c: { s: [.72, .72, 0, -60] }, v: { s: [.72, .72, 0, 60] }, b: { d: -1 } }, t: [[A, 'muoviti'], ['Spazio', 'pugno'], ['X', 'calcio'], ['C', 'alto'], ['V', 'basso'], ['B', 'presa']] };
 const fps = (t = [], k = {}) => ({ l: [.16, .5], r: 62, fps: 1, k: { ' ': F('salto'), f: F('fuoco'), q: F('arma'), r: F('ricarica'), ...k }, t: [[W, 'cammina'], ['mouse', 'guarda e spara'], ...t] });
@@ -39,7 +39,7 @@ export const TASTI = {
   skate: { l: [.18, .7], r: 46, soloWASD: 1, k: { ' ': { giu: [.75, .65] } , ArrowUp: { s: [.75, .5, 0, -60] }, ArrowDown: { s: [.75, .5, 0, 60] }, ArrowLeft: { s: [.75, .5, -60, 0] }, ArrowRight: { s: [.75, .5, 60, 0] } }, t: [['Spazio', 'tieni e lascia per saltare'], [A, 'in aria, acrobazie'], [W, 'peso']] },
   neve: { l: [.5, .65], r: 80, soloLati: 1, k: { ' ': { s: [.5, .65, 0, -70] }, ArrowDown: [.9, .9], s: [.9, .9] }, t: [[O, 'curva'], ['Spazio', 'salta'], ['↓', 'frena']] },
   scherma: { l: P(G => [G.W * .2, (G.py + G.H) / 2]), r: 50, soloWASD: 1, k: { ArrowRight: { s: P(G => [G.W * .6, G.py + (G.H - G.py) * .25, 90, 0]), via: 1 }, ArrowLeft: { s: P(G => [G.W * .8, G.py + (G.H - G.py) * .25, -80, 0]) } }, t: [['A D', 'avanti e indietro'], ['→', 'tendi e affonda'], ['←', 'para'], [V, 'linea alta o bassa']] },
-  padeltattico: { l: [.2, .7], r: 46, t: [[A, 'corri'], ['mouse', 'dove mandare la palla']] },
+  padeltattico: { l: [.2, .7], r: 40, t: [[A, 'corri'], ['mouse', 'dove mandare la palla']] },
   disco: { t: [['mouse', 'trascina per correre e per lanciare']] },
   // picchiaduro e omini
   ottostili: lotta, karate: lotta, scuolalotta: lotta, quartiere: { ...lotta, k: { ' ': [.72, .72], x: { d: 1 }, c: { s: [.72, .72, 0, -60] }, b: { d: -1 } }, t: [[A, 'muoviti'], ['Spazio', 'colpisci'], ['C', 'salta'], ['X', 'calcio'], ['B', 'afferra']] },
@@ -61,13 +61,13 @@ export const TASTI = {
   reparto: { k: { ArrowLeft: B('sx'), ArrowRight: B('dx'), ArrowUp: B('salta'), ' ': B('salta'), ArrowDown: B('giu'), x: B('usa') }, t: [[O, 'cammina'], ['Spazio', 'salta'], ['↓', 'giù'], ['X', 'usa']] },
   assalto: lato(['salta', 'spara', 'granata o sali']), copertura: lato(['salta', 'colpisci', 'usa']), spirito: lato(['salta', 'colpisci', 'usa o esci']),
   corrida: { l: P(G => G.leva()), r: 50, k: { ' ': P(G => G.tasti()[1]), x: P(G => G.tasti()[0]) }, t: [[A, 'muoviti'], ['Spazio', 'cappa'], ['X', 'spada: tieni e lascia']] },
-  raffica: { l: P(G => { const p = G.posti().leva; return [p.x, p.y]; }), r: 60, k: { ' ': P(G => tr(G, G.mancina ? 0 : 1)), x: P(G => tr(G, G.mancina ? 1 : 0)) }, t: [[A, 'punta il muso'], ['Spazio', 'un tasto'], ['X', 'l’altro: motore e fuoco']] },
+  raffica: { l: P(G => { const p = G.posti().leva; return [p.x, p.y]; }), r: P(G => G.posti().leva.r), k: { ' ': P(G => tr(G, G.mancina ? 0 : 1)), x: P(G => tr(G, G.mancina ? 1 : 0)) }, t: [[A, 'punta il muso'], ['Spazio', 'un tasto'], ['X', 'l’altro: motore e fuoco']] },
   colposecco: { l: [.25, .55], d: [.75, .6], r: 52, t: [[W, 'muoviti'], [A, 'mira, lascia per colpire']] },
   rondone: { tr: 430, k: { ' ': P(G => G.posti().mis), x: P(G => G.posti().las) }, t: [[A, 'vola'], ['Spazio', 'missili'], ['X', 'laser']] },
   stormo: { l: P(G => ui(G, /^sti$|^cloche/)), r: 50, k: { ' ': /^fuoco$|^Fuoco/, x: /^Missile/, c: /^spinta$|^Spinta/, q: /^Mira/ }, t: [[A, 'cloche'], ['Spazio', 'fuoco'], ['X', 'missile'], ['C', 'spinta'], ['Q', 'bersaglio']] },
   flotta: { l: P(G => ui(G, /^cloche/)), r: 44, k: { ' ': /^fuoco$/, x: /^missile$/, c: /^spinta$/, q: /^bersaglio$/, e: /^esche$/ }, t: [[A, 'cloche'], ['Spazio', 'fuoco'], ['X', 'missile'], ['C', 'spinta'], ['Q', 'bersaglio'], ['E', 'esche']] },
   bordate: { soloLegenda: 1, t: [[O, 'vira'], ['Spazio', 'bordata'], ['↑ ↓ ←', 'nel duello, para']] },
-  valanga: { l: [.5, .6], r: 80, soloLati: 1, t: [[O, 'dove rotolare']] }, pinna: { l: [.4, .55], r: 95, piano: 48, t: [[A, 'nuota di scatto'], ['Maiusc', 'piano']] },
+  valanga: { l: [.5, .6], r: 80, soloLati: 1, t: [[O, 'dove rotolare']] }, pinna: { l: [.4, .55], r: 58, piano: 48, t: [[A, 'nuota di scatto'], ['Maiusc', 'piano']] },
   giostra: { k: { ArrowLeft: P(G => [G.W * .25, G.H * .7]), ArrowRight: P(G => [G.W * .75, G.H * .7]) }, t: [[O, 'un colpo d’ala, tieni e plani']] },
   // arene e sala
   corazze: { l: [.2, .7], d: [.8, .7], r: 50, t: [[W, 'muoviti'], [A, 'mira e spara']] },
@@ -75,7 +75,7 @@ export const TASTI = {
   millegru: { l: P(G => [G.sx ? G.W * .78 : G.W * .22, G.H - G.pan * .45]), r: 44, k: { ' ': P(G => G.tasti().gru), x: P(G => G.tasti().scopa), c: P(G => G.tasti().son) }, t: [[A, 'cammina'], ['Spazio', 'gru'], ['X', 'scopa'], ['C', 'sonaglio']] },
   faro: { l: P(G => [G.sx ? G.W * .8 : G.W * .2, G.H * .65]), r: 50, k: { ' ': faro(0), x: faro(1), e: /^(Leggi|Guarda|Apri|Esci|Risali|Scendi|Entra)/ }, t: [[A, 'cammina'], ['Spazio', 'salta, tieni per salire di più'], ['X', 'pugno'], ['E', 'entra, apri, leggi']] },
   servizio: { k: { ArrowLeft: cr(-1, 0), ArrowRight: cr(1, 0), ArrowUp: cr(0, -1), ArrowDown: cr(0, 1), ' ': P(G => G.posti(G.tipo, G.latoC).A), x: P(G => G.posti(G.tipo, G.latoC).B) }, t: [[A, 'muoviti'], ['Spazio', 'primo tasto'], ['X', 'secondo tasto']] },
-  bombe: { l: [.35, .6], r: 50, t: [[A, 'cammina'], ['Spazio', 'bomba'], ['X', 'falla scoppiare']] },
+  bombe: { l: [.35, .6], r: 44, t: [[A, 'cammina'], ['Spazio', 'bomba'], ['X', 'falla scoppiare']] },
   colline: { k: { a: /^sx$/, d: /^dx$/, e: /^salta$/ }, t: [['A D', 'cammina'], ['E', 'salta'], [V, 'angolo'], ['+ -', 'forza'], ['Spazio', 'spara'], ['Tab', 'armi']] },
   flipper: { k: { ArrowLeft: [.12, .7], ArrowRight: [.88, .7] }, t: [[O, 'palette, tieni per fermare'], ['Spazio', 'lancia o scuoti']] },
   incastri: { t: [[O, 'sposta'], ['↑', 'gira'], ['↓', 'scendi'], ['Spazio', 'cala'], ['C', 'riserva']] },
@@ -123,9 +123,11 @@ export function avvia(viva, corre) { // viva(): il gioco che sta andando, o null
     if (a.s) { const q = typeof a.s === 'function' ? a.s(g) : [a.s[0] * lar(g), a.s[1] * alt(g), a.s[2], a.s[3]]; return striscia('k' + k, q, a.via); } const p = dove(a); if (p) metti('k' + k, p[0], p[1]);
   };
   const verso = L => { let x = 0, y = 0; for (const k of premuti) for (const M of L) if (M[k]) { x += M[k][0]; y += M[k][1]; } return [Math.sign(x), Math.sign(y)]; };
+  // le leve dei giochi corrono dietro al dito: se il dito finto andasse oltre la loro corsa si porterebbero via il centro, e cambiando direzione resterebbe un po' di quella di prima
+  const corsa_ = id => { for (const v of Object.values(G())) if (v && typeof v === 'object' && v.d && typeof v.d === 'object' && v.d.id === id && typeof v.r === 'number') return v.r; };
   // le leve: il dito nasce al centro e va dalla parte dei tasti premuti
   const leva = (nome, q, r, [x, y], s) => {
-    if (!x && !y) { if (dita.has(nome)) alza(nome); return; } let d = dita.get(nome); if (typeof r === 'function') r = r(G()); r ||= 54; if (premuti.has('shift') && s.piano) r = s.piano; const l = hypot(x, y); let c = d?.c; if (!d) { c = dove(q); if (!c) return; d = metti(nome, c[0], c[1]); d.c = c; }
+    if (!x && !y) { if (dita.has(nome)) alza(nome); return; } let d = dita.get(nome); if (typeof r === 'function') r = r(G()); r ||= 54; if (premuti.has('shift') && s.piano) r = s.piano; const l = hypot(x, y); let c = d?.c; if (!d) { c = dove(q); if (!c) return; d = metti(nome, c[0], c[1]); d.c = c; d.r = corsa_(d.id); } if (d.r) r = min(r, d.r);
     const X = c[0] + x / l * r, Y = c[1] + y / l * r; if (X !== d.x || Y !== d.y) ev(d, 'pointermove', X, Y);
   };
   const governa = () => {
