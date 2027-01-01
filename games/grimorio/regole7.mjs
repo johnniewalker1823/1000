@@ -80,4 +80,8 @@ prova('terre e copie', () => {
 });
 // ciò che non si sa fare resta non letto
 ok(no('Sorcery', 'You gain protection from odd numbers until your next turn.') && no('Creature — Elf', 'Unlock Ability — Fly to the moon.') && no('Creature — Elf', 'Paradigm — Draw a card.'), 'il resto resta non letto');
+prova('pedine in cambio', () => {
+  c('Scambio', '{U}', 'Instant', "Destroy target creature. Its controller creates a 3/3 green Ape creature token."); s = tavolo({ campo: ['Island'], mano: ['Scambio'] }, { campo: ['Gigante'] }); lancia(s, 'Scambio', { bersagli: su(s, 'Gigante', 1) }); const p = s.campo.map(i => s.o[i]).filter(o => o.tok), l = s.log.find(x => x[0] === 'crea');
+  ok(p.length === 1 && p[0].ct === 1 && p[0].da === 'Scambio', 'la pedina va a chi aveva la creatura, e ricorda chi l’ha creata'); ok(l && l[1] === 1 && l[3] === 'Scambio' && l[4] === 1, 'la nascita si racconta');
+});
 fine();
