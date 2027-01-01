@@ -30,7 +30,7 @@ export class Base {
   }
   btn(label, x, y, w, h, fn, o = {}) {
     const g = this.g; g.globalAlpha = o.off ? .35 : 1; g.fillStyle = o.bg || C.ink; g.beginPath(); g.roundRect(x, y, w, h, 9); g.fill();
-    if (label !== '') text(g, label, x + w / 2, y + h / 2 + 1, o.px || Math.min(26, h * .55), o.fg || C.bg); g.globalAlpha = 1; if (o.off) return; if (o.seg !== undefined) { this.attendi(o.seg, fn, { t: '', k: label, x: x + 12, y: y + h - 24, w: w - 24, fg: o.fg || C.bg }); this.ui.push({ x, y, w, h, fn: q => q?.id === undefined ? this._parti() : this.ui[0].fn(q) }); return; } this.ui.push({ x, y, w, h, fn }); // seg: il tasto fa anche da attesa, vedi attendi
+    if (label !== '') text(g, label, x + w / 2, y + h / 2 + 1, o.px || Math.min(26, h * .55), o.fg || C.bg); g.globalAlpha = 1; if (o.off) return; if (o.seg !== undefined) { this.attendi(o.seg, fn, { t: '', k: label, x: x + 12, y: y + h - 24, w: w - 24, fg: o.fg || C.bg }); this.ui.push({ x, y, w, h, fn: q => q?.id === undefined ? this._parti() : this.ui[0].fn(q), k: label }); return; } this.ui.push({ x, y, w, h, fn, k: label }); // seg: il tasto fa anche da attesa, vedi attendi
   }
   // Griglia di pulsanti: opts(i) restituisce colori o stato
   grid(items, y, cols, h, fn, opts, gap = 8) { const w = Math.min(this.W - 24, 620), x0 = (this.W - w) / 2, cw = (w - gap * (cols - 1)) / cols; items.forEach((s, i) => this.btn(s, x0 + (i % cols) * (cw + gap), y + Math.floor(i / cols) * (h + gap), cw, h, p => fn(i, p), opts?.(i))); }

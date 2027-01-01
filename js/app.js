@@ -37,7 +37,9 @@ function toast(msg, action, fn) {
 
 /* ---------- navigazione ---------- */
 // Dentro un riquadro di un altro sito l'indirizzo non è nostro: teniamo la cronologia in memoria
-const framed = self !== top, trail = ['#/'];
+// (la cornice per il computer, js/computer.js, è invece la nostra)
+const pc = (() => { try { return self !== top && parent.cornice || null; } catch { return null; } })(); if (pc) { document.documentElement.classList.add('pc'); Object.defineProperty(self, 'devicePixelRatio', { get: () => (parent.devicePixelRatio || 1) * pc.zoom }); import('./tastiera.js').then(m => m.avvia(() => run && !run.paused && !run.done ? run : null, () => run)); }
+const framed = self !== top && !pc, trail = ['#/'];
 const nav = {
   get at() { return framed ? trail.at(-1) : location.hash; },
   go(h) { if (!framed) location.hash = h; else { trail.push(h); route(); } },
@@ -122,7 +124,7 @@ const piatto = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCa
 const cercate = q => { const p = piatto(q).split(' ').filter(Boolean), s = p.filter(x => !VUOTE.has(x)); return s.length ? s : p; };
 const trova = (g, ps) => { const o = origini.cerca(g.id), t = ' ' + piatto([g.title, g.blurb, fam(g)[0], g.sotto || '', g.fabio ? 'Fabio' : '', ...g.tags, o.da].join(' ')), n = t + ' ' + piatto(o.nota); return ps.every(p => t.includes(p)) ? 2 : ps.every(p => n.includes(' ' + p)) ? 1 : 0; };
 // i riquadri stanno a blocchi di tre file: il telefono disegna solo i blocchi vicini allo schermo (farlo riquadro per riquadro costava più di quanto faceva risparmiare)
-let colonne = 0; const quante = () => Math.max(1, Math.floor((Math.min(casa.clientWidth, 760) - 32 + 12) / 170));
+let colonne = 0; const quante = () => Math.max(1, Math.floor((Math.min(casa.clientWidth, pc ? 1240 : 760) - 32 + 12) / 170));
 const blocchi = (gs, tile) => { const n = colonne * 3; let h = ''; for (let i = 0; i < gs.length; i += n) { const p = gs.slice(i, i + n); h += `<div class="grid" style="--f:${Math.ceil(p.length / colonne)}">${p.map(tile).join('')}</div>`; } return h; };
 function list() {
   colonne = quante(); fatta = firma(); const stelle = store.get('best', {}), quanteStelle = id => Math.max(0, ...Object.values(stelle[id] || {}).map(x => x.stars));
@@ -295,7 +297,7 @@ async function launch(meta, opt, nuova) {
     if (!suona) { toast('Il telefono non fa partire il suono, e questo gioco ne ha bisogno. Riprova.'); return; }
     for (const k of ['brano', 'traccia']) if (opt[k]?.startsWith('mio:')) { const b = $('#play'), v = scegliMio(opt[k]); if (!v) { toast('Non c’è ancora nessun brano tuo. Aggiungilo da Opzioni, La tua musica.'); return; } if (b) b.textContent = 'Preparo il brano…'; try { await loadSong(v, q => { if (b && q < 1) b.textContent = `Ascolto il brano… ${Math.round(q * 100)}%`; }); opt = { ...opt, [k]: v }; } catch (e) { toast({ permesso: 'Per leggere quel brano serve il permesso sulla cartella.', formato: 'Il telefono non riesce ad aprire quel brano.', ritmo: 'In quel brano non si trova un battito da seguire.' }[e.message] || 'Quel brano non si trova più. Controlla in Opzioni, La tua musica.'); return; } } else if (opt[k]?.startsWith('reg:')) { const b = $('#play'); if (b) b.textContent = 'Carico il brano…'; try { await loadSong(opt[k]); } catch { toast('Per scaricare questo brano la prima volta serve la connessione.'); return; } }
     await mod.default.prepara?.(opt);
-    if (store.get('intero', false) && !matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
+    if (!pc && store.get('intero', false) && !matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
     await raddrizza(meta); if (nav.at !== qui) return sciogli();
     start(meta, { ...opt }, mod.default, nuova);
     if (!nav.at.startsWith('#/gioca')) nav.go('#/gioca/' + meta.id);
@@ -306,12 +308,13 @@ async function launch(meta, opt, nuova) {
 // (la tastiera aperta accorcia la pagina: perciò si guarda anche com'è girato lo schermo)
 const coricato = () => innerWidth > innerHeight && innerHeight < 500 && !/^portrait/.test(screen.orientation?.type || '');
 async function raddrizza(meta) {
+  if (pc) { pc.gioco({ id: meta.id, dritto: meta.dritto }); await new Promise(f => setTimeout(f, 60)); return; }
   if (!meta.dritto) return; bloccato = true; try { await Promise.race([screen.orientation.lock('portrait'), new Promise(f => setTimeout(f, 700))]); for (let i = 0; i < 12 && coricato(); i++) await new Promise(f => setTimeout(f, 60)); } catch { /* si può solo nell'app installata o a schermo intero */ }
 }
 let bloccato = false; const sciogli = () => { if (!bloccato) return; bloccato = false; try { // solo se l'avevamo bloccato: chiederlo sempre può far riassestare la finestra
   screen.orientation.unlock(); } catch { /* non era bloccato */ } };
 function storto() {
-  const me = run, e = $('#gira'), si = !!me && me.meta.dritto && !me.comunque && !me.done && coricato(); if (e.hidden === !si) return; e.hidden = !si;
+  const me = run, e = $('#gira'), si = !!me && me.meta.dritto && !pc && !me.comunque && !me.done && coricato(); if (e.hidden === !si) return; e.hidden = !si;
   if (si) { me.attesa = !me.paused; if (me.attesa) pause(); } else if (me?.attesa) { me.attesa = false; if (me.paused) riprendi(me); }
 }
 $('#gira button').onclick = () => { if (run) run.comunque = true; storto(); };
@@ -374,7 +377,7 @@ function pause() {
 }
 function endRun() {
   const me = run; run = null; cancelAnimationFrame(me.raf);  if (!me.done) me.game.stop?.(); audio.resume();
-  stage.hidden = true; cv.width = cv.height = 1; view.hidden = false; $('#gira').hidden = true; sciogli(); lock?.release().catch(() => {}); lock = null;
+  pc?.gioco(null); stage.hidden = true; cv.width = cv.height = 1; view.hidden = false; $('#gira').hidden = true; sciogli(); lock?.release().catch(() => {}); lock = null;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 let lock = null;

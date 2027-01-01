@@ -5,7 +5,7 @@ export const novita = {
   get versione() { return vers ? new Date(vers).toLocaleString('it-IT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : ''; },
   get messaggio() { return messaggio; }, get scarico() { return quota; }, // da 0 a 1 mentre si scarica, altrimenti null
   ascolta(f) { dico = f; }, get pronta() { return !!reg?.waiting; },
-  installa() { const w = reg?.waiting; if (!w) return; sw.addEventListener('controllerchange', () => location.reload(), { once: true }); w.postMessage('aggiorna'); },
+  installa() { const w = reg?.waiting; if (!w) return; sw.addEventListener('controllerchange', () => { try { if (self !== top && parent.cornice) return parent.location.reload(); } catch { /* il riquadro è di un altro sito */ } location.reload(); }, { once: true }); w.postMessage('aggiorna'); },
   // libero() dice se si può ricaricare senza disturbare; offri() mostra l'avviso
   async avvia(libero, offri, pronto) {
     if (!sw) return; sw.addEventListener('message', ({ data: d }) => { if (d.versione) { vers = d.versione; dico(messaggio); } if (d.scarico) di(`Scarico la nuova versione: ${Math.round(d.scarico * 100)}%`, d.scarico); if (d.guasto) di('La connessione si è interrotta. Quello che ho già scaricato resta: riprova.'); });
