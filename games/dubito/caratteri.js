@@ -31,6 +31,19 @@ export const conviene = (d, da) => d === 20 || pVero(d, da) < (1 - SU(d)) * .45;
 export const pDub = (k, d, da, ing, lv) => d === 20 ? 1 : DUBITA[k].f(d, da, ing) * (1 - STRANO[lv]) + (conviene(d, da) ? .9 : .1) * STRANO[lv];
 export const sorteggia = (r, n) => { const A = r.shuffle([...KD]), B = r.shuffle([...KU]); return Array.from({ length: n }, (_, i) => [A[i], B[i]]); };
 export function dichiara(k, v, da, lv, r) { let x = r(); const P = dist(k, v, da, lv); for (let d = 0; d < 21; d++) if ((x -= P[d]) < 0) return d; return max(v, da + 1); }
+// ---------- anche gli altri studiano chi dichiara. Ognuno ricorda solo ciò che ha visto: le volte che ha creduto e ha guardato sotto, e i dubbi, che si scoprono davanti a tutti
+// di che specie è una dichiarazione: 0 coppia o più, 1 un sei, 2 un gradino solo, 3 un salto, 4 la prima del giro
+export const specie = (d, da) => d >= CO ? 0 : d > 8 ? 1 : da < 0 ? 4 : d === da + 1 ? 2 : 3;
+// m: per ogni specie [bugie, volte]
+export const ricorda = (m, d, da, v) => { const q = m[specie(d, da)] ||= [0, 0]; q[0] = q[0] * .93 + (v < d ? 1 : 0); q[1] = q[1] * .93 + 1; };
+// quanto è probabile che menta adesso: parte dai conti e si corregge con ciò che si è visto di lui, in generale e per quella specie di dichiarazione
+export function mente(m, d, da) { const base = 1 - pVero(d, da), T = Object.values(m || {}).reduce((a, q) => [a[0] + q[0], a[1] + q[1]], [0, 0]), g = (T[0] + .45 * 3) / (T[1] + 3) / .45, q = m?.[specie(d, da)] || [0, 0], p = min(.97, max(.03, base * g ** .7)); return (q[0] + p * 2) / (q[1] + 2); }
+// quanto si fida di ciò che ha imparato, invece che del suo istinto
+const IMPARA = [.3, .6, .85]; export const fido = (m, lv) => { const n = Object.values(m || {}).reduce((a, q) => a + q[1], 0); return IMPARA[lv] * n / (n + 2.5); };
+export function dubbio(k, d, da, ing, lv, m) { const p = pDub(k, d, da, ing, lv); if (d === 20) return p; const w = fido(m, lv), x = mente(m, d, da) - (1 - (1 - SU(d)) * .45); return p * (1 - w) + w / (1 + Math.exp(-x * 14)); }
+// che cosa ha capito: la specie di dichiarazione in cui ha visto mentire di più, o di meno
+const DI = ['quando dichiari una coppia', 'quando dichiari un sei', 'quando sali di un gradino solo', 'quando salti in alto', 'quando apri il giro'];
+export function capito(m) { const L = Object.entries(m || {}).filter(x => x[1][1] > 1.8).map(([k, [a, n]]) => [a / n, +k]).sort((a, b) => b[0] - a[0]); if (!L.length) return 'Di te ha visto troppo poco per farsi un’idea'; if (L[0][0] > .55) return `Aveva capito che menti spesso ${DI[L[0][1]]}`; const z = L.at(-1); return z[0] < .3 ? `Aveva capito che di solito dici il vero ${DI[z[1]]}` : 'Di te non aveva trovato un’abitudine chiara'; }
 // ---------- chi legge i caratteri (per le prove): tiene conto solo di ciò che si vede davvero
 export class Lettore {
   constructor(n, lv, impara) { this.lv = lv; this.im = impara; this.D = Array.from({ length: n }, () => KD.map(() => 1 / KD.length)); this.U = Array.from({ length: n }, () => KU.map(() => 1 / KU.length)); }

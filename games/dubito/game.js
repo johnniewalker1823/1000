@@ -2,7 +2,7 @@
 import { segue, quanto } from '../../js/tavolo.js';
 import { dado, FAC } from './dado.js';
 import { Scena } from './scena.js';
-import { SCALA, SU, DICE, DUBITA, sorteggia, dichiara, pDub } from './caratteri.js';
+import { SCALA, SU, DICE, DUBITA, sorteggia, dichiara, dubbio, ricorda, capito } from './caratteri.js';
 import { passoLento } from '../../js/moti.js';
 import { Tavolo, bt, esc } from '../../js/tavolo.js';
 import { coloreDi } from '../../js/seduti.js';
@@ -27,7 +27,7 @@ export default class extends Tavolo {
   narra(t) { if (this.nar !== t) { this.nar = t; this.disegna(); } }
   poi(d, f) { this.fila.push([d, f]); this.quieto = false; }
   apre() {
-    const s = this.s; s.car ??= [null, ...sorteggia(this.r, this.N - 1)]; s.tac ??= {}; s.rea ??= {}; s.ing ??= {}; this.C = new Scena(s.G.map(g => GENTE[g][0]), this.tk); this.C.el.addEventListener('click', () => { if (this.fila.length) this.att = 0; }); this.vis = [...s.v]; this.disegna(); const C = this.C; C.dove = s.tu; C.metti(); this.mostraVite(); this.piatto();
+    const s = this.s; s.car ??= [null, ...sorteggia(this.r, this.N - 1)]; s.tac ??= {}; s.rea ??= {}; s.ing ??= {}; s.occhi ??= {}; this.C = new Scena(s.G.map(g => GENTE[g][0]), this.tk); this.C.el.addEventListener('click', () => { if (this.fila.length) this.att = 0; }); this.vis = [...s.v]; this.disegna(); const C = this.C; C.dove = s.tu; C.metti(); this.mostraVite(); this.piatto();
     if (s.f === 'erano') this.quieto = true; else if (s.f === 'scopri') { const h = s.hol ?? s.tu; if (this.tk) { C.dove = h; C.metti(); C.alza(h, s.d[s.chi], 0); } else this.scopreTutti(0); this.quieto = true; } else if (this.tk) { if (s.f === 'dico') this.rotola(s.tu); else { this.quieto = true; if (s.f === 'credi') { C.fuoco(s.chi); this.faccia(s.chi); this.pareri(s.tu); } } } else if (this.ripresa) this.quieto = true; else this.giroNuovo(); this.disegna();
   }
   mostraVite() { this.C.vite(this.vis, v => v ? (this.tk ? '●' : DADINO).repeat(v) : 'fuori'); }
@@ -63,7 +63,7 @@ export default class extends Tavolo {
   a_esatto() { const s = this.s; if (!this.io || !s.b || this.tk) return; this.dubita(0, 1); }
   dubita(i, es) {
     const s = this.s; s.f = 'scopri'; s.hol = i; let perde, t; const c = s.chi;
-    if (this.tk) { const v = VAL(s.d[c]), vero = v >= s.b[0]; if (c) this.segna('tac', c, [s.b[0], v]); if (i) this.segna('rea', i, [s.b[0], 1]); perde = vero ? i : c; const n = s.b[0] === 20 || v === 20 && vero ? 2 : 1; s.v[perde] = max(0, s.v[perde] - n); t = `${this.nome(c)} aveva ${dT(v)}, ${vero ? 'era vero' : 'era un bluff'}. ${perde ? this.nome(perde) + ' perde' : 'Perdi'} ${n === 2 ? 'due vite' : 'una vita'}.`; if (!c) s.bug[1]++, s.bug[0] += vero ? 0 : 1; s.sc = { t, n: v }; }
+    if (this.tk) { const v = VAL(s.d[c]), vero = v >= s.b[0]; this.occhio(s.v.map((_, k) => k), c, v); if (c) this.segna('tac', c, [s.b[0], v]); if (i) this.segna('rea', i, [s.b[0], 1]); perde = vero ? i : c; const n = s.b[0] === 20 || v === 20 && vero ? 2 : 1; s.v[perde] = max(0, s.v[perde] - n); t = `${this.nome(c)} aveva ${dT(v)}, ${vero ? 'era vero' : 'era un bluff'}. ${perde ? this.nome(perde) + ' perde' : 'Perdi'} ${n === 2 ? 'due vite' : 'una vita'}.`; if (!c) s.bug[1]++, s.bug[0] += vero ? 0 : 1; s.sc = { t, n: v }; }
     else { const n = this.conta(s.b[1]); if (es) { const ok = n === s.b[0]; if (ok) { s.v[i] = min(5, s.v[i] + 1); s.presi++; } else s.v[i]--; perde = ok ? -1 : i; t = `Ce ne sono ${n}. ${i ? this.nome(i) + (ok ? ' indovina e riprende' : ' sbaglia e perde') : ok ? 'Esatto: riprendi' : 'Sbagliato: perdi'} un dado.`; } else { const vero = n >= s.b[0]; perde = vero ? i : c; s.v[perde]--; t = `${n === 1 ? 'Ce n’è uno' : n ? `Ce ne sono ${n}` : 'Non ce n’è nessuno'}, ${vero ? 'bastavano' : 'non bastano'}. ${perde ? this.nome(perde) + ' perde' : 'Perdi'} un dado.`; if (!c) s.bug[1]++, s.bug[0] += vero ? 0 : 1; } s.sc = { t, n }; if (perde >= 0 && s.v[perde] === 1) s.palF = 1; }
     if (perde > 0 && (i === 0 || s.chi === 0)) this.score += 30; s.pr = perde < 0 ? i : s.v[perde] > 0 ? perde : this.dopo_(perde); s.per = perde;
     const C = this.C, V = [...this.vis.keys()].filter(k => k && this.vis[k] && k !== i && k !== c); this.poi(1.4, () => { this.narra(i ? `${this.nome(i)} non ci crede.` : ''); C.zitto(); C.fuoco(i, c); C.umore(i, 'dubita'); C.dice(i, es ? 'Esatto!' : i ? this.frase('dubita') : 'Dubito!'); C.colpo(i); this.suono('colpo'); this.api.buzz(30); C.tutti(i); C.guarda(i, c); });
@@ -78,7 +78,7 @@ export default class extends Tavolo {
   // ---------- Tokyo
   get io() { return !this.s.tu && this.quieto && this.s.f !== 'scopri' && this.s.f !== 'erano'; }
   a_credo() { const s = this.s; if (!this.io || s.f !== 'credi') return; this.crede(); }
-  crede() { const s = this.s, C = this.C, i = s.tu; s.f = i ? 'dico' : 'scuoti'; const c = s.chi, v = VAL(s.d[c]), sotto = s.d[c]; s.ing[i + '.' + c] = v < s.b[0] ? 1 : 0; if (i) this.segna('rea', i, [s.b[0], 0]); else { this.segna('tac', c, [s.b[0], v]); s.vi = v; } const D = () => this.r.int(1, 6); s.d = s.v.map((_, k) => k === i && k ? [D(), D()] : []); if (i) { this.poi(1.3, () => { C.umore(i, 'crede'); C.dice(i, this.frase('crede')); this.suono('si'); }); this.rotola(i); } else { this.poi(1.2, () => { C.zitto(); C.fuoco(); C.alza(0, sotto); this.suono('carta'); }); } }
+  crede() { const s = this.s, C = this.C, i = s.tu; s.f = i ? 'dico' : 'scuoti'; const c = s.chi, v = VAL(s.d[c]), sotto = s.d[c]; s.ing[i + '.' + c] = v < s.b[0] ? 1 : 0; this.occhio([i], c, v); if (i) this.segna('rea', i, [s.b[0], 0]); else { this.segna('tac', c, [s.b[0], v]); s.vi = v; } const D = () => this.r.int(1, 6); s.d = s.v.map((_, k) => k === i && k ? [D(), D()] : []); if (i) { this.poi(1.3, () => { C.umore(i, 'crede'); C.dice(i, this.frase('crede')); this.suono('si'); }); this.rotola(i); } else { this.poi(1.2, () => { C.zitto(); C.fuoco(); C.alza(0, sotto); this.suono('carta'); }); } }
   // il taccuino: che cosa ha detto ognuno e che cosa aveva (tac), a che cosa ha creduto (rea)
   segna(q, k, x) { const L = this.s[q][k] ||= []; L.unshift(x); L.length = min(12, L.length); }
   // chi crede guarda sotto il bicchiere prima di tirare: è così che si impara a conoscere chi ha dichiarato
@@ -86,7 +86,9 @@ export default class extends Tavolo {
   a_scuoti() { const s = this.s; if (!this.io || s.f !== 'scuoti') return; s.f = 'dico'; s.vi = null; this.C.copri(0); s.d[0] = [this.r.int(1, 6), this.r.int(1, 6)]; this.rotola(0); }
   a_dt(i) { const s = this.s; if (!this.io || s.f !== 'dico' || s.b && +i <= s.b[0]) return; this.offre([+i]); }
   // quanto k sospetta dell'ultima dichiarazione, da 0 a 1, con quello che può sapere
-  sospetto(k) { const s = this.s; if (!s.b) return 0; if (!this.tk) { const m = s.d[k]; return 1 - bin(this.tot - m.length, s.pal || s.b[1] === 1 ? 1 / 6 : 1 / 3, s.b[0] - this.conta(s.b[1], m)); } return pDub(s.car[k][1], s.b[0], s.da ?? -1, s.ing[k + '.' + s.chi], this.lv); }
+  sospetto(k) { const s = this.s; if (!s.b) return 0; if (!this.tk) { const m = s.d[k]; return 1 - bin(this.tot - m.length, s.pal || s.b[1] === 1 ? 1 / 6 : 1 / 3, s.b[0] - this.conta(s.b[1], m)); } return dubbio(s.car[k][1], s.b[0], s.da ?? -1, s.ing[k + '.' + s.chi], this.lv, s.occhi[k + '.' + s.chi]); }
+  // chi ha guardato sotto il bicchiere si ricorda com’era
+  occhio(L, c, v) { const s = this.s; for (const k of L) if (k && k !== c) ricorda(s.occhi[k + '.' + c] ||= {}, s.b[0], s.da ?? -1, v); }
   // ---------- avversari
   ia() {
     const s = this.s, i = s.tu, r = this.r, [, men, dub] = GENTE[s.G[i - 1]], L = this.lv, mio = s.d[i], io0 = s.chi === 0 ? s.bug[0] / s.bug[1] : null;
@@ -112,7 +114,7 @@ export default class extends Tavolo {
   disegna() { if (!this.C || this.over) return; if (!this.C.el.isConnected) { this.el.innerHTML = '<div class="testa" id="d-su" style="flex-wrap:nowrap;white-space:nowrap"></div><div id="d-giu" class="col" style="gap:9px"></div>'; this.el.querySelector('#d-su').after(this.C.el); } const [a, b] = this.parti(); for (const [q, h] of [['#d-su', a], ['#d-giu', b]]) { const e = this.el.querySelector(q); if (e._h !== h) { e._h = h; e.innerHTML = h; } } }
   parti() {
     const s = this.s, io = this.io, sco = s.f === 'scopri' && this.quieto, N0 = this.vis.reduce((a, b) => a + b, 0), testa = `<b>${this.tk ? 'Tokyo' : `${N0} dadi in gioco`}</b>${s.pal && !this.tk ? '<span style="color:var(--yel)">Giro secco: uno non jolly</span>' : ''}`, riga = (t, x = '') => `<p style="height:46px;margin:0;font-size:17px;line-height:1.3;display:flex;align-items:center;${x}"><span>${t}</span></p>`;
-    this.C.el.style.display = s.f === 'erano' ? 'none' : ''; if (s.f === 'erano') return ['<b>Com’erano fatti</b>', `<div class="col" style="gap:10px">${s.car.slice(1).map(([a, b], k) => { const n = this.nome(k + 1); return `<div style="font-size:16px;line-height:1.3"><b style="font-size:19px;color:${coloreDi(n)}">${n}</b><br>${cap(DICE[a].t)}.<br>${cap(DUBITA[b].t)}.</div>`; }).join('')}</div>` + bt('Avanti', 'erano', '', { c: 'y c' })];
+    this.C.el.style.display = s.f === 'erano' ? 'none' : ''; if (s.f === 'erano') return ['<b>Com’erano fatti</b>', `<div class="col" style="gap:10px">${s.car.slice(1).map(([a, b], k) => { const n = this.nome(k + 1); return `<div style="font-size:16px;line-height:1.3"><b style="font-size:19px;color:${coloreDi(n)}">${n}</b><br>${cap(DICE[a].t)}.<br>${cap(DUBITA[b].t)}.<br><span class="dim">${capito(s.occhi[k + 1 + '.0'])}.</span></div>`; }).join('')}</div>` + bt('Avanti', 'erano', '', { c: 'y c' })];
     if (sco) return [testa, `<p style="font-size:19px;line-height:1.35;min-height:${this.tk ? 96 : 110}px;margin:0">${s.sc.t}</p>${segue('avanti', quanto(0, s.sc.t) + 1)}`];
     if (this.tk) {
       if (s.f === 'scuoti' && io) return [testa, riga(s.b ? `${s.vi != null ? s.vi >= s.b[0] ? `Era vero: ${dT(s.vi)}.` : `C’era ${dT(s.vi)}: non era vero.` : 'Ci credi.'} Ora tira, e dichiara più di ${dT(s.b[0])}.` : 'Cominci tu.') + bt('Scuoti il bicchiere', 'scuoti', '', { c: 'y c', s: 'min-height:64px;font:800 30px/1 Display,sans-serif;text-transform:uppercase' }) + (s.chi ? this.tacc('tac', s.chi, 1) : '')];
