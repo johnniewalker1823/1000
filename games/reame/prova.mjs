@@ -5,10 +5,10 @@ let ok = 0, no = 0; const R = 'rame', A = 'argento', O = 'oro', T = 'tenuta', D 
 // carta giocata da chi ha in mano h (oltre alla carta), mazzo m (la prima è in cima), altro: mano e mazzo dell'altro; ris: risposte in ordine
 function gioca(k, o = {}, ris = [], np = 2) {
   const s = nuovo({ K: [...new Set([k, ...(o.K || []), 'klksbur', 'k18pj4dn', 'kum38u0', 'k19bezrl'])], np, z: 7 }), g = new Partita(s), f = L => (L || []).map(x => s.c.push(x) - 1);
-  s.pl.forEach((x, p) => { const q = p ? (o['p' + p] || o.altro || {}) : o; x.h = f(q.h); x.m = f(q.m).reverse(); x.s = f(q.s); x.g = []; }); Object.assign(s, { az: 0, acq: 1, mon: 0, meno: 0, az_n: 0, piuRame: 0, mercanti: 0, argento_: 0, fase: 'azioni', dice: [] }); if (o.vuote) o.vuote.forEach(k => s.pile[k] = []); if (o.eli) s.eli = f(o.eli);
-  const [u] = f([k]); s.pl[0].h.push(u); const it = g.gioca(0, u); let x = it.next(), i = 0; const chiesto = [];
+  s.pl.forEach((x, p) => { const q = p ? (o['p' + p] || o.altro || {}) : o; x.h = f(q.h); x.m = f(q.m).reverse(); x.s = f(q.s); x.g = []; }); Object.assign(s, { az: 0, acq: 1, mon: 0, meno: 0, az_n: 0, piuRame: 0, mercanti: 0, argento_: 0, fase: 'azioni', dice: [], presi: [], volte: {}, comprate: [], vietate: [], arca: [], tiara: 0, raccolta: 0, cald: [], marinaio: 0, schemi: 0, avamposto: 0, persi: 0 }); if (o.ingioco) s.pl[0].g = f(o.ingioco); if (o.st) Object.assign(s, o.st); if (o.vuote) o.vuote.forEach(k => s.pile[k] = []); if (o.eli) s.eli = f(o.eli);
+  const [u] = f([k]); s.pl[0].h.push(u); const it = o.fa ? o.fa(g, u, f) : g.gioca(0, u); let x = it.next(), i = 0; const chiesto = [];
   while (!x.done) { const d = x.value; if (d.t === 'mostra') { x = it.next(); continue; } chiesto.push(d.per || d.t); let r = ris[i++]; const dan = L => L.map(n => { const y = d.da.find(u => s.c[u] === n && !(dan.p ||= new Set()).has(u)); dan.p.add(y); return y; }); if (r === undefined) { console.log('  scelta non prevista', d.t, d.per); r = null; } else if (d.t === 'carte' || d.t === 'ordina') { dan.p = new Set(); r = dan([].concat(r)); } x = it.next(r); }
-  const n = L => L.map(u => s.c[u]).sort().join(), q = p => ({ h: n(s.pl[p].h), m: s.pl[p].m.map(u => s.c[u]).reverse().join(), s: n(s.pl[p].s), g: n(s.pl[p].g) }); if (i < ris.length) chiesto.push('AVANZANO RISPOSTE'); return { ...q(0), a: q(1), b: np > 2 ? q(2) : null, az: s.az, mon: s.mon, acq: s.acq, eli: n(s.eli), chiesto: chiesto.join(), S: s, G: g };
+  const n = L => L.map(u => s.c[u]).sort().join(), q = p => ({ h: n(s.pl[p].h), m: s.pl[p].m.map(u => s.c[u]).reverse().join(), s: n(s.pl[p].s), g: n(s.pl[p].g), via: n(Object.values(s.pl[p].st).flat()), pt: s.pl[p].n.punti || 0 }); if (i < ris.length) chiesto.push('AVANZANO RISPOSTE'); return { ...q(0), a: q(1), b: np > 2 ? q(2) : null, az: s.az, mon: s.mon, acq: s.acq, eli: n(s.eli), chiesto: chiesto.join(), S: s, G: g };
 }
 function e(nome, r, att) { const L = Object.entries(att).filter(([k, v]) => k === 'a' || k === 'b' ? Object.entries(v).some(([z, w]) => String(r[k][z]) !== [].concat(w).sort?.().join() && String(r[k][z]) !== [].concat(w).join()) : String(r[k]) !== [].concat(v).sort().join() && String(r[k]) !== [].concat(v).join()); if (L.length || r.chiesto.includes('AVANZANO')) { no++; console.log('NO', nome, JSON.stringify(L), JSON.stringify({ ...r, S: 0, G: 0 })); } else ok++; }
 const c = (n, k, o, ris, att, np) => e(n, gioca(k, o, ris, np), att);
@@ -89,4 +89,136 @@ c('una da tre in su', 'k19ml9v2', { altro: { m: [R, T, O, A] } }, [A], { eli: [O
 c('nomi diversi', 'k1f11aao', { m: [R, R], altro: { m: ['k1t1prkz', A] } }, [], { az: 2, mon: 2, h: [R, R], a: { s: [A, 'k1t1prkz'].sort() } });
 c('nomi uguali', 'k1f11aao', { altro: { m: [R, R] } }, [], { mon: 2 });
 { const s = nuovo({ K: ['k1hu0en9', 'kmxbgze', 'kp1t77q', 'k15mqp39'], np: 2, z: 3 }), g = new Partita(s); for (const k of ['k1hu0en9', 'kmxbgze', D, D, 'kp1t77q', 'k15mqp39', M]) s.pl[0].s.push(s.c.push(k) - 1); e('punti', { chiesto: '', v: g.punti(0) }, { v: 3 + 1 + 2 + 6 + 2 + 1 - 1 }); }
+// ---------- seconda espansione
+// giocata, poi comincia il turno dopo (la mano resta com'è)
+const poi = function* (g, u) { yield* g.gioca(0, u); Object.assign(g.s, { az: 1, mon: 0, acq: 1 }); yield* g.inizio(0); };
+// si ottiene k con la carta già in gioco o in mano
+const ott = (k, dove) => function* (g, u) { yield* g.ottieni(0, k, dove); }, lui = k => function* (g, u) { g.s.chi = 1; yield* g.ottieni(1, k); };
+// la carta si compra
+const compra = k => function* (g, u, f) { const x = g.s.pl[0]; g.togli(0, u); x.g.push(u); const id = k; const w = yield* g.ottieni(0, k); if (C[id].comprata) yield* C[id].comprata(g, 0, w); for (const q of g.qC) yield* C[q].compro(g, 0, id, k); };
+const c2 = (n, k, fa, o, ris, att, np) => c(n, k, { ...o, fa }, ris, att, np);
+c('una carta ora e una dopo', 'kifrpx1', { m: [R, A, O] }, [], { h: [R], az: 1, g: ['kifrpx1'] });
+c2('turno dopo', 'kifrpx1', poi, { m: [R, A, O] }, [], { h: [A, R], az: 1 });
+c('via un rame', 'k23rl5u', { altro: { h: [R, R, T] } }, [], { mon: 2, a: { h: [R, T], s: [R] } });
+c2('azione e moneta dopo', 'kq351rt', poi, {}, [], { az: 2, mon: 1 });
+c('messa da parte', 'kcrz3n3', { h: [O], m: [R] }, [[O]], { h: [R], via: [O], az: 1 });
+c2('torna in mano', 'kcrz3n3', poi, { h: [O], m: [R] }, [[O]], { h: [O, R], via: [] });
+c('tutte e due da parte', 'k1ynimfg', { h: [P, R] }, [[P]], { h: [R], g: [], via: [P, 'k1ynimfg'] });
+c('tre destini', 'k14sfeyi', { m: [T, O, R, A] }, [[T], [R]], { eli: [T], s: [R], m: [O, A], az: 1 });
+c2('due monete dopo', 'k13vjg5', poi, {}, [], { mon: 2 });
+c('una da parte', 'k1x6fste', { m: [O, R] }, [[0]], { via: [O], m: [R], az: 2 });
+c('costo in monete', 'k1mw252g', { h: [O, R] }, [[O]], { mon: 6, acq: 2, eli: [O] });
+c('mano scartata', 'kursrof', { h: [R, T], m: [A, O, O, O, O] }, [], { h: [], s: [R, T] });
+c2('cinque carte dopo', 'kursrof', poi, { h: [R, T], m: [A, O, O, O, O] }, [], { h: [A, O, O, O, O], az: 2, acq: 2 });
+c2('senza carte niente', 'kursrof', poi, { m: [A, O, O, O, O] }, [], { h: [], az: 1 });
+c('due mappe', 'kpkydle', { h: ['kpkydle'] }, [], { m: [O, O, O, O], eli: ['kpkydle', 'kpkydle'] });
+c('una mappa sola', 'kpkydle', {}, [], { m: [], eli: ['kpkydle'] });
+c('tre e via tre', 'k1qj2404', { h: [T], m: [R, A, O] }, [[T, R, A]], { h: [O], s: [A, R, T], az: 1 });
+c2('due e due', 'k1qucrx9', poi, { m: [R, A, O, T, P] }, [], { h: [A, O, R, T], acq: 2 });
+c('mappa del mare, copia in gioco', 'k4e1jnw', { m: [R, A, O], ingioco: [A] }, [], { h: [A, R] });
+c('mappa del mare, niente', 'k4e1jnw', { m: [R, A, O] }, [], { h: [R], m: [A, O] });
+c2('scimmia: chi sta a destra ottiene', 'ko9g65k', function* (g, u) { yield* g.gioca(0, u); g.s.chi = 1; yield* g.ottieni(1, A); }, { m: [O, R] }, [], { h: [O] });
+c2('blocco: la stessa carta porta una maledizione', 'kxium6e', function* (g, u) { yield* g.gioca(0, u); g.s.chi = 1; yield* g.ottieni(1, A); }, {}, [A], { via: [A], a: { s: [A, M] } });
+c2('blocco: poi in mano', 'kxium6e', poi, {}, [A], { h: [A], via: [] });
+c2('durata ottenuta e giocata', 'kdgisix', function* (g, u) { yield* g.gioca(0, u); yield* g.ottieni(0, 'kifrpx1'); }, { m: [R], K: ['kifrpx1'] }, [true], { h: [R], g: ['kifrpx1', 'kdgisix'] });
+c2('poi due carte via', 'k1u1j1qe', poi, { m: [R, A, O] }, [[R, A]], { h: [O], s: [A, R] });
+c2('primo argento eliminato', 'kgtj0o0', function* (g, u) { yield* g.gioca(0, u); g.s.chi = 1; for (const w of [...g.s.pl[1].h]) yield* g.gioca(1, w); }, { altro: { h: [R, A, O] } }, [], { eli: [A], a: { g: [O, R] } });
+c2('giocata quando si ottiene un tesoro', 'k1l5k9og', lui(A), {}, [true], { g: ['k1l5k9og'], h: [] });
+c2('poi un tesoro in mano', 'k1l5k9og', poi, {}, [O], { h: [O] });
+c2('maledizione, poi pesca e scarta', 'k1qj4s3j', poi, { m: [R, A, O, T] }, [[R, T]], { h: [A, O], s: [R, T], a: { s: [M] } });
+c2('il faro para', 'k1elou8p', function* (g, u, f) { yield* g.gioca(0, u); g.s.chi = 1; const [w] = f(['kd4nwg']); g.s.pl[1].h.push(w); yield* g.gioca(1, w); }, {}, [], { s: [] });
+c('due copie rese', 'k1fffqgo', { h: [T, T, R] }, [[T], [T, T]], { h: [R], a: { s: [T] } });
+c('oro con una provincia', 'k1ptqmzu', { h: [P] }, [], { h: [O, P] });
+c('scende a tre, in cima', 'knz0096', { m: [R, R], altro: { h: [R, A, O, T] } }, [[T]], { a: { h: [A, O, R], m: [T] } });
+c('guarda cinque e scarta', 'k1mfuqji', { m: [T, T, T, R, R, O] }, [true], { m: [O], s: [R, R, T, T, T], mon: 2 });
+c('dal fondo', 'kmg16c3', { m: [R, A, O] }, [true], { h: [R], m: [O, A] });
+c('abbordaggio', 'kyifsca', { altro: { m: [A, T] } }, [[0]], { eli: [A], a: { s: [T] } });
+c('in cima una maledizione', 'k1gqg8w8', { altro: { m: [O, R] } }, [], { a: { s: [O], m: [M, R] } });
+c2('mercato bloccato', 'kwnnlti', function* (g, u) { yield* g.gioca(0, u); }, {}, [A], { eli: ['kwnnlti'], mon: 2 });
+// ---------- terza espansione
+c('conta i tesori', 'k192q8xj', { ingioco: [R, A] }, [], { mon: 3 });
+c('metà del costo', 'ks28n6g', { h: [O, R], altro: { h: [T, R] } }, [[O], [T]], { mon: 1, pt: 4, eli: [O, T] });
+c('due pile finite', 'k142k4ma', { m: [R, A, O], vuote: [D, O] }, [], { h: [A, R], az: 2, mon: 1, acq: 2 });
+c('fino a 3 in più', 'k1sbiubl', { h: [D, R] }, [[D], P], { s: [P], eli: [D] });
+c('somma esatta', 'kd5ri5s', { h: [D, A] }, [[D, A]], { s: [P], eli: [A, D] });
+c2('non con un rame in gioco', 'k1guvtg3', function* (g) { g.s.mon = g.lecita(0, 'k1guvtg3') ? 1 : 0; }, { ingioco: [R] }, [], { mon: 0 });
+c2('oro con la vittoria', 'kfl5x71', compra(D), {}, [], { s: [D, O] });
+c('tre volte', 'k1r6hmyb', { h: ['k19bezrl'], m: [R, A, O, T] }, [['k19bezrl']], { h: [A, O, R], mon: 3, acq: 4, az: 3 });
+c('copia un tesoro', 'k1nhp73t', { h: [O, R] }, [[O]], { s: [O] });
+c2('tesori in gioco eliminati', 'k1nhp73t', compra('k1nhp73t'), { ingioco: [R, A] }, [], { eli: [A, R], s: ['k1nhp73t'] });
+c('un punto', 'k12p3khs', {}, [], { mon: 2, pt: 1 });
+c2('costa meno con le azioni in gioco', 'k15jfi0x', function* (g) { g.s.fase = 'compra'; g.s.mon = g.costo('k15jfi0x'); }, { ingioco: ['klksbur', 'k19bezrl', R] }, [], { mon: 4 });
+c2('azioni a 2 in meno', 'k1kt275t', function* (g, u) { yield* g.gioca(0, u); g.s.mon = g.costo('k19bezrl') * 10 + g.costo(A); }, {}, [], { mon: 33 });
+c('tre scoperte', 'k3gr84r', { m: [R, R, R], altro: { m: [T, O, P, A] } }, [[P, T]], { a: { s: [O], m: [P, T, A] } });
+c('scarta per monete', 'k1mvky8f', { m: [R, A], altro: { h: [T, T, O], m: [A] } }, [[R, A], [T, T]], { mon: 2, a: { h: [A, O], s: [T, T] } });
+c('scarta un tesoro', 'k1eya6b9', { h: [R] }, [[R], A], { mon: 1, s: [A, R] });
+c('uno in cima', 'k1yfe0aa', { altro: { h: [R, R, R, A, T] } }, [[T]], { mon: 2, a: { h: [A, R, R, R], m: [T] } });
+c('punti per tesoro diverso', 'kqn4jak', { h: [T, R, A, R] }, [[T], [1]], { eli: [T, 'kqn4jak'], pt: 2 });
+c('tesoro due volte', 'ky77es', { h: [O] }, [[O]], { mon: 6, acq: 2 });
+c2('in cima al mazzo', 'ky77es', function* (g, u) { yield* g.gioca(0, u); yield* g.ottieni(0, O); }, {}, [true], { m: [O] });
+c('maledizione che vale 1', 'k1l7am81', { h: [M] }, [], { mon: 3, a: { s: [M] } });
+c2('punto per azione ottenuta', 'ksiy9wx', function* (g, u) { yield* g.gioca(0, u); yield* g.ottieni(0, 'klksbur'); yield* g.ottieni(0, R); }, {}, [], { pt: 1, mon: 2 });
+c('gioca la prima', 'kvz8er2', { m: [O, R] }, [[3]], { mon: 4, g: [O, 'kvz8er2'] });
+c('carta per tesoro', 'krvo0ei', { h: [R, A, T], m: [O, O, P] }, [], { h: [A, O, O, R, T] });
+c('nominata esclusa', 'kk53c8c', {}, [D, A], { s: [A] });
+c('fino a sei', 'k1gu1bcl', { h: [T, T], m: [R, R, R, R, O] }, [], { h: [R, R, R, R, T, T] });
+c2('ottenuta ed eliminata', 'k1gu1bcl', ott(M), {}, [[2]], { eli: [M], s: [] });
+c2('ottenuta in cima', 'k1gu1bcl', ott(O), {}, [[1]], { m: [O] });
+c('rame dagli scarti', 'k1enunxs', { s: [R, A, R] }, [], { h: [R, R], s: [A] });
+c2('punto per acquisto', 'kujutv3', compra(A), {}, [], { pt: 1 });
+c('tesoro scoperto', 'kupm3cr', { m: [T, R, O] }, [true], { eli: [R], s: [T], mon: 1 });
+c('maledizione e rame', 'k4q15y7', { altro: { h: [R] } }, [], { mon: 2, a: { s: [M, R] } });
+c('scarta la sua maledizione', 'k4q15y7', { altro: { h: [M] } }, [true], { a: { s: [M] } });
+c2('sigillo', 'k4icvyx', function* (g, u) { yield* g.gioca(0, u); yield* g.ottieni(0, O); }, {}, [true], { m: [O] });
+c2('copia', 'k6sjmim', compra(A), {}, [], { s: [A, A] });
+c2('gettoni delle vittorie', 'k6jw3oo', function* (g, u) { yield* g.ottieni(0, T); yield* g.ottieni(0, T); yield* g.ottieni(0, D); yield* g.gioca(0, u); }, { h: [R] }, [], { mon: 2, eli: [R] });
+c('trova un tesoro e lo gioca', 'k16ur29g', { m: [T, O, R] }, [], { mon: 4, s: [T], g: [O, 'k16ur29g'] });
+// ---------- quarta espansione
+c2('una che costa meno', 'kcag8k3', ott('kcag8k3'), {}, [D], { s: [D, 'kcag8k3'] });
+c('scarta e riordina', 'k2gxqer', { m: [R, T, P, O, A, R] }, [[T, P], [O, A]], { h: [R], s: [P, T], m: [O, A, R] });
+c('carta per vittoria', 'kv021qm', { h: [T, P, R], m: [A, A, O] }, [], { h: [A, A, P, R, T], az: 3 });
+c('una in più e una in meno', 'kdactdm', { h: [A] }, ['k18pj4dn', T], { eli: [A], m: [T, 'k18pj4dn'] });
+c2('comprata, cresce di due', 'k1403ee0', compra('k1403ee0'), { h: [O] }, [], { eli: [O], s: [P, 'k1403ee0'] });
+c('primo 1, poi 4', 'k8syviv', { st: { volte: { ['k8syviv']: 1 } } }, [], { mon: 4 });
+c2('oro quando un altro ha la provincia', 'k8syviv', lui(P), {}, [true], { eli: ['k8syviv'], m: [O] });
+c2('una che costa meno, non vittoria', 'kt1zzln', compra('k18pj4dn'), {}, [A], { s: [A, 'k18pj4dn'] });
+c2('tutto costa uno in meno', 'k1bjmz0c', function* (g, u) { yield* g.gioca(0, u); g.s.mon = g.costo(P); }, {}, [], { mon: 7 });
+c('pesca e scarta', 'k1ylnzao', { m: [R, A], h: [T] }, [[T, R]], { h: [A], az: 2 });
+c2('azioni nel mazzo', 'k1ylnzao', ott('k1ylnzao'), { s: ['k18pj4dn', R] }, [['k18pj4dn', 'k1ylnzao']], { s: [R] });
+c('argento, scarta, cinque, elimina', 'kbiu72b', { h: [T, R], m: [P, A, O, R, R] }, [true, [T]], { h: [A, O, R, R], s: [A, P], eli: [T] });
+c('pesca poi tre', 'kpyere0', { m: [R, R, R], altro: { h: [R, A, O], m: [T] } }, [[T]], { h: [R, R, R], acq: 2, a: { h: [A, O, R], s: [T] } });
+c('uno fra i due', 'k5qhxxv', { h: [R], m: [A, O] }, [[R], [0]], { eli: [R], h: [A, O], az: 1 });
+c('scarta un tesoro, tre carte', 'k3qqlb', { h: [R], m: [A, O, T] }, [[R]], { s: [R], h: [A, O, T], az: 1 });
+c('argento per costo', 'kkgs4wh', { h: [T] }, [], { eli: [T], s: [A, A] });
+c2('scambiata con argento', 'kkgs4wh', ott(M), {}, [true], { s: [A], eli: [] });
+c('oro scartando', 'k2olo7i', { h: ['krkz14n'], m: [R] }, [['krkz14n']], { s: [O, 'krkz14n'], h: [R] });
+c('quattro carte', 'kekpm0', { h: [T], m: [R, R, A, A, O] }, [], { h: [A, A, R, R, T] });
+c2('due monete ottenendola', 'k1vuv35t', ott('k1vuv35t'), {}, [], { mon: 2 });
+c2('giocata appena ottenuta', 'k7sein7', ott('k7sein7'), { m: [R] }, [true], { h: [R, 'k7sein7'], g: ['k7sein7'] });
+c('sentiero eliminato e giocato', 'ki2z0u5', { h: ['k7sein7'], m: [R] }, [true, O], { eli: [], g: ['ki2z0u5', 'k7sein7'], s: [O], h: [R] });
+c('due argenti', 'ki3grml', {}, [[0]], { s: [A, A] });
+c('costa meno di lei', 'k4tiezi', { altro: { h: [R, R, R, T] } }, [A, [T]], { s: [A], a: { h: [R, R, R] } });
+c2('terza azione', 'kvw7ogr', function* (g, u) { yield* g.gioca(0, u); for (let i = 0; i < 4; i++) yield* g.ottieni(0, 'klksbur'); }, {}, [], { a: { s: [M] } });
+c('sette meno la mano', 'kubxt6f', { h: [R, R, T] }, [], { mon: 4, acq: 2 });
+c('azione che costa al massimo uguale', 'k1uk0v3d', { h: [D], m: [R] }, [[D], 'k19bezrl'], { s: [D, 'k19bezrl'], h: [R] });
+c("due azioni scartate", 'k1ejowhn', { h: ['klksbur', 'k18pj4dn'], m: [R, R, R, R] }, [['klksbur', 'k18pj4dn']], { a: { s: [M] } });
+c('una sola azione', 'k1ejowhn', { h: ['klksbur', T], m: [R, R, R, R] }, [['klksbur', T]], { a: { s: [] } });
+c2('due rame', 'k1kmogw5', ott('k1kmogw5'), {}, [], { s: [R, R, 'k1kmogw5'] });
+c('ognuno guarda la sua', 'k16wubyi', { m: [T], altro: { m: [O] } }, [true, false], { s: [T], mon: 2, a: { m: [O] } });
+c2('con il ducato', 'k16wubyi', ott(D), {}, [true], { s: [D, 'k16wubyi'] });
+c2('argento agli altri', 'k1kp64tv', ott('k1kp64tv'), {}, [], { a: { s: [A] } });
+c('rame in mano', 'kq7ltzu', {}, [true], { mon: 1, h: [R] });
+c2('maledizione agli altri', 'kq7ltzu', ott('kq7ltzu'), {}, [], { a: { s: [M] } });
+c2('tesori in gioco sul mazzo', 'kznkpop', ott('kznkpop'), { ingioco: [O, O] }, [], { m: [O, O] });
+c('argento e oro presi', 'k15b96cu', { altro: { m: [O, T] } }, [], { mon: 1, s: [O], a: { s: [T] } });
+c('senza tesori, un rame', 'k15b96cu', { altro: { m: [P, T] } }, [], { a: { s: [P, R, T] } });
+c2('in cima', 'k1djg8p1', ott('k1djg8p1'), {}, [], { m: ['k1djg8p1'] });
+c('decide per tutti', 'k9c9yjb', { m: [T, T, R, A], altro: { m: [O, R] } }, [true, false, [O, R]], { s: [T, T], h: [A, R], a: { m: [O, R] } });
+// ---------- fine turno
+c2('tesoreria di nuovo in cima', 'k1keqefk', function* (g, u) { yield* g.gioca(0, u); yield* g.pulizia(0); }, { m: [R, R, R, R, R, R, R] }, [['k1keqefk']], { h: ['k1keqefk', R, R, R, R] });
+c2('non dopo una vittoria', 'k1keqefk', function* (g, u) { yield* g.gioca(0, u); g.s.comprate.push(T); yield* g.pulizia(0); }, { m: [R, R, R, R, R, R, R] }, [], { h: [R, R, R, R, R] });
+c2('azione tenuta', 'k17fvnhe', function* (g, u) { yield* g.gioca(0, u); yield* g.pulizia(0); }, { m: [R, R, R, R, R, R, R] }, [['k17fvnhe']], { h: ['k17fvnhe', R, R, R, R] });
+c2('le durate restano in gioco', 'k1qucrx9', function* (g, u) { yield* g.gioca(0, u); yield* g.pulizia(0); }, { m: Array(9).fill(R) }, [], { g: ['k1qucrx9'] });
+c2('anche la carta che le raddoppia', 'k13acoty', function* (g, u) { yield* g.gioca(0, u); yield* g.pulizia(0); yield* g.inizio(0); }, { h: ['k1qucrx9'], m: Array(20).fill(R) }, [['k1qucrx9']], { g: ['k1qucrx9', 'k13acoty'], h: Array(9).fill(R) });
+c2('turno in più con tre carte', 'k2qtpgx', function* (g, u) { yield* g.gioca(0, u); yield* g.pulizia(0); }, { m: Array(9).fill(R) }, [], { h: [R, R, R], g: ['k2qtpgx'] });
 console.log(ok, 'giuste,', no, 'sbagliate,', Object.keys(C).length, 'carte'); process.exit(no ? 1 : 0);

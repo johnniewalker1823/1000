@@ -8,6 +8,7 @@ export const vere = () => V ??= store.get(K) || null;
 export const ci = () => !!vere();
 // carte aggiunte al gioco dopo l'ultima volta che si è scaricato
 export const mancano = () => ci() ? Object.keys(C).filter(k => !vere().c[k]).length : 0;
+export const ha = L => ci() && L.every(k => vere().c[k]);
 export const togli = () => { store.set(K, null); V = null; };
 export async function scarica() {
   const prendi = async f => { const r = await fetch(DA + f).catch(() => { throw new Error('Non riesco a raggiungere l’archivio. Controlla la connessione e riprova.'); }); if (!r.ok) throw new Error(`L’archivio non risponde (${r.status}). Riprova più tardi.`); return r.json(); };
